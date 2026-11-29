@@ -258,8 +258,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .rail-num { font: 700 3rem/1 var(--display); color: var(--red); font-variation-settings: "SOFT" 100, "WONK" 1; margin-bottom: .75rem; font-variant-numeric: lining-nums; }
 .rail-title { font: 600 1.08rem/1.3 var(--display); }
 
-.themes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.themes a { display: flex; flex-direction: column; gap: .4rem; height: 100%; padding: 1.4rem; background: var(--paper); color: var(--ink); text-decoration: none; transition: background .2s; }
+.themes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.themes li { flex: 0 0 calc((100% - 1.5rem) / 4); min-width: 0; }
+@media (max-width: 64rem) { .themes li { flex-basis: calc((100% - .5rem) / 2); } }
+@media (max-width: 34rem) { .themes li { flex-basis: 100%; } }
+.themes a { display: flex; flex-direction: column; gap: .4rem; height: 100%; padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); text-decoration: none; transition: background .2s; }
 .themes a:hover { background: var(--card); }
 .theme-name { font: 600 1.3rem/1.15 var(--display); }
 .themes a:hover .theme-name { color: var(--red); }
@@ -398,6 +401,17 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   .prose .fiche .fiche-covers img.fiche-cover { max-height: 7.5rem; }
   .prose h3.fiche-title { font-size: 1.15rem; }
 }
+
+[data-article="13"] .prose a { text-decoration: none; font-weight: 650; }
+.filmography { clear: both; }
+.film { border-top: 1px solid var(--line); padding: 1.5rem 0; }
+.prose .film h3 { margin: 0 0 .9rem; font-size: 1.35em; }
+.prose .film-credits { font-size: .875rem; line-height: 1.55; }
+.prose .film-gallery { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; margin: 1.25rem 0; }
+.prose .filmography .film .film-gallery img { height: auto; margin: 0; max-height: 13rem; max-width: min(100%, 18rem); object-fit: contain; }
+.prose .article-figure { margin: 1.5em 0; text-align: center; }
+.prose .article-figure img.article-photo:not(.inline-img) { margin: 0 auto; }
+.article-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 
 figure[data-youtube] { position: relative; margin: 1.75em 0; max-width: 560px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: radial-gradient(circle at 30% 20%, #3a2a24, #0f0d0c 75%); clear: both; }
 figure[data-youtube] > a { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: .6rem; color: #f4ede0; text-decoration: none; font: 500 .9rem var(--ui); }

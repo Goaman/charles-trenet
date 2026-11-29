@@ -18,6 +18,8 @@ import { cleanHtml, decodeSafeEntities, finalize, type CleanOptions } from "./cl
 import { isDead, removeDeadLinks } from "./dead-links.ts";
 import { agendaAdditions, applyAdditions, CONTENT_MEDIA } from "./additions.ts";
 import { applyCatalog } from "./catalogs.ts";
+import { reviseArticle } from "./editorial.ts";
+import { poesieArticle } from "./poesie.ts";
 import { clipFrames, frameClip } from "./frames.ts";
 import { imageSize, MediaLibrary } from "./media.ts";
 import { loadDump, type Row } from "./mysql-dump.ts";
@@ -383,6 +385,7 @@ for (const s of stories) {
   let { author, html } = extractByline(intro);
   intro = html;
   body = applyCatalog(id, applyAdditions(id, body)); // new entries; discography and bibliographies as cards
+  [intro, body] = reviseArticle(id, intro, body);
   if (!author) {
     const b = extractByline(body);
     if (b.author) [author, body] = [b.author, b.html];
@@ -408,6 +411,8 @@ for (const s of stories) {
     if (tid) out.mentions.push([tid, id]);
   }
 }
+
+out.articles.push(poesieArticle());
 
 for (const c of commentRows) {
   const articleId = int(c.pn_sid);
@@ -605,9 +610,8 @@ insert("media", media.all().map((m) => ({ url: m.url, legacy_path: m.legacyPath,
 const idx = db.prepare("INSERT INTO search (kind, url, title, body, meta) VALUES (?, ?, ?, ?, ?)");
 db.transaction(() => {
   for (const a of out.articles) {
-    const meta = articleMeta.get(a.id as number)!;
     // No year next to the articles in the results: they must look current
-    idx.run("article", meta.url, String(a.title), stripTags(`${a.intro_html}\n${a.body_html}`), "");
+    idx.run("article", `/articles/${a.id}-${a.slug}`, String(a.title), stripTags(`${a.intro_html}\n${a.body_html}`), "");
   }
   const songByText = new Map<number, Record<string, unknown>>();
   for (const s of out.songs) if (s.text_id && !songByText.has(s.text_id as number)) songByText.set(s.text_id as number, s);

@@ -11,6 +11,7 @@
  * read from the article and only restructured.
  */
 import { cover, nbsp } from "./additions.ts";
+import { POESIE_URL } from "./poesie.ts";
 
 export interface Fiche {
   title: string;
@@ -81,6 +82,7 @@ export const INTEGRALE: Fiche[] = [
   integrale(15, "Kangourou", "1960-1962", { ref: "FA 095", discs: "Coffret CD avec livret", asin: "B0FMFSHDPS", cover: "integrale-vol-15.jpg" }),
   integrale(16, "Poésie", "1932-1955", {
     ref: "FA 096", discs: "Coffret 3 CD avec livret", asin: "B0H6GP5F7L", cover: "integrale-vol-16.jpg",
+    links: [`Lire notre article ${onSite(POESIE_URL, "L’intégrale 16")}`],
     note: "Rattrapages, inédits, raretés et enregistrements publics, dont la toute première chanson de Charles Trenet enregistrée.",
   }),
 ];
