@@ -68,8 +68,7 @@ export function firstStanza(bodyHtml: string, maxLines = 6): string {
 }
 
 export function renderHome(now = new Date()): string {
-  const { day, month } = parisToday(now);
-  const dayKey = now.toISOString().slice(0, 10);
+  const { day, month, key: dayKey } = parisToday(now);
   const intro = queries.page.get("accueil");
   const eph = ephemerisFor(day, month);
 
@@ -79,9 +78,15 @@ export function renderHome(now = new Date()): string {
 
   const all = queries.allArticleSummaries.all();
   const latest = all.slice(0, 3);
-  const pickPool = all.filter((a) => a.cover_url && !latest.includes(a));
-  const featured = pickPool[seeded(`article-${dayKey}`, pickPool.length)]!;
-  const popular = queries.articlesPopular.all(6, 0).filter((a) => a.id !== featured.id).slice(0, 5);
+  // Shuffle the complete catalogue in a fixed order, then advance once per Paris calendar day.
+  const rotation = [...all].sort((a, b) => a.id - b.id);
+  for (let i = rotation.length - 1; i > 0; i--) {
+    const j = seeded(`article-rotation-${i}`, i + 1);
+    [rotation[i], rotation[j]] = [rotation[j]!, rotation[i]!];
+  }
+  const calendarDay = Date.parse(dayKey) / 86_400_000;
+  const featured = rotation.at(calendarDay % rotation.length);
+  const popular = queries.articlesPopular.all(6, 0).filter((a) => a.id !== featured?.id).slice(0, 5);
   const moments = queries.articlesBySeries.all("Les grands moments");
   const themes = queries.themes.all();
   const threads = queries.allThreads.all().sort((a, b) => b.legacy_views - a.legacy_views).slice(0, 4);
@@ -135,7 +140,7 @@ export function renderHome(now = new Date()): string {
     <a href="/articles">Tous les articles →</a>
   </header>
   <div class="feature">
-    ${articleCard(featured, { size: "lg" })}
+    ${featured ? articleCard(featured, { size: "lg" }) : ""}
     <aside class="popular">
       <h3>Les plus lus</h3>
       <ol>${popular.map((a) => html`<li><a href="${articleUrl(a)}">${a.title}</a><span>${a.author ? html`par ${a.author} · ` : ""}${formatNumber(a.legacy_views)} lectures</span></li>`)}</ol>

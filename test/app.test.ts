@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { handle } from "../src/app.ts";
-import { db } from "../src/db.ts";
+import { articleUrl, db, queries } from "../src/db.ts";
+import { renderHome } from "../src/views/home.ts";
 import { resolveLegacyUrl, type LegacyLookup } from "../src/legacy.ts";
 
 const get = (path: string, headers: Record<string, string> = {}) => handle(new Request(`http://localhost${path}`, { headers }));
@@ -27,6 +28,27 @@ describe("pages", () => {
       }
     });
   }
+  test("the daily feature rotates through all articles with a cover before repeating", () => {
+    const articles = queries.allArticleSummaries.all();
+    const covers = new Map(articles.map((article) => [articleUrl(article), article.cover_url]));
+    function featuredOn(date: Date) {
+      const card: { url?: string | null; cover?: string | null } = {};
+      new HTMLRewriter()
+        .on("article.card-lg .card-media", { element(el) { card.url = el.getAttribute("href"); } })
+        .on("article.card-lg .card-media img", { element(el) { card.cover = el.getAttribute("src"); } })
+        .transform(renderHome(date));
+      if (!card.url || !card.cover) throw new Error("The daily article or its cover is missing");
+      expect(covers.get(card.url)).toBe(card.cover);
+      return card.url;
+    }
+    const dates = articles.map((_, i) => new Date(Date.UTC(2026, 4, i + 1, 12)));
+    const featured = dates.map(featuredOn);
+    expect(new Set(featured)).toEqual(new Set(covers.keys()));
+    expect(featuredOn(new Date(Date.UTC(2026, 4, articles.length + 1, 12)))).toBe(featured[0]!);
+    // Midnight in Paris is 22:00 UTC in May.
+    expect(featuredOn(new Date("2026-05-01T21:59:59Z"))).toBe(featured[0]!);
+    expect(featuredOn(new Date("2026-05-01T22:00:00Z"))).toBe(featured[1]!);
+  });
   test("every article renders", async () => {
     for (const a of db.query<{ id: number; slug: string }, []>("SELECT id, slug FROM articles").all()) {
       expect((await get(`/articles/${a.id}-${a.slug}`)).status).toBe(200);

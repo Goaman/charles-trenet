@@ -18,6 +18,7 @@ import { cleanHtml, decodeSafeEntities, finalize, type CleanOptions } from "./cl
 import { isDead, removeDeadLinks } from "./dead-links.ts";
 import { agendaAdditions, applyAdditions, CONTENT_MEDIA } from "./additions.ts";
 import { applyCatalog } from "./catalogs.ts";
+import { articleCover } from "./covers.ts";
 import { reviseArticle } from "./editorial.ts";
 import { poesieArticle } from "./poesie.ts";
 import { clipFrames, frameClip } from "./frames.ts";
@@ -395,15 +396,13 @@ for (const s of stories) {
     author = AUTHOR_ALIASES[author] ?? author;
   }
   const plain = stripTags(intro + "\n" + body);
-  const coverMatch = /<img src="([^"]+)" alt="[^"]*" width="(\d+)" height="(\d+)"/.exec(intro + body);
-  const cover = coverMatch && Number(coverMatch[2]) >= 140 && Number(coverMatch[3]) >= 100 ? coverMatch : null;
   out.articles.push({
     id, slug: meta.slug, title: meta.title, legacy_title: decodeEntities(str(s.pn_title)),
     theme_id: THEMES[int(s.pn_topic)] ? int(s.pn_topic) : null,
     category: CATEGORY[int(s.pn_catid)] ?? null, series: meta.series, series_part: meta.part,
     author, published_at: sqlToIso(s.pn_time), intro_html: intro, body_html: body,
     excerpt: excerpt(stripTags(intro) || plain, 240),
-    cover_url: cover?.[1] ?? null, cover_width: cover ? Number(cover[2]) : null, cover_height: cover ? Number(cover[3]) : null,
+    ...articleCover(intro, body),
     reading_minutes: readingMinutes(plain), legacy_views: int(s.pn_counter), comment_count: commentCount.get(id) ?? 0,
   });
   for (const url of mentions) {

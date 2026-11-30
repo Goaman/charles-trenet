@@ -7,6 +7,7 @@ import { join, normalize } from "node:path";
 import { BUILD_ID, PUBLIC_DIR } from "./assets.ts";
 import { articleUrl, canonicalTextUrl, ftsQuery, pagedUrl, queries, songUrl, threadUrl, type SearchHit } from "./db.ts";
 import { resolveLegacyUrl, type LegacyLookup } from "./legacy.ts";
+import { parisToday } from "./format.ts";
 import { renderArticle, renderArticleIndex, renderAuthor, renderSeries, renderTheme } from "./views/articles.ts";
 import { renderHome } from "./views/home.ts";
 import {
@@ -184,8 +185,8 @@ export async function handle(req: Request): Promise<Response> {
   if (path === "/favicon.ico") return redirect("/assets/favicon.png");
 
   if (path === "/") {
-    // Home changes daily (song and "ce jour-là"): cache per day.
-    return page(req, `home:${new Date().toISOString().slice(0, 10)}`, () => renderHome());
+    const now = new Date();
+    return page(req, `home:${parisToday(now).key}`, () => renderHome(now));
   }
 
   // Articles

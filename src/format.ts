@@ -4,6 +4,9 @@ const dateFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long"
 const monthFmt = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "Europe/Paris" });
 const dayMonthFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
 const numFmt = new Intl.NumberFormat("fr-FR");
+const parisDateFmt = new Intl.DateTimeFormat("en-GB", {
+  year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Paris",
+});
 
 export const formatDate = (iso: string) => dateFmt.format(new Date(iso)).replace(/^1 /, "1er ");
 export const formatMonth = (iso: string) => monthFmt.format(new Date(iso));
@@ -30,11 +33,13 @@ export function summary(htmlFragment: string, max = 155): string {
   return cut.slice(0, Math.max(cut.lastIndexOf(" "), max * 0.6)).replace(/[\s,;:.!?—–-]+$/, "") + "…";
 }
 
-/** Today in Paris, for "Ce jour-là". */
-export function parisToday(now = new Date()): { day: number; month: number; date: Date } {
-  const parts = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "numeric", timeZone: "Europe/Paris" }).formatToParts(now);
-  const get = (t: string) => Number(parts.find((p) => p.type === t)!.value);
-  return { day: get("day"), month: get("month"), date: now };
+/** Calendar day in Paris, independent of the server's time zone. */
+export function parisToday(now = new Date()) {
+  const parts = parisDateFmt.formatToParts(now);
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)!.value;
+  const day = get("day");
+  const month = get("month");
+  return { day: Number(day), month: Number(month), key: `${get("year")}-${month}-${day}` };
 }
 
 /** Stable pseudo-random pick for a given key (e.g. today's date). */
