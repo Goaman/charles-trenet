@@ -99,6 +99,7 @@ mark { background: var(--mark); color: inherit; padding: 0 .1em; border-radius: 
 .lede { font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); line-height: 1.55; color: var(--ink-2); max-width: 46rem; }
 .byline { font: .85rem/1.5 var(--ui); color: var(--muted); margin: 0; }
 .article-head .byline > * + *::before { content: "·"; margin: 0 .5em; color: var(--line-2); }
+.article-head .byline .by { font-style: italic; }
 .byline .by a { color: var(--ink); font-weight: 600; text-decoration: none; }
 
 .button {
