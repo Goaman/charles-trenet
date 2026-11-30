@@ -18,6 +18,9 @@ export interface LegacyLookup {
 
 const HOSTS = /^(?:https?:)?\/\/(?:www\.)?charles-trenet\.(?:net|org|com|fr)(?::\d+)?/i;
 
+/** The old editorial article was superseded by the song catalogue. */
+export const SONG_CATALOGUE_ARTICLE = { id: 5, path: "/articles/5-toutes-ses-chansons", target: "/chansons" };
+
 /** Root-level copies of pages that also live in chansons/. */
 const ROOT_ALIASES: Record<string, string> = {
   "ligne12.html": "ligne1.html",
@@ -76,6 +79,7 @@ export function resolveLegacyUrl(raw: string, lookup: LegacyLookup): string | nu
     return Number.isFinite(v) ? v : null;
   };
   const lower = path.toLowerCase();
+  const article = (id: number) => id === SONG_CATALOGUE_ARTICLE.id ? SONG_CATALOGUE_ARTICLE.target : lookup.article(id);
 
   if (lower === "/" || lower === "/index.php" || lower === "/index.html" || lower === "/index2.php") {
     const name = p("name");
@@ -84,7 +88,7 @@ export function resolveLegacyUrl(raw: string, lookup: LegacyLookup): string | nu
 
   if (lower === "/article.php" || lower === "/print.php") {
     const sid = num("sid");
-    return sid ? lookup.article(sid) : "/articles";
+    return sid ? article(sid) : "/articles";
   }
   if (lower === "/backend.php" || lower === "/xforumrdf.php") return "/flux.xml";
   if (lower === "/user.php" || lower === "/admin.php" || lower === "/banners.php" || lower === "/referer.php" || lower === "/error.php") return "/";
@@ -95,7 +99,7 @@ export function resolveLegacyUrl(raw: string, lookup: LegacyLookup): string | nu
     const file = (p("file") ?? "index").toLowerCase();
     if (name === "news") {
       const sid = num("sid");
-      if (sid) return lookup.article(sid);
+      if (sid) return article(sid);
       const topic = num("topic");
       if (topic) return lookup.topic(topic) ?? "/articles";
       return "/articles";

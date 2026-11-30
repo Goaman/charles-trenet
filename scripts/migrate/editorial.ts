@@ -1,5 +1,19 @@
 /** Editorial changes to articles inherited from the old site. */
 export function reviseArticle(id: number, intro: string, body: string): [string, string] {
+  if (id === 1) {
+    body = body.replace(/<p>Antoine Mondor - <a href="http:\/\/www\.zoomrang\.com\/?"[^>]*>[^<]*<\/a><\/p>/i, "");
+  }
+  if (id === 2) {
+    body = body.replaceAll(/http:\/\/www\.empereurs-romains\.net\/?/g, "https://www.empereurs-romains.com/");
+  }
+  if (id === 8) {
+    intro = largerImage(intro, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
+    body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
+  }
+  if (id === 18) {
+    intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
+    body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
+  }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
   }
@@ -16,6 +30,19 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }
   }
   return [intro.trim(), body.trim()];
+}
+
+/** Swap a legacy thumbnail for an existing, larger copy of the same illustration. */
+function largerImage(html: string, from: string, to: string, width: number, height: number): string {
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    const src = `src="/media/${from}"`;
+    if (!tag.includes(src)) return tag;
+    return tag.replace(src, `src="/media/${to}"`)
+      .replace(/\sstyle="[^"]*"/, "")
+      .replace(' class="inline-img"', "")
+      .replace(/width="\d+"/, `width="${width}"`)
+      .replace(/height="\d+"/, `height="${height}"`);
+  });
 }
 
 function filmography(html: string): [string, string] {

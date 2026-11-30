@@ -28,6 +28,30 @@ describe("pages", () => {
       }
     });
   }
+  test("the home photos change on Tuesday in Paris and stay fixed during the week", () => {
+    function photosAt(iso: string): string[] {
+      const photos: string[] = [];
+      new HTMLRewriter().on(".pele-mele img", { element(el) {
+        photos.push(el.getAttribute("src")!);
+      } }).transform(renderHome(new Date(iso)));
+      return photos;
+    }
+    // Monday 21:59 UTC is Monday 23:59 in Paris in May.
+    const monday = photosAt("2026-05-04T21:59:00Z");
+    const tuesday = photosAt("2026-05-04T22:00:00Z");
+    expect(monday).toHaveLength(7);
+    expect(tuesday).toHaveLength(7);
+    expect(tuesday.every((photo, index) => photo !== monday[index])).toBe(true);
+    expect(photosAt("2026-05-11T21:59:00Z")).toEqual(tuesday);
+  });
+  test("the former song article redirects to the catalogue", async () => {
+    for (const path of ["/articles/5-toutes-ses-chansons", "/articles/5", "/article.php?sid=5"]) {
+      const response = await get(path);
+      expect(response.status).toBe(301);
+      expect(response.headers.get("location")).toBe("/chansons");
+    }
+    expect(queries.articleById.get(5)).toBeNull();
+  });
   test("the daily feature rotates through all articles with a cover before repeating", () => {
     const articles = queries.allArticleSummaries.all();
     const covers = new Map(articles.map((article) => [articleUrl(article), article.cover_url]));
@@ -118,7 +142,8 @@ describe("legacy URLs", () => {
   test("external links are kept, mailto removed", () => {
     expect(resolveLegacyUrl("https://fr.wikipedia.org/wiki/Charles_Trenet", lookup)).toBe("https://fr.wikipedia.org/wiki/Charles_Trenet");
     expect(resolveLegacyUrl("mailto:webmaster@charles-trenet.net", lookup)).toBeNull();
-    expect(resolveLegacyUrl("http://charles-trenet.org/modules.php?name=News&file=article&sid=5", lookup)).toBe("/a/5");
+    expect(resolveLegacyUrl("http://charles-trenet.org/modules.php?name=News&file=article&sid=6", lookup)).toBe("/a/6");
+    expect(resolveLegacyUrl("http://charles-trenet.org/modules.php?name=News&file=article&sid=5", lookup)).toBe("/chansons");
   });
 });
 

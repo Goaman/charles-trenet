@@ -6,7 +6,7 @@ import { brotliCompressSync, constants as zlib } from "node:zlib";
 import { join, normalize } from "node:path";
 import { BUILD_ID, PUBLIC_DIR } from "./assets.ts";
 import { articleUrl, canonicalTextUrl, ftsQuery, pagedUrl, queries, songUrl, threadUrl, type SearchHit } from "./db.ts";
-import { resolveLegacyUrl, type LegacyLookup } from "./legacy.ts";
+import { resolveLegacyUrl, SONG_CATALOGUE_ARTICLE, type LegacyLookup } from "./legacy.ts";
 import { parisToday } from "./format.ts";
 import { renderArticle, renderArticleIndex, renderAuthor, renderSeries, renderTheme } from "./views/articles.ts";
 import { renderHome } from "./views/home.ts";
@@ -202,7 +202,9 @@ export async function handle(req: Request): Promise<Response> {
   }
   let m = /^\/articles\/(\d+)(?:-([\w-]*))?$/.exec(path);
   if (m) {
-    const a = queries.articleById.get(Number(m[1]));
+    const id = Number(m[1]);
+    if (id === SONG_CATALOGUE_ARTICLE.id) return redirect(SONG_CATALOGUE_ARTICLE.target);
+    const a = queries.articleById.get(id);
     if (!a) return notFound(req, path);
     if (m[2] !== a.slug) return redirect(articleUrl(a));
     return page(req, `article:${a.id}`, () => renderArticle(a));

@@ -69,7 +69,7 @@ export const INTEGRALE: Fiche[] = [
   integrale(2, "Y’a d’la joie", "1934-1938"),
   integrale(3, "Boum !", "1937-1941"),
   integrale(4, "Que reste-t-il de nos amours ?", "1941-1943"),
-  integrale(5, "Que reste-t-il de nos amours ?", "1941-1943"),
+  integrale(5, "La mer", "1941-1943"),
   integrale(6, "L’âme des poètes", "1939-1951", { links: [`Lire notre article ${onSite("/articles/57-le-vol-6-de-l-integrale-pour-vos-fetes", "L’intégrale 6")}`] }),
   integrale(7, "Formidable", "1947-1951"),
   integrale(8, "La folle complainte", "1951-1952"),
@@ -235,6 +235,10 @@ const cut = (html: string, marker: string, id: number) => {
   return at;
 };
 
+export function reviseIntegraleIntro(about: string): string {
+  return about.replace(/de Charles Trenet réalisée sous la direction de Daniel Nevers\s+réunit/, "de Charles Trenet, réalisée sous la direction de Daniel Nevers puis de Vincent Lisita et Pascal Halbeher, réunit");
+}
+
 /** The article's HTML, its entries rebuilt as cards (articles 17, 34 and 40). */
 export function applyCatalog(id: number, html: string): string {
   const render = (list: Fiche[]) => list.map((f) => renderFiche(f, html)).join("\n");
@@ -244,7 +248,7 @@ export function applyCatalog(id: number, html: string): string {
     if (!about) throw new Error("Discography: the Intégrale paragraph is missing");
     return nbsp(`${intro.trimEnd()}
 <h2>L’Intégrale Frémeaux &amp; Associés</h2>
-${about}
+${reviseIntegraleIntro(about)}
 <div class="fiches">
 ${render(INTEGRALE)}
 </div>

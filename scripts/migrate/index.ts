@@ -12,7 +12,7 @@ import { Database } from "bun:sqlite";
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { resolveLegacyUrl, type LegacyLookup } from "../../src/legacy.ts";
+import { resolveLegacyUrl, SONG_CATALOGUE_ARTICLE, type LegacyLookup } from "../../src/legacy.ts";
 import { bbcodeToHtml } from "./bbcode.ts";
 import { cleanHtml, decodeSafeEntities, finalize, type CleanOptions } from "./clean-html.ts";
 import { isDead, removeDeadLinks } from "./dead-links.ts";
@@ -66,7 +66,9 @@ const sqlToIso = (s: string | null | undefined) => (s ? `${s.replace(" ", "T")}+
 
 const catalogue = parseCatalogue(LEGACY);
 const legacyTexts = listLegacyTexts(LEGACY);
-const stories = rows("nuke_stories").sort((a, b) => int(a.pn_sid) - int(b.pn_sid));
+const stories = rows("nuke_stories")
+  .filter((row) => int(row.pn_sid) !== SONG_CATALOGUE_ARTICLE.id)
+  .sort((a, b) => int(a.pn_sid) - int(b.pn_sid));
 log(`${stories.length} articles, ${catalogue.length} catalogue entries, ${legacyTexts.length} text pages`);
 
 // ---------------------------------------------------------------------------

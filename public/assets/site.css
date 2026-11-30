@@ -186,14 +186,14 @@ mark { background: var(--mark); color: inherit; padding: 0 .1em; border-radius: 
 .hero-intro p:first-child::first-letter { font: 700 3.4em/.8 var(--display); float: left; margin: .08em .1em 0 0; color: var(--red); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 /* Pêle-mêle: prints of every period, scattered on the table */
-.pele-mele { margin: 0; position: relative; width: 100%; max-width: 34rem; justify-self: center; aspect-ratio: 1 / 1.25; }
+.pele-mele { margin: 0; position: relative; width: 100%; max-width: 34rem; justify-self: center; aspect-ratio: 1 / 1.28; }
 .print {
   position: absolute; left: var(--x); top: var(--y); width: var(--size); z-index: var(--z);
   padding: .45rem .45rem 1.9rem; background: var(--print); border-radius: 2px;
   box-shadow: 0 1px 2px rgb(60 40 20 / .18), 0 14px 28px -14px rgb(60 40 20 / .45);
   rotate: var(--tilt); transition: rotate .25s, scale .25s, box-shadow .25s; text-decoration: none;
 }
-.print img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.print img { display: block; width: 100%; height: auto; aspect-ratio: var(--photo-ratio); object-fit: cover; mix-blend-mode: multiply; }
 .print-caption { position: absolute; left: 0; right: 0; bottom: .45rem; text-align: center; font: italic .85rem/1.1 var(--display); color: #4b443b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .3rem; }
 a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; box-shadow: 0 2px 4px rgb(60 40 20 / .2), 0 24px 40px -16px rgb(60 40 20 / .55); }
 :root[data-dark] .print { box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 16px 30px -12px rgb(0 0 0 / .8); }
@@ -404,6 +404,45 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   .prose .fiche .fiche-covers img.fiche-cover { max-height: 7.5rem; }
   .prose h3.fiche-title { font-size: 1.15rem; }
 }
+
+/* Larger book covers in the two bibliographies. */
+:is([data-article="17"], [data-article="40"]) .prose .fiche {
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+}
+:is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-covers img.fiche-cover {
+  width: min(100%, 11rem); max-height: 14rem; object-fit: contain;
+}
+:is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-covers img.fiche-cover:not(:only-child) {
+  width: calc(50% - .25rem); max-width: none;
+}
+[data-article="17"] .prose img[src$="/autographe.jpg"] { width: min(100%, 13rem); height: auto; }
+[data-article="40"] .prose img[src$="/biblio.jpg"] { width: min(35%, 6rem); height: auto; }
+@media (max-width: 560px) {
+  :is([data-article="17"], [data-article="40"]) .prose .fiche {
+    grid-template-columns: 1fr; row-gap: 1rem;
+  }
+  :is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-text { grid-column: 1; }
+  :is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-covers {
+    justify-content: center; max-width: 22rem; width: 100%; margin-inline: auto; padding-inline: .5rem;
+  }
+}
+
+/* Correct the tilt baked into scans of older book covers. */
+[data-article="40"] .fiche-cover:is(
+  [src$="/andry.jpg"], [src$="/perez-1964.jpg"], [src$="/perez.jpg"], [src$="/perez-1979-2.jpg"], [src$="/perez-2002.jpg"],
+  [src$="/beauvarlet.jpg"], [src$="/ballade.jpg"], [src$="/cannavo.jpg"], [src$="/trenet-par-trenet-2.jpg"], [src$="/ame-poete.jpg"],
+  [src$="/monsieur-trenet.jpg"], [src$="/cannavo-siecle-liberte.jpg"], [src$="/vie-qui-chante.jpg"], [src$="/hoffman.jpg"],
+  [src$="/libris.gif"], [src$="/balen.gif"], [src$="/trenet-sur-parole.jpg"], [src$="/anthologie.jpg"], [src$="/bulles-enchantees.jpg"],
+  [src$="/europe.jpg"], [src$="/madame-la-pluie.jpg"], [src$="/madame-la-pluie-2.jpg"], [src$="/mamzelle-clio.jpg"], [src$="/trenet-50ans.jpg"],
+  [src$="/une-noix.jpg"], [src$="/une-vie-enchantee.jpg"], [src$="/affaire-trenet.jpg"], [src$="/trenet-philosophe.jpg"],
+  [src$="/france-trenet.jpg"], [src$="/livre-la-france-2.jpg"], [src$="/livre-monfort.jpg"], [src$="/trenet-meconnu.jpg"],
+  [src$="/diner-extraordinaire.jpg"], [src$="/ciel-ouvert.jpg"]
+) { rotate: -10deg; }
+[data-article="40"] .fiche-cover:is([src$="/route-enchantee.jpg"], [src$="/appelez-moi.jpg"], [src$="/follejeunesse.jpg"]) { rotate: -5deg; }
+[data-article="40"] .fiche-cover[src$="/saka.jpg"] { rotate: -6.5deg; }
+[data-article="40"] .fiche-cover:is([src$="/letrenet.gif"], [src$="/trenetillustre.gif"]) { rotate: -7deg; }
+[data-article="40"] .fiche-cover:is([src$="/rabate.jpg"], [src$="/rabate-2.jpg"]) { rotate: -11deg; }
+[data-article="11"] img[src$="/tombeciel.jpg"] { rotate: -6deg; }
 
 [data-article="13"] .prose a { text-decoration: none; font-weight: 650; }
 .filmography { clear: both; }
