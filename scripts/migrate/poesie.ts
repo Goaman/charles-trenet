@@ -3,7 +3,7 @@ import { excerpt, readingMinutes, stripTags } from "./text.ts";
 
 const id = 163;
 const slug = "l-integrale-volume-16-poesie";
-const title = "L’intégrale, un volume 16 (3 CD) riche en découvertes !";
+const title = "L'intégrale vol.16, 3 CD riches en découvertes !";
 export const POESIE_URL = `/articles/${id}-${slug}`;
 
 function figure(file: string, alt: string, caption?: string): string {
