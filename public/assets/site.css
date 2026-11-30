@@ -288,8 +288,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .card .kicker { margin-bottom: .35rem; }
 .card-lg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
 .card-lg .card-media { aspect-ratio: 4 / 5; }
-.card-media.card-media-small { display: grid; place-items: center; aspect-ratio: 4 / 3; }
-.card-media-small img { width: min(85%, var(--cover-width)); height: auto; max-height: 85%; object-fit: contain; object-position: center; }
+.card-media.card-media-contained { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; aspect-ratio: 4 / 3; }
+.card-media-contained img { width: min(85%, var(--cover-width)); height: auto; max-height: 85%; object-fit: contain; object-position: center; }
 .card-lg .card-title { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem); }
 .card-lg .card-excerpt { font-size: 1.08rem; -webkit-line-clamp: 7; }
 .card-lg.no-cover { display: block; padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }

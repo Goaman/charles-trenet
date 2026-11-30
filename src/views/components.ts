@@ -17,9 +17,10 @@ export function articleCard(a: ArticleSummary, opts: { size?: "lg" | "md" | "sm"
   const theme = a.theme_id ? themesById().get(a.theme_id) : undefined;
   const size = opts.size ?? "md";
   const smallCover = a.cover_width && a.cover_height && Math.min(a.cover_width, a.cover_height) < 140;
+  const containedCoverWidth = a.id === 161 ? a.cover_width : smallCover ? a.cover_width! * 2 : null;
   return html`<article class="card card-${size}${a.cover_url ? "" : " no-cover"}">
   ${a.cover_url
-    ? html`<a class="card-media${smallCover ? " card-media-small" : ""}"${smallCover ? html` style="--cover-width:${a.cover_width! * 2}px"` : ""} href="${articleUrl(a)}" tabindex="-1" aria-hidden="true"><img src="${a.cover_url}"${clipAttr(a.cover_url, "crop")} alt="" width="${a.cover_width}" height="${a.cover_height}" loading="lazy" decoding="async"></a>`
+    ? html`<a class="card-media${containedCoverWidth ? " card-media-contained" : ""}"${containedCoverWidth ? html` style="--cover-width:${containedCoverWidth}px"` : ""} href="${articleUrl(a)}" tabindex="-1" aria-hidden="true"><img src="${a.cover_url}"${clipAttr(a.cover_url, "crop")} alt="" width="${a.cover_width}" height="${a.cover_height}" loading="lazy" decoding="async"></a>`
     : ""}
   <div class="card-body">
     <p class="kicker">${a.series ? html`<a href="/series/${seriesSlug(a.series)}">${a.series}${a.series_part ? html` · ${a.series_part}` : ""}</a>` : opts.showTheme !== false && theme ? html`<a href="/themes/${theme.slug}">${theme.name}</a>` : html`<span>Article</span>`}</p>

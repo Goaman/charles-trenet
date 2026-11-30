@@ -402,7 +402,8 @@ for (const s of stories) {
     category: CATEGORY[int(s.pn_catid)] ?? null, series: meta.series, series_part: meta.part,
     author, published_at: sqlToIso(s.pn_time), intro_html: intro, body_html: body,
     excerpt: excerpt(stripTags(intro) || plain, 240),
-    ...articleCover(intro, body),
+    // The Cabu article opens with a thumbnail of the full-size cover in its body.
+    ...articleCover(id === 161 ? "" : intro, body),
     reading_minutes: readingMinutes(plain), legacy_views: int(s.pn_counter), comment_count: commentCount.get(id) ?? 0,
   });
   for (const url of mentions) {
