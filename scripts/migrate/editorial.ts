@@ -28,6 +28,13 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 44) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/www3\.sympatico\.ca\/gaston\.careau\/pourl\.html"[^>]*>[^\n]*?<\/a>\s*<\/p>\s*$/i, "");
   }
+  if (id === 47) {
+    const photo = cover("le-dernier-troubadour-partition.jpg", "article-photo")
+      .replace('<img ', '<img style="clip-path:polygon(8.7% 6.7%, 89.2% 9.5%, 100% 58%, 100% 96.8%, 2% 98.8%, 2% 95.7%, 3.2% 95.7%);rotate:-2deg" ')
+      .replace('alt=""', 'alt="Portrait de Charles Trenet sur la couverture orange de la partition Le dernier troubadour"');
+    const figure = `<figure class="article-figure">${photo}<figcaption>La partition du <em>Dernier Troubadour</em>, publiée aux éditions Raoul Breton.</figcaption></figure>`;
+    body = body.replace("qu’il enregistrera en 1947.</p>", `qu’il enregistrera en 1947.</p>\n${figure}`);
+  }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
   }
