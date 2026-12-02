@@ -98,6 +98,17 @@ export const AGENDA_ADDITIONS: AgendaAddition[] = [
 <p><a href="https://shop.utick.net/?pos=LASUCRERIEWAVRE&amp;module=ACTIVITYSERIEDETAILS&amp;s=0F37E63C-6438-4E15-B166-85A5D556B57B&amp;d=2863F851-6CDA-38FC-02B1-4B5E0B75FD96" rel="noopener nofollow">Réserver à la billetterie</a> · <a href="https://www.findayculture.be/lejardinextraordinaire2027" rel="noopener nofollow">Voir l’annonce de Finday Culture</a></p>`,
   },
   {
+    id: 103,
+    title: "Belgique, Tournai - Y’a d’la joie !",
+    event_date: "2026-12-05T19:00:00.000Z", // 20 h in Tournai
+    url: null,
+    body_html: () => `
+<p><strong>Samedi 5 décembre 2026 à 20 h</strong><br>Maison de la culture de Tournai, avenue des Frères Rimbaut 2, 7500 Tournai (Belgique)</p>
+<p>Greg Houben (voix et trompette), Quentin Liégeois (guitare) et Cédric Raymond (contrebasse) revisitent les chansons de Charles Trenet dans une mise en scène d’Éric De Staercke.</p>
+<p>Une production du Théâtre Le Public, présentée à Tournai en collaboration avec le Tournai Jazz Festival. Durée : 1 h 15. Tarifs au choix annoncés : 12 €, 14 € ou 16 €.</p>
+<p><a href="https://maisonculturetournai.com/programme/greg-houben-cedric-raymond-quentin-liegeois/ya-dla-joie" rel="noopener nofollow">Informations auprès de la Maison de la culture de Tournai</a> · <a href="https://www.theatrelepublic.be/y-a-d-la-joie-765" rel="noopener nofollow">Présentation du spectacle par le Théâtre Le Public</a></p>`,
+  },
+  {
     id: 101,
     title: "Belgique - Bruxelles - Y’a d’la joie ! Nelson Monfort raconte et chante Charles Trenet",
     event_date: "2026-11-29T15:00:00.000Z", // 16 h in Brussels
