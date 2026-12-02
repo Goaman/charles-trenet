@@ -87,6 +87,17 @@ export interface AgendaAddition { id: number; title: string; event_date: string;
 /** Events announced after the old site (ids after the old ones). */
 export const AGENDA_ADDITIONS: AgendaAddition[] = [
   {
+    id: 104,
+    title: "France, Unieux - Y’a de la joie !, cabaret de l’Opéra éclaté",
+    event_date: "2027-04-03T10:00:00.000Z", // 12 h local time, first service
+    url: null,
+    body_html: () => `
+<p><strong>Samedi 3 avril 2027 à 12 h et à 20 h</strong><br>Salle Gabriel Crépet, 31 rue Jules Ferry, 42240 Unieux (Loire)</p>
+<p>La Ville d’Unieux accueille l’Opéra éclaté pour un repas-spectacle mis en scène par Olivier Desbordes, avec Roger Pouly au piano. Le cabaret revisite le music-hall des années 1930 à 1950 et évoque notamment Charles Trenet, Mistinguett, Maurice Chevalier et Damia.</p>
+<p>Durée : 1 h 15. Dès 8 ans. Tarifs annoncés : 39 € par adulte, 25 € pour les moins de 14 ans.</p>
+<p><a href="https://www.ville-unieux.fr/vos-services/culture15/destination-culture/saison-culturelle9/1164-ya-de-la-joie/2027-04-03-12-00.html" rel="noopener nofollow">Consulter l’annonce de la Ville d’Unieux</a></p>`,
+  },
+  {
     id: 102,
     title: "Belgique, Wavre - Le Jardin extraordinaire",
     event_date: "2027-04-25T09:00:00.000Z", // 11 h in Wavre
