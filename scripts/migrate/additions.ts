@@ -87,6 +87,17 @@ export interface AgendaAddition { id: number; title: string; event_date: string;
 /** Events announced after the old site (ids after the old ones). */
 export const AGENDA_ADDITIONS: AgendaAddition[] = [
   {
+    id: 102,
+    title: "Belgique, Wavre - Le Jardin extraordinaire",
+    event_date: "2027-04-25T09:00:00.000Z", // 11 h in Wavre
+    url: null,
+    body_html: () => `
+<p><strong>Dimanche 25 avril 2027 à 11 h</strong><br>La Sucrerie, chemin de la Sucrerie 2, 1300 Wavre (Belgique)</p>
+<p>Dans le cadre des Finday Sundays, Thomas Morris (ténor), Adrien Tyberghein (contrebasse) et Christophe Delporte (accordéon) revisitent les chansons de Charles Trenet, de <em>La Mer</em> à <em>Y’a d’la joie</em>.</p>
+<p>Concert présenté par Finday Culture avec le Cercle Culturel et Artistique de Wavre. Durée : 1 h sans entracte. Tarifs annoncés : 10 € et 30 €.</p>
+<p><a href="https://shop.utick.net/?pos=LASUCRERIEWAVRE&amp;module=ACTIVITYSERIEDETAILS&amp;s=0F37E63C-6438-4E15-B166-85A5D556B57B&amp;d=2863F851-6CDA-38FC-02B1-4B5E0B75FD96" rel="noopener nofollow">Réserver à la billetterie</a> · <a href="https://www.findayculture.be/lejardinextraordinaire2027" rel="noopener nofollow">Voir l’annonce de Finday Culture</a></p>`,
+  },
+  {
     id: 101,
     title: "Belgique - Bruxelles - Y’a d’la joie ! Nelson Monfort raconte et chante Charles Trenet",
     event_date: "2026-11-29T15:00:00.000Z", // 16 h in Brussels
