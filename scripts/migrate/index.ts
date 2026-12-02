@@ -20,6 +20,7 @@ import { agendaAdditions, applyAdditions, CONTENT_MEDIA } from "./additions.ts";
 import { applyCatalog } from "./catalogs.ts";
 import { articleCover } from "./covers.ts";
 import { reviseArticle } from "./editorial.ts";
+import { addEphemerides } from "./ephemerides.ts";
 import { poesieArticle } from "./poesie.ts";
 import { clipFrames, frameClip } from "./frames.ts";
 import { imageSize, MediaLibrary } from "./media.ts";
@@ -513,12 +514,13 @@ const agendaOut = rows("sil_agenda").map((a) => ({
   body_html: removeDeadLinks(repairHtml(redactEmails(clean(str(a.presentation))))),
   url: /^https?:\/\//i.test(str(a.url)) && !isDead(str(a.url).trim()) ? str(a.url).trim() : null,
 })).concat(agendaAdditions());
-const ephemOut = rows("nuke_ephem")
+const legacyEphemerides = rows("nuke_ephem")
   .map((e) => ({
     id: int(e.pn_eid), day: int(e.pn_did), month: int(e.pn_mid), year: int(e.pn_yid) || null,
     body_html: repairHtml(clean(str(e.pn_content).replace(/[ \t]{3,}/g, " ").replace(/\r?\n/g, "<br>"))),
   }))
   .filter((e) => e.day && e.month && stripTags(e.body_html));
+const ephemOut = addEphemerides(legacyEphemerides, (id) => articleMeta.get(id)?.url);
 const linkCats = rows("nuke_links_categories").map((c) => ({
   id: int(c.pn_cat_id), parent_id: int(c.pn_parent_id) || null,
   title: collapseWs(repairText(decodeEntities(str(c.pn_title)))),
