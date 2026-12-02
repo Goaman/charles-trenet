@@ -102,6 +102,11 @@ export const DISCS: Fiche[] = [
   disc("Concert à La Varenne-Saint-Hilaire en 1954 (inédit)", ["1 CD, notes en français et en anglais", "Abeille Musique – INA, Mémoire vive"], "cd-la-varenne.jpg",
     [`Lire notre article ${onSite("/articles/80-recital-inedit-a-la-varenne-en-1954", "Récital inédit à La Varenne, 1954")}`]),
   disc("Les grands moments de l’Olympia : Charles Trenet, 1956", ["1 CD", "EMI France"], "cd-olympia-1956.jpg"),
+  disc("Charles Trenet « Live in Paris » 1956-1961", [
+    "1 CD, 23 titres enregistrés à l’Olympia et au Théâtre de l’Étoile",
+    "Frémeaux &amp; Associés (FA5746)",
+  ], "pochette-live-paris.jpg",
+    [`Lire notre article ${onSite("/articles/162-charles-trenet-live-in-paris-1956-1961", "Charles Trenet « Live in Paris » 1956-1961")}`]),
   disc("Trenet, l’album Barclay", ["1 CD", "Universal Music, division Barclay"], "cd-barclay.jpg"),
   disc("Olympia 75 (extraits du récital)", ["1 CD", "CBS"], "olympia-75.jpg"),
   disc("Au bal de la nuit", ["Les chansons de la période CBS, 1 / 2 (1971-1976)", "1 CD", "Sony BMG"], "cbs-2.jpg"),
@@ -240,8 +245,8 @@ export function reviseIntegraleIntro(about: string): string {
 }
 
 /** The article's HTML, its entries rebuilt as cards (articles 17, 34 and 40). */
-export function applyCatalog(id: number, html: string): string {
-  const render = (list: Fiche[]) => list.map((f) => renderFiche(f, html)).join("\n");
+export function applyCatalog(id: number, html: string, extraCoverHtml = ""): string {
+  const render = (list: Fiche[]) => list.map((f) => renderFiche(f, html + extraCoverHtml)).join("\n");
   if (id === 34) {
     const intro = html.slice(0, cut(html, "<p>DISCOGRAPHIE SELECTIVE</p>", id));
     const about = /<p>L'intégrale Frémeaux[\s\S]*?<\/p>/.exec(html)?.[0];

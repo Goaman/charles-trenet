@@ -377,6 +377,7 @@ function extractByline(html: string): { author: string | null; html: string } {
   return { author, html: stripped };
 }
 
+const liveInParis = stories.find((story) => int(story.pn_sid) === 162);
 for (const s of stories) {
   const id = int(s.pn_sid);
   const meta = articleMeta.get(id)!;
@@ -387,7 +388,9 @@ for (const s of stories) {
   currentMentions = null;
   let { author, html } = extractByline(intro);
   intro = html;
-  body = applyCatalog(id, applyAdditions(id, body)); // new entries; discography and bibliographies as cards
+  // The Live in Paris cover comes from the article that reviews the CD.
+  const extraCoverHtml = id === 34 ? clean(str(liveInParis?.pn_hometext)) : "";
+  body = applyCatalog(id, applyAdditions(id, body), extraCoverHtml);
   [intro, body] = reviseArticle(id, intro, body);
   if (!author) {
     const b = extractByline(body);
