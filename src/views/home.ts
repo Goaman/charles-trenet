@@ -1,5 +1,6 @@
 import { articleUrl, queries, songUrl, stats, threadUrl, type Ephemeris } from "../db.ts";
 import { formatDate, formatDayMonth, formatNumber, parisToday, seeded } from "../format.ts";
+import { BIBLIOGRAPHY_ARTICLE } from "../legacy.ts";
 import { html, raw, type SafeHtml } from "../html.ts";
 import { articleCard, clipAttr, seriesSlug } from "./components.ts";
 import { layout, SITE_NAME, SITE_URL, TRENET } from "./layout.ts";
@@ -9,11 +10,11 @@ import { weeklyHomePhotos } from "./home-photos.ts";
  * The title of the home page. Change it from time to time, to show that the
  * portal is alive (a line of a song suits it well).
  */
-/** The four reference articles, the most sought-after pages of the portal. */
+/** Links to the four reference pages. */
 export const REFERENCES: [href: string, label: string, sub: string][] = [
   ["/articles/34-sa-discographie-disponible", "Discographie", "L’Intégrale et les disques disponibles"],
   ["/articles/13-toute-sa-filmographie", "Filmographie", "De «\u00a0La Route enchantée\u00a0» à «\u00a0Printemps à Paris\u00a0»"],
-  ["/articles/40-bibliographie-autour-de-charles-trenet", "Bibliographie", "Les livres consacrés à Charles Trenet"],
+  [BIBLIOGRAPHY_ARTICLE.target, "Bibliographie", "Les livres consacrés à Charles Trenet"],
   ["/articles/17-bibliographie-de-ses-oeuvres", "Ses œuvres littéraires", "Romans, poèmes, recueils de chansons"],
 ];
 

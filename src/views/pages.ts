@@ -1,6 +1,6 @@
-import { meta, pagedUrl, queries, songUrl, stats, threadUrl, type Forum, type SearchHit, type Thread } from "../db.ts";
+import { meta, pagedUrl, queries, songUrl, stats, threadUrl, type Article, type Forum, type SearchHit, type Thread } from "../db.ts";
 import { formatDate, formatMonth, formatNumber, plural, summary, year } from "../format.ts";
-import { TIMELINE_ARTICLE } from "../legacy.ts";
+import { BIBLIOGRAPHY_ARTICLE, TIMELINE_ARTICLE } from "../legacy.ts";
 import { html, raw, type SafeHtml } from "../html.ts";
 import { breadcrumbs, monogram, pageHeader, pagination, readerComments } from "./components.ts";
 import { FACEBOOK_URL, layout, SITE_URL, TRENET } from "./layout.ts";
@@ -40,6 +40,25 @@ ${readerComments(queries.comments.all(TIMELINE_ARTICLE.id))}`;
     section: "chronologie",
     body,
     jsonLd: { "@context": "https://schema.org", ...TRENET, mainEntityOfPage: `${SITE_URL}/chronologie` },
+  });
+}
+
+export function renderBibliography(bibliography: Article): string {
+  const body = html`
+${pageHeader({ title: bibliography.title })}
+<div class="article" data-article="${bibliography.id}">
+  <div class="article-body prose" data-lightbox>
+    ${bibliography.intro_html ? html`<div class="chapo">${raw(bibliography.intro_html)}</div>` : ""}
+    ${raw(bibliography.body_html)}
+  </div>
+</div>
+${readerComments(queries.comments.all(bibliography.id))}`;
+  return layout({
+    title: bibliography.title,
+    description: bibliography.excerpt,
+    path: BIBLIOGRAPHY_ARTICLE.target,
+    image: bibliography.cover_url,
+    body,
   });
 }
 
@@ -262,6 +281,7 @@ export const KIND_LABELS: Record<string, string> = {
   forum: "Forum",
   agenda: "Agenda",
   chronologie: "Chronologie",
+  bibliographie: "Bibliographie",
 };
 
 export function renderSearch(q: string, kind: string, hits: SearchHit[], counts: Map<string, number>): string {

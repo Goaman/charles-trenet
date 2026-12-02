@@ -1,5 +1,6 @@
 import { articleUrl, queries, songUrl, textUrl, threadUrl } from "./db.ts";
 import { escape } from "./html.ts";
+import { BIBLIOGRAPHY_ARTICLE } from "./legacy.ts";
 import { SITE_NAME, SITE_URL } from "./views/layout.ts";
 
 export function rss(): string {
@@ -30,7 +31,7 @@ ${a.author ? `<author>noreply@charles-trenet.net (${escape(a.author)})</author>`
 export function sitemap(): string {
   const urls: [string, string?][] = [
     ["/"], ["/articles"], ["/chansons"], ["/textes"], ["/chronologie"], ["/forum"], ["/agenda"], ["/liens"], ["/a-propos"],
-    ["/series/les-grands-moments"], ["/series/sa-route-enchantee"],
+    [BIBLIOGRAPHY_ARTICLE.target], ["/series/les-grands-moments"], ["/series/sa-route-enchantee"],
   ];
   for (const t of queries.themes.all()) urls.push([`/themes/${t.slug}`]);
   for (const a of queries.allArticleSummaries.all()) urls.push([articleUrl(a), a.published_at.slice(0, 10)]);

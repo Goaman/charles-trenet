@@ -63,6 +63,17 @@ describe("pages", () => {
     expect(timeline).toContain('id="commentaire-217"');
     expect(timeline).toContain('id="commentaire-218"');
   });
+  test("the bibliography is a reference page with working redirects", async () => {
+    for (const path of ["/articles/40-bibliographie-autour-de-charles-trenet", "/articles/40", "/article.php?sid=40"]) {
+      const response = await get(path);
+      expect(response.status).toBe(301);
+      expect(response.headers.get("location")).toBe("/bibliographie");
+    }
+    expect(queries.articleById.get(40)).toBeNull();
+    const bibliography = await (await get("/bibliographie")).text();
+    expect(bibliography).toContain('id="commentaires"');
+    expect(bibliography.match(/class="comment" id="commentaire-/g)).toHaveLength(4);
+  });
   test("the daily feature rotates through all articles with a cover before repeating", () => {
     const articles = queries.allArticleSummaries.all();
     const covers = new Map(articles.map((article) => [articleUrl(article), article.cover_url]));
@@ -193,7 +204,7 @@ describe("SEO", () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
     for (const v of [13, 14, 15, 16]) expect(disco).toContain(`Intégrale vol. ${v} –`);
     expect(disco.indexOf("Intégrale vol. 16")).toBeLessThan(disco.indexOf("Anthologie I"));
-    const autour = await (await get("/articles/40-bibliographie-autour-de-charles-trenet")).text();
+    const autour = await (await get("/bibliographie")).text();
     for (const t of ["La vie qui va", "La révolution Trenet", "que reste-t-il du fou chantant"]) expect(autour).toContain(t);
     const oeuvres = await (await get("/articles/17-bibliographie-de-ses-oeuvres")).text();
     expect(oeuvres.indexOf("Les Rois fainéants</h3>")).toBeGreaterThan(0);
@@ -202,7 +213,7 @@ describe("SEO", () => {
     for (const img of ["integrale-vol-16.jpg", "rois-faineants.jpg"]) expect((await get(`/media/${img}`)).status).toBe(200);
   });
   test("discography and bibliographies: one card per entry, no underlined passages", async () => {
-    const pages = { "/articles/34-sa-discographie-disponible": 34, "/articles/40-bibliographie-autour-de-charles-trenet": 36, "/articles/17-bibliographie-de-ses-oeuvres": 12 };
+    const pages = { "/articles/34-sa-discographie-disponible": 34, "/bibliographie": 36, "/articles/17-bibliographie-de-ses-oeuvres": 12 };
     for (const [path, n] of Object.entries(pages)) {
       const body = await (await get(path)).text();
       expect(body.match(/<section class="fiche">/g)?.length).toBe(n);
@@ -217,7 +228,7 @@ describe("SEO", () => {
   });
   test("home: the four references, authors of the most read; footer: contact and copyright", async () => {
     const home = await (await get("/")).text();
-    for (const href of ["/articles/34-", "/articles/13-", "/articles/40-", "/articles/17-"]) expect(home).toMatch(new RegExp(`<nav class="references"[\\s\\S]*href="${href}`));
+    for (const href of ["/articles/34-", "/articles/13-", "/bibliographie", "/articles/17-"]) expect(home).toMatch(new RegExp(`<nav class="references"[\\s\\S]*href="${href}`));
     const popular = home.slice(home.indexOf('class="popular"'), home.indexOf("</aside>", home.indexOf('class="popular"')));
     expect(popular).toContain("par ");
     expect(home).toContain('href="mailto:dominic@alvos.com"');

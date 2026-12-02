@@ -4,7 +4,7 @@
  */
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
-import { TIMELINE_ARTICLE } from "./legacy.ts";
+import { BIBLIOGRAPHY_ARTICLE, TIMELINE_ARTICLE } from "./legacy.ts";
 
 export const DB_PATH = process.env.DB_PATH ?? join(import.meta.dir, "../db/charles-trenet.sqlite");
 
@@ -47,8 +47,8 @@ const SUMMARY = `id, slug, title, theme_id, category, series, series_part, autho
 
 // --- Queries -----------------------------------------------------------------
 
-// Retain the former timeline article and its archived reader comments in the source data.
-const publishedArticles = `(SELECT * FROM articles WHERE id <> ${TIMELINE_ARTICLE.id})`;
+// Reference pages retain the source material and comments from their former articles.
+const publishedArticles = `(SELECT * FROM articles WHERE id NOT IN (${TIMELINE_ARTICLE.id}, ${BIBLIOGRAPHY_ARTICLE.id}))`;
 
 const q = {
   meta: db.query<{ key: string; value: string }, []>("SELECT key, value FROM meta"),
@@ -67,6 +67,7 @@ const q = {
     `SELECT * FROM (SELECT ${SUMMARY} FROM ${publishedArticles} WHERE published_at < ? ORDER BY published_at DESC LIMIT 1)
      UNION ALL SELECT * FROM (SELECT ${SUMMARY} FROM ${publishedArticles} WHERE published_at > ? ORDER BY published_at ASC LIMIT 1)`,
   ),
+  bibliography: db.query<Article, []>(`SELECT * FROM articles WHERE id = ${BIBLIOGRAPHY_ARTICLE.id}`),
   comments: db.query<Comment, [number]>("SELECT id, parent_id, author, posted_at, subject, body_html FROM comments WHERE article_id = ? ORDER BY posted_at"),
   mentionedTexts: db.query<{ title: string; url: string; kind: string }, [number]>(
     `SELECT t.title, t.kind, coalesce('/chansons/' || (SELECT s.slug FROM songs s WHERE s.text_id = t.id ORDER BY s.position LIMIT 1), '/textes/' || t.slug) AS url

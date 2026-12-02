@@ -12,7 +12,7 @@ import { Database } from "bun:sqlite";
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { resolveLegacyUrl, SONG_CATALOGUE_ARTICLE, TIMELINE_ARTICLE, type LegacyLookup } from "../../src/legacy.ts";
+import { BIBLIOGRAPHY_ARTICLE, resolveLegacyUrl, SONG_CATALOGUE_ARTICLE, TIMELINE_ARTICLE, type LegacyLookup } from "../../src/legacy.ts";
 import { bbcodeToHtml } from "./bbcode.ts";
 import { cleanHtml, decodeSafeEntities, finalize, type CleanOptions } from "./clean-html.ts";
 import { isDead, removeDeadLinks } from "./dead-links.ts";
@@ -619,6 +619,10 @@ db.transaction(() => {
   for (const a of out.articles) {
     if (a.id === TIMELINE_ARTICLE.id) {
       idx.run("chronologie", TIMELINE_ARTICLE.target, "Sa vie, de 1913 à 2001", stripTags(`${a.title} ${a.intro_html}`), "");
+      continue;
+    }
+    if (a.id === BIBLIOGRAPHY_ARTICLE.id) {
+      idx.run("bibliographie", BIBLIOGRAPHY_ARTICLE.target, String(a.title), stripTags(`${a.intro_html}\n${a.body_html}`), "");
       continue;
     }
     // No year next to the articles in the results: they must look current

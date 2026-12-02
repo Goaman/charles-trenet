@@ -21,7 +21,8 @@ const HOSTS = /^(?:https?:)?\/\/(?:www\.)?charles-trenet\.(?:net|org|com|fr)(?::
 /** The old editorial article was superseded by the song catalogue. */
 export const SONG_CATALOGUE_ARTICLE = { id: 5, path: "/articles/5-toutes-ses-chansons", target: "/chansons" };
 export const TIMELINE_ARTICLE = { id: 31, path: "/articles/31-1913-2001-le-siecle-trenet", target: "/chronologie" };
-export const ARTICLE_REDIRECTS = [SONG_CATALOGUE_ARTICLE, TIMELINE_ARTICLE];
+export const BIBLIOGRAPHY_ARTICLE = { id: 40, path: "/articles/40-bibliographie-autour-de-charles-trenet", target: "/bibliographie" };
+export const ARTICLE_REDIRECTS = [SONG_CATALOGUE_ARTICLE, TIMELINE_ARTICLE, BIBLIOGRAPHY_ARTICLE];
 
 /** Root-level copies of pages that also live in chansons/. */
 const ROOT_ALIASES: Record<string, string> = {

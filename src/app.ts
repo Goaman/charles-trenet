@@ -6,12 +6,12 @@ import { brotliCompressSync, constants as zlib } from "node:zlib";
 import { join, normalize } from "node:path";
 import { BUILD_ID, PUBLIC_DIR } from "./assets.ts";
 import { articleUrl, canonicalTextUrl, ftsQuery, pagedUrl, queries, songUrl, threadUrl, type SearchHit } from "./db.ts";
-import { resolveLegacyUrl, ARTICLE_REDIRECTS, type LegacyLookup } from "./legacy.ts";
+import { resolveLegacyUrl, ARTICLE_REDIRECTS, BIBLIOGRAPHY_ARTICLE, type LegacyLookup } from "./legacy.ts";
 import { parisToday } from "./format.ts";
 import { renderArticle, renderArticleIndex, renderAuthor, renderSeries, renderTheme } from "./views/articles.ts";
 import { renderHome } from "./views/home.ts";
 import {
-  renderAbout, renderAgenda, renderForum, renderForumIndex, renderLinks, renderNotFound, renderRandom, renderSearch,
+  renderAbout, renderAgenda, renderBibliography, renderForum, renderForumIndex, renderLinks, renderNotFound, renderRandom, renderSearch,
   renderThread, renderTimeline,
 } from "./views/pages.ts";
 import { renderCatalogue, renderSong, renderText, renderTextIndex } from "./views/songs.ts";
@@ -248,6 +248,10 @@ export async function handle(req: Request): Promise<Response> {
   }
 
   if (path === "/chronologie") return page(req, "chronologie", renderTimeline);
+  if (path === BIBLIOGRAPHY_ARTICLE.target) {
+    const bibliography = queries.bibliography.get();
+    return bibliography ? page(req, "bibliographie", () => renderBibliography(bibliography)) : notFound(req, path);
+  }
 
   // Forum
   if (path === "/forum") return page(req, "forum", renderForumIndex);

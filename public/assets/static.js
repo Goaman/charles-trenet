@@ -65,7 +65,7 @@
   // --- Full-text search page -------------------------------------------------
   const results = $("[data-search-results]");
   if (results) {
-    const LABELS = { article: "Articles", chanson: "Chansons", poeme: "Poèmes", lettre: "Lettres", document: "Documents", forum: "Forum", agenda: "Agenda", chronologie: "Chronologie" };
+    const LABELS = { article: "Articles", chanson: "Chansons", poeme: "Poèmes", lettre: "Lettres", document: "Documents", forum: "Forum", agenda: "Agenda", chronologie: "Chronologie", bibliographie: "Bibliographie" };
     const MAX = 60;
     const params = new URL(location.href).searchParams;
     const q = (params.get("q") || "").trim().slice(0, 120);
