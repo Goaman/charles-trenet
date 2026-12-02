@@ -1,3 +1,5 @@
+import { cover } from "./additions.ts";
+
 /** Editorial changes to articles inherited from the old site. */
 export function reviseArticle(id: number, intro: string, body: string): [string, string] {
   if (id === 1) {
@@ -13,6 +15,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
+  }
+  if (id === 22) {
+    const photo = cover("swing-troubadour-cover.jpg", "article-photo")
+      .replace('alt=""', 'alt="Couverture de la partition Swing Troubadour, avec le portrait de Charles Trenet"');
+    const text = intro.replace(/<img\b[^>]*\ssrc="\/media\/peppino\.jpg"[^>]*>/i, "");
+    intro = `<figure class="article-figure">${photo}</figure>\n${text}`;
   }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
