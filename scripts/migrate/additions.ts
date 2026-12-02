@@ -98,6 +98,17 @@ export const AGENDA_ADDITIONS: AgendaAddition[] = [
 <p><a href="https://www.ville-unieux.fr/vos-services/culture15/destination-culture/saison-culturelle9/1164-ya-de-la-joie/2027-04-03-12-00.html" rel="noopener nofollow">Consulter l’annonce de la Ville d’Unieux</a></p>`,
   },
   {
+    id: 105,
+    title: "France, Plouescat - Trenet en passant",
+    event_date: "2027-01-23T20:00:00.000Z", // 21 h in Plouescat
+    url: null,
+    body_html: () => `
+<p><strong>Samedi 23 janvier 2027 à 21 h</strong><br>Salle de L’Atelier, place du Dauphin, 29430 Plouescat (Finistère)</p>
+<p>Guillaume de Chassy (piano), Géraldine Laurent (saxophone) et André Minvielle (chant et percussions) revisitent les chansons de Charles Trenet entre jazz et improvisation.</p>
+<p>Concert proposé par Art Tout Cour. Tarif annoncé : 21 €. Réservations auprès de l’office de tourisme de Plouescat au <a href="tel:+33298696218">02 98 69 62 18</a>.</p>
+<p><a href="https://www.infolocale.fr/associations/organisme-art-tout-cour-534877/evenement-plouescat-concert-spectacle-musical-andre-minvielle-geraldine-laurent-et-guillaume-de-chassy-9045952" rel="noopener nofollow">Voir l’annonce d’Art Tout Cour</a></p>`,
+  },
+  {
     id: 102,
     title: "Belgique, Wavre - Le Jardin extraordinaire",
     event_date: "2027-04-25T09:00:00.000Z", // 11 h in Wavre
