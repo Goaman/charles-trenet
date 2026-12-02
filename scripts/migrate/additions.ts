@@ -142,6 +142,16 @@ export const AGENDA_ADDITIONS: AgendaAddition[] = [
 <p><a href="https://billetterie.sunset-sunside.com/event/819098-hommage-a-charles-trenet-les-pionniers-de-la-chanson-francaise-3" rel="noopener nofollow">Réserver à la billetterie officielle</a> · <a href="https://www.sunset-sunside.com/concert/hommage-a-charles-trenet/" rel="noopener nofollow">Voir le programme du Sunside</a></p>`,
   },
   {
+    id: 107,
+    title: "France, Cessenon-sur-Orb - Bruno Perren chante Trenet en duo",
+    event_date: "2027-04-23T18:30:00.000Z", // 20 h 30 in Cessenon-sur-Orb
+    url: null,
+    body_html: () => `
+<p><strong>Vendredi 23 avril 2027 à 20 h 30</strong><br>Au P’tit BravO, 12 avenue du Pont, 34460 Cessenon-sur-Orb (Hérault).</p>
+<p>Bruno Perren (chant et guitare) et Marc Hévéa (piano et chant) font revivre les chansons incontournables de Charles Trenet et des titres moins connus.</p>
+<p><a href="https://www.jdbprod.org/calendrier-jdb/745-bruno-perren-chante-trenet-en-duo/2027-04-23-20-30.html" rel="noopener nofollow">Voir la fiche du spectacle publiée par la salle</a></p>`,
+  },
+  {
     id: 101,
     title: "Belgique - Bruxelles - Y’a d’la joie ! Nelson Monfort raconte et chante Charles Trenet",
     event_date: "2026-11-29T15:00:00.000Z", // 16 h in Brussels
