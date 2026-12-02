@@ -234,6 +234,48 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .panel-day .muted, .panel-day .panel-foot { color: color-mix(in srgb, var(--paper) 65%, var(--ink)); }
 .panel-day .quote { font-size: 1.2rem; font-family: var(--display); line-height: 1.45; }
 .panel-day .quote em { color: color-mix(in srgb, var(--paper) 100%, var(--gold) 0%); }
+.ephemeris-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: .85rem; }
+.tear-off-calendar {
+  flex: 0 0 4.4rem; position: relative; height: 4.55rem; margin: 0 .25rem .55rem 0;
+  isolation: isolate; rotate: 5deg; perspective: 12rem;
+}
+.calendar-date, .calendar-sheet {
+  position: absolute; inset: .45rem 0 0; border-radius: .2rem .2rem .35rem .35rem;
+  background: #f9edd8; color: #482c27;
+}
+.calendar-date {
+  display: grid; align-content: end; justify-items: center; padding-bottom: .35rem;
+  box-shadow: 0 2px 0 #d9ba92, 0 4px 0 #a87955, 0 6px 12px #100a0866;
+}
+.calendar-day { font: 700 1.65rem/.88 var(--display); }
+.calendar-month { font: 700 .59rem/1.1 var(--ui); letter-spacing: .035em; text-transform: uppercase; margin-top: .2rem; }
+.calendar-binding {
+  position: absolute; inset: .25rem 0 auto; height: 1.15rem; border-radius: .25rem .25rem 0 0;
+  background: #a83b34; border-bottom: 1px dashed #f8deba; display: flex; justify-content: space-around;
+}
+.calendar-binding::before, .calendar-binding::after {
+  content: ""; width: .3rem; height: .65rem; margin-top: -.25rem; border-radius: .2rem;
+  background: #e2ba76; box-shadow: 0 1px 2px #32191588;
+}
+.calendar-sheet {
+  opacity: 0; inset: 1.4rem 0 0; transform-origin: 50% 0;
+  background: linear-gradient(135deg, #f8e7c9 80%, #d2a877 80%);
+  box-shadow: 0 2px 6px #21110c55;
+}
+.calendar-sheet::before {
+  content: ""; position: absolute; inset: .62rem 1rem .7rem;
+  background: repeating-linear-gradient(#b38366 0 1px, transparent 1px .4rem); opacity: .42;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tear-off-calendar.is-tearing .calendar-sheet { animation: calendar-tear 1.25s .12s both ease-in; }
+  @keyframes calendar-tear {
+    0% { opacity: 1; transform: rotateX(0); }
+    35% { opacity: 1; transform: translateY(1px) rotateX(-48deg) rotate(4deg); }
+    62% { opacity: .94; transform: translate(2px, 13px) rotateX(-65deg) rotate(12deg); }
+    100% { opacity: 0; transform: translate(8px, 54px) rotateX(-78deg) rotate(25deg); }
+  }
+}
+@media print { .tear-off-calendar { display: none; } }
 .stanza { margin: 0; font: italic 1.2rem/1.6 var(--display); white-space: pre-line; padding-left: 1.2rem; border-left: 3px solid var(--red); color: var(--ink-2); }
 
 .section { margin: 0 0 4rem; }

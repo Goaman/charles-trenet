@@ -111,7 +111,17 @@ export function renderHome(now = new Date()): string {
 <section class="duo">
   ${eph
     ? html`<article class="panel panel-day">
-    <h2 class="panel-title"><span class="kicker">${eph.today ? "Ce jour-là" : "Bientôt"}</span> ${eph.e.day === 1 ? "1er" : eph.e.day} ${MONTHS[eph.e.month - 1]}${eph.e.year ? html` <span class="muted">${eph.e.year}</span>` : ""}</h2>
+    <div class="ephemeris-heading">
+      <h2 class="panel-title"><span class="kicker">${eph.today ? "Ce jour-là" : "Bientôt"}</span> ${eph.e.day === 1 ? "1er" : eph.e.day} ${MONTHS[eph.e.month - 1]}${eph.e.year ? html` <span class="muted">${eph.e.year}</span>` : ""}</h2>
+      <div class="tear-off-calendar" data-calendar-day="${dayKey}" aria-hidden="true">
+        <div class="calendar-date">
+          <span class="calendar-day">${eph.e.day}</span>
+          <span class="calendar-month">${MONTHS[eph.e.month - 1]}</span>
+        </div>
+        <div class="calendar-sheet"></div>
+        <div class="calendar-binding"></div>
+      </div>
+    </div>
     <div class="prose quote">${raw(eph.e.body_html)}</div>
     <p class="panel-foot">${eph.today ? `Une éphéméride pour le ${formatDayMonth(now)}.` : `Rien pour le ${formatDayMonth(now)} : voici la prochaine date.`}</p>
   </article>`

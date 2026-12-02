@@ -9,6 +9,30 @@
     b.addEventListener("click", () => window.__setTheme(root.hasAttribute("data-dark") ? "light" : "dark")),
   );
 
+  // Peel a calendar sheet once per Paris calendar date, when it comes into view.
+  const calendar = $("[data-calendar-day]");
+  if (calendar && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const peel = () => {
+      const key = "trenet-calendar-day";
+      const date = calendar.dataset.calendarDay;
+      try {
+        if (localStorage.getItem(key) === date) return;
+        localStorage.setItem(key, date);
+      } catch {}
+      calendar.classList.add("is-tearing");
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .8) return;
+        observer.disconnect();
+        peel();
+      }, { threshold: .8 });
+      observer.observe(calendar);
+    } else {
+      peel();
+    }
+  }
+
   // Mobile menu
   const menuBtn = $("[data-menu-toggle]");
   const menu = $("#menu-mobile");
