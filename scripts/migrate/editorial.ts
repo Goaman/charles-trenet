@@ -22,6 +22,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const text = intro.replace(/<img\b[^>]*\ssrc="\/media\/peppino\.jpg"[^>]*>/i, "");
     intro = `<figure class="article-figure">${photo}</figure>\n${text}`;
   }
+  if (id === 42) {
+    body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
+  }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
   }
