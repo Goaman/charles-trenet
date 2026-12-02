@@ -226,11 +226,15 @@ describe("SEO", () => {
     expect((await get("/media/ya-d-la-joie-nelson-monfort.jpg")).status).toBe(200);
   });
   test("no 'archive' outside the forum", async () => {
+    const withoutEditorialContent = (html: string) => new HTMLRewriter()
+      .on(".card-excerpt, .panel-day .quote, .panel-song .stanza, details", { element: (el) => void el.remove() })
+      .transform(html).replace(/archives du forum/gi, "");
     for (const path of ["/", "/articles", "/a-propos", "/liens", "/agenda", "/textes"]) {
-      // The content may speak of archives ("les archives de l’INA"): only the site’s own words count
-      const body = (await (await get(path)).text()).replace(/archives du forum/gi, "").replace(/<details>[\s\S]*?<\/details>/g, "");
-      expect(body).not.toMatch(/archiv/i);
+      expect(withoutEditorialContent(await (await get(path)).text())).not.toMatch(/archiv/i);
     }
+    // The feature on this day quotes the Archives Nationales.
+    const home = renderHome(new Date("2026-12-01T12:00:00Z"));
+    expect(withoutEditorialContent(home)).not.toMatch(/archiv/i);
   });
   test("forum threads: distinct titles and DiscussionForumPosting", async () => {
     const titles = await Promise.all([2, 3].map(async (id) => {
