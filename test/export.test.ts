@@ -21,6 +21,8 @@ test("static export: every page, no broken link, base path applied", () => {
     expect(home).toContain('href="/sous-dossier/chansons"');
     expect(home).not.toMatch(/(href|src)="\/(?!\/|sous-dossier)/);
     expect(home).toContain("http-equiv=\"Content-Security-Policy\"");
+    const formerTimeline = readFileSync(join(out, "articles", "31-1913-2001-le-siecle-trenet.html"), "utf8");
+    expect(formerTimeline).toContain('http-equiv="refresh" content="0; url=/sous-dossier/chronologie"');
     // A redirect page (lyrics of a catalogue song → the song page)
     expect(readFileSync(join(out, "textes", "a-ciel-ouvert.html"), "utf8")).toMatch(/http-equiv="refresh" content="0; url=\/sous-dossier\/chansons\//);
   } finally {

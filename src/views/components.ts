@@ -1,4 +1,4 @@
-import { articleUrl, mediaClip, queries, type ArticleSummary, type Song, type Theme } from "../db.ts";
+import { articleUrl, mediaClip, queries, type ArticleSummary, type Comment, type Song, type Theme } from "../db.ts";
 import { formatNumber, hue, plural } from "../format.ts";
 import { html, raw, type SafeHtml } from "../html.ts";
 import { SITE_URL } from "./layout.ts";
@@ -109,3 +109,21 @@ export function pageHeader(o: { kicker?: SafeHtml | string; title: string | Safe
 
 export const views = (n: number) => (n ? html`<span>${formatNumber(n)}&nbsp;lectures</span>` : "");
 export const ornament = raw(`<div class="ornament" aria-hidden="true"><span>✦</span></div>`);
+
+function commentThread(comments: Comment[]): SafeHtml {
+  return html`<ol class="comments">${comments.map((c) => html`<li class="comment" id="commentaire-${c.id}">
+    <header>${monogram(c.author)}<span class="comment-author">${c.author}</span></header>
+    ${c.subject ? html`<p class="comment-subject">${c.subject}</p>` : ""}
+    <div class="prose prose-sm">${raw(c.body_html)}</div>
+  </li>`)}</ol>`;
+}
+
+export function readerComments(comments: Comment[]): SafeHtml | "" {
+  if (!comments.length) return "";
+  return html`<section class="comments-section" id="commentaires">
+  <details>
+    <summary><h2>${plural(comments.length, "commentaire", "commentaires")} de lecteurs</h2></summary>
+    ${commentThread(comments)}
+  </details>
+</section>`;
+}

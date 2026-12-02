@@ -12,7 +12,7 @@ import { Database } from "bun:sqlite";
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { resolveLegacyUrl, SONG_CATALOGUE_ARTICLE, type LegacyLookup } from "../../src/legacy.ts";
+import { resolveLegacyUrl, SONG_CATALOGUE_ARTICLE, TIMELINE_ARTICLE, type LegacyLookup } from "../../src/legacy.ts";
 import { bbcodeToHtml } from "./bbcode.ts";
 import { cleanHtml, decodeSafeEntities, finalize, type CleanOptions } from "./clean-html.ts";
 import { isDead, removeDeadLinks } from "./dead-links.ts";
@@ -617,6 +617,10 @@ insert("media", media.all().map((m) => ({ url: m.url, legacy_path: m.legacyPath,
 const idx = db.prepare("INSERT INTO search (kind, url, title, body, meta) VALUES (?, ?, ?, ?, ?)");
 db.transaction(() => {
   for (const a of out.articles) {
+    if (a.id === TIMELINE_ARTICLE.id) {
+      idx.run("chronologie", TIMELINE_ARTICLE.target, "Sa vie, de 1913 à 2001", stripTags(`${a.title} ${a.intro_html}`), "");
+      continue;
+    }
     // No year next to the articles in the results: they must look current
     idx.run("article", `/articles/${a.id}-${a.slug}`, String(a.title), stripTags(`${a.intro_html}\n${a.body_html}`), "");
   }

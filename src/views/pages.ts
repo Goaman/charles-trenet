@@ -1,7 +1,8 @@
 import { meta, pagedUrl, queries, songUrl, stats, threadUrl, type Forum, type SearchHit, type Thread } from "../db.ts";
 import { formatDate, formatMonth, formatNumber, plural, summary, year } from "../format.ts";
+import { TIMELINE_ARTICLE } from "../legacy.ts";
 import { html, raw, type SafeHtml } from "../html.ts";
-import { breadcrumbs, monogram, pageHeader, pagination } from "./components.ts";
+import { breadcrumbs, monogram, pageHeader, pagination, readerComments } from "./components.ts";
 import { FACEBOOK_URL, layout, SITE_URL, TRENET } from "./layout.ts";
 
 // --- Chronologie ---------------------------------------------------------------
@@ -30,7 +31,8 @@ ${rows.map((r, i) => {
   </div>
 </li>`;
 })}
-</ol>`;
+</ol>
+${readerComments(queries.comments.all(TIMELINE_ARTICLE.id))}`;
   return layout({
     title: "Sa vie, de 1913 à 2001",
     description: "Chronologie de la vie de Charles Trenet, de sa naissance à Narbonne en 1913 à sa mort en 2001.",

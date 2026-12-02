@@ -52,6 +52,17 @@ describe("pages", () => {
     }
     expect(queries.articleById.get(5)).toBeNull();
   });
+  test("the former timeline article redirects and its comments remain available", async () => {
+    for (const path of ["/articles/31-1913-2001-le-siecle-trenet", "/articles/31"]) {
+      const response = await get(path);
+      expect(response.status).toBe(301);
+      expect(response.headers.get("location")).toBe("/chronologie");
+    }
+    expect(queries.articleById.get(31)).toBeNull();
+    const timeline = await (await get("/chronologie")).text();
+    expect(timeline).toContain('id="commentaire-217"');
+    expect(timeline).toContain('id="commentaire-218"');
+  });
   test("the daily feature rotates through all articles with a cover before repeating", () => {
     const articles = queries.allArticleSummaries.all();
     const covers = new Map(articles.map((article) => [articleUrl(article), article.cover_url]));
@@ -73,8 +84,8 @@ describe("pages", () => {
     expect(featuredOn(new Date("2026-05-01T21:59:59Z"))).toBe(featured[0]!);
     expect(featuredOn(new Date("2026-05-01T22:00:00Z"))).toBe(featured[1]!);
   });
-  test("every article renders", async () => {
-    for (const a of db.query<{ id: number; slug: string }, []>("SELECT id, slug FROM articles").all()) {
+  test("every published article renders", async () => {
+    for (const a of queries.allArticleSummaries.all()) {
       expect((await get(`/articles/${a.id}-${a.slug}`)).status).toBe(200);
     }
   });
@@ -124,7 +135,7 @@ describe("pages", () => {
 describe("legacy URLs", () => {
   test.each([
     ["/modules.php?op=modload&name=News&file=article&sid=48&mode=thread&order=0&thold=0", /^\/articles\/48-/],
-    ["/article.php?sid=31&mode=nested", /^\/articles\/31-/],
+    ["/article.php?sid=31&mode=nested", /^\/chronologie$/],
     ["/chansons/mer.html", /^\/chansons\/la-mer$/],
     ["/chansons/index3.html", /^\/chansons$/],
     ["/modules.php?op=modload&name=XForum&file=viewthread&tid=3", /^\/forum\/sujet\/3-/],

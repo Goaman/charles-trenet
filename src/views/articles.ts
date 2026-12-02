@@ -1,7 +1,7 @@
-import { articleUrl, queries, type Article, type ArticleSummary, type Comment } from "../db.ts";
+import { articleUrl, queries, type Article, type ArticleSummary } from "../db.ts";
 import { formatDate, formatNumber, plural, seeded, summary, year } from "../format.ts";
 import { html, raw, type SafeHtml } from "../html.ts";
-import { articleCard, articleRow, clipAttr, breadcrumbs, monogram, pageHeader, seriesSlug, themesById } from "./components.ts";
+import { articleCard, articleRow, clipAttr, breadcrumbs, pageHeader, readerComments, seriesSlug, themesById } from "./components.ts";
 import { layout, SITE_URL } from "./layout.ts";
 
 export function authorSlug(name: string): string {
@@ -118,14 +118,6 @@ ${pageHeader({ crumbs: breadcrumbs([["Articles", "/articles"], [author.author]])
   });
 }
 
-function commentThread(comments: Comment[]): SafeHtml {
-  return html`<ol class="comments">${comments.map((c) => html`<li class="comment" id="commentaire-${c.id}">
-    <header>${monogram(c.author)}<span class="comment-author">${c.author}</span></header>
-    ${c.subject ? html`<p class="comment-subject">${c.subject}</p>` : ""}
-    <div class="prose prose-sm">${raw(c.body_html)}</div>
-  </li>`)}</ol>`;
-}
-
 export function renderArticle(a: Article): string {
   const theme = a.theme_id ? themesById().get(a.theme_id) : undefined;
   const comments = queries.comments.all(a.id);
@@ -172,14 +164,7 @@ export function renderArticle(a: Article): string {
   </aside>
 </article>
 
-${comments.length
-  ? html`<section class="comments-section" id="commentaires">
-  <details>
-    <summary><h2>${plural(comments.length, "commentaire", "commentaires")} de lecteurs</h2></summary>
-    ${commentThread(comments)}
-  </details>
-</section>`
-  : ""}
+${readerComments(comments)}
 
 <nav class="prevnext" aria-label="Articles voisins">
   ${prev ? html`<a class="prev" href="${articleUrl(prev)}"><span>← Article précédent</span>${prev.title}</a>` : html`<span></span>`}

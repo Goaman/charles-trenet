@@ -108,9 +108,9 @@ async function finish(body: string): Promise<string> {
 
 // --- Crawl -----------------------------------------------------------------------------
 
-const { SONG_CATALOGUE_ARTICLE } = await import("../src/legacy.ts");
+const { ARTICLE_REDIRECTS } = await import("../src/legacy.ts");
 const seeds = new Set<string>(["/", "/recherche", "/hasard", "/themes", "/articles/anciens", "/articles/populaires",
-  SONG_CATALOGUE_ARTICLE.path, `/articles/${SONG_CATALOGUE_ARTICLE.id}`]);
+  ...ARTICLE_REDIRECTS.flatMap(({ id, path }) => [path, `/articles/${id}`])]);
 const sitemapXml = await (await handle(new Request("http://localhost/sitemap.xml"))).text();
 for (const m of sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)) seeds.add(m[1]!.replace(SITE_URL, "") || "/");
 // Old and alternative addresses that the server redirects: kept as redirect pages
