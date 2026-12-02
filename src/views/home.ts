@@ -29,7 +29,7 @@ function peleMele(dayKey: string): SafeHtml {
   ${photos.map(({ photo: [file, width, height, caption, article], x, y, size, ratio, tilt }, i) => {
     const a = byId.get(article);
     const src = "/media/" + file;
-    const img = html`<img src="${src}"${clipAttr(src, "crop")} alt="Charles Trenet — ${caption}" width="${width}" height="${height}"${i < 3 ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async"><span class="print-caption">${caption}</span>`;
+    const img = html`<img src="${src}"${clipAttr(src, "crop")} alt="Charles Trenet — ${caption}" width="${width}" height="${height}"${i < 3 ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async"><span class="print-caption${caption.includes("Palais des Congrès") ? " print-caption-wrap" : ""}">${caption}</span>`;
     const style = `--x:${x}%;--y:${y}%;--size:${size}%;--photo-ratio:${ratio};--tilt:${tilt}deg;--z:${photos.length - i}`;
     return a ? html`<a class="print" href="${articleUrl(a)}" style="${style}" title="${a.title}">${img}</a>` : html`<span class="print" style="${style}">${img}</span>`;
   })}

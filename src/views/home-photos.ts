@@ -29,9 +29,9 @@ const slots: { x: number; y: number; size: number; ratio: number; tilt: number; 
   ] },
   { x: 64, y: 43, size: 29, ratio: .7, tilt: 4, photos: [
     ["palais1-1993.jpg", 261, 400, "1993, le Palais des Congrès", 156],
-    ["palais2-1993.jpg", 285, 400, "1993, le Palais", 156],
+    ["palais2-1993.jpg", 285, 400, "1993, le Palais des Congrès", 156],
     ["chatelet-1988-2.jpg", 212, 292, "1988, le Châtelet", 141],
-    ["palais-congres-1989-3.jpg", 331, 490, "1989, le Palais", 146],
+    ["palais-congres-1989-3.jpg", 331, 490, "1989, le Palais des Congrès", 146],
   ] },
   { x: 0, y: 67, size: 41, ratio: 1.23, tilt: -2, photos: [
     ["narbonne-1971.jpg", 480, 390, "1971, à Narbonne", 152],
@@ -41,8 +41,8 @@ const slots: { x: number; y: number; size: number; ratio: number; tilt: number; 
   { x: 64, y: 79, size: 31, ratio: 1.65, tilt: 3, photos: [
     ["pleyel-scene2-1999.jpg", 386, 260, "1999, Pleyel", 159],
     ["pleyel-plateau-1999.jpg", 560, 358, "1999, Pleyel", 159],
-    ["palais-3-1993.jpg", 510, 358, "1993, le Palais", 156],
-    ["palais-4-1993.jpg", 510, 334, "1993, le Palais", 156],
+    ["palais-3-1993.jpg", 510, 358, "1993, le Palais des Congrès", 156],
+    ["palais-4-1993.jpg", 510, 334, "1993, le Palais des Congrès", 156],
   ] },
 ];
 

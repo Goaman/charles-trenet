@@ -195,6 +195,8 @@ mark { background: var(--mark); color: inherit; padding: 0 .1em; border-radius: 
 }
 .print img { display: block; width: 100%; height: auto; aspect-ratio: var(--photo-ratio); object-fit: cover; mix-blend-mode: multiply; }
 .print-caption { position: absolute; left: 0; right: 0; bottom: .45rem; text-align: center; font: italic .85rem/1.1 var(--display); color: #4b443b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .3rem; }
+.print:has(.print-caption-wrap) { padding-bottom: .45rem; }
+.print-caption-wrap { position: static; display: block; margin-top: .3rem; padding: 0 .1rem; white-space: normal; text-wrap: balance; overflow: visible; }
 a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; box-shadow: 0 2px 4px rgb(60 40 20 / .2), 0 24px 40px -16px rgb(60 40 20 / .55); }
 :root[data-dark] .print { box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 16px 30px -12px rgb(0 0 0 / .8); }
 @media (max-width: 760px) {
@@ -202,6 +204,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   .pele-mele { order: -1; max-width: 26rem; }
   .print-caption { font-size: .72rem; }
   .print { padding: .3rem .3rem 1.5rem; }
+  .print:has(.print-caption-wrap) { padding-bottom: .3rem; }
 }
 
 /* The four reference pages, right under the hero */
