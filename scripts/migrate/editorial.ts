@@ -34,6 +34,24 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const figure = `<figure class="article-figure">${photo}<figcaption>Couverture retouchée de la partition du <em>Dernier Troubadour</em> (éditions Raoul Breton).</figcaption></figure>`;
     body = body.replace("qu’il enregistrera en 1947.</p>", `qu’il enregistrera en 1947.</p>\n${figure}`);
   }
+  if (id === 49) {
+    const photo = (file: string, alt: string) =>
+      cover(`perpignan-${file}.jpg`, "article-photo").replace('alt=""', `alt="${alt}"`);
+    const park = photo("park-hotel", "Façade et entrée du Park Hôtel à Perpignan");
+    const templiers = [
+      photo("templiers-facade", "Façade jaune et enseigne des Templiers à Collioure"),
+      photo("templiers-interieur-1", "Banquette rouge et tableaux accrochés dans la salle des Templiers"),
+      photo("templiers-interieur-2", "Vue de la salle des Templiers avec le bar et les tableaux"),
+    ].join("\n");
+    const maison = photo("maison", "Façade de la maison de Charles Trenet à Perpignan, côté piscine");
+    body = body
+      .replace(/<p>Dans l['’]établissement du boulevard Bourrat,[\s\S]*?<\/p>/,
+        `$&\n<figure class="article-figure">${park}<figcaption>Le Park Hôtel, boulevard Bourrat à Perpignan.</figcaption></figure>`)
+      .replace(/<p>Bon vivant, Trénet a laissé[\s\S]*?<\/p>/,
+        `$&\n<figure class="article-figure"><div class="article-photo-gallery">${templiers}</div><figcaption>Les Templiers à Collioure. Photos du <a href="https://www.collioure-locals-guide.com/fr/les-templiers-restaurant" rel="noopener nofollow">Collioure Locals Guide</a>.</figcaption></figure>`)
+      .replace(/<p>Aux souvenirs succèdent les anecdotes[\s\S]*?<\/p>/,
+        `$&\n<figure class="article-figure">${maison}<figcaption>La maison de Charles Trenet à Perpignan, côté piscine.</figcaption></figure>`);
+  }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
   }

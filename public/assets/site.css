@@ -499,6 +499,9 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .prose .article-figure { margin: 1.5em 0; text-align: center; }
 .prose .article-figure img.article-photo:not(.inline-img) { margin: 0 auto; }
 .article-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+.article-photo-gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); gap: .5rem; align-items: start; }
+.article-photo-gallery img { width: 100%; height: auto; }
+.article-photo-gallery img:first-child { grid-row: span 2; }
 
 figure[data-youtube] { position: relative; margin: 1.75em 0; max-width: 560px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: radial-gradient(circle at 30% 20%, #3a2a24, #0f0d0c 75%); clear: both; }
 figure[data-youtube] > a { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: .6rem; color: #f4ede0; text-decoration: none; font: 500 .9rem var(--ui); }
