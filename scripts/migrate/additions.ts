@@ -131,6 +131,17 @@ export const AGENDA_ADDITIONS: AgendaAddition[] = [
 <p><a href="https://maisonculturetournai.com/programme/greg-houben-cedric-raymond-quentin-liegeois/ya-dla-joie" rel="noopener nofollow">Informations auprès de la Maison de la culture de Tournai</a> · <a href="https://www.theatrelepublic.be/y-a-d-la-joie-765" rel="noopener nofollow">Présentation du spectacle par le Théâtre Le Public</a></p>`,
   },
   {
+    id: 106,
+    title: "France, Paris - Hommage à Charles Trenet par le Virginie Capizzi Quartet",
+    event_date: "2026-12-19T18:00:00.000Z", // 19 h in Paris
+    url: null,
+    body_html: () => `
+<p><strong>Samedi 19 décembre 2026 à 19 h</strong><br>Sunside (club Sunset-Sunside), 60 rue des Lombards, 75001 Paris. Ouverture des portes à 18 h 15.</p>
+<p>Pour le troisième volet des « Pionniers de la chanson française », Virginie Capizzi (chant), Thomas Cassis (piano), Olivier Michel (contrebasse) et Francesco Marzetti (batterie) revisitent le répertoire de Charles Trenet en jazz et en swing, de <em>La Mer</em> à <em>Ménilmontant</em>, aux côtés de chansons moins connues.</p>
+<p>Tarifs annoncés : 25 € en plein tarif, 30 € en carré or, à partir de 20 € pour les adhérents.</p>
+<p><a href="https://billetterie.sunset-sunside.com/event/819098-hommage-a-charles-trenet-les-pionniers-de-la-chanson-francaise-3" rel="noopener nofollow">Réserver à la billetterie officielle</a> · <a href="https://www.sunset-sunside.com/concert/hommage-a-charles-trenet/" rel="noopener nofollow">Voir le programme du Sunside</a></p>`,
+  },
+  {
     id: 101,
     title: "Belgique - Bruxelles - Y’a d’la joie ! Nelson Monfort raconte et chante Charles Trenet",
     event_date: "2026-11-29T15:00:00.000Z", // 16 h in Brussels
