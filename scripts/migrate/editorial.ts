@@ -79,6 +79,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         `${paragraph}\n<figure class="article-figure">${bausil}<figcaption>Albert Bausil et le jeune Charles Trenet.</figcaption></figure>`);
   }
   if (id === 56) {
+    body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255)
+      .replace(/<p>(<img\b[^>]*src="\/media\/coq-catalan\.jpg"[^>]*>)/, (_, image: string) => {
+        const logo = image.replace('class="float-left"', 'class="article-photo"')
+          .replace('alt=""', 'alt="En-tête de l’hebdomadaire Le Coq catalan"');
+        return `<figure class="article-figure">${logo}</figure>\n<p>`;
+      });
     const portrait = cover("bausil-portrait-chapeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Portrait d’Albert Bausil coiffé d’un chapeau"');
     const jardin = cover("bausil-portrait-assis.jpg", "article-photo")
