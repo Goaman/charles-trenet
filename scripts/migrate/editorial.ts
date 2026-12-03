@@ -96,6 +96,13 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Le poète Paul Pugnaud,[\s\S]*?<\/p>/, (paragraph) =>
         `${paragraph}\n<figure class="article-figure">${jardin}<figcaption>Albert Bausil en plein air.</figcaption></figure>`);
   }
+  if (id === 72) {
+    body = largerImage(body, "wagon-foudres.jpg", "wagon-foudres-orleans.webp", 740, 470)
+      .replace(/<br>(<img\b[^>]*src="\/media\/wagon-foudres-orleans\.webp"[^>]*>)<br>/, (_, image: string) => {
+        const postcard = image.replace('alt=""', 'alt="Convoi de wagons-foudres chargés de tonneaux de vin en gare d’Orléans" class="article-photo"');
+        return `</p>\n<figure class="article-figure">${postcard}<figcaption>Carte postale montrant des wagons-foudres en gare d’Orléans.</figcaption></figure>\n<p>`;
+      });
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
