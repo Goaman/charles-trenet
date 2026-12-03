@@ -103,6 +103,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         return `</p>\n<figure class="article-figure">${postcard}<figcaption>Carte postale montrant des wagons-foudres en gare d’Orléans.</figcaption></figure>\n<p>`;
       });
   }
+  if (id === 73) {
+    const photo = cover("la-coupole-paris.jpg", "article-photo")
+      .replace('alt=""', 'alt="Clients attablés et serveurs dans la salle de La Coupole"');
+    const figure = `<figure class="article-figure">${photo}<figcaption>La Coupole, à Montparnasse.</figcaption></figure>`;
+    body = body.replace(/<p>Charles fréquente Montparnasse\.[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
