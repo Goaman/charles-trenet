@@ -52,6 +52,18 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Aux souvenirs succèdent les anecdotes[\s\S]*?<\/p>/,
         `$&\n<figure class="article-figure">${maison}<figcaption>La maison de Charles Trenet à Perpignan, côté piscine.</figcaption></figure>`);
   }
+  if (id === 50) {
+    const bruel = /<img\b[^>]*\ssrc="\/media\/bruel\.jpg"[^>]*>/.exec(intro)?.[0];
+    const trenetAndBruel = /<img\b[^>]*\ssrc="\/media\/trenbru\.jpg"[^>]*>/.exec(body)?.[0];
+    if (bruel && trenetAndBruel) {
+      intro = intro.replace(bruel, trenetAndBruel);
+      body = body.replace(trenetAndBruel, bruel);
+    }
+    const photo = cover("bruel-aznavour.jpg", "article-photo")
+      .replace('alt=""', 'alt="Patrick Bruel et Charles Aznavour se saluent"');
+    const figure = `<figure class="article-figure">${photo}<figcaption>Patrick Bruel et Charles Aznavour.</figcaption></figure>`;
+    body = body.replace(/<p>Parlons maintenant des réussites[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
   }
