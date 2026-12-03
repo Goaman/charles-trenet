@@ -78,6 +78,17 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Mais le grand initiateur,[\s\S]*?<\/p>/, (paragraph) =>
         `${paragraph}\n<figure class="article-figure">${bausil}<figcaption>Albert Bausil et le jeune Charles Trenet.</figcaption></figure>`);
   }
+  if (id === 56) {
+    const portrait = cover("bausil-portrait-chapeau.jpg", "article-photo")
+      .replace('alt=""', 'alt="Portrait d’Albert Bausil coiffé d’un chapeau"');
+    const jardin = cover("bausil-portrait-assis.jpg", "article-photo")
+      .replace('alt=""', 'alt="Albert Bausil, coiffé d’un béret, assis près d’un arbre"');
+    body = body
+      .replace(/<p>Charles a 16 ans\. La bande à Bausil[\s\S]*?<\/p>/, (paragraph) =>
+        `${paragraph}\n<figure class="article-figure">${portrait}<figcaption>Albert Bausil.</figcaption></figure>`)
+      .replace(/<p>Le poète Paul Pugnaud,[\s\S]*?<\/p>/, (paragraph) =>
+        `${paragraph}\n<figure class="article-figure">${jardin}<figcaption>Albert Bausil en plein air.</figcaption></figure>`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
