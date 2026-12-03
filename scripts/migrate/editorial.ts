@@ -113,6 +113,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     intro = largerImage(intro, "pommes-de-ma-douche.jpg", "pommes-de-ma-douche-pochette.jpg", 280, 250)
       .replace(/(<img\b[^>]*src="\/media\/pommes-de-ma-douche-pochette\.jpg"[^>]*?)alt=""/,
         '$1alt="Pochette de J’ai connu de vous… monsieur Trenet, par Les Pommes de ma Douche"');
+    body = largerImage(body, "quintet-scene.jpg", "pommes-de-ma-douche-sur-scene.jpg", 480, 360)
+      .replace(/(<img\b[^>]*src="\/media\/pommes-de-ma-douche-sur-scene\.jpg"[^>]*?)alt=""/,
+        '$1alt="Les cinq musiciens des Pommes de ma Douche sur scène"');
   }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
