@@ -67,6 +67,17 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
   }
+  if (id === 55) {
+    const castillet = cover("trenet-castillet.jpg", "article-photo")
+      .replace('alt=""', 'alt="Charles Trenet fait un signe de la main près du Castillet"');
+    const bausil = cover("trenet-bausil.jpg", "article-photo")
+      .replace('alt=""', 'alt="Albert Bausil, à gauche, avec le jeune Charles Trenet"');
+    body = body
+      .replace(/<p>C['’]est \(\.\.\.\) en 1926,[\s\S]*?<\/p>/, (paragraph) =>
+        `${paragraph}\n<figure class="article-figure">${castillet}<figcaption>Charles Trenet près du Castillet, à Perpignan.</figcaption></figure>`)
+      .replace(/<p>Mais le grand initiateur,[\s\S]*?<\/p>/, (paragraph) =>
+        `${paragraph}\n<figure class="article-figure">${bausil}<figcaption>Albert Bausil et le jeune Charles Trenet.</figcaption></figure>`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
