@@ -90,6 +90,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const jardin = cover("bausil-portrait-assis.jpg", "article-photo")
       .replace('alt=""', 'alt="Albert Bausil, coiffé d’un béret, assis près d’un arbre"');
     body = body
+      .replace(/(Et moi sur le quai de la gare,[^<]*?au bout de la nuit\.)\s*»(?=<\/p>)/, "<em>$1</em>")
       .replace(/<p>Charles a 16 ans\. La bande à Bausil[\s\S]*?<\/p>/, (paragraph) =>
         `${paragraph}\n<figure class="article-figure">${portrait}<figcaption>Albert Bausil.</figcaption></figure>`)
       .replace(/<p>Le poète Paul Pugnaud,[\s\S]*?<\/p>/, (paragraph) =>
