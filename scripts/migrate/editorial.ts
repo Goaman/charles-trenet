@@ -109,6 +109,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const figure = `<figure class="article-figure">${photo}<figcaption>La Coupole, à Montparnasse.</figcaption></figure>`;
     body = body.replace(/<p>Charles fréquente Montparnasse\.[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 74) {
+    intro = largerImage(intro, "pommes-de-ma-douche.jpg", "pommes-de-ma-douche-pochette.jpg", 280, 250)
+      .replace(/(<img\b[^>]*src="\/media\/pommes-de-ma-douche-pochette\.jpg"[^>]*?)alt=""/,
+        '$1alt="Pochette de J’ai connu de vous… monsieur Trenet, par Les Pommes de ma Douche"');
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
