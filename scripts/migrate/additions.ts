@@ -152,6 +152,16 @@ export const AGENDA_ADDITIONS: AgendaAddition[] = [
 <p><a href="https://www.jdbprod.org/calendrier-jdb/745-bruno-perren-chante-trenet-en-duo/2027-04-23-20-30.html" rel="noopener nofollow">Voir la fiche du spectacle publiée par la salle</a></p>`,
   },
   {
+    id: 108,
+    title: "France, Saint-Vit - Trenet à nouveau !",
+    event_date: "2026-12-06T17:00:00.000Z", // 18 h in Saint-Vit
+    url: null,
+    body_html: () => `
+<p><strong>Dimanche 6 décembre 2026 à 18 h</strong><br>Salle multi-activités du pôle scolaire Les Prés-Verts, 8 rue de la Combe du Four, 25410 Saint-Vit (Doubs).</p>
+<p>Dans ce spectacle de théâtre musical mis en scène par Lucile Pétrement, Marc Pétrement (chant) et Isabelle Schiffmann (piano) revisitent les chansons et les poèmes de Charles Trenet.</p>
+<p>Entrée gratuite. <a href="https://www.saintvit.fr/evenement/theatre-musical-trenet-a-nouveau/" rel="noopener nofollow">Voir l’annonce de la Ville de Saint-Vit</a></p>`,
+  },
+  {
     id: 101,
     title: "Belgique - Bruxelles - Y’a d’la joie ! Nelson Monfort raconte et chante Charles Trenet",
     event_date: "2026-11-29T15:00:00.000Z", // 16 h in Brussels
