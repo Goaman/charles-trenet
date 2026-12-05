@@ -44,13 +44,14 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       photo("templiers-interieur-2", "Vue de la salle des Templiers avec le bar et les tableaux"),
     ].join("\n");
     const maison = photo("maison", "Façade de la maison de Charles Trenet à Perpignan, côté piscine");
+    const maisonCoteRue = photo("maison-villaseca", "Façade de la maison de Charles Trenet, rue Galcéran de Villaseca");
     body = body
       .replace(/<p>Dans l['’]établissement du boulevard Bourrat,[\s\S]*?<\/p>/,
         `$&\n<figure class="article-figure">${park}<figcaption>Le Park Hôtel, boulevard Bourrat à Perpignan.</figcaption></figure>`)
       .replace(/<p>Bon vivant, Trénet a laissé[\s\S]*?<\/p>/,
         `$&\n<figure class="article-figure"><div class="article-photo-gallery">${templiers}</div><figcaption>Les Templiers à Collioure. Photos du <a href="https://www.collioure-locals-guide.com/fr/les-templiers-restaurant" rel="noopener nofollow">Collioure Locals Guide</a>.</figcaption></figure>`)
       .replace(/<p>Aux souvenirs succèdent les anecdotes[\s\S]*?<\/p>/,
-        `$&\n<figure class="article-figure">${maison}<figcaption>La maison de Charles Trenet à Perpignan, côté piscine.</figcaption></figure>`);
+        `$&\n<figure class="article-figure">${maison}<figcaption>La maison de Charles Trenet à Perpignan, côté piscine.</figcaption></figure>\n<figure class="article-figure">${maisonCoteRue}<figcaption>La maison de Charles Trenet à Perpignan, côté rue Galcéran de Villaseca. Photo D. Daussaint, 2026.</figcaption></figure>`);
   }
   if (id === 50) {
     const bruel = /<img\b[^>]*\ssrc="\/media\/bruel\.jpg"[^>]*>/.exec(intro)?.[0];
