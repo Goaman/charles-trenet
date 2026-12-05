@@ -158,7 +158,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 81) {
     const book = cover("brialy-le-ruisseau-des-singes.jpg", "article-photo")
       .replace('alt=""', 'alt="Couverture du Ruisseau des singes avec un portrait de Jean-Claude Brialy"');
-    body = `<figure class="article-figure">${book}<figcaption><em>Le Ruisseau des singes</em>, autobiographie de Jean-Claude Brialy.</figcaption></figure>\n${body}`;
+    const sequel = '<img src="/media/brialy-j-ai-oublie-de-vous-dire.jpg" width="230" height="365" alt="Couverture de J’ai oublié de vous dire…, avec Jean-Claude Brialy et un papillon" loading="lazy" decoding="async" class="article-photo">';
+    body = `<div class="article-book-covers">
+  <figure class="article-figure">${book}<figcaption><em>Le Ruisseau des singes</em>, autobiographie de Jean-Claude Brialy.</figcaption></figure>
+  <figure class="article-figure">${sequel}<figcaption><em>J’ai oublié de vous dire…</em>, de Jean-Claude Brialy.</figcaption></figure>
+</div>\n${body}`;
   }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
