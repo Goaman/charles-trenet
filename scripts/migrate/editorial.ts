@@ -143,6 +143,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(<img\b[^>]*src="\/media\/arielle-dombasle-portrait\.jpg"[^>]*?)alt=""/,
         '$1alt="Portrait d’Arielle Dombasle"');
   }
+  if (id === 78) {
+    const barbican = cover("barbican-centre-londres.jpg", "article-photo")
+      .replace('alt=""', 'alt="Vue panoramique des bâtiments du Barbican Centre et de son enseigne"');
+    const figure = `<figure class="article-figure">${barbican}<figcaption>Le Barbican Centre, à Londres.</figcaption></figure>`;
+    body = body.replace(/<p>J['’]ai téléphoné au Barbican Cent(?:er|re)[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
