@@ -164,6 +164,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   <figure class="article-figure">${sequel}<figcaption><em>J’ai oublié de vous dire…</em>, de Jean-Claude Brialy.</figcaption></figure>
 </div>\n${body}`;
   }
+  if (id === 84) {
+    intro = largerImage(intro, "trenet-notre-dame.jpg", "notre-dame-album-posthume.png", 280, 252)
+      .replace(/(<img\b[^>]*src="\/media\/notre-dame-album-posthume\.png"[^>]*?)alt=""/,
+        '$1alt="Pochette de Je n’irai pas à Notre-Dame, l’album posthume de Charles Trenet"');
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
