@@ -149,6 +149,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const figure = `<figure class="article-figure">${barbican}<figcaption>Le Barbican Centre, à Londres.</figcaption></figure>`;
     body = body.replace(/<p>J['’]ai téléphoné au Barbican Cent(?:er|re)[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 80) {
+    const portrait = '<img src="/media/francis-blanche-portrait.png" width="330" height="332" alt="Francis Blanche, une pipe à la bouche" loading="lazy" decoding="async" class="article-photo">';
+    const figure = `<figure class="article-figure" style="clear:both">${portrait}<figcaption>Francis Blanche, coauteur de <em>Débit de l’eau, débit de lait</em>.</figcaption></figure>`;
+    body = body.replace(/<p>(?:<img\b[^>]*>)?\s*Pour <em>Débit de l[’']eau, débit de lait<\/em>[\s\S]*?<\/p>/,
+      (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
