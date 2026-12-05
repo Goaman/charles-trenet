@@ -132,6 +132,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(<img\b[^>]*src="\/media\/pommes-de-ma-douche-sur-scene\.jpg"[^>]*?)alt=""/,
         '$1alt="Les cinq musiciens des Pommes de ma Douche sur scène"');
   }
+  if (id === 75) {
+    const affiche = cover("la-route-enchantee-affiche-banquet.png", "article-photo")
+      .replace('alt=""', 'alt="Affiche de La Route enchantée, avec des convives en costume autour d’un banquet au château"');
+    const figure = `<figure class="article-figure">${affiche}<figcaption>Affiche de <em>La Route enchantée</em>, avec Marguerite Moreno et Charles Trenet.</figcaption></figure>`;
+    body = body.replace(/<p>Jacques y est accueilli par la châtelaine,[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
