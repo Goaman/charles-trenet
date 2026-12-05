@@ -155,6 +155,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace(/<p>(?:<img\b[^>]*>)?\s*Pour <em>Débit de l[’']eau, débit de lait<\/em>[\s\S]*?<\/p>/,
       (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 81) {
+    const book = cover("brialy-le-ruisseau-des-singes.jpg", "article-photo")
+      .replace('alt=""', 'alt="Couverture du Ruisseau des singes avec un portrait de Jean-Claude Brialy"');
+    body = `<figure class="article-figure">${book}<figcaption><em>Le Ruisseau des singes</em>, autobiographie de Jean-Claude Brialy.</figcaption></figure>\n${body}`;
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
