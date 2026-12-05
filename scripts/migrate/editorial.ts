@@ -100,6 +100,17 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Le poète Paul Pugnaud,[\s\S]*?<\/p>/, (paragraph) =>
         `${paragraph}\n<figure class="article-figure">${jardin}<figcaption>Albert Bausil en plein air.</figcaption></figure>`);
   }
+  if (id === 70) {
+    const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
+      .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
+    const laMer = cover("la-mer-gerbeau.jpg", "article-photo")
+      .replace('alt=""', 'alt="Partition de La Mer avec un portrait de Charles Trenet et le nom de Roland Gerbeau"');
+    body = body
+      .replace(/<p>Ce sera <em>Douce France<\/em>[\s\S]*?<\/p>/, (paragraph) =>
+        `${paragraph}\n<figure class="article-figure">${douceFrance}<figcaption>Partition de <em>Douce France</em>, aux éditions Salabert.</figcaption></figure>`)
+      .replace(/<p>Mais Trenet n['’]avait, semble-t-il,[\s\S]*?<\/p>/, (paragraph) =>
+        `${paragraph}\n<figure class="article-figure">${laMer}<figcaption>Partition de <em>La Mer</em>, aux éditions Raoul Breton.</figcaption></figure>`);
+  }
   if (id === 72) {
     body = largerImage(body, "wagon-foudres.jpg", "wagon-foudres-orleans.webp", 740, 470)
       .replace(/<br>(<img\b[^>]*src="\/media\/wagon-foudres-orleans\.webp"[^>]*>)<br>/, (_, image: string) => {
