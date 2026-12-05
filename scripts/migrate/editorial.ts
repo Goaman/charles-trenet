@@ -138,6 +138,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const figure = `<figure class="article-figure">${affiche}<figcaption>Affiche de <em>La Route enchantée</em>, avec Marguerite Moreno et Charles Trenet.</figcaption></figure>`;
     body = body.replace(/<p>Jacques y est accueilli par la châtelaine,[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 77) {
+    intro = largerImage(intro, "arielle-dombasle.jpg", "arielle-dombasle-portrait.jpg", 200, 300)
+      .replace(/(<img\b[^>]*src="\/media\/arielle-dombasle-portrait\.jpg"[^>]*?)alt=""/,
+        '$1alt="Portrait d’Arielle Dombasle"');
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
