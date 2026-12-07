@@ -175,6 +175,14 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const figure = `<figure class="article-figure">${avenue}<figcaption>L’avenue Charles-Trenet, devant la maison natale du chanteur, à Narbonne.</figcaption></figure>`;
     body = body.replace(/<p>Tout cela est faux\. Trenet durera[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 86) {
+    body = largerImage(body, "la-vie-sans-lui.jpg", "sevran-la-vie-sans-lui.png", 123, 200)
+      .replace(/(<img\b[^>]*src="\/media\/sevran-la-vie-sans-lui\.png"[^>]*?)alt=""/,
+        '$1alt="Couverture de La Vie sans lui, de Pascal Sevran"');
+    body = largerImage(body, "des-lendemains-de-fetes.jpg", "sevran-des-lendemains-de-fetes.png", 126, 200)
+      .replace(/(<img\b[^>]*src="\/media\/sevran-des-lendemains-de-fetes\.png"[^>]*?)alt=""/,
+        '$1alt="Couverture de Des lendemains de fêtes, de Pascal Sevran"');
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
