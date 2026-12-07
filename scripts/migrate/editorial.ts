@@ -169,6 +169,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(<img\b[^>]*src="\/media\/notre-dame-album-posthume\.png"[^>]*?)alt=""/,
         '$1alt="Pochette de Je n’irai pas à Notre-Dame, l’album posthume de Charles Trenet"');
   }
+  if (id === 85) {
+    const avenue = cover("avenue-charles-trenet-narbonne.jpg", "article-photo")
+      .replace('alt=""', 'alt="Buste de Charles Trenet et plaque de l’avenue Charles-Trenet devant sa maison natale"');
+    const figure = `<figure class="article-figure">${avenue}<figcaption>L’avenue Charles-Trenet, devant la maison natale du chanteur, à Narbonne.</figcaption></figure>`;
+    body = body.replace(/<p>Tout cela est faux\. Trenet durera[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
