@@ -183,6 +183,14 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(<img\b[^>]*src="\/media\/sevran-des-lendemains-de-fetes\.png"[^>]*?)alt=""/,
         '$1alt="Couverture de Des lendemains de fêtes, de Pascal Sevran"');
   }
+  if (id === 88) {
+    const house = cover("maison-natale-charles-trenet-narbonne.jpg", "article-photo")
+      .replace('alt=""', 'alt="Façade aux fenêtres vertes et entrée de la maison natale de Charles Trenet à Narbonne"');
+    const figure = `<figure class="article-figure">${house}<figcaption>La maison natale de Charles Trenet à Narbonne, en 2014. Photo redimensionnée de <a href="https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg">Jean-Hugues Roy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.</figcaption></figure>`;
+    body = body.replace(/<strong>Maison Charles Trenet<br>[\s\S]*?<\/p>/, (address) =>
+      `${address}\n<p><a href="https://www.audetourisme.com/fr/fiche/narbonne/maison-natale-de-charles-trenet_TFOPCULAR0110000076/">Voir la galerie de la maison natale sur Aude Tourisme</a>.</p>`);
+    body = `${figure}\n${body}`;
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
