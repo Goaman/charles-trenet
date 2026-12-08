@@ -200,6 +200,15 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const figure = `<figure class="article-figure">${group}<figcaption>Un groupe de trenetophiles à l'exposition Charles Trenet à Paris, en 2013 : avec Dominic Daussaint et Henri Chenut - Coll. D. Daussaint</figcaption></figure>`;
     body = body.replace(/<p>Un autre stéréotype concernant les Trenetophiles[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 92) {
+    intro = largerImage(intro, "trenet9.jpg", "integrale-vol-9-en-avril-a-paris.jpg", 280, 243)
+      .replace(/(<img\b[^>]*src="\/media\/integrale-vol-9-en-avril-a-paris\.jpg"[^>]*?)alt=""/,
+        '$1alt="Pochette du volume 9 de l’Intégrale Charles Trenet, En avril à Paris (1952–1953)"');
+    body = body.replace(
+      /(<p>Parcourons le livret rédigé par Daniel Nevers\s*:<\/p>)\s*([\s\S]*?)\s*(<p><em>Note de Dominic Daussaint[\s\S]*?<\/p>)\s*([\s\S]*?)\s*(<p>Daniel NEVERS<\/p>)/i,
+      '$1\n<blockquote class="livret-quote">$2</blockquote>\n$3\n<blockquote class="livret-quote">$4</blockquote>\n$5',
+    );
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
