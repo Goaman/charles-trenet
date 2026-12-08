@@ -437,7 +437,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .prose .fiche-covers img.fiche-cover:not(:only-child) { max-width: calc(50% - .25rem); }
 .prose .fiche-text { grid-column: 2; }
 .prose .fiche-covers + .fiche-text { grid-column: 2; }
-.prose .fiche:not(:has(.fiche-covers)) .fiche-text { grid-column: 1 / -1; }
+.prose .fiche:not(.fiche-book):not(:has(.fiche-covers)) .fiche-text { grid-column: 1 / -1; }
 .prose h3.fiche-title { margin: 0 0 .3rem; font-size: 1.3rem; line-height: 1.25; color: var(--ink); }
 .prose .fiche-by { margin: 0 0 .45rem; font-style: italic; color: var(--ink-2); }
 .prose .fiche-meta { margin: 0 0 .5rem; font: .9rem/1.5 var(--ui); color: var(--muted); }
@@ -451,26 +451,60 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   .prose h3.fiche-title { font-size: 1.15rem; }
 }
 
-/* Larger book covers in the two bibliographies. */
-:is([data-article="17"], [data-article="40"]) .prose .fiche {
+/* Catalogue of Trenet’s writings. */
+[data-article="17"] .prose .fiche {
   grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
 }
-:is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-covers img.fiche-cover {
+[data-article="17"] .prose .fiche .fiche-covers img.fiche-cover {
   width: min(100%, 11rem); max-height: 14rem; object-fit: contain;
 }
-:is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-covers img.fiche-cover:not(:only-child) {
+[data-article="17"] .prose .fiche .fiche-covers img.fiche-cover:not(:only-child) {
   width: calc(50% - .25rem); max-width: none;
 }
 [data-article="17"] .prose img[src$="/autographe.jpg"] { width: min(100%, 13rem); height: auto; }
 [data-article="40"] .prose img[src$="/biblio.jpg"] { width: min(35%, 6rem); height: auto; }
 @media (max-width: 560px) {
-  :is([data-article="17"], [data-article="40"]) .prose .fiche {
+  [data-article="17"] .prose .fiche {
     grid-template-columns: 1fr; row-gap: 1rem;
   }
-  :is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-text { grid-column: 1; }
-  :is([data-article="17"], [data-article="40"]) .prose .fiche .fiche-covers {
+  [data-article="17"] .prose .fiche .fiche-text { grid-column: 1; }
+  [data-article="17"] .prose .fiche .fiche-covers {
     justify-content: center; max-width: 22rem; width: 100%; margin-inline: auto; padding-inline: .5rem;
   }
+}
+
+[data-article="40"] .article-body {
+  grid-column: 1 / -1;
+  width: min(100%, 52rem);
+  margin-inline: auto;
+}
+.prose .fiche-book {
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 1.25rem 1.75rem;
+  align-items: start;
+}
+.prose .fiche-book .fiche-text { grid-column: auto; }
+.fiche-book-cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  padding: .5rem;
+}
+.prose .fiche-book-cover img.fiche-cover {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  margin: 0;
+}
+.prose .fiche-book .fiche-summary { margin: .75rem 0 0; }
+.prose .fiche-book .fiche-links { margin: .6rem 0 0; }
+.fiche-book-extras { margin-top: .75rem; }
+.fiche-book-extras summary { cursor: pointer; font: 500 .9rem/1.5 var(--ui); }
+.fiche-book-extras .fiche-covers { margin-top: .65rem; }
+@media (max-width: 560px) {
+  .prose .fiche-book { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .fiche-book-cover { width: min(60%, 11rem); margin-inline: auto; }
 }
 
 /* Correct the tilt baked into scans of older book covers. */

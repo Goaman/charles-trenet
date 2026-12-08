@@ -20,6 +20,8 @@ export interface Fiche {
   lines: string[];
   covers: string[];
   links?: string[];
+  /** Présentation brève de l’ouvrage, dans la fiche bibliographique. */
+  summary?: string;
   /** Kept text (HTML), under the card. */
   text?: string;
 }
@@ -36,11 +38,19 @@ function coverTag(source: string, file: string, alt: string): string {
 
 export function renderFiche(f: Fiche, source: string): string {
   const alt = `Couverture : ${f.title.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}`;
-  const covers = f.covers.map((c) => coverTag(source, c, alt)).join("");
-  return `<section class="fiche">
-${covers ? `<div class="fiche-covers">${covers}</div>\n` : ""}<div class="fiche-text">
+  const images = f.covers.map((c) => coverTag(source, c, alt));
+  const [mainCover, ...otherImages] = images;
+  const covers = !mainCover ? "" : f.summary
+    ? `<div class="fiche-book-cover">${mainCover}</div>\n`
+    : `<div class="fiche-covers">${images.join("")}</div>\n`;
+  const summary = f.summary ? `<p class="fiche-summary">${f.summary}</p>\n` : "";
+  const gallery = f.summary && otherImages.length
+    ? `<details class="fiche-book-extras"><summary>Autres visuels</summary><div class="fiche-covers">${otherImages.join("")}</div></details>\n`
+    : "";
+  return `<section class="fiche${f.summary ? " fiche-book" : ""}">
+${covers}<div class="fiche-text">
 <h3 class="fiche-title">${f.title}</h3>
-${f.by ? `<p class="fiche-by">${f.by}</p>\n` : ""}${f.lines.length ? `<p class="fiche-meta">${f.lines.join("<br>")}</p>\n` : ""}${f.links?.length ? `<p class="fiche-links">${f.links.join(" · ")}</p>\n` : ""}</div>
+${f.by ? `<p class="fiche-by">${f.by}</p>\n` : ""}${f.lines.length ? `<p class="fiche-meta">${f.lines.join("<br>")}</p>\n` : ""}${summary}${f.links?.length ? `<p class="fiche-links">${f.links.join(" · ")}</p>\n` : ""}${gallery}</div>
 ${f.text ? `<div class="fiche-more">\n${f.text.trim()}\n</div>\n` : ""}</section>`;
 }
 
@@ -123,54 +133,136 @@ export const DISCS: Fiche[] = [
 
 // --- Bibliographie autour de Charles Trenet ------------------------------------------
 
-const book = (title: string, by: string | undefined, lines: string[], covers: string[], links?: string[]): Fiche => ({ title, by, lines, covers, links });
+const bookReference = (href: string, label: string) => `<a href="${href}" rel="noopener">${label}</a>`;
+
+const book = (title: string, by: string, summary: string, lines: string[], covers: string[], links?: string[]): Fiche =>
+  ({ title, by, summary, lines, covers, links });
 
 export const BOOKS: Fiche[] = [
-  book("Charles Trenet", "par Marc Andry", ["Calmann-Lévy, collection « Masques et visages », 1953"], ["andry.jpg"]),
-  book("Charles Trenet", "par Michel Perez", [
+  book("Charles Trenet", "par Marc Andry",
+    "Publié en 1953, ce portrait permet de retrouver Charles Trenet tel qu’on le présentait de son vivant, après ses premiers grands succès. Le livre fait partie de « Masques et visages », la collection de portraits de Calmann-Lévy.",
+    ["Calmann-Lévy, collection « Masques et visages », 1953"], ["biblio-charles-trenet-andry.jpg"]),
+  book("Charles Trenet", "par Michel Perez",
+    "Michel Perez présente le parcours du chanteur, puis laisse place à un choix de textes de Trenet. Les différentes éditions témoignent de la fortune du livre, jusqu’à celle que Richard Cannavo remanie pour Seghers en 2002.",
+    [
     "Seghers, collection « Poètes d’aujourd’hui », 1964",
     "Rééditions en 1979, avec et sans photo",
     "Édition de 2002, « Charles Trenet, sa vie, ses chansons », collection « Seghers : Poésie et chansons », entièrement revue et réécrite par Richard Cannavo",
-  ], ["perez-1964.jpg", "perez.jpg", "perez-1979-2.jpg", "perez-2002.jpg"]),
-  book("Charles Trenet, la route enchantée", "préface de Serge Gainsbourg", ["Le Temps singulier, 1981"], ["route-enchantee.jpg"]),
-  book("Trenet", "par Geneviève Beauvarlet", ["Bréa, 1983"], ["beauvarlet.jpg"]),
-  book("La ballade de Charles Trenet", "par Richard Cannavo", ["Le Seuil, collection « Point virgule », 1988"], ["ballade.jpg", "cannavo.jpg"]),
-  book("Trenet par Trenet", "par Pierre Saka", ["Éditions n° 1, 1993"], ["saka.jpg", "trenet-par-trenet-2.jpg"]),
-  book("L’âme d’un poète", "par Jacques Pessis", ["Plon, 1993"], ["ame-poete.jpg"]),
-  book("Monsieur Trenet", "par Richard Cannavo, illustrations de Cabu", ["Biographie", "Lieu Commun – Edima, 1993"], ["monsieur-trenet.jpg", "cannavo-siecle-liberte.jpg", "cannavo-dedicace.jpg"]),
-  book("Charles Trenet, la vie qui chante", "par Fabienne Pavia", ["Solar, 1993"], ["vie-qui-chante.jpg"]),
-  book("Le grand Charles, le roman de Charles Trenet", "par Stéphane Hoffmann", ["Albin Michel, 1998"], ["hoffman.jpg"]),
-  book("Le Trenet", "illustré par Natali", ["Recueil de 19 chansons", "Mango Jeunesse, 1999"], ["letrenet.gif"]),
-  book("Charles Trenet", "par Pascal Bussy", ["Librio, 1999"], ["libris.gif"]),
-  book("Trenet illustré", "par Dupuy-Berberian", ["Albin Michel, collection « Les chanteurs s’illustrent », 2000"], ["trenetillustre.gif"]),
-  book("Charles Trenet", "par Noël Balen", ["Éditions du Rocher, 2001"], ["balen.gif"]),
-  book("Charles Trenet… sur parole", "par Jacques Percioy", ["Didier Carpentier, 2001"], ["trenet-sur-parole.jpg"]),
-  book("De Charles d’Orléans à Charles Trenet", "par Pierre Delanoë", ["Anthologie et portraits de la poésie française", "Le Layeur, 2000"], ["anthologie.jpg"]),
-  book("Charles Trenet, appelez-moi à 11 heures précises", "par Christian Lebon", ["Didier Carpentier, 2008"], ["appelez-moi.jpg"]),
-  book("Bulles enchantées", "illustré par Filipandré", ["Éditions DS, 1993"], ["bulles-enchantees.jpg"]),
-  book("Charles Trenet", "<em>Europe</em>, revue littéraire mensuelle", ["Numéro 805, mai 1996"], ["europe.jpg"]),
-  book("Madame la pluie", "illustré par Hélène Vincent", ["Limaille, 1993"], ["madame-la-pluie.jpg", "madame-la-pluie-2.jpg"]),
-  book("Mam’zelle Clio, lettres d’amour à Charles Trenet", "par André Coutin", ["L’Harmattan, 2002"], ["mamzelle-clio.jpg"]),
-  book("Charles Trenet", "illustré par Pascal Rabaté", ["Bande dessinée et double CD", "BD Music"], ["rabate.jpg", "rabate-2.jpg"],
+  ], ["biblio-charles-trenet-perez.jpg", "perez.jpg", "perez-1979-2.jpg", "perez-2002.jpg"]),
+  book("Charles Trenet, la route enchantée", "préface de Serge Gainsbourg",
+    "Conçu autour de cinquante années de carrière, cet hommage réunit des textes et une iconographie consacrés au Fou chantant. Serge Gainsbourg ouvre l’ouvrage en saluant l’artiste qui a marqué sa propre génération.",
+    ["Le Temps singulier, 1981"], ["biblio-route-enchantee.jpg"]),
+  book("Trenet", "par Geneviève Beauvarlet",
+    "Ce grand volume illustré retrace la carrière de Trenet dans la chanson et le cinéma. Une discographie, une filmographie et une bibliographie complètent le portrait.",
+    ["Bréa, 1983"], ["biblio-trenet-beauvarlet.jpg"], [bookReference("https://mabibli.be/node/9468811", "Notice bibliographique")]),
+  book("La ballade de Charles Trenet", "par Richard Cannavo",
+    "Richard Cannavo raconte le parcours de Trenet, de ses jeunes années à sa carrière de chanteur. Cette biographie a d’abord paru chez Robert Laffont avant d’être reprise en poche au Seuil.",
+    ["Robert Laffont, 1984", "Réédition au Seuil, collection « Point virgule », 1988"], ["biblio-ballade-charles-trenet.jpg", "cannavo.jpg"]),
+  book("Trenet par Trenet", "par Pierre Saka",
+    "Pierre Saka compose un portrait à partir des chansons et des propos de Trenet. Le livre invite à relire les souvenirs du chanteur à la lumière des images et des personnages qui reviennent dans son œuvre.",
+    ["Éditions n° 1, 1993"], ["biblio-trenet-par-trenet.jpg", "trenet-par-trenet-2.jpg"]),
+  book("L’âme d’un poète", "par Jacques Pessis",
+    "Jacques Pessis aborde le Fou chantant par son univers de poète. Le portrait rapproche le parcours du chanteur de l’imaginaire familier de ses chansons, entre souvenirs d’enfance, tendresse et fantaisie.",
+    ["Plon, 1993"], ["biblio-ame-d-un-poete.jpg"]),
+  book("Monsieur Trenet", "par Richard Cannavo, illustrations de Cabu",
+    "Richard Cannavo suit la trajectoire personnelle et artistique de Trenet dans une biographie illustrée par Cabu. Les dessins accompagnent le récit d’une carrière qui traverse plusieurs générations de la chanson française.",
+    ["Biographie", "Lieu Commun – Edima, 1993"], ["biblio-monsieur-trenet.jpg", "monsieur-trenet.jpg", "cannavo-siecle-liberte.jpg", "cannavo-dedicace.jpg"], [bookReference("https://catalogue.bnf.fr/ark:/12148/cb35592872b", "Notice de la BnF")]),
+  book("Charles Trenet, la vie qui chante", "par Fabienne Pavia",
+    "Ce livre illustré de grand format présente les grandes étapes de la vie du chanteur. En fin de volume, une discographie, une bibliographie et une filmographie donnent des repères pour poursuivre la découverte.",
+    ["Solar, 1993"], ["biblio-la-vie-qui-chante.jpg"], [bookReference("https://mediatheques-congo.org/index.php?id=43305&amp;lvl=notice_display", "Notice bibliographique")]),
+  book("Le grand Charles, le roman de Charles Trenet", "par Stéphane Hoffmann",
+    "Stéphane Hoffmann choisit la forme du roman pour raconter la vie de Trenet. La trajectoire du jeune homme épris de poésie y devient le récit d’une vocation et de l’invention d’un personnage de scène.",
+    ["Albin Michel, 1998"], ["biblio-le-grand-charles.jpg"]),
+  book("Le Trenet", "illustré par Natali",
+    "Ce recueil jeunesse présente dix-neuf chansons de Charles Trenet mises en images par Natali. Les illustrations offrent une porte d’entrée dans le répertoire, à lire seul ou à partager en famille.",
+    ["Recueil de 19 chansons", "Mango Jeunesse, 1999"], ["biblio-le-trenet.jpg"]),
+  book("Charles Trenet", "par Pascal Bussy",
+    "Ce court volume de la collection musicale Librio donne des repères pour découvrir Trenet et situer ses chansons dans son parcours. Son format de poche en fait une première lecture sur le Fou chantant.",
+    ["Librio, 1999"], ["biblio-charles-trenet-bussy.jpg"]),
+  book("Trenet illustré", "par Dupuy-Berberian",
+    "Philippe Dupuy et Charles Berbérian mettent en images une sélection de chansons de Trenet. Le livre, également présenté sous le titre « Je chante », donne une forme graphique aux personnages et aux situations inventés par le chanteur.",
+    ["Albin Michel, collection « Les chanteurs s’illustrent », 2000"], ["biblio-trenet-illustre.jpg"], [bookReference("https://duber.net/bibliliv.htm", "Présentation des illustrateurs")]),
+  book("Charles Trenet", "par Noël Balen",
+    "Noël Balen revient sur la vie du Fou chantant et sur la liberté de ton qui distingue son répertoire. Son portrait met en regard le parcours de l’interprète et l’écriture de l’auteur-compositeur.",
+    ["Éditions du Rocher, 2001"], ["biblio-charles-trenet-balen.jpg"]),
+  book("Charles Trenet… sur parole", "par Jacques Percioy",
+    "Publié en 2001, ce livre de Jacques Percioy propose de retrouver Trenet à travers ses paroles et son expression personnelle. Il complète les biographies qui privilégient la chronologie de sa carrière.",
+    ["Didier Carpentier, 2001"], ["trenet-sur-parole.jpg"]),
+  book("De Charles d’Orléans à Charles Trenet", "par Pierre Delanoë",
+    "Pierre Delanoë fait dialoguer des poèmes et des chansons de langue française, de Charles d’Orléans à Charles Trenet. Les textes et les portraits permettent de suivre les liens entre poésie écrite et parole chantée sur plusieurs siècles.",
+    ["Anthologie et portraits de la poésie française", "Le Layeur, 2000"], ["biblio-orleans-trenet.jpg"]),
+  book("Charles Trenet, appelez-moi à 11 heures précises", "par Christian Lebon",
+    "Christian Lebon raconte le Trenet qu’il a connu, au fil de souvenirs et d’anecdotes. Ce témoignage de proximité s’attache à l’homme derrière le personnage public et aux habitudes qui rythmaient sa vie.",
+    ["Didier Carpentier, 2008"], ["biblio-appelez-moi.jpg"]),
+  book("Bulles enchantées", "illustré par Filipandré",
+    "Filipandré transpose l’univers de Charles Trenet en bande dessinée. Les dessins prolongent le jeu et la fantaisie des chansons dans un album que l’on peut feuilleter titre après titre.",
+    ["Éditions DS, 1993"], ["biblio-bulles-enchantees.jpg"]),
+  book("Charles Trenet", "<em>Europe</em>, revue littéraire mensuelle",
+    "Le numéro 805 d’<em>Europe</em> étudie les chansons de Trenet comme une œuvre poétique. Le dossier fait notamment dialoguer la lecture de ses textes avec des contributions sur la voix, la musique et l’art de l’interprétation.",
+    ["Numéro 805, mai 1996"], ["biblio-europe-805.jpg"], [bookReference("https://www.scopalto.com/europe/805/charles-trenet", "Sommaire du numéro")]),
+  book("Madame la pluie", "illustré par Hélène Vincent",
+    "Hélène Vincent illustre la chanson dans laquelle Trenet personnifie la pluie. Les images font de cette rencontre avec le mauvais temps un petit récit à lire ou à chanter.",
+    ["Limaille, 1993"], ["madame-la-pluie.jpg", "madame-la-pluie-2.jpg"], [bookReference("https://www.ricochet-jeunes.org/livres/madame-la-pluie", "Notice de Ricochet")]),
+  book("Mam’zelle Clio, lettres d’amour à Charles Trenet", "par André Coutin",
+    "André Coutin réunit des lettres d’amour adressées à Charles Trenet par celle que le titre appelle Mam’zelle Clio. Le livre donne à lire Trenet depuis la place de sa correspondante et fait entendre une voix intime.",
+    ["L’Harmattan, 2002"], ["biblio-mamzelle-clio.jpg"]),
+  book("Charles Trenet", "illustré par Pascal Rabaté",
+    "Le dessin de Pascal Rabaté accompagne deux CD de chansons de Trenet. Le livret et les enregistrements se répondent, en donnant à découvrir le répertoire par le trait et par la voix.",
+    ["Bande dessinée et double CD", "BD Music"], ["biblio-charles-trenet-rabate.jpg", "rabate-2.jpg"],
     [onSite("/forum/sujet/385-rabate-dessine-trenet", "La discussion sur le forum")]),
-  book("Charles Trenet, 50 ans de chansons, 50 ans d’images", "par Jacques Pessis et Jacques Lapelle", ["Flammarion, collection « Beaux livres », 2008"], ["trenet-50ans.jpg"]),
-  book("Une noix", "illustrations de M. Guiré-Vaka", ["Hachette, collection « Le Vert Paradis » (jeunesse), 1974"], ["une-noix.jpg"]),
-  book("Charles Trenet, une vie enchantée", "par Sandro Cassati", ["City Éditions, 2011"], ["une-vie-enchantee.jpg"]),
-  book("L’affaire Trenet, bataille pour un héritage", "par Julien Jouanneau", ["Éditions du Rocher, 2009"], ["affaire-trenet.jpg"],
+  book("Charles Trenet, 50 ans de chansons, 50 ans d’images", "par Jacques Pessis et Jacques Lapelle",
+    "Jacques Pessis et Jacques Lapelle retracent un demi-siècle de chanson et de scène à travers une abondante iconographie. Les images replacent les chansons et les étapes de la carrière du Fou chantant dans leur époque.",
+    ["Flammarion, collection « Beaux livres », 2008"], ["biblio-cinquante-ans-de-chansons.jpg"], [bookReference("https://bm-auxerre.fr/index.php/notices/charles-trenet-50-ans-de-chansons-50-ans-dimages", "Notice bibliographique")]),
+  book("Une noix", "illustrations de M. Guiré-Vaka",
+    "La chanson « Une noix » devient un album pour enfants dans la collection « Le Vert Paradis ». M. Guiré-Vaka met en images le petit monde que les paroles font tenir dans une coquille.",
+    ["Hachette, collection « Le Vert Paradis » (jeunesse), 1974"], ["une-noix.jpg"]),
+  book("Charles Trenet, une vie enchantée", "par Sandro Cassati",
+    "Sandro Cassati retrace la vie du chanteur depuis ses débuts et suit les hauts et les bas de sa carrière. Le récit met en relation ses grands succès, sa vie privée et ses retours sur le devant de la scène.",
+    ["City Éditions, 2011"], ["biblio-une-vie-enchantee.jpg"], [bookReference("https://www.numilog.com/88071/charles-trenet-une-vie-enchantee.ebook", "Présentation du livre")]),
+  book("L’affaire Trenet, bataille pour un héritage", "par Julien Jouanneau",
+    "Julien Jouanneau retrace le conflit qui oppose la famille de Trenet et son légataire après la mort du chanteur. L’enquête situe l’origine du litige dans le testament de 1999 et explique les enjeux liés à la succession et à la transmission de l’œuvre.",
+    ["Éditions du Rocher, 2009"], ["affaire-trenet-couverture-jouanneau.jpg"],
     [`Lire ${onSite("/articles/91-l-affaire-trenet-la-contre-attaque-de-trenetophiles", "quelques extraits")}`]),
-  book("La folle jeunesse de Charles Trenet", "par Bernard Revel", ["Mare Nostrum, Perpignan, 2002"], ["follejeunesse.jpg"],
+  book("La folle jeunesse de Charles Trenet", "par Bernard Revel",
+    "Bernard Revel revient sur la jeunesse catalane de Trenet. Perpignan, Albert Bausil et le journal <em>Le Coq catalan</em> permettent de retrouver les lieux, les amitiés et le milieu littéraire qui ont accompagné ses premiers textes.",
+    ["Mare Nostrum, Perpignan, 2002"], ["biblio-folle-jeunesse.jpg"],
     [`Lire ${onSite("/articles/55-le-coq-catalan-1-2", "quelques extraits")}`]),
-  book("Trenet, le philosophe du bonheur", "par Jacques Pessis", ["L’Archipel, 2011"], ["trenet-philosophe.jpg"]),
-  book("La France de Charles Trenet", "par Jacques Pessis", ["Richer – Hoa-Qui – Vilo, 1989"], ["france-trenet.jpg", "livre-la-france-2.jpg"]),
-  book("Le roman de Charles Trenet", "par Nelson Monfort", ["Éditions du Rocher, 2013"], ["livre-monfort.jpg"]),
-  book("Trenet méconnu", "par Vincent Lisita", ["Les Échappés, 2013"], ["trenet-meconnu.jpg"]),
-  book("Piaf-Trenet, le dîner extraordinaire", "par Jacques Pessis", ["Don Quichotte, 2013"], ["diner-extraordinaire.jpg"]),
-  book("Charles Trenet, à ciel ouvert", "par Jean-Philippe Ségot", ["Fayard, 2013"], ["ciel-ouvert.jpg"]),
-  book("La vie qui va", "textes de Charles Trenet réunis par Vincent Lisita, illustrés par Cabu", ["Robert Laffont, 2018"], ["la-vie-qui-va.jpg"],
+  book("Trenet, le philosophe du bonheur", "par Jacques Pessis",
+    "Jacques Pessis s’attache à la manière dont Trenet transforme le quotidien en matière à chansons. La joie, la fantaisie et la poésie qu’il relève dans son œuvre composent une façon de regarder le monde.",
+    ["L’Archipel, 2011"], ["biblio-philosophe-du-bonheur.jpg"]),
+  book("La France de Charles Trenet", "par Jacques Pessis",
+    "Jacques Pessis compose un itinéraire à travers la France de Trenet, à partir de textes du chanteur et d’images. Les lieux familiers de son répertoire donnent au livre la forme d’un voyage.",
+    ["Richer – Hoa-Qui – Vilo, 1989"], ["biblio-la-france-de-trenet.jpg", "livre-la-france-2.jpg"]),
+  book("Le roman de Charles Trenet", "par Nelson Monfort",
+    "Nelson Monfort mêle le récit de la carrière de Trenet à ses propres souvenirs de rencontres avec le chanteur. Il évoque les récitals, les coulisses et les conversations qui lui ont fait découvrir l’homme derrière le Fou chantant.",
+    ["Éditions du Rocher, 2013"], ["biblio-roman-monfort.jpg"], [bookReference("https://www.editionsdurocher.fr/product/87952/le-roman-de-charles-trenet/", "Notice de l’éditeur")]),
+  book("Trenet méconnu", "par Vincent Lisita",
+    "Vincent Lisita s’appuie sur des archives pour raconter les débuts de Trenet, son parcours pendant l’Occupation et son passage par Ellis Island. Le portrait accorde aussi une place à ses activités moins connues, comme la peinture.",
+    ["Les Échappés, 2013"], ["biblio-trenet-meconnu.jpg"], [bookReference("https://lesechappes.com/ouvrages/trenet-meconnu/", "Notice de l’éditeur")]),
+  book("Piaf-Trenet, le dîner extraordinaire", "par Jacques Pessis",
+    "À la table d’Édith Piaf et de Charles Trenet, Jacques Pessis fait revivre la complicité des deux chanteurs. Il s’inspire des souvenirs que Trenet lui a confiés et de témoignages sur Piaf pour évoquer leur vie hors de la scène.",
+    ["Don Quichotte, 2013"], ["biblio-diner-extraordinaire.jpg"]),
+  book("Charles Trenet, à ciel ouvert", "par Jean-Philippe Ségot",
+    "Jean-Philippe Ségot retrace la carrière de Trenet, de ses premiers succès à son retour en scène dans les années 1980 et 1990. La correspondance avec Albert Bausil éclaire la formation du jeune poète et les origines de son écriture.",
+    ["Fayard, 2013"], ["biblio-a-ciel-ouvert.jpg"], [bookReference("https://www.fayard.fr/livre/charles-trenet-ciel-ouvert-9782213668390/", "Notice de l’éditeur")]),
+  book("La vie qui va", "textes de Charles Trenet réunis par Vincent Lisita, illustrés par Cabu",
+    "Vincent Lisita rassemble des écrits de jeunesse parus dans <em>Le Coq catalan</em>, des poèmes et des articles écrits par Trenet. Les dessins de Cabu accompagnent ces textes et révèlent une œuvre littéraire qui se poursuit bien au-delà des chansons.",
+    ["Robert Laffont, 2018"], ["biblio-la-vie-qui-va.jpg"],
     [amazon("222121546X"), `Lire notre article ${onSite("/articles/161-trenet-cabu-la-vie-qui-va", "Trenet &amp; Cabu, la vie qui va")}`]),
-  book("La révolution Trenet", "par Valentin Schmite", ["EPA, 2021"], ["revolution-trenet.jpg"], [amazon("237671267X")]),
-  book("Charles Trenet, que reste-t-il du fou chantant ?", "par Noël Balen", [`${FREMEAUX} – Pollen, 2026`], ["que-reste-t-il-du-fou-chantant.jpg"], [amazon("2382834404")]),
+  book("La révolution Trenet", "par Valentin Schmite",
+    "Valentin Schmite étudie ce que le jazz et la liberté du jeu poétique ont apporté aux rythmes et aux paroles de Trenet. Il suit aussi l’influence de cette écriture sur plusieurs générations de chanteurs.",
+    ["EPA, 2021"], ["biblio-revolution-trenet.jpg"], [amazon("237671267X")]),
+  book("Charles Trenet, que reste-t-il du fou chantant ?", "par Noël Balen",
+    "Noël Balen revient sur le parcours et l’œuvre de Trenet en s’interrogeant sur ce qui en demeure aujourd’hui. Le livre invite à redécouvrir la place du Fou chantant dans l’histoire de la chanson et ce que ses textes transmettent aux générations suivantes.",
+    [`${FREMEAUX} – Pollen, 2026`], ["biblio-que-reste-t-il-du-fou-chantant.jpg"], [amazon("2382834404")]),
 ];
+
+export function renderBibliographyCatalog(source: string): string {
+  return nbsp(`<h2>Bibliographie sélective</h2>
+<div class="fiches">
+${BOOKS.map((entry) => renderFiche(entry, source)).join("\n")}
+</div>`);
+}
 
 // --- Bibliographie de ses œuvres: read from the article --------------------------------
 
@@ -264,11 +356,8 @@ ${render(DISCS)}
   }
   if (id === 40) {
     const intro = html.slice(0, cut(html, "<p>BIBLIOGRAPHIE AUTOUR DE CHARLES TRENET</p>", id));
-    return nbsp(`${intro.trimEnd()}
-<h2>Bibliographie sélective</h2>
-<div class="fiches">
-${render(BOOKS)}
-</div>`);
+    return `${nbsp(intro.trimEnd())}
+${renderBibliographyCatalog(html)}`;
   }
   if (id === 17) {
     const start = "<p><strong>BIBLIOGRAPHIE DES OEUVRES DE CHARLES TRENET</strong></p>";
