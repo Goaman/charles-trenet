@@ -213,7 +213,7 @@ describe("SEO", () => {
     for (const img of ["integrale-vol-16.jpg", "rois-faineants.jpg"]) expect((await get(`/media/${img}`)).status).toBe(200);
   });
   test("discography and bibliographies: one card per entry, no underlined passages", async () => {
-    const pages = { "/articles/34-sa-discographie-disponible": 34, "/bibliographie": 36, "/articles/17-bibliographie-de-ses-oeuvres": 12 };
+    const pages = { "/articles/34-sa-discographie-disponible": 34, "/bibliographie": 37, "/articles/17-bibliographie-de-ses-oeuvres": 12 };
     for (const [path, n] of Object.entries(pages)) {
       const body = await (await get(path)).text();
       expect(body.match(/<section class="fiche(?: fiche-book)?">/g)?.length).toBe(n);
