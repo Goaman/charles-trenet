@@ -231,6 +231,17 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace(/<p>Pour les jeunes, le fou-chantant n[’']existe plus[\s\S]*?<\/p>/,
       (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 102) {
+    const postcard = cover("ile-d-amour-carte-postale-1911.jpg", "article-photo")
+      .replace('alt=""', 'alt="Carte postale ancienne montrant une barque sur la Marne près de l’Île d’Amour"');
+    const statue = cover("ile-d-amour-statue-la-varenne.jpg", "article-photo")
+      .replace('alt=""', 'alt="Statue de deux amoureux vus de dos, face à la Marne"');
+    body = body
+      .replace(/(Île d['’]Amour que je vois\s*!)\s*<br>/,
+        `$1</p>\n<figure class="article-figure">${postcard}<figcaption>L’Île d’Amour à La Varenne-Chennevières, carte postale de 1911.</figcaption></figure>\n<p>`)
+      .replace(/<img\b[^>]*src="\/media\/statue-varenne1\.jpg"[^>]*>\s*<\/p>/, (end) =>
+        `${end}\n<figure class="article-figure">${statue}<figcaption>La statue de l’Île d’Amour, sur les bords de Marne à La Varenne.</figcaption></figure>`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
