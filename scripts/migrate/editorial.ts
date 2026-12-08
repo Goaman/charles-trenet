@@ -218,6 +218,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         (paragraph) => `${paragraph}\n${figure}`)
       .replace(/<p><a\b[^>]*>Lire ici l['’]intégralité de l['’]article du "Midi Libre"<\/a>\.<\/p>\s*$/, "");
   }
+  if (id === 100) {
+    const panneau = '<img src="/media/panneau-gabarret.webp" width="430" height="430" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async" class="article-photo">';
+    const figure = `<figure class="article-figure" style="clear:both">${panneau}<figcaption>À l’entrée de Gabarret, dans les Landes.</figcaption></figure>`;
+    body = body.replace(/<p>- Certainement\. Il y a un grand charme dans les Landes\.[\s\S]*?<\/p>/,
+      (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
