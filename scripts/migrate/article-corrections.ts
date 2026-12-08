@@ -1,0 +1,109 @@
+export const ARTICLE_AUTHOR_OVERRIDES: Readonly<Partial<Record<number, string>>> = {
+  98: "Gérard Foussier, dit Gérard Brumières",
+  107: "Henri Fluchère",
+};
+
+const museumUrl = "https://www.audetourisme.com/fr/fiche/narbonne/maison-natale-de-charles-trenet_TFOPCULAR0110000076/";
+
+function enlargeIllustrations(html: string): string {
+  return html.replace(/<img\b[^>]*\bwidth="(\d+)" height="(\d+)"[^>]*>/g, (image, width, height) => {
+    const displayWidth = Math.min(640, Math.round(Number(width) * 1.5));
+    const displayHeight = Math.round(Number(height) * displayWidth / Number(width));
+    return image.replace(`width="${width}" height="${height}"`, `width="${displayWidth}" height="${displayHeight}"`);
+  });
+}
+
+function formatChebelInterview(html: string): string {
+  const trenetReplies = [
+    "Oh, il y en a même deux", "Oh, c’est un petit mot", "C’est-à-dire qu’il y a des chansons",
+    "Où je suis resté", "Elle a chanté aussi", "C’est un collaborateur", "Oh, pas plus",
+    "Oui, le duo", "Non. « Y’a d’la joie »", "J’ai rencontré Raoul Breton", "Oui, c’était Johnny",
+    "Oui, sincèrement", "Cécile Aubry, oui", "Oui, cette année-là", "Cette chanson a été créée",
+    "C’est un livre que j’avais écrit", "J’aurais pu dire", "« Quand les beaux jours seront là »",
+    "Mais on n’a pas tellement", "Non, pas à l’ABC", "Oui, j’ai commencé les récitals",
+    "Si. Mais j’ai peur", "Oui, j’ai pas mal de tableaux", "Oui, beaucoup", "Jamais. On a retrouvé",
+    "C’est un souvenir d’une plage", "Je crois que Philippe Parès", "Non, beaucoup moins",
+    "Oui, je l’ai perdu", "Non, non, non", "Oh, je ne me rappelle plus", "Tout naturellement",
+    "Oh beaucoup", "Il faut dire que c’était", "Oui, c’est un enregistrement",
+    "Non, cela m’est arrivé", "Oui, certainement",
+  ];
+
+  return html.replace(/<p>Claude CHEBEL[\s\S]*?(?=<p><img src="\/media\/preface-chansons-sans-epoque\.jpg")/, (interview) =>
+    interview.replace(/<p>([\s\S]*?)<\/p>/g, (paragraph, line: string) => {
+      if (line.startsWith("Charles Trenet : <br>")) {
+        return paragraph.replace(/(<br>)(.*)<\/p>/, "$1<em>$2</em></p>");
+      }
+      if (line.startsWith("- Oui, de temps en temps")) {
+        return paragraph.replace(/^<p>(.*?)<br>/, "<p><em>$1</em><br>");
+      }
+      if (line.startsWith("<em>(Charles rit)</em>")) {
+        return paragraph.replace("</em>", "").replace("</p>", "</em></p>");
+      }
+      return trenetReplies.some((start) => line.startsWith(`- ${start}`)) ? `<p><em>${line}</em></p>` : paragraph;
+    }),
+  );
+}
+
+export function correctArticle(id: number, intro: string, body: string): [string, string] {
+  switch (id) {
+    case 45:
+      body = body.replace(/Mes Jeunes Année\b/g, "Mes Jeunes Années")
+        .replace(/<a href="\/textes\/sa-maison-natale-a-narbonne"><em>Des images, de la maison natale de Charles \?<\/em><\/a>/,
+          `<a href="${museumUrl}" rel="noopener nofollow">Visiter la maison natale de Charles Trenet à Narbonne</a>`);
+      break;
+    case 46:
+      // Reuse the portrait from the archive’s account of the 1963 Nuit du jouet.
+      intro = intro.replace(/<img\b[^>]*src="\/media\/bruno1\.jpg"[^>]*>/,
+        '<img src="/media/nuit-du-jouet-1963.jpg" width="288" height="510" alt="Charles Trenet sur scène" loading="lazy" decoding="async" class="float-right" style="clip-path:inset(1.18% 1.39% 0.59% 2.08%)">');
+      break;
+    case 48:
+      body = body.replace(/\s*<p><a href="http:\/\/www\.cybertheque\.fr\/perso\/anita\/vian\/"[^>]*>[^<]*<\/a><\/p>/, "");
+      break;
+    case 62:
+      intro = intro.replace(/(<a href="\/chansons\/l-ame-des-poetes"><em>[^<]+<\/em>)(,[\s\S]*?voir notre )<\/a>/, "$1</a>$2");
+      break;
+    case 63:
+      body = body.replace(/Le temps nous a manqué,[\s\S]*?(?=<p>Caroline et moi)/, "Le temps nous a manqué.</p>\n");
+      break;
+    case 66:
+    case 69:
+      intro = enlargeIllustrations(intro);
+      body = enlargeIllustrations(body);
+      break;
+    case 73:
+      body = body.replace(/J['’]aimerai voir la chambre/, "J’aimerais voir la chambre");
+      break;
+    case 81:
+      body = body.replace("« accueil formidable.", "« accueil formidable ».")
+        .replace(/<p>Charles grogne[\s\S]*?parvenir dès le lendemain\.<\/p>/, (quote) =>
+          quote.replace(/<p>([\s\S]*?)<\/p>/g, "<p><em>$1</em></p>"));
+      break;
+    case 86:
+      body = body.replace("Et les piles ?", "Et les poules ?");
+      break;
+    case 91:
+      body = body.replace(/\batendent\b/, "attendent").replace(/\bprove que\b/, "prouve que")
+        .replace(/Le fou chantant possède même sa page sur le réseau social Facebook <a href="http:\/\/www\.facebook\.com\/home\.php[^"]+"[^>]*>[^<]*<\/a>!/,
+          'Le Fou chantant a aujourd’hui une <a href="https://www.facebook.com/charlestrenet" rel="noopener nofollow">page officielle sur Facebook</a>.');
+      break;
+    case 94:
+      body = body.replace(/\s*<p>Pour ceux qui ne me croient pas\s*:<br>http:\/\/www\.leblogtvnews\.com\/article-matthieu-noel-[^<]+<\/p>/, "");
+      break;
+    case 98:
+    case 107:
+      intro = intro.replace(/^<p>(?:<(?:strong|em)>)+Par (?:Gérard FOUSSIER, dit Gérard Brumières\.|Henri Fluchère)(?:<\/(?:strong|em)>)+<\/p>\s*/i, "");
+      break;
+    case 100:
+      intro = intro.replace("<p>- Bonjour Charles Trenet, en forme ?</p>", "<p><em>- Bonjour Charles Trenet, en forme ?</em></p>");
+      body = body.replace(/<p><em>(- (?:J’ai toujours l’intention de faire une rentrée|Il a très bien marché, mais c’est quand même un théâtre de quartier)[^<]*?)\s*<\/em><\/p>/g, "<p>$1</p>");
+      break;
+    case 103:
+      body = formatChebelInterview(body);
+      break;
+    case 111:
+      body = body.replace(/<p>Préface\s*<\/p>\s*<p>« Demandez le programme »[\s\S]*?<\/p>/,
+        '<div class="cirque-preface">$&</div>');
+      break;
+  }
+  return [intro, body];
+}

@@ -521,6 +521,8 @@ figure[data-youtube] figcaption { position: absolute; bottom: .5rem; left: .75re
 .article-head h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); margin: 0 auto .9rem; max-width: 20ch; }
 .article-head .byline { display: flex; flex-wrap: wrap; justify-content: center; }
 .article-body { padding-top: 1rem; }
+[data-article="59"] .prose img[src$="/mesjeunes.gif"] { width: 205px; height: auto; rotate: -3deg; }
+.prose .cirque-preface { clear: both; text-align: center; }
 .chapo { font-size: 1.22rem; line-height: 1.6; color: var(--ink); margin-bottom: 1.6rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
 .chapo > p:first-of-type::first-letter { font: 700 3.6em/.78 var(--display); float: left; margin: .06em .1em 0 0; color: var(--red); font-variation-settings: "SOFT" 100, "WONK" 1; }
 .article-aside { padding-top: 1rem; }

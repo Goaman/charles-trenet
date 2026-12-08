@@ -18,6 +18,7 @@ import { cleanHtml, decodeSafeEntities, finalize, type CleanOptions } from "./cl
 import { isDead, removeDeadLinks } from "./dead-links.ts";
 import { agendaAdditions, applyAdditions, CONTENT_MEDIA } from "./additions.ts";
 import { applyCatalog } from "./catalogs.ts";
+import { ARTICLE_AUTHOR_OVERRIDES, correctArticle } from "./article-corrections.ts";
 import { articleCover } from "./covers.ts";
 import { reviseArticle } from "./editorial.ts";
 import { addEphemerides } from "./ephemerides.ts";
@@ -393,6 +394,7 @@ for (const s of stories) {
   const extraCoverHtml = id === 34 ? clean(str(liveInParis?.pn_hometext)) : "";
   body = applyCatalog(id, applyAdditions(id, body), extraCoverHtml);
   [intro, body] = reviseArticle(id, intro, body);
+  [intro, body] = correctArticle(id, intro, body);
   if (!author) {
     const b = extractByline(body);
     if (b.author) [author, body] = [b.author, b.html];
@@ -401,6 +403,7 @@ for (const s of stories) {
     author = normaliseName(author);
     author = AUTHOR_ALIASES[author] ?? author;
   }
+  author = ARTICLE_AUTHOR_OVERRIDES[id] ?? author;
   const plain = stripTags(intro + "\n" + body);
   out.articles.push({
     id, slug: meta.slug, title: meta.title, legacy_title: decodeEntities(str(s.pn_title)),
