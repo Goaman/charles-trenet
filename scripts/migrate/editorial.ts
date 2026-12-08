@@ -209,6 +209,15 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       '$1\n<blockquote class="livret-quote">$2</blockquote>\n$3\n<blockquote class="livret-quote">$4</blockquote>\n$5',
     );
   }
+  if (id === 93) {
+    intro = intro.replace(/<a\b[^>]*href="https?:\/\/www\.midilibre\.com\/articles\/2011\/02\/14\/[^"]+\.php5"[^>]*>([^<]*)<\/a>/, "$1");
+    const record = '<img src="/media/douce-france-pochette-pathe.webp" width="600" height="580" alt="Pochette de Douce France, avec une rue de Montmartre et le Sacré-Cœur" loading="lazy" decoding="async" class="article-photo">';
+    const figure = `<figure class="article-figure">${record}<figcaption>Pochette de <em>Douce France</em>, Disques Pathé.</figcaption></figure>`;
+    body = body
+      .replace(/<p>Les Français, qui continuent d['’]aimer les chansons de Charles Trenet,[\s\S]*?<\/p>/,
+        (paragraph) => `${paragraph}\n${figure}`)
+      .replace(/<p><a\b[^>]*>Lire ici l['’]intégralité de l['’]article du "Midi Libre"<\/a>\.<\/p>\s*$/, "");
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
