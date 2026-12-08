@@ -191,6 +191,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       `${address}\n<p><a href="https://www.audetourisme.com/fr/fiche/narbonne/maison-natale-de-charles-trenet_TFOPCULAR0110000076/">Voir la galerie de la maison natale sur Aude Tourisme</a>.</p>`);
     body = `${figure}\n${body}`;
   }
+  if (id === 91) {
+    body = largerImage(body, "affaire-trenet.gif", "affaire-trenet-couverture-jouanneau.jpg", 240, 377)
+      .replace(/(<img\b[^>]*src="\/media\/affaire-trenet-couverture-jouanneau\.jpg"[^>]*?)alt=""/,
+        '$1alt="Couverture de L’Affaire Trenet, bataille pour un héritage, de Julien Jouanneau"');
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
