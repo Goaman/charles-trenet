@@ -195,6 +195,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = largerImage(body, "affaire-trenet.gif", "affaire-trenet-couverture-jouanneau.jpg", 240, 377)
       .replace(/(<img\b[^>]*src="\/media\/affaire-trenet-couverture-jouanneau\.jpg"[^>]*?)alt=""/,
         '$1alt="Couverture de L’Affaire Trenet, bataille pour un héritage, de Julien Jouanneau"');
+    const group = cover("trenetophiles-exposition-paris-2013.jpg", "article-photo")
+      .replace('alt=""', 'alt="Cinq trenetophiles devant l’affiche de l’exposition Charles Trenet"');
+    const figure = `<figure class="article-figure">${group}<figcaption>Un groupe de trenetophiles à l'exposition Charles Trenet à Paris, en 2013 : avec Dominic Daussaint et Henri Chenut - Coll. D. Daussaint</figcaption></figure>`;
+    body = body.replace(/<p>Un autre stéréotype concernant les Trenetophiles[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
   }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
