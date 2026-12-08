@@ -224,6 +224,13 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace(/<p>- Certainement\. Il y a un grand charme dans les Landes\.[\s\S]*?<\/p>/,
       (paragraph) => `${paragraph}\n${figure}`);
   }
+  if (id === 101) {
+    const cabaret = cover("cabaret-la-rose-rouge.jpg", "article-photo")
+      .replace('alt=""', 'alt="Un groupe de personnes devant l’enseigne du cabaret La Rose Rouge"');
+    const figure = `<figure class="article-figure">${cabaret}<figcaption>La façade du cabaret La Rose Rouge, à Paris.</figcaption></figure>`;
+    body = body.replace(/<p>Pour les jeunes, le fou-chantant n[’']existe plus[\s\S]*?<\/p>/,
+      (paragraph) => `${paragraph}\n${figure}`);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
