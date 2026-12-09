@@ -293,6 +293,35 @@ const WORK_TITLES: Record<string, string> = {
 
 const BULLET = /<img\b[^>]*src="\/media\/image1\.gif"[^>]*>\s*/;
 const IMG = /<img\b[^>]*src="\/media\/([^"]+)"[^>]*>/g;
+const WORK_COVERS: Readonly<Record<string, string>> = {
+  "dodo-manieres.jpg": "oeuvres-dodo-manieres.jpg",
+  "bonne-planete.jpg": "oeuvres-la-bonne-planete.jpg",
+  "un-noir-ed-1989.jpg": "oeuvres-un-noir-eblouissant-1989.jpg",
+  "pierre-juliette.jpg": "oeuvres-pierre-juliette-et-l-automate.jpg",
+  "eternelle-jeunesse.jpg": "oeuvres-d-eternelle-jeunesse.jpg",
+  "rois-faineants.jpg": "oeuvres-les-rois-faineants.jpg",
+  "boum.jpg": "oeuvres-boum-chansons-folles.jpg",
+  "jardin.jpg": "oeuvres-le-jardin-extraordinaire.jpg",
+  "tombe.jpg": "oeuvres-tombe-du-ciel.jpg",
+  "le-trenet.jpg": "biblio-le-trenet.jpg",
+  "yadlajoie-gallimart.jpg": "oeuvres-y-a-d-la-joie.jpg",
+};
+const WORK_DOCUMENT_ALTS: Readonly<Record<string, string>> = {
+  "autographe.jpg": "Charles Trenet en train d’écrire",
+  "dedicace-noir.jpg": "Dédicace manuscrite de Charles Trenet",
+  "noir-eblouissant-manuscrit.jpg": "Une page du manuscrit d’Un noir éblouissant",
+};
+
+/** Reuse the same image updates on the imported and published versions of article 17. */
+export function reviseWorksImages(html: string): string {
+  return html.replace(IMG, (tag, file: string) => {
+    const coverFile = WORK_COVERS[file];
+    if (coverFile) return coverTag("", coverFile, /\balt="([^"]*)"/.exec(tag)?.[1] ?? "");
+    const documentAlt = WORK_DOCUMENT_ALTS[file];
+    return documentAlt ? tag.replace(' class="inline-img"', "").replace('alt=""', `alt="${documentAlt}"`) : tag;
+  });
+}
+
 const inner = (block: string) => block.replace(/^<p>|<\/p>$/g, "");
 const tidy = (s: string) => s.replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().replace(/[.\s]+$/, "");
 
@@ -378,7 +407,7 @@ ${renderBibliographyCatalog(html)}`;
     // The manuscript page at the very end belongs to no entry
     const last = collections.at(-1)!;
     const tail = /^<p><img\b[^>]*><\/p>$/.test(last) ? (collections = collections.slice(0, -1), last) : "";
-    return nbsp(`${intro.trimEnd()}
+    return reviseWorksImages(nbsp(`${intro.trimEnd()}
 <h2>Ses romans et récits</h2>
 <div class="fiches">
 ${render(readWorks(works))}
@@ -387,7 +416,7 @@ ${render(readWorks(works))}
 <div class="fiches">
 ${render(readWorks(collections))}
 </div>
-${tail}`);
+${tail}`));
   }
   return html;
 }

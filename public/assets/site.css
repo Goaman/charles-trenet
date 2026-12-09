@@ -453,24 +453,54 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 
 /* Catalogue of Trenet’s writings. */
 [data-article="17"] .prose .fiche {
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  row-gap: 1rem;
+  align-items: start;
+}
+[data-article="17"] .prose .fiche-covers {
+  justify-content: center;
+  align-items: start;
+  gap: .75rem;
 }
 [data-article="17"] .prose .fiche .fiche-covers img.fiche-cover {
-  width: min(100%, 11rem); max-height: 14rem; object-fit: contain;
+  width: min(100%, 14rem);
+  max-height: 19rem;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+[data-article="17"] .prose .fiche:has(.fiche-cover:nth-child(2)) { grid-template-columns: minmax(0, 1fr); }
+[data-article="17"] .prose .fiche:has(.fiche-cover:nth-child(2)) .fiche-text { grid-column: 1; }
+[data-article="17"] .prose .fiche-covers:has(.fiche-cover:nth-child(2)) {
+  width: min(100%, 28rem);
+  margin-inline: auto;
 }
 [data-article="17"] .prose .fiche .fiche-covers img.fiche-cover:not(:only-child) {
-  width: calc(50% - .25rem); max-width: none;
+  width: calc(50% - .375rem);
+  max-width: none;
+  max-height: 18rem;
 }
-[data-article="17"] .prose img[src$="/autographe.jpg"] { width: min(100%, 13rem); height: auto; }
+[data-article="17"] .prose .fiche .fiche-covers img[src$="/oeuvres-dodo-manieres.jpg"] {
+  width: min(100%, 13rem);
+  clip-path: polygon(7.7% 3.2%, 93% 4.2%, 93% 95.6%, 6.7% 95.5%);
+  scale: 1.05;
+}
+[data-article="17"] .prose .fiche-cover:is([src$="/un-noir-eblouissant.jpg"], [src$="/mes-jeunes-annees.jpg"]) {
+  filter: contrast(1.1);
+}
+[data-article="17"] .prose img:is([src$="/autographe.jpg"], [src$="/dedicace-noir.jpg"], [src$="/noir-eblouissant-manuscrit.jpg"]) {
+  height: auto;
+  mix-blend-mode: normal;
+  filter: contrast(1.1);
+}
+[data-article="17"] .prose img[src$="/autographe.jpg"] { width: min(100%, 16rem); }
+[data-article="17"] .prose img[src$="/dedicace-noir.jpg"] { width: min(100%, 20rem); }
+[data-article="17"] .prose img[src$="/noir-eblouissant-manuscrit.jpg"] { width: min(100%, 30rem); }
 [data-article="40"] .prose img[src$="/biblio.jpg"] { width: min(35%, 6rem); height: auto; }
 @media (max-width: 560px) {
   [data-article="17"] .prose .fiche {
     grid-template-columns: 1fr; row-gap: 1rem;
   }
   [data-article="17"] .prose .fiche .fiche-text { grid-column: 1; }
-  [data-article="17"] .prose .fiche .fiche-covers {
-    justify-content: center; max-width: 22rem; width: 100%; margin-inline: auto; padding-inline: .5rem;
-  }
 }
 
 [data-article="40"] .article-body {
