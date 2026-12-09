@@ -507,6 +507,16 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   scale: 1.9;
 }
 .lightbox img[src*="/biblio-cinquante-ans-de-chansons.jpg"] { scale: 1.6; }
+:is(.fiche-book-cover, .lightbox) img[src$="/biblio-ballade-charles-trenet.jpg"] {
+  clip-path: polygon(1.7% 4.3%, 85.3% 3.6%, 87% 95.1%, 2.4% 95.8%);
+  filter: contrast(1.12);
+  translate: 6% 0;
+}
+.prose .fiche-book-cover img[src$="/biblio-ballade-charles-trenet.jpg"] {
+  height: auto;
+  scale: 1.08;
+  rotate: .5deg;
+}
 .prose .fiche-book:has(img:is([src*="/biblio-la-vie-qui-va-hd.jpg"], [src*="/biblio-archicube-27-la-lune.jpg"])) {
   --book-cover-width: 15.5rem;
   --book-cover-mobile-width: min(75%, 14rem);
