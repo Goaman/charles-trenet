@@ -451,6 +451,31 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   .prose h3.fiche-title { font-size: 1.15rem; }
 }
 
+/* Portraits and sleeves in the discography. */
+[data-article="34"] .prose .fiche {
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: start;
+}
+[data-article="34"] .prose .fiche-covers { justify-content: center; }
+[data-article="34"] .prose .fiche .fiche-covers img.fiche-cover {
+  width: min(100%, 14rem);
+  max-height: none;
+  mix-blend-mode: normal;
+}
+/* The streaming artwork reproduces the original sleeve inside a series border. */
+:is([data-article="34"], .lightbox) img[src$="/discographie-fais-ta-vie.jpg"] {
+  clip-path: inset(29.3% 20.6% 13.3% 20.7%);
+  transform-origin: 50% 58%;
+  translate: 0 -8%;
+}
+[data-article="34"] .prose .fiche-cover[src$="/discographie-fais-ta-vie.jpg"] { scale: 1.64; }
+.lightbox img[src$="/discographie-fais-ta-vie.jpg"] { scale: 1.25; }
+[data-article="34"] .prose img[src$="/discographie-charles-et-johnny-1934.jpg"] { width: 9rem; }
+@media (max-width: 560px) {
+  [data-article="34"] .prose .fiche { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+  [data-article="34"] .prose .fiche .fiche-text { grid-column: 1; }
+}
+
 /* Catalogue of Trenet’s writings. */
 [data-article="17"] .prose .fiche {
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);

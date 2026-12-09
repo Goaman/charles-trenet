@@ -59,7 +59,7 @@ ${f.text ? `<div class="fiche-more">\n${f.text.trim()}\n</div>\n` : ""}</section
 const FREMEAUX = "Frémeaux &amp; Associés";
 const LISITA = "Direction artistique : Pascal Halbeher et Vincent Lisita, collection Daniel Nevers";
 
-const integrale = (vol: number, title: string, years: string, more: { ref?: string; discs?: string; asin?: string; links?: string[]; cover?: string; note?: string } = {}): Fiche => ({
+const integrale = (vol: number, title: string, years: string, more: { ref?: string; discs?: string; asin?: string; links?: string[]; note?: string } = {}): Fiche => ({
   title: `Intégrale vol. ${vol} – « ${title} »`,
   lines: [
     years,
@@ -68,7 +68,7 @@ const integrale = (vol: number, title: string, years: string, more: { ref?: stri
     ...(more.ref ? [LISITA] : []),
     ...(more.note ? [`<em>${more.note}</em>`] : []),
   ],
-  covers: [more.cover ?? `cd-integrale-vol-${vol}.jpg`],
+  covers: [`discographie-integrale-${vol}.jpg`],
   links: [...(more.asin ? [amazon(more.asin)] : []), ...(more.links ?? [])],
 });
 
@@ -87,11 +87,11 @@ export const INTEGRALE: Fiche[] = [
   integrale(10, "Moi, j’aime le music-hall", "1949-1955"),
   integrale(11, "Le jardin extraordinaire", "1955-1957"),
   integrale(12, "Le piano de la plage", "1956-1959"),
-  integrale(13, "Qu’est devenue la Madelon ?", "1956-1960", { ref: "FA 093", asin: "B0CCW8HB83", cover: "integrale-vol-13.jpg" }),
-  integrale(14, "Narbonne mon amie", "1957-1961", { ref: "FA 094", asin: "B0D7DBMYSZ", cover: "integrale-vol-14.jpg" }),
-  integrale(15, "Kangourou", "1960-1962", { ref: "FA 095", discs: "Coffret CD avec livret", asin: "B0FMFSHDPS", cover: "integrale-vol-15.jpg" }),
+  integrale(13, "Qu’est devenue la Madelon ?", "1956-1960", { ref: "FA 093", asin: "B0CCW8HB83" }),
+  integrale(14, "Narbonne mon amie", "1957-1961", { ref: "FA 094", asin: "B0D7DBMYSZ" }),
+  integrale(15, "Kangourou", "1960-1962", { ref: "FA 095", discs: "Coffret CD avec livret", asin: "B0FMFSHDPS" }),
   integrale(16, "Poésie", "1932-1955", {
-    ref: "FA 096", discs: "Coffret 3 CD avec livret", asin: "B0H6GP5F7L", cover: "integrale-vol-16.jpg",
+    ref: "FA 096", discs: "Coffret 3 CD avec livret", asin: "B0H6GP5F7L",
     links: [`Lire notre article ${onSite(POESIE_URL, "L’intégrale 16")}`],
     note: "Rattrapages, inédits, raretés et enregistrements publics, dont la toute première chanson de Charles Trenet enregistrée.",
   }),
@@ -109,26 +109,26 @@ export const DISCS: Fiche[] = [
     "Radio France et BD Jazz, collection « Les Greniers de la mémoire »",
   ], "cd-la-vie-en-mauve.jpg"),
   disc("Récital de l’Étoile, Paris, 1952", ["2 CD", "EMI France"], "cd-etoile-1952.jpg"),
-  disc("Concert à La Varenne-Saint-Hilaire en 1954 (inédit)", ["1 CD, notes en français et en anglais", "Abeille Musique – INA, Mémoire vive"], "cd-la-varenne.jpg",
+  disc("Concert à La Varenne-Saint-Hilaire en 1954 (inédit)", ["1 CD, notes en français et en anglais", "Abeille Musique – INA, Mémoire vive"], "discographie-la-varenne-1954.jpg",
     [`Lire notre article ${onSite("/articles/80-recital-inedit-a-la-varenne-en-1954", "Récital inédit à La Varenne, 1954")}`]),
-  disc("Les grands moments de l’Olympia : Charles Trenet, 1956", ["1 CD", "EMI France"], "cd-olympia-1956.jpg"),
+  disc("Les grands moments de l’Olympia : Charles Trenet, 1956", ["1 CD", "EMI France"], "discographie-olympia-1956.jpg"),
   disc("Charles Trenet « Live in Paris » 1956-1961", [
     "1 CD, 23 titres enregistrés à l’Olympia et au Théâtre de l’Étoile",
     "Frémeaux &amp; Associés (FA5746)",
-  ], "pochette-live-paris.jpg",
+  ], "discographie-live-in-paris.jpg",
     [`Lire notre article ${onSite("/articles/162-charles-trenet-live-in-paris-1956-1961", "Charles Trenet « Live in Paris » 1956-1961")}`]),
-  disc("Trenet, l’album Barclay", ["1 CD", "Universal Music, division Barclay"], "cd-barclay.jpg"),
-  disc("Olympia 75 (extraits du récital)", ["1 CD", "CBS"], "olympia-75.jpg"),
-  disc("Au bal de la nuit", ["Les chansons de la période CBS, 1 / 2 (1971-1976)", "1 CD", "Sony BMG"], "cbs-2.jpg"),
-  disc("Juste pour rire", ["Les chansons de la période CBS, 2 / 2 (1981-1986)", "1 CD", "Sony BMG"], "cbs-1.jpg"),
+  disc("Trenet, l’album Barclay", ["1 CD", "Universal Music, division Barclay"], "discographie-album-barclay.jpg"),
+  disc("Olympia 75 (extraits du récital)", ["1 CD", "CBS"], "discographie-olympia-1975.jpg"),
+  disc("Au bal de la nuit", ["Les chansons de la période CBS, 1 / 2 (1971-1976)", "1 CD", "Sony BMG"], "discographie-au-bal-de-la-nuit.jpg"),
+  disc("Juste pour rire", ["Les chansons de la période CBS, 2 / 2 (1981-1986)", "1 CD", "Sony BMG"], "discographie-juste-pour-rire.jpg"),
   disc("Récital de 1987 au Théâtre des Champs-Élysées", ["1 CD", "EMI France"], "cd-mumm.jpg"),
   disc("Le récital de la tournée triomphale 1993-1994", ["1 CD", "EMI France"], "recital.jpg"),
-  disc("Mon cœur s’envole (1992)", ["1 CD", "Warner Bros"], "coeur-senvole.jpg"),
-  disc("Fais ta vie (1995)", ["1 CD", "Warner Bros"], "fais-ta-vie.jpg"),
-  disc("Les poètes descendent dans la rue (1999)", ["1 CD", "Warner Bros"], "poetes-rues.jpg"),
-  disc("Charles Trenet à Pleyel (1999)", ["1 CD", "Warner Bros"], "cd-pleyel.jpg",
+  disc("Mon cœur s’envole (1992)", ["1 CD", "Warner Bros"], "discographie-mon-coeur-s-envole.jpg"),
+  disc("Fais ta vie (1995)", ["1 CD", "Warner Bros"], "discographie-fais-ta-vie.jpg"),
+  disc("Les poètes descendent dans la rue (1999)", ["1 CD", "Warner Bros"], "discographie-les-poetes-descendent-dans-la-rue.jpg"),
+  disc("Charles Trenet à Pleyel (1999)", ["1 CD", "Warner Bros"], "discographie-a-pleyel.jpg",
     [`Lire notre article ${onSite("/articles/30-pleyel-99-les-derniers-feux", "Les derniers feux")}`]),
-  disc("Je n’irai pas à Notre-Dame (2006)", ["1 CD", "Warner Bros"], "notre-dame.jpg"),
+  disc("Je n’irai pas à Notre-Dame (2006)", ["1 CD", "Warner Bros"], "notre-dame-album-posthume.png"),
 ];
 
 // --- Bibliographie autour de Charles Trenet ------------------------------------------
@@ -374,15 +374,14 @@ export function reviseIntegraleIntro(about: string): string {
   return about.replace(/de Charles Trenet réalisée sous la direction de Daniel Nevers\s+réunit/, "de Charles Trenet, réalisée sous la direction de Daniel Nevers puis de Vincent Lisita et Pascal Halbeher, réunit");
 }
 
-/** The article's HTML, its entries rebuilt as cards (articles 17, 34 and 40). */
-export function applyCatalog(id: number, html: string, extraCoverHtml = ""): string {
-  const render = (list: Fiche[]) => list.map((f) => renderFiche(f, html + extraCoverHtml)).join("\n");
-  if (id === 34) {
-    const intro = html.slice(0, cut(html, "<p>DISCOGRAPHIE SELECTIVE</p>", id));
-    const about = /<p>L'intégrale Frémeaux[\s\S]*?<\/p>/.exec(html)?.[0];
-    if (!about) throw new Error("Discography: the Intégrale paragraph is missing");
-    return nbsp(`${intro.trimEnd()}
-<h2>L’Intégrale Frémeaux &amp; Associés</h2>
+export function reviseDiscographyPortrait(html: string): string {
+  return html.replace(/<img\b[^>]*src="\/media\/charlesjohnny1934\.jpg"[^>]*>/,
+    () => cover("discographie-charles-et-johnny-1934.jpg").replace('alt=""', 'alt="Charles et Johnny sur la couverture du catalogue Pathé d’avril 1934"'));
+}
+
+export function renderDiscographyCatalog(about: string, source: string): string {
+  const render = (list: Fiche[]) => list.map((entry) => renderFiche(entry, source)).join("\n");
+  return nbsp(`<h2>L’Intégrale Frémeaux &amp; Associés</h2>
 ${reviseIntegraleIntro(about)}
 <div class="fiches">
 ${render(INTEGRALE)}
@@ -391,6 +390,17 @@ ${render(INTEGRALE)}
 <div class="fiches">
 ${render(DISCS)}
 </div>`);
+}
+
+/** The article's HTML, its entries rebuilt as cards (articles 17, 34 and 40). */
+export function applyCatalog(id: number, html: string, extraCoverHtml = ""): string {
+  const render = (list: Fiche[]) => list.map((f) => renderFiche(f, html + extraCoverHtml)).join("\n");
+  if (id === 34) {
+    const intro = html.slice(0, cut(html, "<p>DISCOGRAPHIE SELECTIVE</p>", id));
+    const about = /<p>L'intégrale Frémeaux[\s\S]*?<\/p>/.exec(html)?.[0];
+    if (!about) throw new Error("Discography: the Intégrale paragraph is missing");
+    return `${reviseDiscographyPortrait(nbsp(intro.trimEnd()))}
+${renderDiscographyCatalog(about, html + extraCoverHtml)}`;
   }
   if (id === 40) {
     const intro = html.slice(0, cut(html, "<p>BIBLIOGRAPHIE AUTOUR DE CHARLES TRENET</p>", id));
