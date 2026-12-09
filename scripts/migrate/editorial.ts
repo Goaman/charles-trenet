@@ -276,6 +276,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
 <p>`,
     );
   }
+  if (id === 119) {
+    intro = presentOlympiaPhotos(intro);
+    body = presentOlympiaPhotos(largerImage(body, "cd-olympia-1956.jpg", "discographie-olympia-1956.jpg", 360, 347));
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -372,6 +376,59 @@ ${figures.get("freddy-lienhart-1961.jpg")}`;
     return `<p>${text}</p>\n${gallery}`;
   });
   return christianPhotos ? arranged.replace(christian, (paragraph) => `${paragraph}\n${christianPhotos}`) : arranged;
+}
+
+const olympiaCaptions: Record<string, string> = {
+  "affiche-kiffer.jpg": "Affiche de Charles Kiffer pour les disques Columbia.",
+  "olympia-1954.jpg": "La rentrée de Charles Trenet à l’Olympia en 1954, dans la presse.",
+  "olympia-1954-premiere.jpg": "Charles Trenet, Jean-Pierre Aumont et Eddie Constantine lors de la première de 1954.",
+  "programme-olympia-1954.jpg": "Programme de l’Olympia pour la rentrée parisienne de 1954.",
+  "album-guylaine-guy.jpg": "Pochette du disque de Guylaine Guy chez RCA.",
+  "chanson-libert-de-paris.jpg": "Partition de Liberté de Paris, avec Charles Trenet et Guylaine Guy.",
+  "chanson-les-coupeurs-de-bois.jpg": "Partition des Coupeurs de bois, aux éditions Raoul Breton.",
+  "manuscrit-moi-j-aime.jpg": "Manuscrit de Moi, j’aime le music-hall.",
+  "olympia-1955.jpg": "Caricature de Charles Trenet et des artistes du spectacle de 1955.",
+  "programme-olympia-1955-02.jpg": "Couverture illustrée du programme de 1955.",
+  "programme-olympia-1955-01.jpg": "Programme de 1955, avec l’orchestre de Guy Luypaerts en première partie.",
+  "olympia-1956-01.jpg": "Charles Trenet au micro de l’Olympia en 1956. Photo de Bernard Vauclair.",
+  "olympia-1956-05.jpg": "Charles Trenet sur scène, le chapeau à la main. Photo de Bernard Vauclair.",
+  "olympia-1956-france-soir.jpg": "France Soir titre « Trenet triomphe à l’Olympia ». Article de Marcel Idzkowski.",
+  "programme-olympia.jpg": "Couverture du programme de l’Olympia en 1956.",
+  "arts-1956.jpg": "La revue Arts annonce « Charles Trenet fait boum à l’Olympia ».",
+  "album-olympia-1956-01.jpg": "Pochette du microsillon Le Tour de chant de Charles Trenet.",
+  "album-olympia-1956-02.jpg": "Encart du pressage original limité à 1 000 exemplaires.",
+  "discographie-olympia-1956.jpg": "Réédition du récital de 1956 dans la collection Les grands moments de l’Olympia.",
+  "bruno-coquatrix-2.jpg": "Portrait de Bruno Coquatrix sur une pochette Pathé.",
+  "bruno-coquatrix-1.jpg": "Bruno Coquatrix à son bureau.",
+  "abbe-pierre-1954.jpg": "Charles Trenet auprès du portrait de l’abbé Pierre peint par Georges Rouault.",
+  "abbe-pierre-2.jpg": "Charles Trenet et le portrait de l’abbé Pierre en couverture de Radio Cinéma Télévision.",
+  "marie-besnard-par-charles.jpg": "Portrait de Marie Besnard dessiné par Charles Trenet.",
+  "justice-m-besnard.jpg": "Charles Trenet et Marie Besnard en couverture de Justice Magazine.",
+  "m-besnard-2.jpg": "Charles Trenet et Marie Besnard.",
+  "marie-besnard-3.jpg": "Charles Trenet et Marie Besnard en conversation.",
+};
+
+function presentOlympiaPhotos(html: string): string {
+  return html.replace(/<p>([\s\S]*?)<\/p>/gi, (paragraph, content: string) => {
+    if (!content.includes("<img")) return paragraph;
+    // Keep consecutive images together and leave a line break between separate groups.
+    const fragments = content.split(/((?:<img\b[^>]*>\s*)+)/gi);
+    return fragments.map((fragment, index) => {
+      if (index % 2 === 0) {
+        const wording = fragment.trim().replace(/^(?:<br\s*\/?>\s*)+|(?:\s*<br\s*\/?>)+$/gi, "");
+        return wording ? `<p>${wording}</p>` : "";
+      }
+      const figures = [...fragment.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => {
+        const filename = /\ssrc="\/media\/([^"]+)"/i.exec(tag)?.[1];
+        const caption = filename ? olympiaCaptions[filename] : undefined;
+        const photo = tag.replace(/\sclass="[^"]*"/, "")
+          .replace("<img ", '<img class="article-photo" ')
+          .replace(/alt=""/, caption ? `alt="${caption}"` : 'alt=""');
+        return `<figure class="article-figure">${photo}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+      });
+      return figures.length === 1 ? figures[0] : `<div class="article-book-covers olympia-photos">${figures.join("\n")}</div>`;
+    }).filter(Boolean).join("\n");
+  });
 }
 
 /** Swap a legacy thumbnail for an existing, larger copy of the same illustration. */
