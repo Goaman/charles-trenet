@@ -490,6 +490,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .prose .fiche-tracklists h4 { margin: 0 0 .3rem; font: 700 1em/1.5 var(--ui); }
 .prose .fiche-tracklists ol { margin: 0; padding-inline-start: 1.8rem; }
 .prose .fiche-tracklists li { margin: 0; }
+.prose .fiche-tracklists a { text-decoration: underline; text-underline-offset: .15em; }
+.prose .fiche-lyrics-note { font: .9rem/1.5 var(--ui); color: var(--muted); }
 @media (max-width: 560px) {
   [data-article="34"] .prose .fiche { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
   [data-article="34"] .prose .fiche .fiche-text { grid-column: 1; }

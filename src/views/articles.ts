@@ -3,6 +3,7 @@ import { formatDate, formatNumber, plural, seeded, summary, year } from "../form
 import { html, raw, type SafeHtml } from "../html.ts";
 import { articleCard, articleRow, clipAttr, breadcrumbs, pageHeader, readerComments, seriesSlug, themesById } from "./components.ts";
 import { layout, SITE_URL } from "./layout.ts";
+import { linkDiscographyLyrics } from "./discography.ts";
 
 export function authorSlug(name: string): string {
   return name.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -152,7 +153,7 @@ export function renderArticle(a: Article): string {
   </header>
   <div class="article-body prose" data-lightbox>
     ${a.intro_html ? html`<div class="chapo">${raw(a.intro_html)}</div>` : ""}
-    ${raw(a.body_html)}
+    ${raw(a.id === 34 ? linkDiscographyLyrics(a.body_html) : a.body_html)}
   </div>
   <aside class="article-aside">
     ${mentioned.length

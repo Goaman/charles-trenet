@@ -229,10 +229,23 @@ describe("SEO", () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
     const panels = [...disco.matchAll(/<details class="fiche-tracks">([\s\S]*?)<\/details>/g)];
     expect(panels).toHaveLength(34);
-    for (const [, panel] of panels) expect(panel).toMatch(/<ol>\s*<li>[^<]+/);
+    for (const [, panel] of panels) expect(panel).toMatch(/<ol>\s*<li>(?:<a\b[^>]*>)?[^<]+/);
     expect(panels[15]?.[1]?.match(/<h4>CD \d+<\/h4>/g)).toHaveLength(3);
     expect(panels[16]?.[1]?.match(/<h4>CD \d+<\/h4>/g)).toHaveLength(8);
     expect(panels[22]?.[1]?.match(/<li>/g)).toHaveLength(23);
+  });
+  test("discography links track titles to lyrics, including alternate names and medleys", async () => {
+    const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
+    expect(disco).toContain('<li><a href="/chansons/revoir-paris">Retour à Paris</a></li>');
+    expect(disco).toContain('<li><a href="/textes/sur-le-yang-tse-kiang">Sur le yang tse kiang');
+    expect(disco).toMatch(/<li><a href="\/chansons\/boum">Boum\s*!<\/a>\/<a href="\/chansons\/vous-etes-jolie">Vous êtes jolie<\/a>/);
+    expect(disco).toContain("<li>Les Bœufs</li>");
+    expect(disco).toContain("<li>Le diable au village</li>");
+    for (const path of ["/chansons/revoir-paris", "/textes/sur-le-yang-tse-kiang"]) {
+      const response = await get(path);
+      expect(response.status).toBe(200);
+      expect(await response.text()).toContain('class="lyrics" data-lyrics');
+    }
   });
   test("Intégrale: Vincent Lisita and Pascal Halbeher took over from Daniel Nevers", async () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
