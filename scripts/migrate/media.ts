@@ -26,7 +26,7 @@ export interface MediaFile {
   bytes: number;
 }
 
-/** Read width/height from JPEG, PNG or GIF headers. */
+/** Read width/height from the supported image headers. */
 export function imageSize(buf: Uint8Array): { width: number; height: number } | undefined {
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
   if (buf.length > 24 && buf[0] === 0x89 && buf[1] === 0x50) {
@@ -34,6 +34,19 @@ export function imageSize(buf: Uint8Array): { width: number; height: number } | 
   }
   if (buf.length > 10 && buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46) {
     return { width: dv.getUint16(6, true), height: dv.getUint16(8, true) };
+  }
+  if (buf.length >= 30 && dv.getUint32(0) === 0x52494646 && dv.getUint32(8) === 0x57454250) {
+    const chunk = dv.getUint32(12);
+    if (chunk === 0x56503858) { // VP8X
+      return { width: 1 + (dv.getUint32(24, true) & 0xffffff), height: 1 + (dv.getUint32(26, true) >>> 8) };
+    }
+    if (chunk === 0x5650384c && buf[20] === 0x2f) { // VP8L
+      const packed = dv.getUint32(21, true);
+      return { width: 1 + (packed & 0x3fff), height: 1 + ((packed >>> 14) & 0x3fff) };
+    }
+    if (chunk === 0x56503820 && buf[23] === 0x9d && buf[24] === 0x01 && buf[25] === 0x2a) { // VP8
+      return { width: dv.getUint16(26, true) & 0x3fff, height: dv.getUint16(28, true) & 0x3fff };
+    }
   }
   if (buf[0] === 0xff && buf[1] === 0xd8) {
     let i = 2;

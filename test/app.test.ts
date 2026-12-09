@@ -276,6 +276,18 @@ describe("SEO", () => {
     expect(disco).toMatch(/<img style="clip-path:inset\([\d.]+% [\d.]+% [\d.]+% [\d.]+%\)" src="\/media\/rarete-inedits\.jpg"/);
     expect(disco).toMatch(/<img src="\/media\/discographie-integrale-1\.jpg"/);
   });
+  test("article previews and introductions use the higher-resolution covers", async () => {
+    const article = queries.articleById.get(161)!;
+    expect(article.cover_url).toBe("/media/biblio-la-vie-qui-va-hd.jpg");
+    expect(article.cover_width).toBe(1451);
+    const body = await (await get(articleUrl(article))).text();
+    expect(body).toMatch(/class="chapo"[\s\S]*?<img src="\/media\/biblio-la-vie-qui-va-hd\.jpg"/);
+    expect(body).not.toContain('src="/media/vignette-cabu-trenet-livre.jpg"');
+    const collection = queries.articleById.get(142)!;
+    expect(collection.cover_width).toBe(800);
+    expect(collection.intro_html).toContain('src="/media/dvd-la-vie-qui-va-hd.jpg"');
+    expect(collection.intro_html).toContain('src="/media/dvd-je-chante.jpg"');
+  });
   test("agenda: Nelson Monfort in Brussels, 29 November 2026", async () => {
     const body = await (await get("/agenda")).text();
     expect(body).toContain("Nelson Monfort raconte et chante Charles Trenet");

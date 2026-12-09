@@ -19,7 +19,7 @@ import { isDead, removeDeadLinks } from "./dead-links.ts";
 import { agendaAdditions, applyAdditions, CONTENT_MEDIA } from "./additions.ts";
 import { applyCatalog } from "./catalogs.ts";
 import { ARTICLE_AUTHOR_OVERRIDES, correctArticle } from "./article-corrections.ts";
-import { articleCover } from "./covers.ts";
+import { articleIllustration } from "./covers.ts";
 import { reviseArticle } from "./editorial.ts";
 import { addEphemerides } from "./ephemerides.ts";
 import { poesieArticle } from "./poesie.ts";
@@ -411,8 +411,6 @@ for (const s of stories) {
     category: CATEGORY[int(s.pn_catid)] ?? null, series: meta.series, series_part: meta.part,
     author, published_at: sqlToIso(s.pn_time), intro_html: intro, body_html: body,
     excerpt: excerpt(stripTags(intro) || plain, 240),
-    // The Cabu article opens with a thumbnail of the full-size cover in its body.
-    ...articleCover(id === 161 ? "" : intro, body),
     reading_minutes: readingMinutes(plain), legacy_views: int(s.pn_counter), comment_count: commentCount.get(id) ?? 0,
   });
   for (const url of mentions) {
@@ -594,6 +592,10 @@ insert(
       return { id: int(t.pn_topicid), slug: meta.slug, name: decodeEntities(str(t.pn_topictext)), description: meta.description, position: meta.position };
     }),
 );
+media.addLocal(CONTENT_MEDIA); // after the old images: their names stay as they were
+for (const article of out.articles) {
+  Object.assign(article, articleIllustration(Number(article.id), String(article.intro_html ?? ""), String(article.body_html ?? ""), mediaSize));
+}
 insert("articles", out.articles);
 insert("comments", out.comments);
 insert("texts", out.texts);
@@ -613,7 +615,6 @@ insert("ephemerides", ephemOut);
 insert("link_categories", linkCats);
 insert("links", linksOut);
 insert("pages", pagesOut);
-media.addLocal(CONTENT_MEDIA); // after the old images: their names stay as they were
 insert("media", media.all().map((m) => ({ url: m.url, legacy_path: m.legacyPath, width: m.width ?? null, height: m.height ?? null, bytes: m.bytes, clip: frameClip(m.url, m.width, m.height) })));
 
 // Full-text search index
