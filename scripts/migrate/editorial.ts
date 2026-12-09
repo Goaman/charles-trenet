@@ -242,6 +242,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<img\b[^>]*src="\/media\/statue-varenne1\.jpg"[^>]*>\s*<\/p>/, (end) =>
         `${end}\n<figure class="article-figure">${statue}<figcaption>La statue de l’Île d’Amour, sur les bords de Marne à La Varenne.</figcaption></figure>`);
   }
+  if (id === 114) {
+    body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -256,6 +259,34 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   return [intro.trim(), body.trim()];
 }
+
+const SPA_INTERVIEW = `<section aria-labelledby="interview-spa">
+<h2 id="interview-spa">Entretien au Festival de la chanson française à Spa</h2>
+<p><time datetime="1965-07-19">19 juillet 1965</time> · <a href="/media/interview.jpg">Voir la reproduction originale</a></p>
+<p><strong>Jean-Claude.</strong> Ce soir nous sommes à Spa pour le Festival de la chanson française et nous allons retrouver Charles Trenet avec ses plus jolies chansons dans quelques minutes en direct de la grande salle. Charles Trenet, vous qui êtes un chanteur, un auteur-compositeur extraordinairement jeune, vous venez encore de prouver votre jeunesse en changeant de marque de disques. Peut-on savoir le pourquoi, vous qui, depuis vos débuts, vous trouviez chez Pathé Marconi, subitement vous voici chez Barclay.</p>
+<p><strong>Charles Trenet.</strong> Oh ben, c’est parce que ça faisait tout de même 25 ans que j’étais chez Pathé Marconi, dont je n’ai pas eu à me plaindre du reste, et j’ai pensé que c’était pour changer, pour changer d’air. Il faut changer de temps en temps <em>(il rit)</em>.</p>
+<p><strong>Jean-Claude.</strong> Vos voyages. Avez-vous des projets ?</p>
+<p><strong>Charles Trenet.</strong> Mais oui, j’ai beaucoup de projets. Je vais partir pour les États-Unis au mois de novembre prochain et je pense d’ailleurs revenir en Belgique à mon retour de New York. Je pense que je vais passer à Bruxelles.</p>
+<p><strong>Jean-Claude.</strong> Peut-on savoir où ?</p>
+<p><strong>Charles Trenet.</strong> Il est question que ce soit à l’Ancienne Belgique.</p>
+<p><strong>Jean-Claude.</strong> En récital ?</p>
+<p><strong>Charles Trenet.</strong> Je ne sais pas encore. Peut-être avec une partie de music-hall.</p>
+<p><strong>Jean-Claude.</strong> Vous êtes un chanteur ayant à votre disposition un répertoire exceptionnel : le vôtre. Nous vous avons vu un soir à Knokke-le-Zoute dans la grande salle tout d’abord. Vous avez chanté pendant 1 h 15. Puis, tour de force, vous êtes descendu à Bagatelle et vous avez refait 1 h 15, mais avec des chansons totalement différentes. Alors, peut-on savoir combien vous en avez écrit, des chansons ?</p>
+<p><strong>Charles Trenet.</strong> Il y en a 400 qui sont déclarées à la Société des auteurs, mais j’en ai écrit le double, mais j’en ai déchiré beaucoup.</p>
+<p><strong>Jean-Claude.</strong> Et sur les 400, s’il fallait en garder 20, quels seraient ces titres ?</p>
+<p><strong>Charles Trenet.</strong> Oh, mais je crois que c’est le public qui choisit. Vous savez, moi, mes chansons, je les aime toutes, mais il est un fait que le public préfère certaines chansons, il y en a qui préfèrent <em><a href="/chansons/la-mer">La Mer</a></em> ; il semble qu’ils ne se lassent pas d’entendre <em><a href="/chansons/la-mer">La Mer</a></em> et moi je ne me lasse pas de la chanter tant que le public l’aime. Mais c’est pas la chanson que je préfère, moi.</p>
+<p><strong>Jean-Claude.</strong> Alors, quelle est-elle ? On peut le savoir ?</p>
+<p><strong>Charles Trenet.</strong> Ce sont des chansons justement qui n’ont pas eu beaucoup de succès que j’aime bien. Moi, j’aime bien une chanson de moi qui s’appelle <em><a href="/chansons/pigeon-vole">Pigeon vole</a></em>.</p>
+<p><strong>Jean-Claude.</strong> Vous la chanterez ce soir ?</p>
+<p><strong>Charles Trenet.</strong> Non, elle ne fait pas partie du programme.</p>
+<p><strong>Jean-Claude.</strong> Il y a des nouvelles chansons ?</p>
+<p><strong>Charles Trenet.</strong> Oui, je chante pour la première fois une chanson ce soir qui s’appelle <em><a href="/chansons/chante-le-vent">Chante le vent</a></em>.</p>
+<p><strong>Jean-Claude.</strong> Je ne vous retiendrai pas plus longtemps. Dans quelques instants le public qui vous attend sera tout à vous. Une dernière question cependant. Votre pianiste est toujours le même…</p>
+<p><strong>Charles Trenet.</strong> Mais oui ! Parce qu’il est excellent, il n’y a aucune raison d’en changer.</p>
+<p><strong>Jean-Claude.</strong> Il a bon caractère ?</p>
+<p><strong>Charles Trenet.</strong> Excellent ! <em>(Il rit)</em> Oui, très bon caractère.</p>
+<p><strong>Jean-Claude.</strong> Je vous remercie… Et maintenant, voici celui sans lequel la chanson ne serait pas ce qu’elle est… voici Charles Trenet !</p>
+</section>`;
 
 /** Swap a legacy thumbnail for an existing, larger copy of the same illustration. */
 function largerImage(html: string, from: string, to: string, width: number, height: number): string {
