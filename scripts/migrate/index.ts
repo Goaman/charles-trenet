@@ -20,6 +20,7 @@ import { agendaAdditions, applyAdditions, CONTENT_MEDIA } from "./additions.ts";
 import { applyCatalog } from "./catalogs.ts";
 import { ARTICLE_AUTHOR_OVERRIDES, correctArticle } from "./article-corrections.ts";
 import { articleIllustration } from "./covers.ts";
+import { applyArticleSongTitles } from "./song-titles.ts";
 import { reviseArticle } from "./editorial.ts";
 import { addEphemerides } from "./ephemerides.ts";
 import { poesieArticle } from "./poesie.ts";
@@ -594,7 +595,12 @@ insert(
 );
 media.addLocal(CONTENT_MEDIA); // after the old images: their names stay as they were
 for (const article of out.articles) {
-  Object.assign(article, articleIllustration(Number(article.id), String(article.intro_html ?? ""), String(article.body_html ?? ""), mediaSize));
+  const id = Number(article.id);
+  const illustrations = articleIllustration(id, String(article.intro_html ?? ""), String(article.body_html ?? ""), mediaSize);
+  Object.assign(article, illustrations, {
+    intro_html: applyArticleSongTitles(id, "intro", finalize(clipFrames(illustrations.intro_html, mediaSize))),
+    body_html: applyArticleSongTitles(id, "body", finalize(clipFrames(illustrations.body_html, mediaSize))),
+  });
 }
 insert("articles", out.articles);
 insert("comments", out.comments);

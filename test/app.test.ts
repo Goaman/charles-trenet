@@ -288,6 +288,15 @@ describe("SEO", () => {
     expect(collection.intro_html).toContain('src="/media/dvd-la-vie-qui-va-hd.jpg"');
     expect(collection.intro_html).toContain('src="/media/dvd-je-chante.jpg"');
   });
+  test("song names in articles are italicized and link to lyrics without changing quotations or film titles", async () => {
+    const mer = await (await get("/articles/12-la-mer-danse-comme-un-pied")).text();
+    expect(mer).toContain('<em class="song-title"><a href="/chansons/la-mer">La Mer</a></em>');
+    const sports = await (await get("/articles/97-sports-dimanche-1960")).text();
+    expect(sports).toContain('<em class="song-title"><a href="/chansons/rome">Rome</a></em>');
+    expect(sports).toMatch(/film intitulé[^<]*«\s*Je chante\s*»/);
+    const recital = await (await get("/articles/109-je-chante")).text();
+    expect(recital).toContain("« Je chante, je vais de ferme en château");
+  });
   test("agenda: Nelson Monfort in Brussels, 29 November 2026", async () => {
     const body = await (await get("/agenda")).text();
     expect(body).toContain("Nelson Monfort raconte et chante Charles Trenet");
