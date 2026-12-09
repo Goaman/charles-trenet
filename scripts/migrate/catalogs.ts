@@ -250,7 +250,7 @@ export const BOOKS: Fiche[] = [
     ["Robert Laffont, 2018"], ["biblio-la-vie-qui-va-hd.jpg"],
     [amazon("222121546X"), `Lire notre article ${onSite("/articles/161-trenet-cabu-la-vie-qui-va", "Trenet &amp; Cabu, la vie qui va")}`]),
   book("Le Soleil et la Lune : Charles Trenet, l’ombre et la lumière", "par Dominic Daussaint",
-    "Dominic Daussaint suit le motif de la Lune dans les chansons de Trenet, de ses premiers succès à son dernier album. Du rendez-vous manqué du Soleil et de la Lune au <em>Clair de la lune</em> revisité, il montre comment la fantaisie et le swing côtoient le rêve et la mélancolie.",
+    "Cette étude est parue dans <em>L’Archicube</em>, la revue de l’Association des anciens élèves, élèves et amis de la prestigieuse École normale supérieure de la rue d’Ulm, à Paris. Dominic Daussaint suit le motif de la Lune dans les chansons de Trenet, de ses premiers succès à son dernier album. Du rendez-vous manqué du Soleil et de la Lune au <em>Clair de la lune</em> revisité, il montre comment la fantaisie et le swing côtoient le rêve et la mélancolie.",
     ["<em>L’Archicube</em>, n° 27, dossier « La Lune », décembre 2019, p. 152–156"],
     ["biblio-archicube-27-la-lune.jpg"]),
   book("La révolution Trenet", "par Valentin Schmite",
