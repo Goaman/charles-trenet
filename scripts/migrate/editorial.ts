@@ -245,6 +245,20 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }
+  if (id === 115) {
+    body = body.replace(
+      /<p>\s*(<img\b[^>]*src="\/media\/petit-format-je-chante\.jpg"[^>]*>)\s*(<img\b[^>]*src="\/media\/petit-format-polka-roi\.jpg"[^>]*>)\s*([^<]+)<\/p>/i,
+      (_paragraph, first: string, second: string, text: string) => {
+        const jeChante = first.replace(/\sclass="float-left"/, "").replace('alt=""', 'alt="Couverture de la partition Je chante"');
+        const polka = second.replace(/\sclass="float-right"/, "").replace('alt=""', 'alt="Couverture de la partition La polka du roi"');
+        return `<p>${text.trim()}</p>
+<div class="article-book-covers" style="clear:both">
+<figure class="article-figure">${jeChante}</figure>
+<figure class="article-figure">${polka}</figure>
+</div>`;
+      },
+    );
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
