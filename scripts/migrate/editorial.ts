@@ -259,6 +259,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       },
     );
   }
+  if (id === 116) {
+    body = presentAccompanistPhotos(body);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -301,6 +304,61 @@ const SPA_INTERVIEW = `<section aria-labelledby="interview-spa">
 <p><strong>Charles Trenet.</strong> Excellent ! <em>(Il rit)</em> Oui, très bon caractère.</p>
 <p><strong>Jean-Claude.</strong> Je vous remercie… Et maintenant, voici celui sans lequel la chanson ne serait pas ce qu’elle est… voici Charles Trenet !</p>
 </section>`;
+
+const accompanistCaptions: Record<string, string> = {
+  "luypaerts-remy.jpg": "Guy Luypaerts et Christian Rémy à Ostende, en 1975.",
+  "leo-chauliac.jpg": "Charles Trenet et Léo Chauliac.",
+  "henri-leca.jpg": "Pochette d’un disque d’Henri Leca.",
+  "albert-lasry.jpg": "Albert Lasry au piano, avec Charles Trenet.",
+  "norbert-glanzberg.jpg": "Affiche d’un récital de Charles Trenet.",
+  "freddy-lienhart-1961.jpg": "Freddy Lienhart en 1961.",
+  "christian-remy-1977-amsterdam.jpg": "Christian Rémy au piano, à Amsterdam en 1977.",
+  "christian-remy-1975.jpg": "Christian Rémy et Charles Trenet sur scène, en 1975.",
+  "roger-pouly-1994.jpg": "Roger Pouly en 1994.",
+  "jacques-lalue.jpg": "Jacques Lalue au piano.",
+  "pierre-nicolas.jpg": "Charles Trenet sur scène, avec Pierre Nicolas à la contrebasse.",
+  "alphonse-masselier-1994.jpg": "Alphonse Masselier en 1994.",
+  "album-spiers.jpg": "Pochette de Nos jeunes années, par Pierre Spiers et son orchestre.",
+  "alhambra-03.jpg": "Pierre Spiers à l’Alhambra, en 1958.",
+};
+
+function presentAccompanistPhotos(body: string): string {
+  const christian = /<p>\s*<strong>CHRISTIAN RÉMY<\/strong>[\s\S]*?<\/p>/i;
+  const image = /<img\b[^>]*\ssrc="\/media\/([^"]+)"[^>]*>/gi;
+  let christianPhotos = "";
+  const arranged = body.replace(/<p>([\s\S]*?)<\/p>/gi, (paragraph, content: string) => {
+    const figures = new Map<string, string>();
+    let text = content.replace(image, (tag, filename: string) => {
+      const caption = accompanistCaptions[filename];
+      if (!caption) return tag;
+      const photo = filename === "leo-chauliac.jpg"
+        ? cover("leo-chauliac-charles-trenet.png", "article-photo")
+        : tag.replace(/\sclass="[^"]*"/, "").replace(/<img\b/i, '<img class="article-photo"');
+      figures.set(filename, `<figure class="article-figure">${photo.replace('alt=""', `alt="${caption}"`)}<figcaption>${caption}</figcaption></figure>`);
+      return "";
+    });
+    if (!figures.size) return paragraph;
+    text = text.trim().replace(/^(?:<br\s*\/?>\s*)+|(?:\s*<br\s*\/?>)+$/gi, "")
+      .replace(/(<br\s*\/?>)(?:\s*<br\s*\/?>)+/gi, "$1");
+    const freddy = /(?:\s*<br\s*\/?>\s*)?(?=<strong>FREDDY LIENHART<\/strong>)/i.exec(text);
+    if (freddy && figures.has("norbert-glanzberg.jpg") && figures.has("freddy-lienhart-1961.jpg")) {
+      return `<p>${text.slice(0, freddy.index)}</p>
+${figures.get("norbert-glanzberg.jpg")}
+<p>${text.slice(freddy.index + freddy[0].length)}</p>
+${figures.get("freddy-lienhart-1961.jpg")}`;
+    }
+    const items = [...figures.values()].join("\n");
+    const gallery = figures.size > 1
+      ? `<div class="article-book-covers accompanist-pair">\n${items}\n</div>`
+      : items;
+    if (figures.has("christian-remy-1975.jpg") && christian.test(body)) {
+      christianPhotos = gallery;
+      return `<p>${text}</p>`;
+    }
+    return `<p>${text}</p>\n${gallery}`;
+  });
+  return christianPhotos ? arranged.replace(christian, (paragraph) => `${paragraph}\n${christianPhotos}`) : arranged;
+}
 
 /** Swap a legacy thumbnail for an existing, larger copy of the same illustration. */
 function largerImage(html: string, from: string, to: string, width: number, height: number): string {

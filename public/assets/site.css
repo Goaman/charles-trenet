@@ -662,6 +662,14 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .article-book-covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5em 0; align-items: start; }
 .prose .article-book-covers .article-figure { margin: 0; }
 .prose .article-book-covers img { width: auto; max-height: 20rem; }
+.article-book-covers.accompanist-pair { max-width: 32rem; margin-inline: auto; }
+.prose .accompanist-pair .article-figure img.article-photo {
+  width: 100%;
+  height: clamp(9rem, 55vw, 15.625rem);
+  object-fit: scale-down;
+  object-position: center bottom;
+}
+[data-article="116"] .article-figure figcaption { hyphens: none; }
 .article-photo-gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); gap: .5rem; align-items: start; }
 .article-photo-gallery img { width: 100%; height: auto; }
 .article-photo-gallery img:first-child { grid-row: span 2; }
