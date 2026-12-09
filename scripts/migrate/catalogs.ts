@@ -3,15 +3,16 @@
  * ("fiche") per disc or book, with its cover, a title that stands out and its
  * references, in the same style for the three articles.
  *
- * The old pages ran the entries together, with long underlined passages
- * (track lists, back-cover blurbs) that were removed on the webmaster's
- * request. Their entries are written here; the covers keep the image tags of
+ * Discography track lists are available in expandable panels.
+ * The catalogue entries are written here; the covers keep the image tags of
  * the cleaned article (sizes, descriptions). For "Bibliographie de ses
  * œuvres", whose texts stay (Trenet's own words, prefaces), the entries are
  * read from the article and only restructured.
  */
 import { cover, nbsp } from "./additions.ts";
 import { POESIE_URL } from "./poesie.ts";
+import { escapeHtml } from "./text.ts";
+import discographyTracks from "../../content/discography-tracks.json";
 
 export interface Fiche {
   title: string;
@@ -36,7 +37,24 @@ function coverTag(source: string, file: string, alt: string): string {
   return img.replace(/\balt="[^"]*"/, `alt="${alt}"`);
 }
 
-export function renderFiche(f: Fiche, source: string): string {
+function renderTracks(discs: string[][]): string {
+  const lists = discs.map((tracks, index) => {
+    const heading = discs.length > 1 ? `<h4>CD ${index + 1}</h4>\n` : "";
+    return `<div>
+${heading}<ol>
+${tracks.map((title) => `<li>${escapeHtml(title)}</li>`).join("\n")}
+</ol>
+</div>`;
+  });
+  return `<details class="fiche-tracks">
+<summary>${discs.length === 1 ? "Titres du disque" : "Titres des disques"}</summary>
+<div class="fiche-tracklists">
+${lists.join("\n")}
+</div>
+</details>\n`;
+}
+
+export function renderFiche(f: Fiche, source: string, discs?: string[][]): string {
   const alt = `Couverture : ${f.title.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}`;
   const images = f.covers.map((c) => coverTag(source, c, alt));
   const [mainCover, ...otherImages] = images;
@@ -51,7 +69,7 @@ export function renderFiche(f: Fiche, source: string): string {
 ${covers}<div class="fiche-text">
 <h3 class="fiche-title">${f.title}</h3>
 ${f.by ? `<p class="fiche-by">${f.by}</p>\n` : ""}${f.lines.length ? `<p class="fiche-meta">${f.lines.join("<br>")}</p>\n` : ""}${summary}${f.links?.length ? `<p class="fiche-links">${f.links.join(" · ")}</p>\n` : ""}${gallery}</div>
-${f.text ? `<div class="fiche-more">\n${f.text.trim()}\n</div>\n` : ""}</section>`;
+${discs ? renderTracks(discs) : ""}${f.text ? `<div class="fiche-more">\n${f.text.trim()}\n</div>\n` : ""}</section>`;
 }
 
 // --- Sa discographie… disponible ! ---------------------------------------------------
@@ -380,7 +398,13 @@ export function reviseDiscographyPortrait(html: string): string {
 }
 
 export function renderDiscographyCatalog(about: string, source: string): string {
-  const render = (list: Fiche[]) => list.map((entry) => renderFiche(entry, source)).join("\n");
+  // Lists from the Frémeaux catalogue and the site's original discography.
+  const tracks: Readonly<Partial<Record<string, string[][]>>> = discographyTracks;
+  const render = (list: Fiche[]) => list.map((entry) => {
+    const discs = tracks[entry.covers[0] ?? ""];
+    if (!discs) throw new Error(`Discography: track list missing for ${entry.title}`);
+    return renderFiche(entry, source, discs);
+  }).join("\n");
   return nbsp(`<h2>L’Intégrale Frémeaux &amp; Associés</h2>
 ${reviseIntegraleIntro(about)}
 <div class="fiches">

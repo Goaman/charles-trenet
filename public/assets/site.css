@@ -471,6 +471,25 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="34"] .prose .fiche-cover[src$="/discographie-fais-ta-vie.jpg"] { scale: 1.64; }
 .lightbox img[src$="/discographie-fais-ta-vie.jpg"] { scale: 1.25; }
 [data-article="34"] .prose img[src$="/discographie-charles-et-johnny-1934.jpg"] { width: 9rem; }
+.prose .fiche-tracks {
+  grid-column: 1 / -1;
+  margin-top: .75rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  font: .9rem/1.5 var(--ui);
+  overflow-wrap: anywhere;
+}
+.prose .fiche-tracks summary { cursor: pointer; font-weight: 600; color: var(--red-ink); }
+.prose .fiche-tracklists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: .75rem;
+}
+.prose .fiche-tracklists h4 { margin: 0 0 .3rem; font: 700 1em/1.5 var(--ui); }
+.prose .fiche-tracklists ol { margin: 0; padding-inline-start: 1.8rem; }
+.prose .fiche-tracklists li { margin: 0; }
 @media (max-width: 560px) {
   [data-article="34"] .prose .fiche { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
   [data-article="34"] .prose .fiche .fiche-text { grid-column: 1; }

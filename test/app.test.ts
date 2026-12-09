@@ -222,8 +222,17 @@ describe("SEO", () => {
         expect(body.match(/<div class="fiche-book-cover"><img\b/g)?.length).toBe(n);
         expect(body.match(/<p class="fiche-summary">[^<\s]/g)?.length).toBe(n);
       }
-      if (!path.includes("17-")) expect(body).not.toMatch(/<u>|4ème de couverture|CD 1/);
+      if (!path.includes("17-")) expect(body).not.toMatch(/<u>|4ème de couverture/);
     }
+  });
+  test("discography: every entry has a collapsed track list, split by CD for box sets", async () => {
+    const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
+    const panels = [...disco.matchAll(/<details class="fiche-tracks">([\s\S]*?)<\/details>/g)];
+    expect(panels).toHaveLength(34);
+    for (const [, panel] of panels) expect(panel).toMatch(/<ol>\s*<li>[^<]+/);
+    expect(panels[15]?.[1]?.match(/<h4>CD \d+<\/h4>/g)).toHaveLength(3);
+    expect(panels[16]?.[1]?.match(/<h4>CD \d+<\/h4>/g)).toHaveLength(8);
+    expect(panels[22]?.[1]?.match(/<li>/g)).toHaveLength(23);
   });
   test("Intégrale: Vincent Lisita and Pascal Halbeher took over from Daniel Nevers", async () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
