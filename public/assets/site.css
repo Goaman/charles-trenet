@@ -670,15 +670,21 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-[data-article="119"] .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-[data-article="119"] .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
-.olympia-photos { max-width: 36rem; margin-inline: auto; }
+.olympia-photos, .article-archive-photos { max-width: 36rem; margin-inline: auto; }
+[data-article="121"] .chapo .article-archive-photos {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: center;
+  max-width: 32rem;
+}
+[data-article="121"] .article-figure figcaption { hyphens: none; }
 .article-photo-gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); gap: .5rem; align-items: start; }
 .article-photo-gallery img { width: 100%; height: auto; }
 .article-photo-gallery img:first-child { grid-row: span 2; }

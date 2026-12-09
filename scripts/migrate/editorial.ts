@@ -277,8 +277,20 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     );
   }
   if (id === 119) {
-    intro = presentOlympiaPhotos(intro);
-    body = presentOlympiaPhotos(largerImage(body, "cd-olympia-1956.jpg", "discographie-olympia-1956.jpg", 360, 347));
+    intro = presentArticlePhotos(intro, olympiaCaptions);
+    body = presentArticlePhotos(largerImage(body, "cd-olympia-1956.jpg", "discographie-olympia-1956.jpg", 360, 347), olympiaCaptions);
+  }
+  if (id === 121) {
+    intro = presentArticlePhotos(
+      intro.replace(/<img\b[^>]*src="\/media\/trenet-1961\.jpg"[^>]*>/i,
+        (portrait) => portrait + cover("trenet-sur-scene-etoile-1961.jpg", "article-photo")),
+      etoile1961Captions,
+    );
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/trenet-brassens-etoile\.jpg"[^>]*>/i,
+        (portrait) => portrait + cover("trenet-et-brassens-1961.jpg", "article-photo"))
+      .replace(/\s*(<img\b[^>]*src="\/media\/programme-etoile-4\.jpg"[^>]*>)/i, "<br>$1");
+    body = presentArticlePhotos(body, etoile1961Captions);
   }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
@@ -408,7 +420,34 @@ const olympiaCaptions: Record<string, string> = {
   "marie-besnard-3.jpg": "Charles Trenet et Marie Besnard en conversation.",
 };
 
-function presentOlympiaPhotos(html: string): string {
+const etoile1961Captions: Record<string, string> = {
+  "trenet-1961.jpg": "Portrait de Charles Trenet en 1961.",
+  "trenet-sur-scene-etoile-1961.jpg": "Charles Trenet sur la scène du Théâtre de l’Étoile, en 1961.",
+  "ticket-etoile.jpg": "Billet du Théâtre de l’Étoile, au 35 avenue de Wagram.",
+  "programme-etoile-61.jpg": "Couverture du programme du récital de 1961.",
+  "article-7-minutes.jpg": "« Sept minutes d’ovations », par Jacqueline Cartier dans France Soir.",
+  "article-trenet-fou.jpg": "« Le secret de Trenet », par Max Favalelli dans Paris-Presse.",
+  "scene-etoile-1.jpg": "Charles Trenet en scène, devant le micro.",
+  "etoile-autographe.jpg": "Charles Trenet avec son imprésario Maurice Roget.",
+  "loge-etoile.jpg": "Charles Trenet dans sa loge.",
+  "pochette-etoile.jpg": "Pochette du disque Récital à l’Étoile.",
+  "rentree-poete.jpg": "« La rentrée d’un poète », illustrée d’un portrait en plein air.",
+  "scene-etoile-4.jpg": "Charles Trenet de profil sur la scène de l’Étoile.",
+  "discographie-francaise.jpg": "Couverture de La Discographie française, avec Charles Trenet.",
+  "pochette-chansons-modernes.jpg": "Pochette de Chansons classiques toujours modernes.",
+  "meilleur-trenet.jpg": "Pochette du disque Le Meilleur de Trenet.",
+  "affiche-columbia.jpg": "Affiche de Charles Trenet pour les disques Columbia.",
+  "programme-etoile-2.jpg": "Couverture d’un programme de l’Étoile avec la signature de Charles Trenet.",
+  "programme-etoile-4.jpg": "Pages intérieures du programme, avec la liste des chansons.",
+  "trenet-brassens-etoile.jpg": "Georges Brassens et Charles Trenet.",
+  "trenet-et-brassens-1961.jpg": "Autre portrait de Charles Trenet et Georges Brassens, en 1961.",
+  "loge-etoile-2.jpg": "Charles Trenet dans sa loge au Théâtre de l’Étoile.",
+  "loge-etoile-3.jpg": "Charles Trenet avec Jean Nohain.",
+  "facade-etoile.jpg": "La façade du Théâtre de l’Étoile, avec Charles Trenet à l’affiche.",
+  "scene-etoile-2.jpg": "Charles Trenet au micro durant le récital.",
+};
+
+function presentArticlePhotos(html: string, captions: Record<string, string>): string {
   return html.replace(/<p>([\s\S]*?)<\/p>/gi, (paragraph, content: string) => {
     if (!content.includes("<img")) return paragraph;
     // Keep consecutive images together and leave a line break between separate groups.
@@ -420,13 +459,13 @@ function presentOlympiaPhotos(html: string): string {
       }
       const figures = [...fragment.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => {
         const filename = /\ssrc="\/media\/([^"]+)"/i.exec(tag)?.[1];
-        const caption = filename ? olympiaCaptions[filename] : undefined;
+        const caption = filename ? captions[filename] : undefined;
         const photo = tag.replace(/\sclass="[^"]*"/, "")
           .replace("<img ", '<img class="article-photo" ')
           .replace(/alt=""/, caption ? `alt="${caption}"` : 'alt=""');
         return `<figure class="article-figure">${photo}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
       });
-      return figures.length === 1 ? figures[0] : `<div class="article-book-covers olympia-photos">${figures.join("\n")}</div>`;
+      return figures.length === 1 ? figures[0] : `<div class="article-book-covers article-archive-photos">${figures.join("\n")}</div>`;
     }).filter(Boolean).join("\n");
   });
 }
