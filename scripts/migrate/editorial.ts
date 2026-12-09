@@ -262,6 +262,20 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 116) {
     body = presentAccompanistPhotos(body);
   }
+  if (id === 118) {
+    const first = cover("etoile-1952-columbia-1.jpg", "article-photo")
+      .replace('alt=""', 'alt="Pochette rouge de la première partie du récital de Charles Trenet à l’Étoile"');
+    const second = cover("etoile-1952-columbia-2.jpg", "article-photo")
+      .replace('alt=""', 'alt="Pochette bleue de la deuxième partie du récital de Charles Trenet à l’Étoile"');
+    body = body.replace(
+      /<p>\s*<img\b[^>]*src="\/media\/etoile-1952\.jpg"[^>]*>\s*<br\s*\/?>\s*/i,
+      () => `<div class="article-book-covers" style="clear:both">
+<figure class="article-figure">${first}<figcaption>1<sup>re</sup> partie · Columbia FS 1004<br><a href="https://www.encyclopedisque.fr/disque/59590.html">Encyclopédisque</a></figcaption></figure>
+<figure class="article-figure">${second}<figcaption>2<sup>e</sup> partie · Columbia FS 1005<br><a href="https://www.encyclopedisque.fr/disque/59626.html">Encyclopédisque</a></figcaption></figure>
+</div>
+<p>`,
+    );
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
