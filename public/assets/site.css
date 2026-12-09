@@ -497,6 +497,16 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-fit: contain;
   margin: 0;
 }
+/* The book occupies only the centre of this photograph. */
+:is(.fiche-book-cover, .lightbox) img[src*="/biblio-cinquante-ans-de-chansons.jpg"] {
+  clip-path: inset(18.5% 25.5% 16.5% 23.5%);
+  transform-origin: 49% 51%;
+}
+.prose .fiche-book-cover img[src*="/biblio-cinquante-ans-de-chansons.jpg"] {
+  height: auto;
+  scale: 1.9;
+}
+.lightbox img[src*="/biblio-cinquante-ans-de-chansons.jpg"] { scale: 1.6; }
 .prose .fiche-book .fiche-summary { margin: .75rem 0 0; }
 .prose .fiche-book .fiche-links { margin: .6rem 0 0; }
 .fiche-book-extras { margin-top: .75rem; }
