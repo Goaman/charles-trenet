@@ -13,6 +13,7 @@ import { cover, nbsp } from "./additions.ts";
 import { POESIE_URL } from "./poesie.ts";
 import { escapeHtml } from "./text.ts";
 import discographyTracks from "../../content/discography-tracks.json";
+import recordingYears from "../../content/discography-recording-years.json";
 
 export interface Fiche {
   title: string;
@@ -37,12 +38,18 @@ function coverTag(source: string, file: string, alt: string): string {
   return img.replace(/\balt="[^"]*"/, `alt="${alt}"`);
 }
 
-function renderTracks(discs: string[][]): string {
+type DiscTrack = { title: string; year?: number | string | null };
+
+function renderTracks(discs: DiscTrack[][]): string {
   const lists = discs.map((tracks, index) => {
     const heading = discs.length > 1 ? `<h4>CD ${index + 1}</h4>\n` : "";
+    const items = tracks.map(({ title, year }) => {
+      const date = year ? ` <small class="fiche-recording-year">(${escapeHtml(String(year))})</small>` : "";
+      return `<li>${escapeHtml(title)}${date}</li>`;
+    });
     return `<div>
 ${heading}<ol>
-${tracks.map((title) => `<li>${escapeHtml(title)}</li>`).join("\n")}
+${items.join("\n")}
 </ol>
 </div>`;
   });
@@ -54,7 +61,7 @@ ${lists.join("\n")}
 </details>\n`;
 }
 
-export function renderFiche(f: Fiche, source: string, discs?: string[][]): string {
+export function renderFiche(f: Fiche, source: string, discs?: DiscTrack[][]): string {
   const alt = `Couverture : ${f.title.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}`;
   const images = f.covers.map((c) => coverTag(source, c, alt));
   const [mainCover, ...otherImages] = images;
@@ -400,10 +407,17 @@ export function reviseDiscographyPortrait(html: string): string {
 export function renderDiscographyCatalog(about: string, source: string): string {
   // Lists from the Frémeaux catalogue and the site's original discography.
   const tracks: Readonly<Partial<Record<string, string[][]>>> = discographyTracks;
+  // Dates from Frémeaux (including the FA096 booklet), INA and documented sessions.
+  const years: Readonly<Partial<Record<string, (number | string | null)[][]>>> = recordingYears;
   const render = (list: Fiche[]) => list.map((entry) => {
-    const discs = tracks[entry.covers[0] ?? ""];
+    const cover = entry.covers[0] ?? "";
+    const discs = tracks[cover];
     if (!discs) throw new Error(`Discography: track list missing for ${entry.title}`);
-    return renderFiche(entry, source, discs);
+    const dates = years[cover];
+    if (dates && (dates.length !== discs.length || dates.some((cd, i) => cd.length !== discs[i]?.length))) {
+      throw new Error(`Discography: recording years do not match the track list for ${entry.title}`);
+    }
+    return renderFiche(entry, source, discs.map((cd, i) => cd.map((title, j) => ({ title, year: dates?.[i]?.[j] }))));
   }).join("\n");
   return nbsp(`<h2>L’Intégrale Frémeaux &amp; Associés</h2>
 ${reviseIntegraleIntro(about)}

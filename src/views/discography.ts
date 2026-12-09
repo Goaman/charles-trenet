@@ -1,5 +1,5 @@
 import { queries, songUrl, textUrl } from "../db.ts";
-import { html, join } from "../html.ts";
+import { html, join, raw } from "../html.ts";
 
 const titleKey = (title: string) => title.normalize("NFD").toLowerCase()
   .replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[^a-z0-9]/g, "");
@@ -94,15 +94,15 @@ function trackLink(label: string, index: Map<string, string | null>) {
 export function linkDiscographyLyrics(body: string): string {
   const index = lyricsIndex();
   const linked = body.replace(/<details class="fiche-tracks">[\s\S]*?<\/details>/g, (panel) =>
-    panel.replace(/<li>([^<]+)<\/li>/g, (item, content: string) => {
+    panel.replace(/<li>([^<]+?)( <small class="fiche-recording-year">[^<]+<\/small>)?<\/li>/g, (item, content: string, date?: string) => {
       const title = content.replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (entity) => trackEntities[entity]!);
       const direct = trackLink(title, index);
-      if (typeof direct !== "string") return html`<li>${direct}</li>`.value;
+      if (typeof direct !== "string") return html`<li>${direct}${raw(date)}</li>`.value;
       // Tracks that contain multiple named songs keep a single track number.
       if (/^(?:présentation|commentaire|.*\bparle de)\b/i.test(title)) return item;
       const parts = title.split(/(\s*\/\s*|\s+[-–]\s+)/);
       const links = parts.map((part, i) => i % 2 === 0 ? trackLink(part, index) : part);
-      return links.some((part) => typeof part !== "string") ? html`<li>${join(links)}</li>`.value : item;
+      return links.some((part) => typeof part !== "string") ? html`<li>${join(links)}${raw(date)}</li>`.value : item;
     }));
-  return linked === body ? body : linked.replace('<div class="fiches">', '<p class="fiche-lyrics-note">Les titres soulignés donnent accès aux paroles.</p>\n<div class="fiches">');
+  return linked === body ? body : linked.replace('<div class="fiches">', '<p class="fiche-lyrics-note">Les titres soulignés donnent accès aux paroles. Les années indiquées sont celles des enregistrements.</p>\n<div class="fiches">');
 }

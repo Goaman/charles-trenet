@@ -236,16 +236,25 @@ describe("SEO", () => {
   });
   test("discography links track titles to lyrics, including alternate names and medleys", async () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
-    expect(disco).toContain('<li><a href="/chansons/revoir-paris">Retour à Paris</a></li>');
+    expect(disco).toMatch(/<li><a href="\/chansons\/revoir-paris">Retour à Paris<\/a>/);
     expect(disco).toContain('<li><a href="/textes/sur-le-yang-tse-kiang">Sur le yang tse kiang');
     expect(disco).toMatch(/<li><a href="\/chansons\/boum">Boum\s*!<\/a>\/<a href="\/chansons\/vous-etes-jolie">Vous êtes jolie<\/a>/);
-    expect(disco).toContain("<li>Les Bœufs</li>");
+    expect(disco).toMatch(/<li>Les Bœufs(?: <small|<\/li>)/);
     expect(disco).toContain("<li>Le diable au village</li>");
     for (const path of ["/chansons/revoir-paris", "/textes/sur-le-yang-tse-kiang"]) {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('class="lyrics" data-lyrics');
     }
+  });
+  test("discography shows recording years beside titles where documented", async () => {
+    const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
+    const panels = [...disco.matchAll(/<details class="fiche-tracks">([\s\S]*?)<\/details>/g)];
+    expect(panels[15]?.[1]).toContain('<a href="/chansons/helene">Hélène</a> <small class="fiche-recording-year">(1932)</small>');
+    expect(panels[15]?.[1]).toContain('(v. 1935–1936)</small>');
+    expect(panels[15]?.[1]).not.toContain('(2026)</small>');
+    expect(panels[20]?.[1]).toContain('>Retour à Paris</a> <small class="fiche-recording-year">(1954)</small>');
+    expect(panels[33]?.[1]).not.toContain('fiche-recording-year');
   });
   test("Intégrale: Vincent Lisita and Pascal Halbeher took over from Daniel Nevers", async () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
