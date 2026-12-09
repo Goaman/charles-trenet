@@ -262,7 +262,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
 
 const SPA_INTERVIEW = `<section aria-labelledby="interview-spa">
 <h2 id="interview-spa">Entretien au Festival de la chanson française à Spa</h2>
-<p><time datetime="1965-07-19">19 juillet 1965</time> · <a href="/media/interview.jpg">Voir la reproduction originale</a></p>
+<p><time datetime="1965-07-19">19 juillet 1965</time></p>
 <p><strong>Jean-Claude.</strong> Ce soir nous sommes à Spa pour le Festival de la chanson française et nous allons retrouver Charles Trenet avec ses plus jolies chansons dans quelques minutes en direct de la grande salle. Charles Trenet, vous qui êtes un chanteur, un auteur-compositeur extraordinairement jeune, vous venez encore de prouver votre jeunesse en changeant de marque de disques. Peut-on savoir le pourquoi, vous qui, depuis vos débuts, vous trouviez chez Pathé Marconi, subitement vous voici chez Barclay.</p>
 <p><strong>Charles Trenet.</strong> Oh ben, c’est parce que ça faisait tout de même 25 ans que j’étais chez Pathé Marconi, dont je n’ai pas eu à me plaindre du reste, et j’ai pensé que c’était pour changer, pour changer d’air. Il faut changer de temps en temps <em>(il rit)</em>.</p>
 <p><strong>Jean-Claude.</strong> Vos voyages. Avez-vous des projets ?</p>

@@ -621,7 +621,10 @@ insert("ephemerides", ephemOut);
 insert("link_categories", linkCats);
 insert("links", linksOut);
 insert("pages", pagesOut);
-insert("media", media.all().map((m) => ({ url: m.url, legacy_path: m.legacyPath, width: m.width ?? null, height: m.height ?? null, bytes: m.bytes, clip: frameClip(m.url, m.width, m.height) })));
+// The Spa interview is published as a transcription. Omit the old scan.
+rmSync(join(args.media!, "interview.jpg"), { force: true });
+const publishedMedia = media.all().filter((m) => m.url !== "/media/interview.jpg");
+insert("media", publishedMedia.map((m) => ({ url: m.url, legacy_path: m.legacyPath, width: m.width ?? null, height: m.height ?? null, bytes: m.bytes, clip: frameClip(m.url, m.width, m.height) })));
 
 // Full-text search index
 const idx = db.prepare("INSERT INTO search (kind, url, title, body, meta) VALUES (?, ?, ?, ?, ?)");
@@ -685,12 +688,12 @@ rmSync(args.out!, { force: true });
 await Bun.write(args.out!, Bun.file(tmp));
 rmSync(tmp, { force: true });
 
-const totalBytes = media.all().reduce((a, m) => a + m.bytes, 0);
+const totalBytes = publishedMedia.reduce((a, m) => a + m.bytes, 0);
 log(
   `Done: ${out.articles.length} articles, ${out.comments.length} comments, ${out.songs.length} songs, ` +
     `${out.texts.length} texts, ${timeline.length} timeline rows, ${threadOut.length} threads / ${postOut.length} posts, ` +
     `${agendaOut.length} agenda, ${ephemOut.length} ephemerides, ${linksOut.length} links, ` +
-    `${media.all().length} images (${(totalBytes / 1e6).toFixed(1)} MB)`,
+    `${publishedMedia.length} images (${(totalBytes / 1e6).toFixed(1)} MB)`,
 );
 if (media.missing.size) {
   log(`${media.missing.size} images referenced but missing from the legacy files (dropped):`);
