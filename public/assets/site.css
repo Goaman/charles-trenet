@@ -479,7 +479,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   margin-inline: auto;
 }
 .prose .fiche-book {
-  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--book-cover-width, 12rem)) minmax(0, 1fr);
   gap: 1.25rem 1.75rem;
   align-items: start;
 }
@@ -507,6 +507,24 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   scale: 1.9;
 }
 .lightbox img[src*="/biblio-cinquante-ans-de-chansons.jpg"] { scale: 1.6; }
+.prose .fiche-book:has(img:is([src*="/biblio-la-vie-qui-va-hd.jpg"], [src*="/biblio-archicube-27-la-lune.jpg"])) {
+  --book-cover-width: 15.5rem;
+  --book-cover-mobile-width: min(75%, 14rem);
+}
+.prose .fiche-book-cover img:is([src*="/biblio-la-vie-qui-va-hd.jpg"], [src*="/biblio-archicube-27-la-lune.jpg"]) {
+  height: auto;
+  mix-blend-mode: normal;
+  filter: contrast(1.12);
+}
+.fiche-book-cover:has(img[src*="/biblio-archicube-27-la-lune.jpg"]) {
+  aspect-ratio: 1;
+  min-height: 0;
+}
+.prose .fiche-book-cover img[src*="/biblio-archicube-27-la-lune.jpg"] {
+  clip-path: inset(14% 12% 35% 12%);
+  scale: 1.3;
+  transform-origin: 50% 40%;
+}
 .prose .fiche-book .fiche-summary { margin: .75rem 0 0; }
 .prose .fiche-book .fiche-links { margin: .6rem 0 0; }
 .fiche-book-extras { margin-top: .75rem; }
@@ -514,7 +532,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .fiche-book-extras .fiche-covers { margin-top: .65rem; }
 @media (max-width: 560px) {
   .prose .fiche-book { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .fiche-book-cover { width: min(60%, 11rem); margin-inline: auto; }
+  .fiche-book-cover { width: var(--book-cover-mobile-width, min(60%, 11rem)); margin-inline: auto; }
 }
 
 /* Correct the tilt baked into scans of older book covers. */

@@ -247,7 +247,7 @@ export const BOOKS: Fiche[] = [
     ["Fayard, 2013"], ["biblio-a-ciel-ouvert.jpg"], [bookReference("https://www.fayard.fr/livre/charles-trenet-ciel-ouvert-9782213668390/", "Notice de l’éditeur")]),
   book("La vie qui va", "textes de Charles Trenet réunis par Vincent Lisita, illustrés par Cabu",
     "Vincent Lisita rassemble des écrits de jeunesse parus dans <em>Le Coq catalan</em>, des poèmes et des articles écrits par Trenet. Les dessins de Cabu accompagnent ces textes et révèlent une œuvre littéraire qui se poursuit bien au-delà des chansons.",
-    ["Robert Laffont, 2018"], ["biblio-la-vie-qui-va.jpg"],
+    ["Robert Laffont, 2018"], ["biblio-la-vie-qui-va-hd.jpg"],
     [amazon("222121546X"), `Lire notre article ${onSite("/articles/161-trenet-cabu-la-vie-qui-va", "Trenet &amp; Cabu, la vie qui va")}`]),
   book("Le Soleil et la Lune : Charles Trenet, l’ombre et la lumière", "par Dominic Daussaint",
     "Dominic Daussaint suit le motif de la Lune dans les chansons de Trenet, de ses premiers succès à son dernier album. Du rendez-vous manqué du Soleil et de la Lune au <em>Clair de la lune</em> revisité, il montre comment la fantaisie et le swing côtoient le rêve et la mélancolie.",
