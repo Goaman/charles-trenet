@@ -337,6 +337,17 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "olympia-1975-la-dame-au-piano.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/18915.html"],
     });
   }
+  if (id === 132) {
+    intro = presentArticlePhotos(intro, rubanCaptions);
+    body = body.replace(/<br\s*\/?>\s*(<img\b[^>]*src="\/media\/coffret-emi\.jpg"[^>]*>)\s*(<br\s*\/?>[\s\S]*?<\/p>)/i,
+      "$2\n<p>$1</p>");
+    body = largerImage(body, "coffret-emi.jpg", "dedicace-jean-seraphin.jpg", 420, 383)
+      .replace(/<img\b[^>]*src="\/media\/dedicace-jean-seraphin\.jpg"[^>]*>/i,
+        (image) => image.replace("<img ", '<img style="clip-path:inset(0% 1.37% 1.33% 0%)" '));
+    body = presentArticlePhotos(body, rubanCaptions)
+      .replace(/<figure class="article-figure"><img\b[^>]*src="\/media\/texte-mireille-mathieu\.jpg"[^>]*>[\s\S]*?<\/figure>/i,
+        (figure) => figure + "\n" + mireilleMathieuTranscription);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -573,6 +584,27 @@ const olympia1975Captions: Record<string, string> = {
   "album-chanson-en-liberte.jpg": "Pochette dédicacée de l’album Chansons en liberté.",
   "olympia-1975-la-dame-au-piano.jpg": "45-tours La Dame au piano. Photo de Henri Tullio.",
 };
+
+const rubanCaptions: Record<string, string> = {
+  "jean-seraphin-02.jpg": "Jean Séraphin, auteur du récit.",
+  "le-figaro.jpg": "Le Figaro annonce l’attribution du Ruban d’honneur à Mireille Mathieu et à Charles Trenet.",
+  "ruban-dhonneur.jpg": "Charles Trenet lors de la soirée du Ruban d’honneur à la salle Pleyel.",
+  "avec-jean-nohain.jpg": "Charles Trenet au micro avec Jean Nohain.",
+  "robert-rocca.jpg": "Robert Rocca croqué par Pol Ferjac.",
+  "tino-rossi.jpg": "Portrait de Tino Rossi.",
+  "mireille-mathieu.jpg": "Mireille Mathieu et Fernand Raynaud.",
+  "dedicace-jean-seraphin.jpg": "Le coffret Toutes mes chansons, dédicacé à Jean Séraphin.",
+  "texte-mireille-mathieu.jpg": "Hommage manuscrit de Charles Trenet à Mireille Mathieu.",
+};
+
+const mireilleMathieuTranscription = `<details class="article-transcription">
+<summary>Lire le texte manuscrit</summary>
+<blockquote>
+<p>La voix et le style de Mireille Mathieu marquent déjà la chanson de notre temps. La tradition populaire est là, toujours vivante, avec l’indispensable évolution que le public souhaite toujours.</p>
+<p>Grâce à Mireille Mathieu, les petits soleils noirs des disques communient avec la gloire méritée sous les grands soleils de la scène.</p>
+<p><cite>Charles Trenet</cite></p>
+</blockquote>
+</details>`;
 
 function presentArticlePhotos(
   html: string,
