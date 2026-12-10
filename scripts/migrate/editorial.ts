@@ -312,6 +312,31 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace(/<blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/olympia-1971-fidele\.jpg"[^>]*>)/i, "<p>$1</p>\n<blockquote>");
     body = presentArticlePhotos(body, olympia1971Captions, olympia1971Sources);
   }
+  if (id === 131) {
+    intro = presentArticlePhotos(
+      intro.replace(/<img\b[^>]*src="\/media\/sur-scene-1\.jpg"[^>]*>/i,
+        (portrait) => portrait + cover("trenet-sur-scene-olympia-1975.jpg", "article-photo")),
+      olympia1975Captions,
+    );
+    body = body
+      .replace(/(<img\b[^>]*>)\s*>\s*(?=<img\b)/gi, "$1")
+      .replace(/(&lt;)(?=<strong>LES ADIEUX JOYEUX DE TRENET)/, "")
+      .replace(/\s*(<img\b[^>]*src="\/media\/olympia-1975-07\.jpg"[^>]*>)/i, "<br>$1")
+      .replace(/<p>([\s\S]*?)<\/p>/gi, (paragraph, wording: string) => {
+        // These pictures interrupt sentences inside an italicised quotation.
+        const figures: string[] = [];
+        const text = wording.replace(/<img\b[^>]*src="\/media\/(?:olympia-1975-pub|olympia-invitation|avec-dali-1|sur-le-fil)\.jpg"[^>]*>/gi, (image) => {
+          figures.push(image);
+          return "";
+        });
+        return figures.length ? `<p>${text}</p>\n<p>${figures.join("")}</p>` : paragraph;
+      });
+    body = largerImage(body, "cd-olympia.jpg", "discographie-olympia-1975.jpg", 325, 325);
+    body = largerImage(body, "45t-la-dame-au-piano.jpg", "olympia-1975-la-dame-au-piano.jpg", 250, 250);
+    body = presentArticlePhotos(body, olympia1975Captions, {
+      "olympia-1975-la-dame-au-piano.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/18915.html"],
+    });
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -508,6 +533,47 @@ const olympia1971Sources: Record<string, [string, string]> = {
   "olympia-1971-fidele.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/70726.html"],
 };
 
+const olympia1975Captions: Record<string, string> = {
+  "sur-scene-1.jpg": "Charles Trenet chante au micro, l’œillet rouge à la boutonnière.",
+  "trenet-sur-scene-olympia-1975.jpg": "Charles Trenet, le chapeau à la main, sur la scène de l’Olympia en 1975.",
+  "daily-telegraph.jpg": "Coupure du Daily Telegraph sur le passage de Charles Trenet à Londres.",
+  "royal-albert-hall.jpg": "Affiche du récital londonien au Royal Albert Hall.",
+  "affichage-olympia-1975-1.jpg": "Affiches du spectacle sur une colonne Morris.",
+  "olympia-1975-facade.jpg": "Charles Trenet à l’affiche de l’Olympia.",
+  "presse-olympia-2.jpg": "France-Soir rend compte de l’avant-première à l’Olympia.",
+  "olympia-1975-pub.jpg": "Annonce de la première de Charles Trenet à l’Olympia.",
+  "olympia-invitation.jpg": "Invitation de Bruno Coquatrix à la générale du 10 avril 1975.",
+  "avec-dali-1.jpg": "Charles Trenet et Salvador Dalí posent avec une invitée.",
+  "avec-dali.jpg": "Charles Trenet avec Salvador Dalí.",
+  "sur-le-fil.jpg": "Charles Trenet au téléphone.",
+  "sur-scene-03.jpg": "Charles Trenet sur scène, le visage tourné vers le public.",
+  "dans-sa-loge.jpg": "Charles Trenet dans sa loge.",
+  "en-sortant-de-lolympia.jpg": "Charles Trenet à la sortie de l’Olympia.",
+  "olympia-1975-01.jpg": "Le public de l’Olympia vu depuis la scène.",
+  "olympia-1975-repertoire.jpg": "Liste manuscrite des chansons du récital.",
+  "programme-olympia-1975.jpg": "Programme imprimé du récital de 1975.",
+  "avec-becaud.jpg": "Charles Trenet avec Gilbert Bécaud.",
+  "avec-tino-rossi.jpg": "Charles Trenet avec Tino Rossi.",
+  "olympia-1975-07.jpg": "Charles Trenet entouré d’invitées à l’Olympia.",
+  "lame-dun-poete-tv.jpg": "Le Figaro présente le téléreportage L’Âme d’un poète.",
+  "video-la-mer.jpg": "Voir la vidéo de La Mer à l’Olympia en 1975.",
+  "olympia-1975-04.jpg": "Charles Trenet salue le public, bras levés.",
+  "olympia-1975-5.jpg": "Charles Trenet au chant sur la scène de l’Olympia.",
+  "olympia-1975-02.jpg": "Portrait en couleur de Charles Trenet.",
+  "le-pelerin.jpg": "Charles Trenet en couverture du Pèlerin.",
+  "presse-olympia-05.jpg": "« Trenet, oui, nous nous reverrons », par François Truffaut dans Le Point.",
+  "presse-olympia-02.jpg": "« Trenet, notre prince Charles de la chanson », par Paul Carrière dans Le Figaro.",
+  "presse-olympia-1975-04.jpg": "« Charles Trenet, y a toujours de la joie », dans France-Soir.",
+  "presse-olympia-1975-05.jpg": "« La Révolution Trenet », par Claude Fléouter dans Le Monde.",
+  "le-soir-1975.jpg": "Le Soir illustré annonce les adieux de Charles Trenet en couverture.",
+  "olympia-1975-08.jpg": "Charles Trenet au bord de la scène, face au public.",
+  "discographie-olympia-1975.jpg": "Pochette du disque Olympia 75, enregistré en public.",
+  "album-la-mer-1975.jpg": "Deux exemplaires du disque La Mer.",
+  "olympia-1975-stand-disques.jpg": "Les disques de Charles Trenet exposés dans le hall de l’Olympia.",
+  "album-chanson-en-liberte.jpg": "Pochette dédicacée de l’album Chansons en liberté.",
+  "olympia-1975-la-dame-au-piano.jpg": "45-tours La Dame au piano. Photo de Henri Tullio.",
+};
+
 function presentArticlePhotos(
   html: string,
   captions: Record<string, string>,
@@ -516,17 +582,17 @@ function presentArticlePhotos(
   return html.replace(/<p>([\s\S]*?)<\/p>/gi, (paragraph, content: string) => {
     if (!content.includes("<img")) return paragraph;
     // Keep consecutive images together and leave a line break between separate groups.
-    const fragments = content.split(/((?:<img\b[^>]*>\s*)+)/gi);
+    const fragments = content.split(/((?:(?:<a\b[^>]*>\s*<img\b[^>]*>\s*<\/a>|<img\b[^>]*>)\s*)+)/gi);
     return fragments.map((fragment, index) => {
       if (index % 2 === 0) {
         const wording = fragment.trim().replace(/^(?:<br\s*\/?>\s*)+|(?:\s*<br\s*\/?>)+$/gi, "");
         return wording ? `<p>${wording}</p>` : "";
       }
-      const figures = [...fragment.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => {
-        const filename = /\ssrc="\/media\/([^"]+)"/i.exec(tag)?.[1];
+      const figures = [...fragment.matchAll(/<a\b[^>]*>\s*<img\b[^>]*>\s*<\/a>|<img\b[^>]*>/gi)].map(([item]) => {
+        const filename = /\ssrc="\/media\/([^"]+)"/i.exec(item)?.[1];
         const caption = filename ? captions[filename] : undefined;
         const source = filename ? sources[filename] : undefined;
-        const photo = tag.replace(/\sclass="[^"]*"/, "")
+        const photo = item.replace(/\sclass="[^"]*"/, "")
           .replace("<img ", '<img class="article-photo" ')
           .replace(/alt=""/, caption ? `alt="${caption}"` : 'alt=""');
         const credit = source ? `<br><a href="${source[1]}">${source[0]}</a>` : "";
