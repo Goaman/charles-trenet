@@ -670,15 +670,20 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-:is([data-article="119"], [data-article="121"], [data-article="128"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"], [data-article="128"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
 .olympia-photos, .article-archive-photos { max-width: 36rem; margin-inline: auto; }
+@media (max-width: 560px) {
+  [data-article="129"] .article-archive-photos:has(img[src$="/programme-olympia-71.jpg"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 [data-article="121"] .chapo .article-archive-photos {
   grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
   align-items: center;

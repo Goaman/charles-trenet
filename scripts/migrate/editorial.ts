@@ -298,6 +298,20 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "</blockquote>\n<p>$1</p>");
     body = presentArticlePhotos(largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 300, 361), epurationCaptions);
   }
+  if (id === 129) {
+    intro = presentArticlePhotos(
+      intro.replace(/(<br\s*\/?>)(<img\b[^>]*>)\s*(<strong><em>Par Elisabeth Duncker<\/em><\/strong>)/i, "$1$3$2"),
+      olympia1971Captions,
+    );
+    body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*((?:<img\b[^>]*>\s*)+)/gi, "</blockquote>\n<p>$1</p>\n");
+    body = largerImage(body, "45t-bal-de-la-nuit.jpg", "olympia-1971-au-bal-de-la-nuit.jpg", 250, 250)
+      .replace(/<img\b[^>]*src="\/media\/olympia-1971-au-bal-de-la-nuit\.jpg"[^>]*>/i,
+        (tag) => tag.replace("<img ", '<img style="clip-path:inset(2.5% 2.8% 3.5% 3.1%)" '));
+    body = largerImage(body, "45t-oiseau-vacances.jpg", "olympia-1971-oiseau-des-vacances.jpg", 250, 253);
+    body = largerImage(body, "album-fidele-71.jpg", "olympia-1971-fidele.jpg", 370, 372);
+    body = body.replace(/<blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/olympia-1971-fidele\.jpg"[^>]*>)/i, "<p>$1</p>\n<blockquote>");
+    body = presentArticlePhotos(body, olympia1971Captions, olympia1971Sources);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -461,7 +475,44 @@ const epurationCaptions: Record<string, string> = {
   "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
 };
 
-function presentArticlePhotos(html: string, captions: Record<string, string>): string {
+const olympia1971Captions: Record<string, string> = {
+  "jours-de-france-1.jpg": "Jours de France annonce le triomphe de Charles Trenet à l’Olympia.",
+  "discorama.jpg": "Annonce du Discorama consacré à Charles Trenet.",
+  "olympia-1971-au-bal-de-la-nuit.jpg": "45-tours Au bal de la nuit / Le Revenant, CBS 5324.",
+  "olympia-1971-oiseau-des-vacances.jpg": "45-tours L’Oiseau des vacances, CBS 5014.",
+  "olympia-1971-fidele.jpg": "Pochette de l’album Fidèle, CBS S 64383.",
+  "peur-demode.jpg": "Coupure de presse « Charles Trenet, j’ai peur d’être démodé ».",
+  "programme-olympia-71.jpg": "Programme de l’Olympia avec Charles Trenet, Caravelli et Jacqueline Boyer.",
+  "programme-pub-olympia-71.jpg": "Dans le programme, publicité pour le piano Farfisa joué par Freddy Lienhart.",
+  "facade-olympia-71.jpg": "Charles Trenet et Jacqueline Boyer à l’affiche de l’Olympia.",
+  "billet-olympia-71.jpg": "Billet à tarif réduit pour le spectacle à l’Olympia.",
+  "annonce-olympia-71.jpg": "Annonce du spectacle de Charles Trenet à l’Olympia.",
+  "verre-olympia-71.jpg": "Verre illustré aux noms de Charles Trenet, Caravelli et Jacqueline Boyer.",
+  "roger-couderc.jpg": "Portrait du journaliste Roger Couderc.",
+  "presse-olympia.jpg": "Quatre vues de Charles Trenet sur scène à l’Olympia.",
+  "journal-dimanche-1.jpg": "Charles Trenet retrouve sa mère après le spectacle, dans Le Journal du dimanche.",
+  "jours-de-france-2.jpg": "Charles Trenet et sa mère, dans Jours de France.",
+  "toujours-des-ailes.jpg": "Coupure de presse « Charles Trenet a toujours des ailes ».",
+  "jours-de-france-3.jpg": "Charles Trenet avec Charles Aznavour et Tino Rossi.",
+  "jours-de-france-4.jpg": "Charles Trenet saluant le public de l’Olympia.",
+  "triomphe-qualite.jpg": "« Le triomphe de la qualité », coupure de presse illustrée d’une vue de la salle.",
+  "affichage-olympia-71.jpg": "Affiche du spectacle dans les rues de Paris.",
+  "elle-1.jpg": "Charles Trenet dans un jardin, photographié pour Elle.",
+  "elle-2.jpg": "Portrait de Charles Trenet publié dans Elle.",
+  "cabu-olympia-71.jpg": "Charles Trenet croqué par Cabu.",
+};
+
+const olympia1971Sources: Record<string, [string, string]> = {
+  "olympia-1971-au-bal-de-la-nuit.jpg": ["Photo de la pochette", "https://www.ebay.fr/itm/305809800266"],
+  "olympia-1971-oiseau-des-vacances.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/14289.html"],
+  "olympia-1971-fidele.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/70726.html"],
+};
+
+function presentArticlePhotos(
+  html: string,
+  captions: Record<string, string>,
+  sources: Record<string, [string, string]> = {},
+): string {
   return html.replace(/<p>([\s\S]*?)<\/p>/gi, (paragraph, content: string) => {
     if (!content.includes("<img")) return paragraph;
     // Keep consecutive images together and leave a line break between separate groups.
@@ -474,10 +525,12 @@ function presentArticlePhotos(html: string, captions: Record<string, string>): s
       const figures = [...fragment.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => {
         const filename = /\ssrc="\/media\/([^"]+)"/i.exec(tag)?.[1];
         const caption = filename ? captions[filename] : undefined;
+        const source = filename ? sources[filename] : undefined;
         const photo = tag.replace(/\sclass="[^"]*"/, "")
           .replace("<img ", '<img class="article-photo" ')
           .replace(/alt=""/, caption ? `alt="${caption}"` : 'alt=""');
-        return `<figure class="article-figure">${photo}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+        const credit = source ? `<br><a href="${source[1]}">${source[0]}</a>` : "";
+        return `<figure class="article-figure">${photo}${caption ? `<figcaption>${caption}${credit}</figcaption>` : ""}</figure>`;
       });
       return figures.length === 1 ? figures[0] : `<div class="article-book-covers article-archive-photos">${figures.join("\n")}</div>`;
     }).filter(Boolean).join("\n");
