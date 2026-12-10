@@ -411,6 +411,16 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "the-guardian.jpg": ["Lire l’article du Guardian", "https://www.theguardian.com/world/2001/feb/20/jonhenley"],
     });
   }
+  if (id === 141) {
+    intro = presentArticlePhotos(intro, chatelet1988Captions);
+    body = body
+      .replace(/<strong><br>(<img\b[^>]*src="\/media\/chatelet\.jpg"[^>]*>)/i, "$1<strong>")
+      .replace(/<em><br>(<img\b[^>]*src="\/media\/trenet-miterrand-sevran\.jpg"[^>]*>)<br>/i, "<br>$1<em>");
+    body = presentArticlePhotos(body, chatelet1988Captions, {
+      "chatelet.jpg": ["Lire l\u2019article du Monde sur la r\u00E9novation", "https://www.lemonde.fr/archives/article/1988/12/08/salle-reconstituee-acoustique-meilleure-le-chatelet-renove_4116207_1819218.html"],
+      "telerama-chatelet.jpg": ["Lire l\u2019article du 14 d\u00E9cembre 1988", "https://www.telerama.fr/musique/en-1988-quand-trenet-faisait-boum-dans-telerama-6815342.php"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -774,6 +784,28 @@ const hommage2001Captions: Record<string, string> = {
   "the-guardian.jpg": "L’article de Jon Henley dans The Guardian.",
   "westdeutsche-allgemeine.jpg": "La Westdeutsche Allgemeine Zeitung annonce la disparition du chanteur.",
   "montage-presse.jpg": "Montage de unes et de coupures parues après la disparition de Charles Trenet.",
+};
+
+const chatelet1988Captions: Record<string, string> = {
+  "chatelet-vignette.jpg": "Charles Trenet sur scène.",
+  "chatelet.jpg": "La façade du Théâtre du Châtelet, à Paris.",
+  "stephane-lissner.jpg": "Stéphane Lissner et la salle rénovée du Châtelet dans Télé 7 Jours.",
+  "affiche-programme-chatelet.jpg": "Le programme du Châtelet avec un autoportrait de Charles Trenet.",
+  "idependant2.jpg": "« 75 ans, et toutes ses folies », dans L’Indépendant du 19 décembre 1988.",
+  "dessin-cabu.jpg": "Le récital de Charles Trenet vu par Cabu.",
+  "quotidien.jpg": "La critique d’Aurélien Ferenczi dans Le Quotidien de Paris des 17 et 18 décembre 1988.",
+  "billet-chatelet-1988.jpg": "Billet du récital du vendredi 30 décembre 1988 à 20 h 30.",
+  "le-parisien.jpg": "« Merci Monsieur Trenet ! », dans Le Parisien du 19 décembre 1988.",
+  "le-figaro-2.jpg": "« Rendez-vous avec le bonheur », dans Le Figaro du 20 décembre 1988.",
+  "jours-de-france-chatelet.jpg": "Charles Trenet à l’occasion de ses 50 ans de carrière, dans Jours de France.",
+  "chatelet-1988-2.jpg": "Charles Trenet au Châtelet, en pied.",
+  "chatelet-1988-1.jpg": "Charles Trenet au Châtelet, au micro.",
+  "independant-chatelet-1988.jpg": "« Charles Trenet toujours fidèle », dans L’Indépendant.",
+  "trenet-miterrand-sevran.jpg": "Charles Trenet avec François Mitterrand et Pascal Sevran.",
+  "dans-sa-loge-chatelet.jpg": "Charles Trenet dans sa loge au Châtelet.",
+  "le-figaro-chatelet2.jpg": "Charles Trenet sur scène dans la rubrique « Paris spectacle » du Figaro.",
+  "france-soir-chatelet.jpg": "Charles Trenet et les Petits Chanteurs à la Croix de Bois, dans France-Soir.",
+  "telerama-chatelet.jpg": "« Quand Trenet a fait boum ! », en couverture de Télérama.",
 };
 
 function presentArticlePhotos(
