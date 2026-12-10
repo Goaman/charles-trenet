@@ -379,6 +379,21 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace("Ralf.treinen, Wikimedia Commons</a></figcaption>",
       'Ralf.treinen, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>');
   }
+  if (id === 137) {
+    intro = presentArticlePhotos(
+      intro.replace(/<strong>\s*<em>\s*(<img\b[^>]*src="\/media\/mumm3\.jpg"[^>]*>)\s*<\/em>\s*<\/strong>/i, "$1"),
+      mumm1987Captions,
+    );
+    body = body.replace(/\s*(<img\b[^>]*src="\/media\/(?:chance-aux-chansons|45t-moi-je-vends|nogent-rue-hoche)\.jpg"[^>]*>)/gi, "<br>$1");
+    body = largerImage(body, "45t-fantome-tour-eiffel.jpg", "45t-fantome-tour-eiffel-cbs.jpg", 275, 272);
+    body = largerImage(body, "45t-moi-je-vends.jpg", "45t-moi-je-vends-du-blues-cbs.jpg", 275, 275);
+    body = largerImage(body, "45t-les-accordeons.jpg", "45t-les-accordeons-cbs.jpg", 275, 275);
+    body = presentArticlePhotos(body, mumm1987Captions, {
+      "45t-fantome-tour-eiffel-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/23532.html"],
+      "45t-moi-je-vends-du-blues-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/14292.html"],
+      "45t-les-accordeons-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/42426.html"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -679,6 +694,41 @@ const rondPoint1981Captions: Record<string, string> = {
   "rond-point-presse3.jpg": "« Hommage à Trenet », article de Michèle Dokan dans France-Soir.",
   "rond-point-cassette.jpg": "Cassette de Radio France accompagnée d’un mot de l’équipe de José Artur.",
   "rp-jose-arthur.jpg": "José Artur devant un micro de radio.",
+};
+
+const mumm1987Captions: Record<string, string> = {
+  "mumm3.jpg": "Charles Trenet adresse un salut de la main.",
+  "academie-francaise.jpg": "La presse s’interroge sur une entrée de Charles Trenet à l’Académie française.",
+  "giverny.jpg": "Charles Trenet sur le pont du jardin de Giverny.",
+  "tv-grand-echiquier.jpg": "Le programme télévisé annonce Le Grand Échiquier.",
+  "tv-chansons-sans-frontiere.jpg": "Une page de programme consacrée à Chansons sans frontières.",
+  "livre-pierre-juliette-automate.jpg": "Charles Trenet présente son roman Pierre, Juliette et l’Automate.",
+  "avec-gilbert-rozon.jpg": "Charles Trenet avec Gilbert Rozon.",
+  "album-montreal.jpg": "Pochette du récital au Théâtre Saint-Denis de Montréal.",
+  "45t-fantome-tour-eiffel-cbs.jpg": "45-tours Le Fantôme de la tour Eiffel, CBS A 2387.",
+  "album-florilege.jpg": "Visuel de l’album Florilège 86 et liste de ses chansons.",
+  "chance-aux-chansons.jpg": "Charles Trenet dans La Chance aux chansons, présentée par Pascal Sevran.",
+  "45t-moi-je-vends-du-blues-cbs.jpg": "45-tours Moi, je vends du blues, CBS A 3441.",
+  "45t-les-accordeons-cbs.jpg": "45-tours Les Accordéons, CBS A 6337.",
+  "avec-dalida.jpg": "Charles Trenet avec Dalida.",
+  "zenith2.jpg": "Charles Trenet et Jacques Higelin au Zénith, en présence de François Mitterrand.",
+  "festival-blois.jpg": "Affiche des rencontres Littérature et chanson à Blois.",
+  "nogent-rue-hoche.jpg": "Enveloppe à l’en-tête de Charles Trenet, rue Hoche à Nogent-sur-Marne.",
+  "restaurant-coin-de-rue.jpg": "Le restaurant Au Coin de Rue.",
+  "mumm-invitation.jpg": "Invitation au jubilé de Charles Trenet au Théâtre des Champs-Élysées.",
+  "mumm-invitation2.jpg": "Billet du jubilé et du baptême de la cuvée Mumm de Mumm, le 26 septembre 1987.",
+  "mumm-8.jpg": "Charles Trenet chante au micro lors du jubilé.",
+  "mumm-7.jpg": "Charles Trenet salue les spectateurs, son chapeau à la main.",
+  "mumm-10.jpg": "Trois vues de Charles Trenet sur la scène du Théâtre des Champs-Élysées.",
+  "mumm-6.jpg": "Charles Trenet face au public du Théâtre des Champs-Élysées.",
+  "album-mumm.jpg": "Pochette du Récital de Charles Trenet, édition du jubilé.",
+  "mumm-cassette-vhs.jpg": "Jaquette de la cassette VHS du récital.",
+  "mumm-11.jpg": "Charles Trenet, vu de dos, salue la salle.",
+  "mumm-9.jpg": "Portrait de Charles Trenet au micro pendant le jubilé.",
+  "jours-de-france.jpg": "« L’éternelle jeunesse de Charles Trenet », reportage de Jours de France.",
+  "mumm-4.jpg": "Charles Trenet entouré de Charles Aznavour et de Sabine Azéma.",
+  "cuve-mumm.jpg": "Carte remise aux invités pour un coffret de la cuvée Mumm de Mumm.",
+  "theatre-champs-elysees.jpg": "La façade du Théâtre des Champs-Élysées.",
 };
 
 function presentArticlePhotos(

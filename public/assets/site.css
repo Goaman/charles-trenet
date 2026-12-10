@@ -670,11 +670,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
@@ -684,7 +684,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (max-width: 560px) {
   [data-article="129"] .article-archive-photos:has(img[src$="/programme-olympia-71.jpg"]),
   [data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]),
-  [data-article="136"] .article-archive-photos:has(img:is([src$="/rond-point1.jpg"], [src$="/rond-point-fukuda.jpg"], [src$="/rond-point-presse2.jpg"])) {
+  [data-article="136"] .article-archive-photos:has(img:is([src$="/rond-point1.jpg"], [src$="/rond-point-fukuda.jpg"], [src$="/rond-point-presse2.jpg"])),
+  [data-article="137"] .article-archive-photos:has(img:is([src$="/mumm-invitation.jpg"], [src$="/mumm-cassette-vhs.jpg"])) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
