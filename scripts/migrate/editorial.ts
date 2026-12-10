@@ -479,6 +479,29 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       { "biblio-trenet-meconnu.jpg": ["Voir la notice de l’éditeur", "https://lesechappes.com/ouvrages/trenet-meconnu/"] },
     );
   }
+  if (id === 146) {
+    const programme = /<p>(<img\b[^>]*\ssrc="\/media\/programme-palais-congres\.jpg"[^>]*>)<\/p>/i.exec(intro);
+    const opening = /<p>(<img\b[^>]*\ssrc="\/media\/palais-congres-1989-2\.jpg"[^>]*>)\s*<br>/i.exec(body);
+    if (programme && opening) {
+      intro = intro.replace(programme[0], `<p>${opening[1]}</p>`);
+      body = body.replace(opening[0], "<p>")
+        .replace(/(<p><img\b[^>]*\ssrc="\/media\/programme-palais-int\.jpg"[^>]*><\/p>)/i, (inside) => programme[0] + "\n" + inside);
+    }
+    intro = presentArticlePhotos(intro, palaisCongres1989Captions);
+    body = body.replace(/<p><strong><br>(<img\b[^>]*\ssrc="\/media\/billet-entree-palais\.jpg"[^>]*>)<br>(<img\b[^>]*\ssrc="\/media\/paris-match-1989-3\.jpg"[^>]*>)\s*/i,
+      "<h2>Les récitals au Palais des Congr\u00E8s</h2>\n<p>$1<br>$2<strong>")
+      .replace(/<p><strong>PROLONGATIONS : TRENET RIT, SOUCHON PLEURE<\/strong>(<img\b[^>]*\ssrc="\/media\/figaroscope-1989-2\.jpg"[^>]*>\s*<img\b[^>]*\ssrc="\/media\/figaroscope-1989\.jpg"[^>]*>)<br>/i,
+        "<h3>Prolongations : Trenet rit, Souchon pleure</h3>\n<p>$1<br>")
+      .replace("ils tiennent compagnie, mais ce sont les projets qui font avancer. </em>&lt;", "ils tiennent compagnie, mais ce sont les projets qui font avancer. </em>");
+    body = presentArticlePhotos(body, palaisCongres1989Captions, {
+      "billet-entree-palais.jpg": ["Lire la chronique du Monde du 18 octobre 1989", "https://www.lemonde.fr/archives/article/1989/10/18/le-fou-toujours-chantant-charles-trenet-repris-par-le-virus-de-la-scene-revient-au-palais-des-congres-un-reve-bercy-pour-ses-quatre-vingts-ans_4134762_1819218.html"],
+      "france-soir-2.jpg": ["Notice du fonds photographique de France-Soir", "https://ccfr.bnf.fr/portailccfr/jsp/index_view_direct_anonymous.jsp?record=eadcgm:EADC:a2146352"],
+    });
+    body = body.replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/programme-palais-int\.jpg"[\s\S]*?<\/figure>)/i,
+      `$1\n${palaisCongres1989Programme}`)
+      .replace(/<p><strong>LE CENTENAIRE DU MOULIN ROUGE<\/strong><br>/i, "<h2>Le centenaire du Moulin Rouge</h2>\n<p>")
+      .replace(/<p><strong>SACRÉE SOIRÉE<\/strong><\/p>/i, "<h2>Sacrée Soirée</h2>");
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -957,6 +980,74 @@ const legrandCaptions: Record<string, string> = {
   "legrand-trenet-grapelli.jpg": "Michel Legrand, Charles Trenet et Stéphane Grappelli au 30ᵉ anniversaire du Midem, à Cannes en 1996.",
   "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
 };
+
+const palaisCongres1989Captions: Record<string, string> = {
+  "palais-congres-1989-2.jpg": "Un chapeau et des partitions sur le piano, à l’occasion du récital de Charles Trenet.",
+  "palmes-academiques.jpg": "Charles Trenet après la remise des Palmes académiques, le 1ᵉʳ mars 1989.",
+  "paris-match-1989.jpg": "La une de Paris Match du 26 octobre 1989, avec Charles Trenet.",
+  "paris-match-1989-2.jpg": "Le portrait de Charles Trenet publié dans Paris Match.",
+  "billet-entree-palais.jpg": "Billet du mercredi 18 octobre 1989, à 20 h 30, au Palais des Congrès de Paris.",
+  "paris-match-1989-3.jpg": "Photographie publiée avec l’entretien de Jean-François Chaigneau dans Paris Match.",
+  "france-soir-2.jpg": "« Le fou chantant, fou de bonheur », dans France-Soir.",
+  "france-soir-1.jpg": "Charles Trenet devant le Palais des Congrès, dans France-Soir.",
+  "le-parisien-1989.jpg": "« Trenet, un punch d’enfer », en une du Parisien.",
+  "le-parisien2.jpg": "La critique d’Alain Morel dans Le Parisien du 17 octobre 1989.",
+  "pub-palais-congres.jpg": "Annonce du récital et bulletin de réservation du Palais des Congrès.",
+  "programme-palais-congres.jpg": "Couverture du programme du récital au Palais des Congrès.",
+  "programme-palais-int.jpg": "L’intérieur du programme, avec les chansons des deux parties du récital.",
+  "figaroscope-1989-2.jpg": "Coupure du Figaro-Scope consacrée aux prolongations de Charles Trenet et d’Alain Souchon.",
+  "figaroscope-1989.jpg": "Illustration du Figaro-Scope pour l’article sur Charles Trenet et Alain Souchon.",
+  "palais-congres-1989-3.jpg": "Charles Trenet sur scène, photographié pour le dossier de Paroles et Musique.",
+  "palais-congres-89.jpg": "Charles Trenet au micro dans le dossier de Paroles et Musique.",
+  "serge-gaingsbourg-hommage.jpg": "Hommage manuscrit de Serge Gainsbourg à Charles Trenet.",
+};
+
+const palaisCongres1989Programme = `<details class="article-transcription">
+<summary>Lire la liste des chansons du programme</summary>
+<div class="recital-programme">
+<div>
+<h4>Première partie</h4>
+<ol>
+<li>Revoir Paris</li>
+<li>L’Ami des lendemains</li>
+<li>Au bal de la nuit</li>
+<li>Les Chiens loups</li>
+<li>Le Revenant</li>
+<li>Kangourou</li>
+<li>J’ai ta main</li>
+<li>La Famille musicienne</li>
+<li>Douce France</li>
+<li>Il y avait des arbres</li>
+<li>Que reste-t-il de nos amours ?</li>
+<li>Mam’zelle Clio</li>
+<li>Il pleut dans ma chambre</li>
+<li>Fidèle</li>
+<li>Boum !</li>
+</ol>
+</div>
+<div>
+<h4>Deuxième partie</h4>
+<ol>
+<li>Ne cherchez pas dans les pianos</li>
+<li>Cinq ans de marine</li>
+<li>De la fenêtre d’en haut</li>
+<li>La Java du diable</li>
+<li>Où sont-ils donc ?</li>
+<li>La Folle Complainte</li>
+<li>Le Jardin extraordinaire</li>
+<li>Le Serpent python</li>
+<li>Vous oubliez votre cheval</li>
+<li>Le Soleil et la Lune</li>
+<li>L’Âme des poètes</li>
+<li>La Mer</li>
+<li>La Polka du roi</li>
+<li>Je chante</li>
+<li>À la porte du garage</li>
+<li>Y’a d’la joie !</li>
+</ol>
+</div>
+</div>
+</details>`;
 
 function presentArticlePhotos(
   html: string,
