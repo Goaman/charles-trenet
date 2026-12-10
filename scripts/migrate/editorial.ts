@@ -578,6 +578,34 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/casino-(?:lyon-charbonnieres|boulogne-1960)\.jpg"[\s\S]*?<\/figure>)\s*(<h2>[^<]+<\/h2>)/gi,
         "$2\n$1");
   }
+  if (id === 154) {
+    intro = intro.replace(/(<strong>LE 19 MAI 1993<\/strong>)\s*(?:&gt;|>)/i, "$1");
+    const lead = /<img\b[^>]*\ssrc="\/media\/(?:opera-bastille-programme1|opera-bastille-vignette)\.jpg"[^>]*>/i.exec(intro)?.[0];
+    if (lead) {
+      intro = intro.replace(lead, cover("charles-trenet-bastille-1993-rtl.jpg", "article-photo"));
+      body = body.replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/bastille-1993-2\.jpg"[^>]*>\s*<\/p>/i, "");
+    }
+    const avant = /<img\b[^>]*\ssrc="\/media\/bastille-1993-parisien\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (avant) {
+      body = body.replace(avant, "")
+        .replace(/<p><strong>"Le Parisien" : LES 80 ANS DU FOU CHANTANT<\/strong><\/p>/i,
+          (heading) => `<p>${avant}</p>\n${heading}`);
+    }
+    body = body
+      .replace(/<p>\s*<a\b[^\n]*?\ssrc="\/media\/video-generation-1993\.jpg"[^\n]*?<\/a>\s*<\/p>/i,
+        () => `<p>${cover("charles-trenet-bastille-1993-ina.jpg", "article-photo")}</p>`)
+      .replace(/<p>Le 18 mai il faisait la une de la presse\.<\/p>/i, (paragraph) => `<h2>Dans la presse avant le concert</h2>\n${paragraph}`)
+      .replace("<p>* * *</p>", "<h2>La soirée à l’Opéra Bastille</h2>")
+      .replace(/<p>\s*Les commentaires dans la presse, le lendemain, 20 mai :<\/p>/i,
+        (paragraph) => `<h2>Les comptes rendus de la soirée</h2>\n${paragraph}`);
+    intro = presentArticlePhotos(intro, bastille1993Captions, {
+      "charles-trenet-bastille-1993-rtl.jpg": ["Photographie d’archives publiée par RTL", "https://www.rtl.fr/actu/economie-consommation/charles-trenet-en-vacances-sur-la-nationale-7-7779382127"],
+    });
+    body = presentArticlePhotos(body, bastille1993Captions, {
+      "bastille-1993-programme.jpg": ["Voir la notice du programme à la BnF", "https://catalogue.bnf.fr/ark:/12148/cb370688837"],
+      "charles-trenet-bastille-1993-ina.jpg": ["Voir le reportage de l’INA", "https://www.dailymotion.com/video/x1qwkvj"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1163,6 +1191,28 @@ const revuePresse1964Captions: Record<string, string> = {
   "casino-lyon-charbonnieres.jpg": "Façade du casino de Charbonnières-les-Bains.",
   "vignette-lyon-charbonieres.jpg": "Portrait de Charles Trenet.",
   "casino-boulogne-1960.jpg": "Le casino de Boulogne-sur-Mer inauguré en 1960. Carte postale, collection David Liaudet – Archipostcard.",
+};
+
+const bastille1993Captions: Record<string, string> = {
+  "charles-trenet-bastille-1993-rtl.jpg": "Charles Trenet sur scène à l’Opéra Bastille en 1993.",
+  "bastille-1993-programme.jpg": "Joyeux anniversaire Charles ! Le programme de la soirée du 19 mai 1993.",
+  "bastille-1993-parisien.jpg": "« Les 80 ans du Fou chantant », à la une du Parisien.",
+  "bastille-1993-figaro.jpg": "Charles Trenet à la une du Figaro pour ses 80 ans.",
+  "bastille-1993-voix.jpg": "La Voix du Nord annonce la soirée à l’Opéra Bastille.",
+  "bastille-1993-figaroscope.jpg": "« Charles Trenet, cheveux au vent », dans le Figaroscope du 19 au 25 mai 1993.",
+  "opera-bastille-programme1.jpg": "La couverture du programme de l’Opéra Bastille.",
+  "opera-bastille-programme2.jpg": "France 2 souhaite un joyeux anniversaire à Charles Trenet dans le programme.",
+  "bastille-1993-figaro-magazine.jpg": "« 80 ans que ça dure ! », en couverture du Figaro Magazine.",
+  "bastille-1993-rozon.jpg": "Charles Trenet avec le producteur Gilbert Rozon.",
+  "bastille-1993-generation.jpg": "Charles Trenet et le groupe Génération sur la scène de l’Opéra Bastille.",
+  "bastille-1993-4.jpg": "Charles Trenet au micro, entouré de fleurs.",
+  "bastille-1993-5.jpg": "Charles Trenet salue le public de l’Opéra Bastille.",
+  "charles-trenet-bastille-1993-ina.jpg": "Charles Trenet au micro dans le reportage de l’INA sur la soirée d’anniversaire.",
+  "bastille-1993-france2.jpg": "Annonce de la diffusion de Joyeux anniversaire, Monsieur Trenet ! sur France 2, le lundi 24 mai 1993.",
+  "bastille-1993-figaro2.jpg": "« Trenet a 20 ans : la preuve par quatre à l’Opéra-Bastille », dans Le Figaro du 21 mai 1993.",
+  "bastille-1993-liberation.jpg": "« Charles étrennes », le compte rendu de Serge Loupien dans Libération.",
+  "bastille-1993-match.jpg": "Charles Trenet dans Paris Match du 27 mai 1993.",
+  "bastille-1993-globe.jpg": "« Trenet a 80 ans », en couverture de Globe Hebdo.",
 };
 
 function presentArticlePhotos(
