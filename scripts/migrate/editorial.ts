@@ -465,6 +465,20 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p><strong>CHARLES TRENET : \(BREVES\) VACANCES A DOMICILE<\/strong><br>/i,
         "<h2>Charles Trenet et ses (brèves) vacances à domicile</h2>\n<p>");
   }
+  if (id === 145) {
+    intro = presentArticlePhotos(
+      largerImage(intro, "legrand.jpg", "michel-legrand-harcourt-1953.jpg", 478, 650),
+      legrandCaptions,
+      { "michel-legrand-harcourt-1953.jpg": ["Source de la photographie", "https://commons.wikimedia.org/wiki/File:Michel_Legrand_Studio_Harcourt_1953.jpg"] },
+    );
+    body = body.replace(/<p>(<img\b[^>]*\ssrc="\/media\/legrand-trenet-grapelli\.jpg"[^>]*>)\s*<br>([\s\S]*?)<hr\s*\/?>/i,
+      "<h2>Sur scène et à la télévision</h2>\n<p>$2<p>$1</p>\n<h2>Notes</h2>\n");
+    body = presentArticlePhotos(
+      largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 500, 601),
+      legrandCaptions,
+      { "biblio-trenet-meconnu.jpg": ["Voir la notice de l’éditeur", "https://lesechappes.com/ouvrages/trenet-meconnu/"] },
+    );
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -935,6 +949,12 @@ const printempsParisCaptions: Record<string, string> = {
   "printemps-roman-2.jpg": "Gisèle et Pierre attablés au cabaret, dans le roman-photo d’Amor Films.",
   "printemps-roman3.jpg": "Un numéro musical au cabaret, dans le roman-photo d’Amor Films.",
   "printemps-a-paris-affiche-cinema.jpg": "Affiche de Printemps à Paris, le film de Jean-Claude Roy sorti en 1957.",
+  "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
+};
+
+const legrandCaptions: Record<string, string> = {
+  "michel-legrand-harcourt-1953.jpg": "Michel Legrand en 1953, photographié par le Studio Harcourt.",
+  "legrand-trenet-grapelli.jpg": "Michel Legrand, Charles Trenet et Stéphane Grappelli au 30ᵉ anniversaire du Midem, à Cannes en 1996.",
   "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
 };
 
