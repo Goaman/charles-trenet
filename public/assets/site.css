@@ -670,11 +670,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
@@ -694,6 +694,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   width: auto;
   max-height: 24rem;
 }
+[data-article="150"] .prose .article-archive-photos img.article-photo { max-height: none; }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
 .recital-programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem 1.5rem; }
@@ -707,7 +708,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="138"] .article-archive-photos:has(img:is([src$="/brabants-dagblad.jpg"], [src$="/herald-tribune.jpg"])),
   [data-article="141"] .article-archive-photos,
   [data-article="144"] .article-archive-photos,
-  [data-article="146"] .article-archive-photos {
+  [data-article="146"] .article-archive-photos,
+  [data-article="150"] .article-archive-photos {
     grid-template-columns: minmax(0, 1fr);
   }
 }

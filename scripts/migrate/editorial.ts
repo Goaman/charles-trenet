@@ -502,6 +502,30 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p><strong>LE CENTENAIRE DU MOULIN ROUGE<\/strong><br>/i, "<h2>Le centenaire du Moulin Rouge</h2>\n<p>")
       .replace(/<p><strong>SACRÉE SOIRÉE<\/strong><\/p>/i, "<h2>Sacrée Soirée</h2>");
   }
+  if (id === 150) {
+    const vignette = /<img\b[^>]*\ssrc="\/media\/adieu2-vignette\.jpg"[^>]*>/i.exec(intro)?.[0];
+    const madeleine = /<img\b[^>]*\ssrc="\/media\/adieu1\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (vignette && madeleine) {
+      intro = intro.replace(vignette, madeleine);
+      body = body.replace(madeleine, vignette);
+    }
+    intro = presentArticlePhotos(intro, adieuPoeteCaptions, {
+      "adieu1.jpg": ["Lire le reportage du Monde sur la cérémonie parisienne", "https://www.lemonde.fr/archives/article/2001/02/23/public-et-personnalites-rendent-un-dernier-hommage-a-charles-trenet_149990_1819218.html"],
+    }).replace(/<p><strong>PARIS HONORE LE DERNIER TROUBADOUR"<\/strong><\/p>/i,
+      "<h2>Paris honore le dernier troubadour</h2>");
+
+    const parisPress = /<p>((?:<img\b[^>]*\ssrc="\/media\/adieu9\.jpg"[^>]*>\s*)(?:<img\b[^>]*\ssrc="\/media\/adieu4\.jpg"[^>]*>))\s*/i.exec(body);
+    if (parisPress) {
+      body = body.replace(parisPress[0], "<p>")
+        .replace(/<p><strong>Narbonne mon amie\s*<\/strong><\/p>/i,
+          () => `<p>${parisPress[1]}</p>\n<h2>Narbonne mon amie</h2>`);
+    }
+    body = body.replace(/<p>La tombe est garnie de magnifiques gerbes/i,
+      (paragraph) => `<p><img src="/media/obseques-charles-trenet-narbonne-2001.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async"></p>\n${paragraph}`);
+    body = presentArticlePhotos(body, adieuPoeteCaptions, {
+      "obseques-charles-trenet-narbonne-2001.jpg": ["Lire le reportage dans La Dépêche", "https://www.ladepeche.fr/2021/02/19/mort-de-charles-trenet-lhommage-des-anonymes-lors-des-obseques-a-narbonne-9382350.php"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1048,6 +1072,19 @@ const palaisCongres1989Programme = `<details class="article-transcription">
 </div>
 </div>
 </details>`;
+
+const adieuPoeteCaptions: Record<string, string> = {
+  "adieu1.jpg": "La foule devant l’église de la Madeleine, à Paris, le 23 février 2001.",
+  "adieu2-vignette.jpg": "Dans la foule, un portrait de Charles Trenet tenu à la main.",
+  "adieu3.jpg": "Le cortège funèbre traverse la place de la Madeleine.",
+  "adieu-6.jpg": "Jean Tiberi, Chantal Goya, Guy Béart et Claude Piéplu lors de l’hommage parisien.",
+  "adieu7.jpg": "Le public massé devant la Madeleine. En bas, Eddie Barclay et Jack Lang.",
+  "adieu-guy-lux.jpg": "Guy Lux porte un chapeau dédicacé par Charles Trenet.",
+  "adieu-5.jpg": "De haut en bas, Charles Aznavour, Jean-Claude Brialy, les Petits Chanteurs à la Croix de Bois, Francis Huster et Lionel Jospin.",
+  "adieu9.jpg": "« L’adieu au poète », à la une de France-Soir après la cérémonie parisienne.",
+  "adieu4.jpg": "« L’adieu à Trenet », coupure de presse sur l’hommage à la Madeleine.",
+  "obseques-charles-trenet-narbonne-2001.jpg": "L’hommage au cimetière de l’Ouest, à Narbonne, le 26 février 2001. Photo de Christophe Barreau, archives de L’Indépendant.",
+};
 
 function presentArticlePhotos(
   html: string,
