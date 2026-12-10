@@ -394,6 +394,23 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "45t-les-accordeons-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/42426.html"],
     });
   }
+  if (id === 138) {
+    intro = presentArticlePhotos(
+      intro.replace(/<em>\s*<strong>\s*<em>\s*(<img\b[^>]*src="\/media\/paris-match-2001\.jpg"[^>]*>)\s*<\/em>\s*<\/strong>\s*<\/em>/i, "$1"),
+      hommage2001Captions,
+    );
+    body = body
+      .replace(/<p>\s*>\s*(<img\b[^>]*src="\/media\/deces-le-monde\.jpg"[^>]*>)\s*&lt;\s*<\/p>/i, "<p>$1</p>")
+      .replace(/\s*(<img\b[^>]*src="\/media\/westdeutsche-allgemeine\.jpg"[^>]*>)/i, "<br>$1");
+    body = largerImage(body, "livre-jacques-chancel.jpg", "chancel-nouveau-siecle.jpg", 220, 350);
+    body = presentArticlePhotos(body, hommage2001Captions, {
+      "chancel-nouveau-siecle.jpg": ["Éditions du Rocher", "https://www.editionsdurocher.fr/product/86067/nouveau-siecle/"],
+      "deces-le-monde.jpg": ["Lire la une en PDF", "https://scholar.lib.vt.edu/InterNews/LeMonde/issues/2001/monde.20010220.pdf#page=1"],
+      "aujourdhui-en-france.jpg": ["Lire l’article sur Narbonne", "https://www.leparisien.fr/archives/narbonne-pleure-l-enfant-du-pays-narbonne-aude-de-notre-correspondant-20-02-2001-2001971009.php"],
+      "die-welt.jpg": ["Lire l’article de Die Welt", "https://www.welt.de/print-welt/article434768/Unsterblicher-des-franzoesischen-Chansons.html"],
+      "the-guardian.jpg": ["Lire l’article du Guardian", "https://www.theguardian.com/world/2001/feb/20/jonhenley"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -729,6 +746,34 @@ const mumm1987Captions: Record<string, string> = {
   "mumm-4.jpg": "Charles Trenet entouré de Charles Aznavour et de Sabine Azéma.",
   "cuve-mumm.jpg": "Carte remise aux invités pour un coffret de la cuvée Mumm de Mumm.",
   "theatre-champs-elysees.jpg": "La façade du Théâtre des Champs-Élysées.",
+};
+
+const hommage2001Captions: Record<string, string> = {
+  "paris-match-2001.jpg": "« Trenet immortel », en couverture de Paris Match.",
+  "chancel-nouveau-siecle.jpg": "Nouveau siècle, le Journal 1999–2002 de Jacques Chancel.",
+  "deces-royer.jpg": "Dessin de Royer en hommage à Charles Trenet.",
+  "ame-du-poete-aubret.jpg": "Pochette de L’Âme du poète, l’hommage d’Isabelle Aubret à Charles Trenet.",
+  "studio-charles-trenet.jpg": "Charles Trenet dans le studio de France Inter qui porte son nom.",
+  "charlie-hebdo.jpg": "Dessin de Charlie Hebdo à l’annonce de la mort de Charles Trenet.",
+  "deces-le-monde.jpg": "La une du Monde du 20 février 2001.",
+  "aujourdhui-en-france.jpg": "« Poète pour l’éternité », en une d’Aujourd’hui en France.",
+  "libe2.jpg": "« La mort qu’on voit danser », hommage illustré de Libération.",
+  "deces-nouvel-obs.jpg": "« Le mystère Trenet », en couverture du Nouvel Observateur.",
+  "deces-figaro-magazine.jpg": "« Bonsoir Monsieur Trenet », en couverture du Figaro Magazine.",
+  "france-soir.jpg": "« La douce France qui s’en va », en une de France-Soir.",
+  "la-croix.jpg": "« Y a d’la peine… », en une de La Croix.",
+  "libe.jpg": "« Y’a eu d’la joie… », en une de Libération.",
+  "nord-eclair.jpg": "L’hommage à Charles Trenet en une de Nord Éclair.",
+  "voix-du-nord-2.jpg": "« Ses chansons courent encore les rues », en une de La Voix du Nord.",
+  "deces-figaro.jpg": "« Trenet le poète a disparu », en une du Figaro.",
+  "die-welt.jpg": "Die Welt rend hommage à Charles Trenet dans son édition du 20 février 2001.",
+  "brabants-dagblad.jpg": "L’hommage du quotidien néerlandais Brabants Dagblad.",
+  "algemeen-dagblad.jpg": "Algemeen Dagblad annonce la mort du « Fou chantant ».",
+  "de-volkskrant.jpg": "De Volkskrant salue celui qui faisait swinguer la chanson.",
+  "herald-tribune.jpg": "L’International Herald Tribune annonce la mort de Charles Trenet.",
+  "the-guardian.jpg": "L’article de Jon Henley dans The Guardian.",
+  "westdeutsche-allgemeine.jpg": "La Westdeutsche Allgemeine Zeitung annonce la disparition du chanteur.",
+  "montage-presse.jpg": "Montage de unes et de coupures parues après la disparition de Charles Trenet.",
 };
 
 function presentArticlePhotos(
