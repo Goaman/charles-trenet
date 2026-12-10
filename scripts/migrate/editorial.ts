@@ -348,6 +348,24 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<figure class="article-figure"><img\b[^>]*src="\/media\/texte-mireille-mathieu\.jpg"[^>]*>[\s\S]*?<\/figure>/i,
         (figure) => figure + "\n" + mireilleMathieuTranscription);
   }
+  if (id === 133) {
+    intro = presentArticlePhotos(
+      intro.replace(/(<img\b[^>]*>)\s*(<strong><em>Par Elisabeth Duncker\.<\/em><\/strong>)/i, "$2$1"),
+      album1981Captions,
+    );
+    body = body
+      .replace(/\s*(<img\b[^>]*src="\/media\/(?:grand-echiquier-rossi|sans-famille-02)\.jpg"[^>]*>)/gi, "<br>$1")
+      .replace(/<br\s*\/?>\s*(<img\b[^>]*src="\/media\/y-a-ma-kamabah\.jpg"[^>]*>)\s*<\/em>/i, "</em><br>$1")
+      .replace(/&lt;\s*(?=\(\*1\) Pierre Bouteiller)/, "");
+    body = largerImage(body, "album-vrai.jpg", "album-vrai-1981-cbs.jpg", 410, 411);
+    body = largerImage(body, "45t-sans-famille.jpg", "45t-sans-famille-cbs.jpg", 270, 269);
+    body = largerImage(body, "45t-tino-rossi.jpg", "45t-soufflez-les-bougies-rossi.jpg", 250, 250);
+    body = presentArticlePhotos(body, album1981Captions, {
+      "album-vrai-1981-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/70728.html"],
+      "45t-sans-famille-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/13930.html"],
+      "45t-soufflez-les-bougies-rossi.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/20581.html"],
+    });
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -605,6 +623,29 @@ const mireilleMathieuTranscription = `<details class="article-transcription">
 <p><cite>Charles Trenet</cite></p>
 </blockquote>
 </details>`;
+
+const album1981Captions: Record<string, string> = {
+  "vignette-vrai.jpg": "Charles Trenet dans un jardin, devant une sculpture.",
+  "ici-paris-1810.jpg": "Ici Paris évoque le retrait de Charles Trenet après la mort de sa mère.",
+  "pascal-sevran-2.jpg": "Pascal Sevran devant des pochettes de disques.",
+  "salut-trenet.jpg": "« Salut Trenet ! », la rencontre racontée par Pascal Sevran dans Les Nouvelles littéraires.",
+  "ici-paris-1863.jpg": "Ici Paris annonce douze nouvelles chansons de Charles Trenet.",
+  "cd-soufflez-les-bougies.jpg": "Le disque Soufflez, soufflez les bougies, enregistré à La Varenne.",
+  "45t-soufflez-les-bougies-rossi.jpg": "45-tours Soufflez les bougies, interprété par Tino et Laurent Rossi.",
+  "grand-echiquier-rossi.jpg": "Charles Trenet avec Tino et Laurent Rossi au Grand Échiquier.",
+  "45t-sans-famille-cbs.jpg": "45-tours du générique de Sans famille, interprété par Charles Trenet.",
+  "sans-famille-02.jpg": "Annonce télévisée d’un épisode de Sans famille.",
+  "sans-famille-01.jpg": "Image de la série Sans famille, d’après le roman d’Hector Malot.",
+  "45t-gilles-charbonnier.jpg": "Le 45-tours de Gilles Charbonnier, premier interprète de Y’a ma Kamabah.",
+  "special-charles-trenet.jpg": "Coupure de presse annonçant une émission spéciale Charles Trenet.",
+  "album-vrai-1981-cbs.jpg": "Pochette du 33-tours Vrai ! Vrai ! Vrai !, CBS 85038.",
+  "pierre-bouteiller-1971.jpg": "Pierre Bouteiller, photographié en 1971.",
+  "cd-ecologiste.jpg": "Pochette du disque L’Écologiste.",
+  "ecologiste-1.jpg": "Manuscrit de L’Écologiste, première page.",
+  "ecologiste-2.jpg": "Manuscrit de L’Écologiste, deuxième page.",
+  "y-a-ma-kamabah.jpg": "Texte dactylographié de Y’a ma Kamabah, annoté à la main.",
+  "pierre-bouteiller-portrait.jpg": "Portrait de Pierre Bouteiller.",
+};
 
 function presentArticlePhotos(
   html: string,
