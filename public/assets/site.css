@@ -670,11 +670,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-:is([data-article="119"], [data-article="121"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"], [data-article="128"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"], [data-article="128"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }

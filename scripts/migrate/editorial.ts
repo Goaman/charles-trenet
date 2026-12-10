@@ -292,6 +292,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/\s*(<img\b[^>]*src="\/media\/programme-etoile-4\.jpg"[^>]*>)/i, "<br>$1");
     body = presentArticlePhotos(body, etoile1961Captions);
   }
+  if (id === 128) {
+    intro = presentArticlePhotos(intro, epurationCaptions);
+    body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
+      "</blockquote>\n<p>$1</p>");
+    body = presentArticlePhotos(largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 300, 361), epurationCaptions);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
@@ -445,6 +451,14 @@ const etoile1961Captions: Record<string, string> = {
   "loge-etoile-3.jpg": "Charles Trenet avec Jean Nohain.",
   "facade-etoile.jpg": "La façade du Théâtre de l’Étoile, avec Charles Trenet à l’affiche.",
   "scene-etoile-2.jpg": "Charles Trenet au micro durant le récital.",
+};
+
+const epurationCaptions: Record<string, string> = {
+  "vignette-epuration.jpg": "Charles Trenet, le doigt sur les lèvres.",
+  "charles-soucieux.jpg": "Charles Trenet, penché sur des feuillets.",
+  "charles-goguenard.jpg": "Charles Trenet, la main au menton.",
+  "trenet-mise-au-point.jpg": "Charles Trenet, l’index levé.",
+  "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
 };
 
 function presentArticlePhotos(html: string, captions: Record<string, string>): string {
