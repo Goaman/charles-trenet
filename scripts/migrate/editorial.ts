@@ -425,6 +425,28 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = [presentDvdEditions(intro).trim(), body].filter(Boolean).join("\n");
     intro = "";
   }
+  if (id === 143) {
+    const opening = /<img\b[^>]*\ssrc="\/media\/sevran-trenet-elysees-1988\.jpg"[^>]*>/i.exec(intro)?.[0];
+    const portrait = /<img\b[^>]*\ssrc="\/media\/sevran-chance-chansons\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (opening && portrait) {
+      intro = intro.replace(opening, portrait);
+      body = body.replace(portrait, opening);
+    }
+    intro = presentArticlePhotos(intro, sevranCaptions);
+    body = largerImage(body, "livre-vie-sans-lui-sevran.jpg", "sevran-la-vie-sans-lui-albin-michel.jpg", 850, 1364);
+    body = largerImage(body, "livre-lendemain-fetes.jpg", "sevran-des-lendemains-de-fetes-albin-michel.jpg", 850, 1300);
+    body = presentArticlePhotos(body, sevranCaptions, {
+      "sevran-la-vie-sans-lui-albin-michel.jpg": ["Voir la notice d’Albin Michel", "https://www.albin-michel.fr/la-vie-sans-lui-9782226113801"],
+      "sevran-des-lendemains-de-fetes-albin-michel.jpg": ["Voir la notice d’Albin Michel", "https://www.albin-michel.fr/des-lendemains-de-fetes-9782226121240"],
+    });
+    body = body
+      .replace(/<p><strong>LA CHANCE AUX CHANSONS<\/strong><\/p>/i, "<h2>La Chance aux chansons</h2>")
+      .replace(/<p><strong>\s*LA CHANCE AUX CHANSONS – LES DIX ANS\.\s*<\/strong>\s*<br>/i, "<h3>Les dix ans de l’émission</h3>\n<p>")
+      .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/cd-sevran\.jpg"[\s\S]*?<\/figure>)\s*<p><strong>SON PREMIER ALBUM\.\s*<\/strong><\/p>/i,
+        "<h2>Son premier album</h2>\n$1")
+      .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/sevran-la-vie-sans-lui-albin-michel\.jpg"[\s\S]*?<\/figure>)\s*<p>PASCAL SEVRAN ÉCRIVAIN<br>/i,
+        "<h2>Pascal Sevran écrivain</h2>\n$1\n<p>");
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -872,6 +894,22 @@ ${description}
       return `<h2>${kind.toUpperCase() === "DVD" ? "DVD" : "Compilations"}</h2>\n<div class="fiches">\n${cards.trim()}\n</div>\n`;
     });
 }
+
+const sevranCaptions: Record<string, string> = {
+  "sevran-chance-chansons.jpg": "Pascal Sevran et Charles Trenet.",
+  "pascal-sevran-defendre.jpg": "« Il faut défendre la chanson française », entretien avec Pascal Sevran dans Télé 7 Jours, le 2 juin 1984.",
+  "elysees-1988.jpg": "Charles Trenet, François Mitterrand et Pascal Sevran.",
+  "sevran-7jours.jpg": "Portrait de Pascal Sevran dans Télé 7 Jours.",
+  "chance-chansons-10-ans.jpg": "Les dix ans de La Chance aux chansons dans Télé 7 Jours, le 23 avril 1994.",
+  "andre-bernard.jpg": "André Bernard, collectionneur et programmateur de La Chance aux chansons, dans Télé 7 Jours.",
+  "figaro-nov-2000.jpg": "L’entretien de Pascal Sevran sur l’arrêt de son émission dans Le Figaro, le 14 novembre 2000.",
+  "cd-sevran.jpg": "Pochette et disque de Succès français, premier album de Pascal Sevran, en 1992.",
+  "sevran-la-vie-sans-lui-albin-michel.jpg": "La Vie sans lui, journal de Pascal Sevran publié chez Albin Michel en 2000.",
+  "sevran-des-lendemains-de-fetes-albin-michel.jpg": "Des lendemains de fêtes, deuxième volume du journal de Pascal Sevran, publié chez Albin Michel en 2001.",
+  "livre-music-hall-sevran.jpg": "Le Music-Hall français, de Mayol à Julien Clerc, publié chez Olivier Orban en 1978.",
+  "livre-dictionnaire.jpg": "Quatrième de couverture du Dictionnaire de la chanson française de Pascal Sevran.",
+  "sevran-trenet-elysees-1988.jpg": "Pascal Sevran et Charles Trenet sur une photographie d’archives.",
+};
 
 function presentArticlePhotos(
   html: string,
