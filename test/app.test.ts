@@ -285,8 +285,10 @@ describe("SEO", () => {
     expect(body).not.toContain('src="/media/vignette-cabu-trenet-livre.jpg"');
     const collection = queries.articleById.get(142)!;
     expect(collection.cover_width).toBe(800);
-    expect(collection.intro_html).toContain('src="/media/dvd-la-vie-qui-va-hd.jpg"');
-    expect(collection.intro_html).toContain('src="/media/dvd-je-chante.jpg"');
+    const catalogue = await (await get(articleUrl(collection))).text();
+    expect(catalogue.match(/class="fiche dvd-edition"/g)).toHaveLength(12);
+    expect(catalogue).toContain('src="/media/dvd-la-vie-qui-va-hd.jpg"');
+    expect(catalogue).toContain('src="/media/dvd-je-chante-gaumont.jpg"');
   });
   test("song names in articles are italicized and link to lyrics without changing quotations or film titles", async () => {
     const mer = await (await get("/articles/12-la-mer-danse-comme-un-pied")).text();

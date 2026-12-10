@@ -421,6 +421,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "telerama-chatelet.jpg": ["Lire l\u2019article du 14 d\u00E9cembre 1988", "https://www.telerama.fr/musique/en-1988-quand-trenet-faisait-boum-dans-telerama-6815342.php"],
     });
   }
+  if (id === 142) {
+    body = [presentDvdEditions(intro).trim(), body].filter(Boolean).join("\n");
+    intro = "";
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -807,6 +811,67 @@ const chatelet1988Captions: Record<string, string> = {
   "france-soir-chatelet.jpg": "Charles Trenet et les Petits Chanteurs à la Croix de Bois, dans France-Soir.",
   "telerama-chatelet.jpg": "« Quand Trenet a fait boum ! », en couverture de Télérama.",
 };
+
+const dvdEditions: Record<string, { title: string; credit: string; cover?: [string, number, number, string] }> = {
+  "vie-qui-va.jpg": { title: "Charles Trenet, la vie qui va", credit: "EMI Music Marketing" },
+  "dvd-la-vie-qui-va-hd.jpg": { title: "Charles Trenet, la vie qui va", credit: "EMI Music Marketing" },
+  "trenet-par-trenet.jpg": { title: "Trenet par Trenet, 1913–2013", credit: "LMLR · Réalisation de Jacques Pessis", cover: ["dvd-trenet-par-trenet-anniversaire.jpg", 850, 1491, "https://www.e.leclerc/fp/trenet-par-trenet-1913-2013-3700477820749"] },
+  "dvd-je-chante.jpg": { title: "Je chante", credit: "Gaumont · Réalisation de Christian Stengel", cover: ["dvd-je-chante-gaumont.jpg", 850, 1491, "https://www.e.leclerc/fp/je-chante-3607483193693"] },
+  "dvd-cavalcade-heures.jpg": { title: "La Cavalcade des heures", credit: "Gaumont · Réalisation d’Yvan Noé", cover: ["dvd-la-cavalcade-des-heures-gaumont.jpg", 850, 1189, "https://www.fnac.com/a4119997/La-cavalcade-des-heures-DVD-Fernandel-DVD-Zone-2"] },
+  "dvd-36-chandelles.jpg": { title: "C’est arrivé à 36 chandelles", credit: "René Château Vidéo · Réalisation d’Henri Diamant-Berger", cover: ["dvd-36-chandelles-rene-chateau.jpg", 260, 463, "https://www.renechateauvideo.com/fr/article-232-cest_arrive_a_36_chandelles.php"] },
+  "dvd-boum-sur-paris-2017.jpg": { title: "Boum sur Paris", credit: "LCJ Éditions · Réalisation de Maurice de Canonge" },
+  "dvd-36etoiles.jpg": { title: "36 étoiles en plein jour", credit: "Éditions Montparnasse", cover: ["dvd-36-etoiles-en-plein-jour.webp", 280, 444, "https://www.ammareal.fr/dvd/377964-36-etoiles-en-plein-jour"] },
+  "dvd-telechansons2.jpg": { title: "Télé-chansons, volume 2", credit: "LCJ Éditions" },
+  "dvd-telechansons5.jpg": { title: "Télé-chansons, volume 5", credit: "LCJ Éditions" },
+  "dvd-telechansons6.jpg": { title: "Télé-chansons, volume 6", credit: "LCJ Éditions", cover: ["dvd-tele-chansons-volume-6.jpg", 750, 1000, "https://tiendamia.com.uy/p/amz/b006lr7u7c/tele-chansons-6-les-plus-grands-noms-de-la-chanson"] },
+  "dvd-25succes.jpg": { title: "Charles Trenet, 25 succès", credit: "Studio Isis", cover: ["dvd-charles-trenet-25-succes.jpg", 1071, 1500, "https://mediatheques.agglo-larochelle.fr/Default/doc/SYRACUSE/2318275/charles-trenet-le-fou-chantant-25-succes-charles-trenet-aut-comp-chant"] },
+  "dvd-chanteurs-toujours-2017.jpg": { title: "Chanteurs de toujours, volumes 1 et 2", credit: "Éditions Montparnasse", cover: ["dvd-chanteurs-de-toujours-coffret.jpg", 1000, 1000, "https://i.editionsmontparnasse.fr/catalogue/products/big/3346030019887.jpg"] },
+};
+
+function presentDvdEditions(html: string): string {
+  return html.replace(/<p>\s*(DVD|COMPILATIONS)\s*<\/p>\s*<hr\s*\/?>\s*([\s\S]*?)(?=<p>\s*COMPILATIONS\s*<\/p>|$)/gi,
+    (_group, kind: string, entries: string) => {
+      const cards = entries.replace(
+        /<p>([^\n]*?)<\/p>\s*<p>\s*(<img\b[^>]*\ssrc="\/media\/([^"]+)"[^>]*>)[^<]*<\/p>([\s\S]*?)(?=<p>[^\n]*?<\/p>\s*<p>\s*<img\b|$)/gi,
+        (_entry, heading: string, image: string, filename: string, copy: string) => {
+          const edition = dvdEditions[filename];
+          if (!edition) return _entry;
+          const { title, credit, cover: replacement } = edition;
+          const [originalTitle, ...formats] = heading.split(/<br\s*\/?>/i);
+          const year = /\((\d{4})\)/.exec(originalTitle ?? "")?.[1];
+          const photo = (replacement ? largerImage(image, filename, replacement[0], replacement[1], replacement[2]) : image)
+            .replace(/\sclass="[^"]*"/, "")
+            .replace(/\salt="[^"]*"/, ` alt="Jaquette de ${title}"`)
+            .replace("<img ", '<img class="fiche-cover" ');
+          const source = replacement ? `<a class="dvd-image-credit" href="${replacement[3]}">Source de la jaquette</a>` : "";
+          const description = copy.trim()
+            .replace(/<p>\s*<u>\s*SYNOPSIS\s*<\/u>\s*:\s*<\/p>/gi, "<h4>Synopsis</h4>")
+            .replace(/<p>\s*<u>\s*PR[ÉE]SENTATION\s*<\/u>\s*:\s*<\/p>/gi, "<h4>Présentation</h4>")
+            .replace(/<p>\s*<u>\s*DISTRIBUTION\s*<\/u>\s*:\s*<br\s*\/?>\s*([\s\S]*?)<\/p>/gi,
+              "<details><summary>Distribution</summary><p>$1</p></details>")
+            .replace(/<p>\s*<u>\s*(DVD [12]|CD AUDIO)([^<]*)<\/u>\s*:\s*<\/p>\s*(<p>[\s\S]*?<\/p>)/gi,
+              (_discs, disc: string, label: string, tracks: string) => {
+                const name = label.trim().replace(/^["«]\s*|\s*["»]$/g, "");
+                const summary = name ? `${disc} – ${name.replace("d'un Fou Chantant", "d’un fou chantant")}` : "CD audio";
+                return `<details><summary>${summary}</summary>${tracks}</details>`;
+              });
+          const descriptionLines = formats.map(item => item.trim());
+          if (/ANNIVERSAIRE/i.test(originalTitle ?? "")) descriptionLines.unshift("Édition anniversaire");
+          const format = descriptionLines.length ? `<p class="dvd-format">${descriptionLines.join("<br>")}</p>` : "";
+          return `<section class="fiche dvd-edition">
+<div class="fiche-covers dvd-cover">${photo}${source}</div>
+<div class="fiche-text">
+<h3 class="fiche-title">${title}</h3>
+<p class="fiche-meta">${year ? year + " · " : ""}${credit}</p>
+${format}
+${description}
+</div>
+</section>
+`;
+        });
+      return `<h2>${kind.toUpperCase() === "DVD" ? "DVD" : "Compilations"}</h2>\n<div class="fiches">\n${cards.trim()}\n</div>\n`;
+    });
+}
 
 function presentArticlePhotos(
   html: string,

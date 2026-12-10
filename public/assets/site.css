@@ -964,3 +964,32 @@ a.song-title:hover { color: var(--red); text-decoration: underline; }
   .prose img { max-width: 40% !important; box-shadow: none !important; }
   figure[data-youtube] { display: none; }
 }
+
+[data-article="142"].article { grid-template-columns: minmax(0, 52rem); }
+[data-article="142"] .article-aside:not(:has(*)) { display: none; }
+[data-article="142"] .article-body > h2:first-child { margin-top: .5em; }
+[data-article="142"] .prose .dvd-edition {
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 1rem 1.65rem;
+  padding-block: 1.75rem;
+}
+[data-article="142"] .prose .dvd-cover { display: grid; justify-items: center; gap: .45rem; }
+[data-article="142"] .prose .dvd-cover img.fiche-cover {
+  width: 100%;
+  height: 20rem;
+  max-height: none;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+.dvd-image-credit { font: .78rem/1.35 var(--ui); }
+.dvd-edition h4 { margin: .85em 0 .25em; font-size: 1em; }
+.dvd-format { font-size: .94rem; }
+.dvd-edition details { margin: .65rem 0 0; border-top: 1px solid var(--line); padding-top: .55rem; }
+.dvd-edition summary { cursor: pointer; font-weight: 650; }
+.dvd-edition details p { margin: .5rem 0 .15rem; }
+@media (max-width: 640px) {
+  [data-article="142"] .prose .dvd-edition { grid-template-columns: minmax(0, 1fr); }
+  [data-article="142"] .prose .dvd-edition .fiche-text { grid-column: 1; }
+  [data-article="142"] .prose .dvd-cover img.fiche-cover { width: min(100%, 14rem); }
+}
+[data-article="142"] .prose .dvd-cover img[src$="/dvd-chanteurs-de-toujours-coffret.jpg"] { object-fit: cover; }
