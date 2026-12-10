@@ -526,6 +526,33 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "obseques-charles-trenet-narbonne-2001.jpg": ["Lire le reportage dans La Dépêche", "https://www.ladepeche.fr/2021/02/19/mort-de-charles-trenet-lhommage-des-anonymes-lors-des-obseques-a-narbonne-9382350.php"],
     });
   }
+  if (id === 152) {
+    const brochure = /<p><img\b[^>]*\ssrc="\/media\/maison-trenet-narbonne\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
+    if (brochure) {
+      intro = intro.replace(brochure, `<p>${cover("maison-natale-charles-trenet-narbonne.jpg", "article-photo")}</p>`);
+      body = body.replace(/<hr\s*\/?>/i, (rule) => `${brochure}\n${rule}`);
+    }
+    intro = presentArticlePhotos(intro, narbonneMonAmieCaptions, {
+      "maison-natale-charles-trenet-narbonne.jpg": ["Jean-Hugues Roy, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg"],
+    }).replace("Jean-Hugues Roy, Wikimedia Commons</a></figcaption>",
+      'Jean-Hugues Roy, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></figcaption>');
+
+    const archive1971 = /<img\b[^>]*\ssrc="\/media\/un-poete-sur-la-2\.jpg"[^>]*>/i.exec(body)?.[0];
+    const archive1974 = /<img\b[^>]*\ssrc="\/media\/trenetvision\.png"[^>]*>/i.exec(body)?.[0];
+    if (archive1971 && archive1974) {
+      body = body.replace(archive1974, "").replace(archive1971, archive1974)
+        .replace(/<p><strong>Pour des « chansons en liberté »/i, (text) => `<p>${archive1971}</p>\n${text}`);
+    }
+    body = presentArticlePhotos(body, narbonneMonAmieCaptions, {
+      "un-poete-sur-la-2.jpg": ["Voir la présentation de l’archive INA par LCP", "https://lcp.fr/presse/communiques-de-presse/rembob-ina-charles-trenet-un-poete-sur-la-deux-1971-mardi-11-aout-a"],
+      "maison-trenet-narbonne.jpg": ["Voir la maison natale sur le site de la Ville de Narbonne", "https://www.narbonne.fr/maison-natale-charles-trenet"],
+    });
+    body = body
+      .replace(/<p><strong>(Seulement deux concerts à Narbonne \?|Des sentiments mélangés \?|Pour des « chansons en liberté »[^<]+)<\/strong><\/p>/gi, "<h2>$1</h2>")
+      .replace(/<p><strong>(Un poète sur la 2)<\/strong><\/p>/i, "<h3>$1</h3>")
+      .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/narbonne-1991-plaque\.jpg")/i,
+        "<h2>L’avenue Charles Trenet en 1991</h2>\n$1");
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1084,6 +1111,22 @@ const adieuPoeteCaptions: Record<string, string> = {
   "adieu9.jpg": "« L’adieu au poète », à la une de France-Soir après la cérémonie parisienne.",
   "adieu4.jpg": "« L’adieu à Trenet », coupure de presse sur l’hommage à la Madeleine.",
   "obseques-charles-trenet-narbonne-2001.jpg": "L’hommage au cimetière de l’Ouest, à Narbonne, le 26 février 2001. Photo de Christophe Barreau, archives de L’Indépendant.",
+};
+
+const narbonneMonAmieCaptions: Record<string, string> = {
+  "maison-natale-charles-trenet-narbonne.jpg": "La maison natale de Charles Trenet à Narbonne, en 2014. Photo redimensionnée.",
+  "narbonne-1950.jpg": "Un char décoré à l’effigie de Charles Trenet et de ses chansons.",
+  "narbonne-1968.jpg": "Charles Trenet sur les toits de Narbonne en 1964, d’après la légende de la coupure.",
+  "narbonne-1971.jpg": "Charles Trenet au bord d’une fontaine.",
+  "narbonne-mon-amie.jpg": "Carte postale de Narbonne avec des portraits de Charles Trenet et des vues de la ville.",
+  "narbonne-facade.jpg": "Une fresque narbonnaise rend hommage à Charles Trenet et à la chanson Narbonne mon amie.",
+  "narbonne-presse.jpg": "Quelques titres de la presse régionale sur l’accueil réservé à Charles Trenet à Narbonne.",
+  "un-poete-sur-la-2.jpg": "Coupure annonçant Un poète sur la 2, autour du récital donné à Narbonne en 1971.",
+  "trenetvision.png": "Annonce d’une rediffusion de Trenetvision, le film réalisé par Jacques Ertaud.",
+  "jacques-ertaud.jpg": "Jacques Ertaud, réalisateur de Trenetvision.",
+  "narbonne-1991-plaque.jpg": "Charles Trenet sous la plaque de l’avenue qui porte son nom, inaugurée le 18 mai 1991.",
+  "narbone-independant-annif.jpg": "Charles Trenet présente le numéro de L’Indépendant qui lui souhaite son anniversaire.",
+  "maison-trenet-narbonne.jpg": "Dépliant de la Maison Charles Trenet à Narbonne.",
 };
 
 function presentArticlePhotos(
