@@ -553,6 +553,31 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/narbonne-1991-plaque\.jpg")/i,
         "<h2>L’avenue Charles Trenet en 1991</h2>\n$1");
   }
+  if (id === 153) {
+    const portrait = /<img\b[^>]*\ssrc="\/media\/vignette-lyon-charbonieres\.jpg"[^>]*>/i.exec(intro)?.[0];
+    const aix = /<p>(<img\b[^>]*\ssrc="\/media\/france-dimanche-2\.jpg"[^>]*>)\s*<\/p>/i.exec(body);
+    if (portrait && aix) {
+      intro = intro.replace(portrait, aix[1]!);
+      body = body.replace(aix[0], "")
+        .replace(/(<strong>CHARLES TRENET À LYON-CHARBONNIÈRES[^<]*<\/strong><br><em>par Jean Séraphin<\/em><br>[^<]*<\/p>)/i,
+          (_paragraph, heading) => `${heading}\n<p>${portrait}</p>`);
+    }
+    intro = presentArticlePhotos(intro, revuePresse1964Captions, {
+      "france-dimanche-2.jpg": ["Lire le compte rendu du Monde sur la rentrée à Aix", "https://www.lemonde.fr/archives/article/1964/02/24/rentree-de-charles-trenet-a-aix-en-provence_2129662_1819218.html"],
+    }).replace(/<p><strong>(CHARLES TRENET À AIX-EN-PROVENCE[^<]+)<\/strong><br>/i, "<h2>Charles Trenet à Aix-en-Provence les 21 et 22 février 1964</h2>\n<p>");
+    body = largerImage(body, "casino-boulogne.jpg", "casino-boulogne-1960.jpg", 804, 478);
+    body = presentArticlePhotos(body, revuePresse1964Captions, {
+      "casino-lyon-charbonnieres.jpg": ["Voir l’histoire du casino de Charbonnières", "https://charbonnieres-histoire.fr/le-casino/"],
+      "casino-boulogne-1960.jpg": ["Voir le dossier patrimonial de Boulogne-sur-Mer, p. 10", "https://vpah-hauts-de-france.fr/wp-content/uploads/2019/04/laissez-vous-conter-reconstruction.pdf#page=10"],
+    });
+    body = body
+      .replace(/<em class="song-title"><a href="\/chansons\/france-dimanche">France dimanche<\/a><\/em>/, "<em>France Dimanche</em>")
+      .replace(/<p><strong>CHARLES TRENET À NICE le 13 mars 1964<\/strong><br>/i, "<h2>Charles Trenet à Nice le 13 mars 1964</h2>\n<p>")
+      .replace(/<p><strong>CHARLES TRENET À LYON-CHARBONNIÈRES du 14 au 22 mars 1964\s*<\/strong><br>/i, "<h2>Charles Trenet à Lyon-Charbonnières du 14 au 22 mars 1964</h2>\n<p>")
+      .replace(/<p><strong>CHARLES TRENET À BOULOGNE-SUR-MER, le 28 mars 1964<\/strong><\/p>/i, "<h2>Charles Trenet à Boulogne-sur-Mer, le 28 mars 1964</h2>")
+      .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/casino-(?:lyon-charbonnieres|boulogne-1960)\.jpg"[\s\S]*?<\/figure>)\s*(<h2>[^<]+<\/h2>)/gi,
+        "$2\n$1");
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1127,6 +1152,17 @@ const narbonneMonAmieCaptions: Record<string, string> = {
   "narbonne-1991-plaque.jpg": "Charles Trenet sous la plaque de l’avenue qui porte son nom, inaugurée le 18 mai 1991.",
   "narbone-independant-annif.jpg": "Charles Trenet présente le numéro de L’Indépendant qui lui souhaite son anniversaire.",
   "maison-trenet-narbonne.jpg": "Dépliant de la Maison Charles Trenet à Narbonne.",
+};
+
+const revuePresse1964Captions: Record<string, string> = {
+  "france-dimanche-2.jpg": "« Vous m’avez rendu la joie de vivre », le retour de Charles Trenet sur scène à Aix-en-Provence dans France Dimanche.",
+  "france-soir-revue-presse.jpg": "« Charles Trenet, chanteur musclé », photographie et légende de France-Soir.",
+  "aurore-revue-presse.jpg": "L’Aurore du 23 février 1964 souligne les nombreux rappels lors de la rentrée d’Aix-en-Provence.",
+  "france-dimanche-914.jpg": "Charles Trenet au micro, dans le numéro 914 de France Dimanche.",
+  "ici-paris-revue-presse.jpg": "« Charles Trenet reprend courage », coupure d’Ici Paris.",
+  "casino-lyon-charbonnieres.jpg": "Façade du casino de Charbonnières-les-Bains.",
+  "vignette-lyon-charbonieres.jpg": "Portrait de Charles Trenet.",
+  "casino-boulogne-1960.jpg": "Le casino de Boulogne-sur-Mer inauguré en 1960. Carte postale, collection David Liaudet – Archipostcard.",
 };
 
 function presentArticlePhotos(
