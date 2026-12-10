@@ -369,6 +369,16 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
+  if (id === 136) {
+    intro = presentArticlePhotos(intro, rondPoint1981Captions);
+    body = body.replace(/&lt;(?=<strong><em>JOSE ARTUR)/, "");
+    body = largerImage(body, "theatre-rond-point.jpg", "theatre-rond-point-paris-facade-2010.jpg", 560, 420);
+    body = presentArticlePhotos(body, rondPoint1981Captions, {
+      "theatre-rond-point-paris-facade-2010.jpg": ["Ralf.treinen, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Paris_theatre_du_rond_point.jpg"],
+    });
+    body = body.replace("Ralf.treinen, Wikimedia Commons</a></figcaption>",
+      'Ralf.treinen, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>');
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -645,6 +655,30 @@ const album1981Captions: Record<string, string> = {
   "ecologiste-2.jpg": "Manuscrit de L’Écologiste, deuxième page.",
   "y-a-ma-kamabah.jpg": "Texte dactylographié de Y’a ma Kamabah, annoté à la main.",
   "pierre-bouteiller-portrait.jpg": "Portrait de Pierre Bouteiller.",
+};
+
+const rondPoint1981Captions: Record<string, string> = {
+  "rond-point-1981-vignette.jpg": "Charles Trenet sur scène, les bras ouverts.",
+  "rond-point-presse1.jpg": "France-Soir Télé annonce le retour sur scène de Charles Trenet pour Jean-Louis Barrault.",
+  "rond-point-script1.jpg": "Déroulé de la soirée, avec le pot-pourri d’ouverture de Michel Legrand.",
+  "rond-point-script2.jpg": "Autre page du déroulé, avec le début de la seconde partie.",
+  "rond-point1.jpg": "Annonce du « Rond-Point de la chanson », avec la soirée Charles Trenet du 29 juin.",
+  "rond-point-billet.jpg": "Billet du 29 juin 1981 à 20 h 30 pour la grande salle du Théâtre du Rond-Point.",
+  "rond-point5.jpg": "Charles Trenet sur scène, son chapeau à la main.",
+  "rond-point7.jpg": "Charles Trenet salue les autres participants sur scène.",
+  "video-debit.jpg": "Vidéo de Charles Trenet interprétant Débit de l’eau, débit de lait.",
+  "rond-point6.jpg": "Charles Trenet lève son chapeau, entouré des artistes qui lui rendent hommage.",
+  "rond-point4.jpg": "Vue d’ensemble des artistes réunis sur la scène du Rond-Point.",
+  "video-duteil.jpg": "Vidéo d’Yves Duteil interprétant Le Serpent python.",
+  "video-vaucaire.jpg": "Vidéo de Cora Vaucaire interprétant Une noix.",
+  "video-debout.jpg": "Vidéo de Jean-Jacques Debout interprétant À la porte du garage.",
+  "theatre-rond-point-paris-facade-2010.jpg": "La façade du Théâtre du Rond-Point à Paris, photographiée en 2010.",
+  "rond-point-fukuda2.jpg": "Wasaburo Fukuda au micro.",
+  "rond-point-fukuda.jpg": "Le texte manuscrit en japonais de l’hommage de Wasaburo Fukuda à Charles Trenet.",
+  "rond-point-presse2.jpg": "« Chapeau, M. Trenet », coupure du Parisien.",
+  "rond-point-presse3.jpg": "« Hommage à Trenet », article de Michèle Dokan dans France-Soir.",
+  "rond-point-cassette.jpg": "Cassette de Radio France accompagnée d’un mot de l’équipe de José Artur.",
+  "rp-jose-arthur.jpg": "José Artur devant un micro de radio.",
 };
 
 function presentArticlePhotos(
