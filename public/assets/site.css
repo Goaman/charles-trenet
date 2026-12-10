@@ -670,11 +670,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
@@ -686,6 +686,10 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   height: clamp(9rem, 55vw, 22rem);
   object-fit: contain;
 }
+[data-article="144"] .prose .article-figure img:is([src$="/printemps-a-paris-affiche-cinema.jpg"], [src$="/biblio-trenet-meconnu.jpg"]) {
+  width: auto;
+  max-height: 26rem;
+}
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
 @media (max-width: 560px) {
@@ -694,7 +698,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="136"] .article-archive-photos:has(img:is([src$="/rond-point1.jpg"], [src$="/rond-point-fukuda.jpg"], [src$="/rond-point-presse2.jpg"])),
   [data-article="137"] .article-archive-photos:has(img:is([src$="/mumm-invitation.jpg"], [src$="/mumm-cassette-vhs.jpg"])),
   [data-article="138"] .article-archive-photos:has(img:is([src$="/brabants-dagblad.jpg"], [src$="/herald-tribune.jpg"])),
-  [data-article="141"] .article-archive-photos {
+  [data-article="141"] .article-archive-photos,
+  [data-article="144"] .article-archive-photos {
     grid-template-columns: minmax(0, 1fr);
   }
 }

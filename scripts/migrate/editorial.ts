@@ -447,6 +447,24 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/sevran-la-vie-sans-lui-albin-michel\.jpg"[\s\S]*?<\/figure>)\s*<p>PASCAL SEVRAN ÉCRIVAIN<br>/i,
         "<h2>Pascal Sevran écrivain</h2>\n$1\n<p>");
   }
+  if (id === 144) {
+    intro = intro
+      .replace(/<strong><em>(<img\b[^>]*\ssrc="\/media\/printemps-vignette\.jpg"[^>]*>)<\/em><\/strong>/i, "$1")
+      .replace('http://www.charliehebdo.fr/news/Trenet-meconnu-819.html', 'https://lesechappes.com/ouvrages/trenet-meconnu/');
+    intro = largerImage(intro, "printemps-vignette.jpg", "affiche-printemps-a-paris.jpg", 234, 350);
+    intro = presentArticlePhotos(intro, printempsParisCaptions);
+    body = largerImage(body, "affiche-printemps-a-paris.jpg", "printemps-a-paris-affiche-cinema.jpg", 483, 650);
+    body = largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 500, 601);
+    body = presentArticlePhotos(body, printempsParisCaptions, {
+      "printemps-a-paris-affiche-cinema.jpg": ["Voir l’affiche dans la fiche du film", "https://www.senscritique.com/film/printemps_a_paris/393842"],
+      "biblio-trenet-meconnu.jpg": ["Voir la notice de l’éditeur", "https://lesechappes.com/ouvrages/trenet-meconnu/"],
+    });
+    body = body
+      .replace(/<p><strong>SYNOPSIS<\/strong><em><br>/i, "<h2>Synopsis</h2>\n<p><em>")
+      .replace(/<p><strong>DISTRIBUTION<\/strong>\s*:<\/p>/i, "<h2>Distribution</h2>")
+      .replace(/<p><strong>CHARLES TRENET : \(BREVES\) VACANCES A DOMICILE<\/strong><br>/i,
+        "<h2>Charles Trenet et ses (brèves) vacances à domicile</h2>\n<p>");
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -909,6 +927,15 @@ const sevranCaptions: Record<string, string> = {
   "livre-music-hall-sevran.jpg": "Le Music-Hall français, de Mayol à Julien Clerc, publié chez Olivier Orban en 1978.",
   "livre-dictionnaire.jpg": "Quatrième de couverture du Dictionnaire de la chanson française de Pascal Sevran.",
   "sevran-trenet-elysees-1988.jpg": "Pascal Sevran et Charles Trenet sur une photographie d’archives.",
+};
+
+const printempsParisCaptions: Record<string, string> = {
+  "affiche-printemps-a-paris.jpg": "Charles Trenet dans Printemps à Paris, sur un document promotionnel en couleurs.",
+  "printemps-roman1.jpg": "Gisèle et Pierre dans le roman-photo d’Amor Films. « Je me demande si vous êtes bien sérieux. Vous avez l’air d’aimer surtout vous amuser. » « Quelle calomnie, ma chérie ! »",
+  "printemps-roman-2.jpg": "Gisèle et Pierre attablés au cabaret, dans le roman-photo d’Amor Films.",
+  "printemps-roman3.jpg": "Un numéro musical au cabaret, dans le roman-photo d’Amor Films.",
+  "printemps-a-paris-affiche-cinema.jpg": "Affiche de Printemps à Paris, le film de Jean-Claude Roy sorti en 1957.",
+  "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
 };
 
 function presentArticlePhotos(
