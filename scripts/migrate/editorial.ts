@@ -634,7 +634,8 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const poster = /<p>(<img\b[^>]*\ssrc="\/media\/nuit-du-jouet-1\.jpg"[^>]*>)<\/p>/i.exec(body);
     if (portrait && poster) {
       intro = intro.replace(portrait[0], poster[0]);
-      const author = largerImage(portrait[0], "jean-seraphin-vignette.jpg", "jean-seraphin-02.jpg", 133, 200);
+      const author = largerImage(portrait[0], "jean-seraphin-vignette.jpg", "jean-seraphin-02.jpg", 133, 200)
+        .replace("<img ", '<img style="clip-path:inset(0 7.6% 5.1% 0)" ');
       body = body.replace(poster[0], "").replace(/<p>(?=<strong><em>Le Gala du Jouet et la Presse)/i,
         () => `${author}\n<p>`);
     }
