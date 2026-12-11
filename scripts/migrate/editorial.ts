@@ -510,11 +510,23 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*((?:<img\b[^>]*>\s*)+)/gi, "</blockquote>\n<p>$1</p>\n");
     body = largerImage(body, "45t-bal-de-la-nuit.jpg", "olympia-1971-au-bal-de-la-nuit.jpg", 250, 250)
       .replace(/<img\b[^>]*src="\/media\/olympia-1971-au-bal-de-la-nuit\.jpg"[^>]*>/i,
-        (tag) => tag.replace("<img ", '<img style="clip-path:inset(2.5% 2.8% 3.5% 3.1%)" '));
+        (tag) => tag.includes(' style="') ? tag : tag.replace("<img ", '<img style="clip-path:inset(2.5% 2.8% 3.5% 3.1%)" '));
     body = largerImage(body, "45t-oiseau-vacances.jpg", "olympia-1971-oiseau-des-vacances.jpg", 250, 253);
     body = largerImage(body, "album-fidele-71.jpg", "olympia-1971-fidele.jpg", 370, 372);
-    body = body.replace(/<blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/olympia-1971-fidele\.jpg"[^>]*>)/i, "<p>$1</p>\n<blockquote>");
+    body = largerImage(body, "annonce-olympia-71.jpg", "olympia-1971-annonce-grand-format.jpg", 181, 480);
+    const televisionCover = cover("olympia-1971-tele-7-jours.jpg", "article-photo");
+    body = body
+      .replace(/<blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/olympia-1971-fidele\.jpg"[^>]*>)/i, "<p>$1</p>\n<blockquote>")
+      .replace(/(<p>En février 1971, après avoir reçu au MIDEM[\s\S]*?<\/p>)/,
+        '$1\n<p><img src="/media/distinctions-midem-1971.jpg" width="447" height="250" alt="" loading="lazy" decoding="async"></p>')
+      .replace("<p>Que de compliments aussi dans la presse !</p>",
+        "<p>Que de compliments aussi dans la presse !</p>\n<p>" + televisionCover + "</p>")
+      .replace("qu’il cultive dans son jardin extraordinaire.</p>", "qu’il cultive dans son jardin extraordinaire.</em></p>")
+      .replace("<p>Les jeunes ? Il en parle beaucoup, monsieur Trenet. Ça le tracasse, l’inquiète.</em>",
+        "<p><em>Les jeunes ? Il en parle beaucoup, monsieur Trenet. Ça le tracasse, l’inquiète.</em>");
     body = presentArticlePhotos(body, olympia1971Captions, olympia1971Sources);
+    body = body.replace("Quatre vues de Charles Trenet sur scène à l’Olympia.</figcaption>",
+      'Quatre vues de Charles Trenet sur scène à l’Olympia.<br><a href="https://www.galerie-roger-viollet.fr/fr/photo-charles-trenet-1913-2001-chanteur-et-844461-2643448186">Autre photo du récital, à la galerie Roger-Viollet</a></figcaption>');
   }
   if (id === 131) {
     intro = presentArticlePhotos(
@@ -1129,7 +1141,9 @@ const olympia1971Captions: Record<string, string> = {
   "programme-pub-olympia-71.jpg": "Dans le programme, publicité pour le piano Farfisa joué par Freddy Lienhart.",
   "facade-olympia-71.jpg": "Charles Trenet et Jacqueline Boyer à l’affiche de l’Olympia.",
   "billet-olympia-71.jpg": "Billet à tarif réduit pour le spectacle à l’Olympia.",
-  "annonce-olympia-71.jpg": "Annonce du spectacle de Charles Trenet à l’Olympia.",
+  "olympia-1971-annonce-grand-format.jpg": "Annonce du spectacle de Charles Trenet à l’Olympia.",
+  "distinctions-midem-1971.jpg": "Charles Trenet avec le trophée du MIDEM, à Cannes en 1971.",
+  "olympia-1971-tele-7-jours.jpg": "Charles Trenet en couverture de Télé 7 Jours, du 15 au 21 mai 1971.",
   "verre-olympia-71.jpg": "Verre illustré aux noms de Charles Trenet, Caravelli et Jacqueline Boyer.",
   "roger-couderc.jpg": "Portrait du journaliste Roger Couderc.",
   "presse-olympia.jpg": "Quatre vues de Charles Trenet sur scène à l’Olympia.",

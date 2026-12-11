@@ -29,6 +29,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 120) return alhambraSongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
   if (id === 126) return theatreDeLaVilleSongTitles(field, result);
+  if (id === 129 && field === "body") return olympia1971SongTitles(result);
   return result;
 }
 
@@ -105,4 +106,60 @@ function emphasizeSongLinks(html: string): string {
   return html
     .replace(/<em(?: class="song-title")?>(\s*)(<a href="\/chansons\/[^"]+">[^<]+<\/a>)([.]?)<\/em>/g, "$1$2$3")
     .replace(/<a href="\/chansons\/[^"]+">[^<]+<\/a>/g, '<em class="song-title">$&</em>');
+}
+
+const olympia1971Programme = [
+  "fidele", "chante-le-vent", "les-chiens-loups", null, "rachel-dans-ta-maison",
+  "l-oiseau-des-vacances", "au-bal-de-la-nuit", "l-abbe-a-l-harmonium", "le-revenant",
+  "il-y-avait-des-arbres", "kangourou", "ou-sont-ils-donc", null,
+  "la-famille-musicienne", "que-reste-t-il-de-nos-amours", "mam-zelle-clio",
+  "la-tarentelle-de-caruso", "boum", "la-folle-complainte", "le-jardin-extraordinaire",
+  "l-heritage-infernal", "le-soleil-et-la-lune", "la-romance-de-paris", "la-mer",
+  "y-a-d-la-joie", "je-chante", "l-ame-des-poetes", "moi-j-aime-le-music-hall", "douce-france",
+];
+
+export function olympia1971SongTitles(html: string): string {
+  const song = (slug: string, title: string) => '<a href="/chansons/' + slug + '">' + title + "</a>";
+  const withLinks = html
+    .replace(/<blockquote>\s*<em>1\) Fidèle,[\s\S]*?29\) Douce France\.\s*<\/em>\s*<\/blockquote>/,
+      (programme) => {
+        const entries = [...programme.matchAll(/(\d+)\)\s*(.*?)(?:[,;]\s*(?=\d+\))|\.(?=\s*<\/em>))/gs)];
+        if (entries.length !== olympia1971Programme.length || entries.some((entry, index) => Number(entry[1]) !== index + 1)) return programme;
+        const titles = entries.map((entry, index) => {
+          const entryText = entry[2]!.trim();
+          const title = entryText.replace(/\s*\(.+?\)$/, "")
+            .replace("Mamzelle Clio", "Mam’zelle Clio")
+            .replace("Y a d’la joie", "Y’a d’la joie")
+            .replace("Implorante la Plante", "Implorante la plante")
+            .replace("Moi, j’aime le music-hall", "Moi j’aime le music-hall");
+          const note = entryText.match(/\s*\(.+?\)$/)?.[0]
+            ?.replace("Revoir Paris", song("revoir-paris", "Revoir Paris")) ?? "";
+          const slug = olympia1971Programme[index];
+          const label = slug ? song(slug, title) : '<em class="song-title">' + title + "</em>";
+          return "<li>" + label + note + "</li>";
+        });
+        return '<ol class="olympia-repertoire">\n' + titles.join("\n") + "\n</ol>";
+      })
+    .replace("<em> Le revenant</em>", song("le-revenant", "Le revenant"))
+    .replace("<em>Le revenant</em>", song("le-revenant", "Le revenant"))
+    .replace("avant-première <em>Fidèle</em>", "avant-première " + song("fidele", "Fidèle"))
+    .replace(/«\s*(<a href="\/chansons\/il-y-avait-des-arbres">Il y avait des arbres<\/a>)…\s*»/, "$1…")
+    .replace("« Il y avait des arbres… »", song("il-y-avait-des-arbres", "Il y avait des arbres") + "…")
+    .replaceAll("« La romance de Paris »", song("la-romance-de-paris", "La romance de Paris"))
+    .replaceAll("« L’âme des poètes »", song("l-ame-des-poetes", "L’âme des poètes"))
+    .replaceAll("« Rachel »", song("rachel-dans-ta-maison", "Rachel"))
+    .replaceAll(">La Mer</a>", ">La mer</a>")
+    .replace("Y a d’la joie à l’Olympia", song("y-a-d-la-joie", "Y’a d’la joie") + " à l’Olympia")
+    .replace("« Douce France, cher pays de mon enfance… »",
+      song("douce-france", "Douce France") + ", « cher pays de mon enfance… »")
+    .replace("avait chanté :</em> « J’aime la terre", "avait chanté dans </em>" + song("un-rien-me-fait-chanter", "Un rien me fait chanter") + " : « J’aime la terre")
+    .replace("comme la fleur bleue qu’il cultive dans son jardin extraordinaire", "comme la " +
+      song("fleur-bleue", "fleur bleue") + " qu’il cultive dans son " + song("le-jardin-extraordinaire", "jardin extraordinaire"))
+    .replace("n’auront pour jardin extraordinaire que", "n’auront pour " + song("le-jardin-extraordinaire", "jardin extraordinaire") + " que")
+    .replace("<em>Où êtes-vous allées mes belles amourettes</em>", '<em class="song-title">Où êtes-vous allées mes belles amourettes</em>')
+    .replace("45-tours Au bal de la nuit / Le Revenant,", "45-tours " +
+      song("au-bal-de-la-nuit", "Au bal de la nuit") + " / " + song("le-revenant", "Le revenant") + ",")
+    .replace("45-tours L’Oiseau des vacances,", "45-tours " + song("l-oiseau-des-vacances", "L’oiseau des vacances") + ",")
+    .replace("Pochette de l’album Fidèle,", "Pochette de l’album <em>Fidèle</em>,");
+  return emphasizeSongLinks(withLinks);
 }
