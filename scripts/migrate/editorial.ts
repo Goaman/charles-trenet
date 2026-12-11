@@ -606,6 +606,29 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "charles-trenet-bastille-1993-ina.jpg": ["Voir le reportage de l’INA", "https://www.dailymotion.com/video/x1qwkvj"],
     });
   }
+  if (id === 156) {
+    const poster = /<img\b[^>]*\ssrc="\/media\/vignette-affiche-congres\.jpg"[^>]*>/i.exec(intro)?.[0];
+    const stage = /<img\b[^>]*\ssrc="\/media\/palais-4-1993\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (poster && stage) {
+      intro = intro.replace(poster, () => stage);
+      body = body.replace(stage, "").replace(
+        /<p>(?=<img\b[^>]*\ssrc="\/media\/affichage-palais-congres\.jpg")/i,
+        () => `<p>${poster}</p>\n<p>`,
+      );
+    }
+    body = largerImage(body, "cd-mon-coeur-senvole.jpg", "discographie-mon-coeur-s-envole.jpg", 500, 480);
+    body = largerImage(body, "cd-recital.jpg", "recital.jpg", 265, 265);
+    body = body.replace(
+      /(?<=">)(?=<img\b[^>]*\ssrc="\/media\/(?:paais-presse-parisien2|palais-presse-francesoir-93|recital)\.jpg")/gi,
+      "<br>",
+    );
+    intro = presentArticlePhotos(intro, palais1993Captions, {
+      "palais-4-1993.jpg": ["Voir l’extrait du 29 octobre 1993 dans les archives de l’INA", "https://www.youtube.com/watch?v=9WuzWn1qwFA"],
+    });
+    body = presentArticlePhotos(body, palais1993Captions, {
+      "vignette-affiche-congres.jpg": ["Voir l’annonce du récital dans Le Monde", "https://www.lemonde.fr/archives/article/1993/09/09/les-rendez-vous-culturels-de-la-rentree-chanson-jeunesse_3942077_1819218.html"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1213,6 +1236,34 @@ const bastille1993Captions: Record<string, string> = {
   "bastille-1993-liberation.jpg": "« Charles étrennes », le compte rendu de Serge Loupien dans Libération.",
   "bastille-1993-match.jpg": "Charles Trenet dans Paris Match du 27 mai 1993.",
   "bastille-1993-globe.jpg": "« Trenet a 80 ans », en couverture de Globe Hebdo.",
+};
+
+const palais1993Captions: Record<string, string> = {
+  "palais-4-1993.jpg": "Charles Trenet sur la scène du Palais des Congrès en 1993.",
+  "vignette-affiche-congres.jpg": "Affiche du récital, du 28 octobre au 21 novembre 1993.",
+  "palais-statue-grevin.jpg": "Le mannequin de cire prêté par le musée Grévin, dans le hall du Palais des Congrès.",
+  "palais-veste-rouge.jpg": "Charles Trenet dans sa veste rouge.",
+  "palais-france-soir.jpg": "« Il court, il court, le Trenet… », dans France-Soir du 28 octobre 1993.",
+  "palais-presse-parisien.jpg": "« Trenet plus fou que jamais », à la une du Parisien du 28 octobre 1993.",
+  "paais-presse-parisien2.jpg": "« Y a d’la joie au Palais des Congrès », l’article d’Yves Berton dans Le Parisien.",
+  "palais-presse-france-soir2.jpg": "« Trenet s’envole », le compte rendu d’Arnaud Levy dans France-Soir.",
+  "palais-billet-1993.jpg": "Billet du récital du vendredi 5 novembre 1993 au Palais des Congrès.",
+  "palais-presse-figaro.jpg": "« Quel bonheur ! », le compte rendu de Jean-Luc Wachthausen dans Le Figaro.",
+  "palais-pub-figaro.jpg": "Annonce du récital dans Le Figaro.",
+  "palais-journal-dimanche.jpg": "« Trenet : le poète ouvre son âme », dans Le Journal du Dimanche du 7 novembre 1993.",
+  "palais1-1993.jpg": "Charles Trenet au micro, avec son œillet rouge à la boutonnière.",
+  "palais2-1993.jpg": "Charles Trenet salue le public d’un geste de la main.",
+  "palais5-1993.jpg": "Charles Trenet chante, l’index levé.",
+  "palais8-1993.jpg": "Charles Trenet se penche au bord de la scène.",
+  "palais-elle-93.jpg": "Le portrait qui accompagne l’entretien d’Alix de Saint-André dans Elle.",
+  "palais-3-1993.jpg": "Charles Trenet au micro, avec ses musiciens à l’arrière-plan.",
+  "palais-9-1993.jpg": "Portrait de Charles Trenet sur scène.",
+  "palais-programme-93-1.jpg": "Le programme du Palais des Congrès, avec une dédicace manuscrite.",
+  "palais-presse-francesoir-93.jpg": "Annonce des récitals du Palais des Congrès dans France-Soir.",
+  "affichage-palais-congres.jpg": "La façade du Palais des Congrès pendant les récitals.",
+  "discographie-mon-coeur-s-envole.jpg": "Pochette de l’album studio Mon cœur s’envole, paru en 1992.",
+  "recital.jpg": "Pochette de Trenet le Récital.",
+  "cd-label-recital.jpg": "Le CD de Trenet le Récital.",
 };
 
 function presentArticlePhotos(
