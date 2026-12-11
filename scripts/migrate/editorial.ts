@@ -580,9 +580,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       });
     body = largerImage(body, "cd-olympia.jpg", "discographie-olympia-1975.jpg", 325, 325);
     body = largerImage(body, "45t-la-dame-au-piano.jpg", "olympia-1975-la-dame-au-piano.jpg", 250, 250);
-    body = presentArticlePhotos(body, olympia1975Captions, {
-      "olympia-1975-la-dame-au-piano.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/18915.html"],
-    });
+    body = presentOlympia1975Photos(body);
   }
   if (id === 132) {
     intro = presentArticlePhotos(intro, rubanCaptions);
@@ -1196,6 +1194,27 @@ const olympia1971Sources: Record<string, [string, string]> = {
   "olympia-1971-fidele.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/70726.html"],
 };
 
+const olympia1975Scans = [
+  ["affichage-olympia-1975-1", 392, 480],
+  ["album-la-mer-1975", 640, 340],
+  ["avec-dali", 340, 480],
+  ["daily-telegraph", 312, 480],
+  ["en-sortant-de-lolympia", 411, 480],
+  ["lame-dun-poete-tv", 350, 480],
+  ["le-pelerin", 354, 480],
+  ["le-soir-1975", 354, 407],
+  ["olympia-1975-repertoire", 478, 480],
+  ["olympia-1975-02", 312, 480],
+  ["olympia-1975-04", 333, 480],
+  ["olympia-1975-5", 255, 480],
+  ["olympia-1975-08", 267, 480],
+  ["olympia-1975-pub", 239, 480],
+  ["olympia-invitation", 385, 480],
+  ["presse-olympia-05", 228, 480],
+  ["royal-albert-hall", 340, 480],
+  ["sur-scene-03", 359, 480],
+] as const;
+
 const olympia1975Captions: Record<string, string> = {
   "sur-scene-1.jpg": "Charles Trenet chante au micro, l’œillet rouge à la boutonnière.",
   "trenet-sur-scene-olympia-1975.jpg": "Charles Trenet, le chapeau à la main, sur la scène de l’Olympia en 1975.",
@@ -1236,6 +1255,23 @@ const olympia1975Captions: Record<string, string> = {
   "album-chanson-en-liberte.jpg": "Pochette dédicacée de l’album Chansons en liberté.",
   "olympia-1975-la-dame-au-piano.jpg": "45-tours La Dame au piano. Photo de Henri Tullio.",
 };
+
+export function presentOlympia1975Photos(body: string): string {
+  const captions = { ...olympia1975Captions };
+  for (const [file, width, height] of olympia1975Scans) {
+    const original = file + ".jpg";
+    const scan = file + "-scan.jpg";
+    body = largerImage(body, original, scan, width, height);
+    captions[scan] = captions[original]!;
+  }
+  body = presentArticlePhotos(body, captions, {
+    "olympia-1975-la-dame-au-piano.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/18915.html"],
+  });
+  return body.replace(
+    /(<figure class="article-figure"><img\b[^>]*src="\/media\/avec-dali-1\.jpg"[^>]*>[\s\S]*?<\/figure>)\s*(<figure class="article-figure"><img\b[^>]*src="\/media\/avec-dali-scan\.jpg"[^>]*>[\s\S]*?<\/figure>)/,
+    '<div class="article-book-covers article-archive-photos">$1\n$2</div>',
+  );
+}
 
 const rubanCaptions: Record<string, string> = {
   "jean-seraphin-02.jpg": "Jean Séraphin, auteur du récit.",

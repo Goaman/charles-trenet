@@ -30,6 +30,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 125 && field === "body") return bobinoSongTitles(result);
   if (id === 126) return theatreDeLaVilleSongTitles(field, result);
   if (id === 129 && field === "body") return olympia1971SongTitles(result);
+  if (id === 131 && field === "body") return olympia1975SongTitles(result);
   return result;
 }
 
@@ -106,6 +107,50 @@ function emphasizeSongLinks(html: string): string {
   return html
     .replace(/<em(?: class="song-title")?>(\s*)(<a href="\/chansons\/[^"]+">[^<]+<\/a>)([.]?)<\/em>/g, "$1$2$3")
     .replace(/<a href="\/chansons\/[^"]+">[^<]+<\/a>/g, '<em class="song-title">$&</em>');
+}
+
+export function olympia1975SongTitles(html: string): string {
+  const clio = '<a href="/chansons/mam-zelle-clio">Mam’zelle Clio</a>';
+  const dame = '<a href="/chansons/la-dame-au-piano">La dame au piano</a>';
+  const unlinkedTitle = (title: string) => '<em class="song-title">' + title + '</em>';
+  const completeTitles = (titles: string) => titles
+    .replace("Samedi soir usagé", unlinkedTitle("Samedi soir usagé"))
+    .replace("Le mécène", unlinkedTitle("Le mécène"))
+    .replace("Le gros Bill", unlinkedTitle("Le gros Bill"))
+    .replace("Mamzelle Clio", clio)
+    .replace("La dame au piano", dame)
+    .replace("Qu’est devenue la Madelon", unlinkedTitle("Qu’est devenue la Madelon"));
+  const withLinks = html
+    .replace(/(<p>Extrêmement bien dosé[\s\S]*?mesures\s*:)\s*<em>(Samedi soir usagé[\s\S]*?),\s*<\/em>\s*-\s*Entracte\s*-\s*<em>([\s\S]*?)\s*\.{3}<\/em><\/p>/,
+      (original, lead: string, first: string, second: string) => {
+        const parts = [first, second].map((titles) => completeTitles(titles).split(/,\s+/));
+        if (parts[0]?.length !== 17 || parts[1]?.length !== 23) return original;
+        const list = (titles: string[], start: number) => '<ol class="olympia-repertoire" start="' + start + '">\n' +
+          titles.map((title) => "<li>" + title + "</li>").join("\n") + "\n</ol>";
+        return lead + '</p>\n<p><strong>Première partie</strong></p>\n' + list(parts[0], 1) +
+          '\n<p><strong>Seconde partie</strong></p>\n' + list(parts[1], 18);
+      })
+    .replace(/(avec tous les titres de la marque\s*:\s*)<em>(Samedi soir usagé[\s\S]*?)<\/em>/,
+      (_list, lead: string, titles: string) => lead + completeTitles(titles))
+    .replace('TRENET–DALI : EN TOUTE FOLIE <em class="song-title">Sur le fil</em>',
+      'TRENET–DALI : EN TOUTE FOLIE <em>Sur le fil</em>')
+    .replace("« Y a d’la joie ? Bon", '« <a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a> ? Bon')
+    .replace("« Les pelouses vertes »", '<a href="/chansons/les-pelouses-sportives">Les pelouses vertes</a>')
+    .replace("le tout nouveau </em>Gros Bill.", "le tout nouveau </em>" + unlinkedTitle("Gros Bill") + ".")
+    .replace("et Mam’zelle Clio qui pourrait", "et " + clio + " qui pourrait")
+    .replace("et <em>La vie qui va</em> ayant", 'et <a href="/chansons/la-vie-qui-va">La vie qui va</a> ayant')
+    .replace("quelquefois<em> La romance de Paris.</em>", 'quelquefois <a href="/chansons/la-romance-de-paris">La romance de Paris</a>.')
+    .replace("avec Le Mécène et", "avec " + unlinkedTitle("Le mécène") + " et")
+    .replace("deuxième avec La dame au piano et", "deuxième avec " + dame + " et")
+    .replaceAll(">La Mer</", ">La mer</")
+    .replace(">À l’Ile Maurice</a>", ">À l’île Maurice</a>")
+    .replace('«Chansons en liberté» de 1973, <em class="song-title"><a href="/chansons/fidele">Fidèle</a></em> de 1971',
+      "<em>Chansons en liberté</em> de 1973, <em>Fidèle</em> de 1971")
+    .replace('intitulé «OLYMPIA»', "intitulé <em>Olympia</em>")
+    .replace("titre de «La Mer – nouvelle version 1975»", "titre de <em>La Mer – nouvelle version 1975</em>")
+    .replace("Voir la vidéo de La Mer à l’Olympia", "Voir la vidéo de <em>La mer</em> à l’Olympia")
+    .replace("45-tours La Dame au piano. Photo", "45-tours " + dame + ". Photo");
+  return emphasizeSongLinks(withLinks);
 }
 
 const olympia1971Programme = [
