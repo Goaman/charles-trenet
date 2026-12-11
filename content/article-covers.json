@@ -96,6 +96,7 @@
   {"id": 157, "cover": "nuit-du-jouet-1.jpg"},
   {"id": 158, "cover": "distinctions-commandeur.jpg"},
   {"id": 159, "cover": "pleyel-scene2-1999.jpg"},
+  {"id": 160, "cover": "jacques-canetti-1960.jpg", "credit": {"label": "Pjc2014, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:J.Canetti_1960_Photo_X.DR.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/", "licenseLabel": "CC BY-SA 3.0"}},
   {"id": 161, "cover": "biblio-la-vie-qui-va-hd.jpg", "lead": {"from": "vignette-cabu-trenet-livre.jpg", "alt": "Couverture du livre Trenet & Cabu, La vie qui va"}},
   {"id": 162, "cover": "discographie-live-in-paris.jpg", "lead": {"from": "pochette-live-paris.jpg", "alt": "Pochette Frémeaux de Charles Trenet, Live in Paris 1956–1961"}}
 ]

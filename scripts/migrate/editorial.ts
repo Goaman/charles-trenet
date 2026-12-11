@@ -700,6 +700,22 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "discographie-a-pleyel.jpg": ["Voir la notice du CD et la liste des titres", "https://bibliotheques.caenlamer.fr/BADTPC/doc/ORPHEE/frOr0945028372/charles-trenet-a-pleyel?_lg=fr-FR"],
     });
   }
+  if (id === 160) {
+    const book = /<p><img\b[^>]*\ssrc="\/media\/livre-canetti\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
+    if (book) {
+      intro = intro.replace(book, () => `<p>${cover("jacques-canetti-1960.jpg", "article-photo")}</p>`);
+      body = body.replace(
+        /<p><strong>L'extraordinaire Charles Trenet\s*<\/strong><br>(?=Extrait du livre)/i,
+        () => `<h2>Le récit de Jacques Canetti</h2>\n${book}\n<p>`,
+      );
+    }
+    body = body.replace("<p>* * *</p>", "<h2>Le témoignage de Jacques Chancel</h2>");
+    intro = presentArticlePhotos(intro, canettiCaptions);
+    body = presentArticlePhotos(body, canettiCaptions, {
+      "bleustein.jpg": ["L’histoire de Radio-Cité dans les archives de Publicis", "https://www.publicisgroupe.com/fr/le-groupe/Histoire"],
+      "charles-abc.jpg": ["Les débuts du Fou chantant au musée de la Sacem", "https://musee.sacem.fr/index.php/ExhibitionCMS/Chroniques/SimpleExhibitions?id=160"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1414,6 +1430,16 @@ const pleyel1999Captions: Record<string, string> = {
   "pleyel-cd-livret2.jpg": "La liste des titres dans le livret du CD.",
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
+};
+
+const canettiCaptions: Record<string, string> = {
+  "jacques-canetti-1960.jpg": "Jacques Canetti à son bureau en 1960.",
+  "livre-canetti.jpg": "On cherche jeune homme aimant la musique, les mémoires de Jacques Canetti publiés en 1978.",
+  "bleustein.jpg": "Marcel Bleustein-Blanchet, fondateur de Radio-Cité.",
+  "radio-vocation1.jpg": "Premier feuillet du manuscrit « Écoutez Radio Vocation », qui reprend le refrain de Y’a d’la joie.",
+  "radio-vocation2.jpg": "Second feuillet du manuscrit, avec un salut à Marcel Bleustein-Blanchet.",
+  "charles-abc.jpg": "Charles Trenet dans un décor de scène.",
+  "livre-grand-echiquier.jpg": "Le Grand Échiquier de Jacques Chancel, publié aux Éditions du Chêne en 1983.",
 };
 
 function presentArticlePhotos(
