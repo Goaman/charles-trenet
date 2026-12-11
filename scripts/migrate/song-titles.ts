@@ -28,6 +28,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   const result = segments.join("") + source.slice(end);
   if (id === 120) return alhambraSongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
+  if (id === 126) return theatreDeLaVilleSongTitles(field, result);
   return result;
 }
 
@@ -55,7 +56,7 @@ function alhambraSongTitles(field: Field, html: string): string {
 }
 
 function bobinoSongTitles(html: string): string {
-  return html
+  const withLinks = html
     .replace(/<em>(<a href="\/chansons\/la-dame-de-beziers"[\s\S]*?moi-j-aime-le-music-hall">[^<]+<\/a>)<\/em>/,
       (_list, titles: string) => titles
         .replace("A mi-chemin", '<a href="/chansons/a-mi-chemin">À mi-chemin</a>')
@@ -77,7 +78,31 @@ function bobinoSongTitles(html: string): string {
     .replace(">L’epicière</a>", ">L’épicière</a>")
     .replace('<em class="song-title">On attendait d’avoir vingt ans</em>',
       '<a href="/chansons/on-attendait-d-avoir-vingt-ans">On attendait d’avoir vingt ans</a>')
-    .replace("Ce que c’est triste, Venise, avec Aznavour", 'Ce <em class="song-title">que c’est triste, Venise</em>, avec Aznavour')
+    .replace("Ce que c’est triste, Venise, avec Aznavour", 'Ce <em class="song-title">que c’est triste, Venise</em>, avec Aznavour');
+  return emphasizeSongLinks(withLinks);
+}
+
+function theatreDeLaVilleSongTitles(field: Field, html: string): string {
+  const mer = '<a href="/chansons/la-mer">La mer</a>';
+  const clio = '<a href="/chansons/mam-zelle-clio">Mam’zelle Clio</a>';
+  const joie = '<a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a>';
+  if (field === "intro") {
+    const withLinks = html.replace(/<em>(<a href="\/chansons\/rachel-dans-ta-maison"[\s\S]*?je-chante">Je chante<\/a>)\.<\/em>/,
+      (_list, titles: string) => titles.replace("Mamzelle Clio", clio).replace("La mer", mer) + ".");
+    return emphasizeSongLinks(withLinks);
+  }
+
+  const withLinks = html
+    .replace(/1939,\s*<\/em>[«»\s]*Mam[’']zelle Clio[«»\s]*<em>/, "1939, </em>" + clio + "<em>")
+    .replace("ce sont La Mer<em> et </em>Y’a d’la joie", "ce sont " + mer + "<em> et </em>" + joie)
+    .replace("son hymne </em>La mer».", "son hymne </em>" + mer + ".")
+    .replace("réclamant </em>La mer<em>", "réclamant </em>" + mer + "<em>")
+    .replace("créateur de </em>La Mer<em>", "créateur de </em>" + mer + "<em>");
+  return emphasizeSongLinks(withLinks);
+}
+
+function emphasizeSongLinks(html: string): string {
+  return html
     .replace(/<em(?: class="song-title")?>(\s*)(<a href="\/chansons\/[^"]+">[^<]+<\/a>)([.]?)<\/em>/g, "$1$2$3")
     .replace(/<a href="\/chansons\/[^"]+">[^<]+<\/a>/g, '<em class="song-title">$&</em>');
 }

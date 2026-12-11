@@ -429,6 +429,42 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = largerImage(body, "bobino-1966-pgm.jpg", "bobino-1966-programme-interieur.jpg", 344, 480);
     body = presentArticlePhotos(body, captions);
   }
+  if (id === 126) {
+    const captions = {
+      "theatre-ville-1969-portrait-couleur.jpg": "Charles Trenet dans son complet de scène.",
+      "theatre-ville-1969-rencontre-1.jpg": "Charles Trenet en conversation.",
+      "theatre-ville-1969-rencontre-2.jpg": "Charles Trenet lors d’une rencontre autour du récital.",
+      "th-ville-figaro.jpg": "La critique de Françoise Varenne dans Le Figaro.",
+      "theatre-ville-1969-dessin.jpg": "Charles Trenet croqué au crayon.",
+      "theatre-ville-1969-recital.jpg": "Charles Trenet au micro.",
+      "th-ville-6.jpg": "La façade du Théâtre de la Ville à l’époque du récital.",
+      "theatre-sarah-bernhardt-2023.jpg": "La même façade, place du Châtelet, en novembre 2023.",
+      "theatre-ville-1969-entree.jpg": "L’affiche de Charles Trenet à l’entrée du théâtre.",
+      "theatre-ville-1969-affiche.jpg": "L’affiche du récital de 18 h 30.",
+      "th-ville-billet.jpg": "Un billet d’invitation au Théâtre de la Ville.",
+      "theatre-ville-1969-annonce.jpg": "L’annonce du récital dans le programme du théâtre.",
+      "th-ville-4.jpg": "L’entretien de Vassilis Alexakis dans Le Figaro littéraire.",
+    };
+    intro = largerImage(intro, "th-ville9.jpg", "theatre-ville-1969-portrait-couleur.jpg", 342, 480);
+    intro = presentArticlePhotos(intro.replace(/<p>(<img\b[^>]*>)(<strong><em>Par Elisabeth Duncker<\/em><\/strong>)<\/p>/i,
+      "<p>$2</p>\n<p>$1</p>"), captions);
+    body = largerImage(body, "th-ville-7.jpg", "theatre-ville-1969-rencontre-1.jpg", 154, 370);
+    body = largerImage(body, "th-ville-8.jpg", "theatre-ville-1969-rencontre-2.jpg", 159, 421);
+    body = largerImage(body, "th-ville.jpg", "theatre-ville-1969-dessin.jpg", 332, 480);
+    body = largerImage(body, "th-ville-3.jpg", "theatre-ville-1969-recital.jpg", 320, 480);
+    body = largerImage(body, "th-ville-5.jpg", "theatre-ville-1969-entree.jpg", 412, 480);
+    body = largerImage(body, "th-ville-1.jpg", "theatre-ville-1969-affiche.jpg", 234, 480);
+    body = largerImage(body, "th-ville-annonce.jpg", "theatre-ville-1969-annonce.jpg", 216, 480);
+    const facade = cover("theatre-sarah-bernhardt-2023.jpg", "article-photo");
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/th-ville-6\.jpg"[^>]*>/i, "$&" + facade)
+      .replace(/(<img\b[^>]*src="\/media\/th-ville-billet\.jpg"[^>]*>)(\s*<img\b[^>]*src="\/media\/theatre-ville-1969-annonce\.jpg"[^>]*>)/i,
+        "$2</p>\n<p>$1");
+    body = presentArticlePhotos(body, captions, {
+      "theatre-sarah-bernhardt-2023.jpg": ["ZeusUpsistos, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_Sarah-Bernhardt_1.jpg"],
+    }).replace("ZeusUpsistos, Wikimedia Commons</a></figcaption>",
+      'ZeusUpsistos, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></figcaption>');
+  }
   if (id === 128) {
     intro = presentArticlePhotos(intro, epurationCaptions);
     body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
