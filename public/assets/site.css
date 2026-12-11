@@ -670,11 +670,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"], [data-article="162"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"], [data-article="162"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
@@ -711,6 +711,9 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="159"] .prose .article-archive-photos img.article-photo { max-height: none; }
 [data-article="160"] .prose .article-figure img[src$="/jacques-canetti-1960.jpg"] { width: min(100%, 22rem); }
 [data-article="160"] .prose .article-archive-photos img.article-photo { max-height: none; }
+[data-article="162"] .chapo .article-figure img.article-photo { width: min(100%, 25rem); }
+.prose .live-paris-tracks { columns: 2 15rem; column-gap: 2.5rem; }
+.prose .live-paris-tracks li { break-inside: avoid; }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
 .recital-programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem 1.5rem; }
@@ -734,6 +737,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="158"] .article-archive-photos,
   [data-article="159"] .article-archive-photos,
   [data-article="160"] .article-archive-photos,
+  [data-article="162"] .article-archive-photos,
   [data-article="159"] .article-archive-photos:has(img[src$="/pleyel-programme1.jpg"]) {
     grid-template-columns: minmax(0, 1fr);
   }

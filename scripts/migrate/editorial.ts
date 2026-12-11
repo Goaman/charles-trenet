@@ -723,7 +723,35 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     );
   }
   if (id === 162) {
-    intro = intro.replace("<strong>Par Elisabeth Duncker</strong>", "<small><em>Par Elisabeth Duncker</em></small>");
+    intro = intro
+      .replace("<strong>Par Elisabeth Duncker</strong>", "<small><em>Par Elisabeth Duncker</em></small>")
+      .replace(/<p>(<img\b[^>]*>)\s*(<strong>UN NOUVEAU CD[^<]+<\/strong><br><small><em>Par Elisabeth Duncker<\/em><\/small>)<\/p>/i,
+        "<p>$2</p>\n<p>$1</p>");
+    intro = intro
+      .replace(/<p><em>1\. (<a href="\/chansons\/dis-moi-quel-est-ton-nom">[\s\S]*?)<\/em><\/p>/,
+        (_paragraph, tracks: string) => {
+          const titles = tracks.split(/\s+[–-]\s+\d+\.\s+(?:&(?:amp;)?\s+5\.\s+)?/);
+          if (titles.length !== 22) return _paragraph;
+          // The original list names the two versions of track 4 together.
+          titles.splice(4, 0, titles[3]!);
+          return `<ol class="live-paris-tracks">${titles.map((title) => `<li><em>${title}</em></li>`).join("\n")}</ol>`;
+        });
+    const discSource: [string, string] = ["Voir le livret et les extraits chez Frémeaux & Associés",
+      "https://www.fremeaux.com/fr/6279-charles-trenet-live-in-paris-3561302574622-fa5746.html"];
+    intro = presentArticlePhotos(intro, liveInParisCaptions, {
+      "discographie-live-in-paris.jpg": discSource,
+      "pochette-live-paris.jpg": discSource,
+    });
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/affiche-etoile-1961\.jpg"[^>]*>/i,
+        (poster) => poster + cover("trenet-sur-scene-etoile-1961.jpg", "article-photo"))
+      .replace(/<p>(<img\b[^>]*\ssrc="\/media\/musicorama-logo\.jpg"[^>]*>)<br><strong>(Le « Musicorama » du 27 décembre 1961)<\/strong><br>/i,
+        "<h2>$2</h2>\n<p>$1</p>\n<p>")
+      .replace(/<p><strong>(Pour ceux qui veulent en savoir un peu plus),\s*<\/strong><br>/i,
+        "<h2>$1</h2>\n<p>")
+      .replace(/(<a href="\/articles\/)119-charles-trenet-un-cru-de-grande-qualite-a-l-olympia("> LES GRANDS MOMENTS – 5)/,
+        (_link, opening, label) => `${opening}121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre${label}`);
+    body = presentArticlePhotos(body, liveInParisCaptions);
   }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
@@ -1449,6 +1477,15 @@ const canettiCaptions: Record<string, string> = {
   "radio-vocation2.jpg": "Second feuillet du manuscrit, avec un salut à Marcel Bleustein-Blanchet.",
   "charles-abc.jpg": "Charles Trenet dans un décor de scène.",
   "livre-grand-echiquier.jpg": "Le Grand Échiquier de Jacques Chancel, publié aux Éditions du Chêne en 1983.",
+};
+
+const liveInParisCaptions: Record<string, string> = {
+  "discographie-live-in-paris.jpg": "Pochette du CD Charles Trenet, Live in Paris 1956–1961.",
+  "pochette-live-paris.jpg": "Pochette du CD Charles Trenet, Live in Paris 1956–1961.",
+  "affiche-etoile-1961.jpg": "Affiche de la rentrée de Charles Trenet au Théâtre de l’Étoile, à partir du 4 octobre 1961.",
+  "trenet-sur-scene-etoile-1961.jpg": "Charles Trenet sur la scène du Théâtre de l’Étoile en 1961.",
+  "musicorama-logo.jpg": "Le visuel de Musicorama, l’émission d’Europe n° 1 enregistrée à l’Olympia.",
+  "programme-olympia-1956.jpg": "Couverture du programme du passage de Charles Trenet à l’Olympia en 1956.",
 };
 
 function presentArticlePhotos(
