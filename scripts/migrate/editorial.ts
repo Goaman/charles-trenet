@@ -528,6 +528,37 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace("Quatre vues de Charles Trenet sur scène à l’Olympia.</figcaption>",
       'Quatre vues de Charles Trenet sur scène à l’Olympia.<br><a href="https://www.galerie-roger-viollet.fr/fr/photo-charles-trenet-1913-2001-chanteur-et-844461-2643448186">Autre photo du récital, à la galerie Roger-Viollet</a></figcaption>');
   }
+  if (id === 130) {
+    const captions = {
+      "leo-chauliac-charles-trenet.png": "Charles Trenet et son pianiste Léo Chauliac, dans une coupure de presse.",
+      "maurice-roget.jpg": "Maurice Roget, pianiste et impresario, évoqué par Léo Chauliac.",
+      "chauliac-trenet.jpg": "Charles Trenet et Léo Chauliac au piano.",
+    };
+    intro = largerImage(intro, "vignette-chauliac.jpg", "leo-chauliac-charles-trenet.png", 360, 362)
+      .replace(/<em>\s*paru dans <\/em>Radio Luxembourg 55<em>\s*Almanach magazine, p\. 104-105<\/em>/,
+        "Paru dans <em>Radio Luxembourg 55, Almanach magazine</em>, p. 104–105.")
+      .replace(/<\/em>\s*Trenet méconnu<em>\s*, aux\s*<\/em>Échappés\.<em>\./,
+        "</em> <em>Trenet méconnu</em>, aux éditions Les Échappés.<em>")
+      .replace("quand i1 plaît", "quand il plaît");
+    body = body
+      .replace("<em>Les Yeux de ma mère</em>", '<em class="song-title">Les yeux de ma mère</em>')
+      .replace(/jouait\s*:\s*<em>\s*«\s*J['’]ai deux amours\s*»\s*<\/em>/,
+        'jouait <em class="song-title">J’ai deux amours</em>')
+      .replace(/(<p>Un soir, il jouait[\s\S]*?<\/p>)/,
+        '$1\n<p><img src="/media/maurice-roget.jpg" width="240" height="310" alt="" loading="lazy" decoding="async"></p>')
+      .replace(/<em>D['’]une prison\s*(?:&lt;|\()\*1\)<\/em>/, "<em>D’une prison</em> (*1)")
+      .replace("La chanson, c'est <em>Verlaine</em>", 'La chanson, c’est <em class="song-title">Verlaine</em>')
+      .replace(/<em>Lire aussi le texte d’Elisabeth Duncker\s*<\/em>\s*Charles et ses accompagnateurs/,
+        'Lire aussi <a href="/articles/116-charles-et-ses-accompagnateurs">Charles et ses accompagnateurs</a>, par Elisabeth Duncker.')
+      .replace(/Note de Vincent Lisita\s*:\s*<br>\s*\(\*\s*\)\s*-/,
+        "(*1) Note de Vincent Lisita.")
+      .replace("<em>Chanson d'automne.</em>", "<em>Chanson d’automne</em>.")
+      .replace(/<em>D['’]une prison : « ([^»]+) »\.<\/em>/, "<em>D’une prison</em> : « $1 ».");
+    intro = presentArticlePhotos(intro, captions);
+    body = presentArticlePhotos(body, captions, {
+      "chauliac-trenet.jpg": ["Voir aussi une photo de répétition, janvier 1947", "https://www.bridgemanimages.com/en/noartistknown/french-singer-charles-trenet-during-rehearsals-with-his-pianist-leo-chauliac-january-1947-photo/photograph/asset/1657366"],
+    });
+  }
   if (id === 131) {
     intro = presentArticlePhotos(
       intro.replace(/<img\b[^>]*src="\/media\/sur-scene-1\.jpg"[^>]*>/i,
