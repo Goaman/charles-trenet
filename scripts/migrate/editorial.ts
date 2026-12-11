@@ -299,6 +299,26 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     intro = presentArticlePhotos(intro, olympiaCaptions);
     body = presentArticlePhotos(largerImage(body, "cd-olympia-1956.jpg", "discographie-olympia-1956.jpg", 360, 347), olympiaCaptions);
   }
+  if (id === 120) {
+    const poster = /<p><img\b[^>]*\ssrc="\/media\/affiche-kiffer-01\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
+    const premiere = /<p><img\b[^>]*\ssrc="\/media\/alhambra-1958-premiere\.jpg"[^>]*><\/p>/i.exec(body)?.[0];
+    if (poster && premiere) {
+      intro = intro.replace(poster, () => premiere);
+      body = body.replace(premiere, "").replace(/^\s*/, () => `${poster}\n`);
+    }
+    body = body.replace(/<img\b[^>]*\ssrc="\/media\/alhambra\.jpg"[^>]*>/i,
+      () => cover("alhambra-facade-1925.jpg", "article-photo") + "<br>");
+    body = body
+      .replace("<p><strong>CHAPEAU BAS, MONSIEUR TRENET !</strong></p>", "<h2>Chapeau bas, monsieur Trenet !</h2>")
+      .replace(/<p>(?=<img\b[^>]*\ssrc="\/media\/alhambra-facade-1925\.jpg")/i,
+        "<h2>Le théâtre de l’Alhambra</h2>\n<p>")
+      .replace("<p><strong>CHARLES TRENET -300 CHANSONS EN VINGT ANS</strong> <em>par Jean Portelle</em></p>",
+        "<h2>Charles Trenet, 300 chansons en vingt ans</h2>\n<p><small><em>par Jean Portelle</em></small></p>");
+    intro = presentArticlePhotos(intro, alhambraCaptions);
+    body = presentArticlePhotos(body, alhambraCaptions, {
+      "alhambra-facade-1925.jpg": ["Agence Meurisse, BnF/Gallica", "https://gallica.bnf.fr/ark:/12148/btv1b9023179h"],
+    });
+  }
   if (id === 121) {
     intro = presentArticlePhotos(
       intro.replace(/<img\b[^>]*src="\/media\/trenet-1961\.jpg"[^>]*>/i,
@@ -1505,6 +1525,23 @@ const liveInParisCaptions: Record<string, string> = {
   "trenet-sur-scene-etoile-1961.jpg": "Charles Trenet sur la scène du Théâtre de l’Étoile en 1961.",
   "musicorama-logo.jpg": "Le visuel de Musicorama, l’émission d’Europe n° 1 enregistrée à l’Olympia.",
   "programme-olympia-1956.jpg": "Couverture du programme du passage de Charles Trenet à l’Olympia en 1956.",
+};
+
+const alhambraCaptions: Record<string, string> = {
+  "alhambra-1958-premiere.jpg": "Charles Trenet devant son gâteau d’anniversaire, lors de la célébration de ses vingt ans de music-hall à l’Alhambra.",
+  "affiche-kiffer-01.jpg": "Affiche de Charles Kiffer pour Charles Trenet et les disques Columbia.",
+  "alhambra-est-fier.jpg": "Le communiqué dans lequel l’Alhambra annonce les vingt ans de music-hall de Charles Trenet.",
+  "alhambra-01.jpg": "Charles Trenet et le chef d’orchestre Pierre Spiers autour d’une partition.",
+  "alhambra-03-2.jpg": "Charles Trenet et Maurice Chevalier se retrouvent à l’Alhambra.",
+  "alhambra-05.jpg": "Charles Trenet et Maurice Chevalier s’embrassent.",
+  "alhambra-1958-04.jpg": "Charles Trenet sur scène à l’Alhambra en 1958.",
+  "alhambra-1958-06.jpg": "Charles Trenet au micro, de profil.",
+  "alhambra-facade-1925.jpg": "La façade de l’Alhambra en 1925, au 50, rue de Malte à Paris.",
+  "alhambra-1958-02-1.jpg": "Charles Trenet avec Jane Breteau, directrice de l’Alhambra.",
+  "300-chansons-02.jpg": "Bandeau illustré du reportage « 300 chansons en vingt ans ».",
+  "300-chansons-01.jpg": "Coupure du reportage « 300 chansons en vingt ans », par Jean Portelle.",
+  "alhambre-1958-01.jpg": "Charles Trenet sur scène, devant l’orchestre.",
+  "alhambra-05-2.jpg": "Deux vues de Charles Trenet en répétition.",
 };
 
 function presentArticlePhotos(

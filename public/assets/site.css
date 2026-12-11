@@ -672,11 +672,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="116"] .article-figure figcaption { hyphens: none; }
 [data-article="117"] .article-figure img[src$="/bausil-portrait-chapeau.jpg"] { width: min(100%, 19rem); }
 [data-article="117"] .article-figure img[src$="/eglise-saint-jacques-perpignan.jpg"] { width: min(100%, 24rem); }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"], [data-article="162"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="120"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"], [data-article="162"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"], [data-article="162"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="120"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"], [data-article="162"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
@@ -720,12 +720,14 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="163"] .article-figure figcaption { max-width: 34rem; margin-inline: auto; }
 .prose .live-paris-tracks { columns: 2 15rem; column-gap: 2.5rem; }
 .prose .live-paris-tracks li { break-inside: avoid; }
+[data-article="120"] .article-figure img[src$="/alhambra-facade-1925.jpg"] { width: min(100%, 22rem); }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
 .recital-programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem 1.5rem; }
 .recital-programme h4 { margin: .85em 0 .35em; }
 .recital-programme ol { margin: 0; padding-inline-start: 1.45em; }
 @media (max-width: 560px) {
+  [data-article="120"] .article-archive-photos,
   [data-article="129"] .article-archive-photos:has(img[src$="/programme-olympia-71.jpg"]),
   [data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]),
   [data-article="136"] .article-archive-photos:has(img:is([src$="/rond-point1.jpg"], [src$="/rond-point-fukuda.jpg"], [src$="/rond-point-presse2.jpg"])),
