@@ -583,15 +583,37 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentOlympia1975Photos(body);
   }
   if (id === 132) {
+    const jeChante = '<em class="song-title"><a href="/chansons/je-chante">Je chante</a></em>';
+    intro = largerImage(intro, "jean-seraphin-02.jpg", "ruban-1967-jean-seraphin.jpg", 283, 330)
+      .replace(/«\s*Je chante\s*»/g, jeChante);
     intro = presentArticlePhotos(intro, rubanCaptions);
     body = body.replace(/<br\s*\/?>\s*(<img\b[^>]*src="\/media\/coffret-emi\.jpg"[^>]*>)\s*(<br\s*\/?>[\s\S]*?<\/p>)/i,
       "$2\n<p>$1</p>");
+    body = largerImage(body, "robert-rocca.jpg", "ruban-1967-robert-rocca.jpg", 364, 480);
+    body = largerImage(body, "tino-rossi.jpg", "ruban-1967-tino-rossi.jpg", 343, 480);
     body = largerImage(body, "coffret-emi.jpg", "dedicace-jean-seraphin.jpg", 420, 383)
       .replace(/<img\b[^>]*src="\/media\/dedicace-jean-seraphin\.jpg"[^>]*>/i,
-        (image) => image.replace("<img ", '<img style="clip-path:inset(0% 1.37% 1.33% 0%)" '));
-    body = presentArticlePhotos(body, rubanCaptions)
-      .replace(/<figure class="article-figure"><img\b[^>]*src="\/media\/texte-mireille-mathieu\.jpg"[^>]*>[\s\S]*?<\/figure>/i,
+        (image) => image.includes(' style="') ? image : image.replace("<img ", '<img style="clip-path:inset(0% 1.37% 1.33% 0%)" '))
+      .replace(/«\s*Je chante\s*»|<a href="\/chansons\/je-chante">Je chante<\/a>/g, jeChante)
+      .replace(/«\s*L’âme des poètes\s*»/, '<em class="song-title"><a href="/chansons/l-ame-des-poetes">L’âme des poètes</a></em>')
+      .replace(/«\s*La mer\s*»/, '<em class="song-title"><a href="/chansons/la-mer">La mer</a></em>')
+      .replace(/«\s*Y’a d’la joie\s*[«»]\s*(?=,)/, '<em class="song-title"><a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a></em>')
+      .replace(/«\s*la rose\s*»/, '<em class="song-title">la rose</em>')
+      .replace(/«\s*Les bœufs\s*»/, '<em class="song-title">Les bœufs</em>')
+      .replace("« Toutes mes chansons »", "<em>Toutes mes chansons</em>")
+      .replace("(Valse du Moulin Rouge)", '(<em class="song-title">Valse du Moulin Rouge</em>)');
+    body = presentArticlePhotos(body, rubanCaptions);
+    const mireille = /<figure class="article-figure"><img\b[^>]*src="\/media\/mireille-mathieu\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const reception = /(Georges Auric donne en définitive son ruban à Mireille[^<]*<\/p>)/;
+    const photo = body.match(mireille)?.[0];
+    if (photo && reception.test(body)) {
+      body = body.replace(photo, "").replace(reception, "$1\n" + photo.replace("</figcaption>",
+        '<br><a href="https://www.bridgemanimages.com/fr/noartistknown/french-singer-mireille-mathieu-have-won-a-prize-during-a-gala-paris-december-6-1967-b-w-photo/black-and-white-photograph/asset/1671446">Voir une photo de la remise du ruban à Mireille Mathieu</a></figcaption>'));
+    }
+    if (!body.includes('class="article-transcription"')) {
+      body = body.replace(/<figure class="article-figure"><img\b[^>]*src="\/media\/texte-mireille-mathieu\.jpg"[^>]*>[\s\S]*?<\/figure>/i,
         (figure) => figure + "\n" + mireilleMathieuTranscription);
+    }
   }
   if (id === 133) {
     intro = presentArticlePhotos(
@@ -1274,12 +1296,12 @@ export function presentOlympia1975Photos(body: string): string {
 }
 
 const rubanCaptions: Record<string, string> = {
-  "jean-seraphin-02.jpg": "Jean Séraphin, auteur du récit.",
+  "ruban-1967-jean-seraphin.jpg": "Jean Séraphin, auteur du récit.",
   "le-figaro.jpg": "Le Figaro annonce l’attribution du Ruban d’honneur à Mireille Mathieu et à Charles Trenet.",
   "ruban-dhonneur.jpg": "Charles Trenet lors de la soirée du Ruban d’honneur à la salle Pleyel.",
   "avec-jean-nohain.jpg": "Charles Trenet au micro avec Jean Nohain.",
-  "robert-rocca.jpg": "Robert Rocca croqué par Pol Ferjac.",
-  "tino-rossi.jpg": "Portrait de Tino Rossi.",
+  "ruban-1967-robert-rocca.jpg": "Robert Rocca croqué par Pol Ferjac.",
+  "ruban-1967-tino-rossi.jpg": "Portrait de Tino Rossi.",
   "mireille-mathieu.jpg": "Mireille Mathieu et Fernand Raynaud.",
   "dedicace-jean-seraphin.jpg": "Le coffret Toutes mes chansons, dédicacé à Jean Séraphin.",
   "texte-mireille-mathieu.jpg": "Hommage manuscrit de Charles Trenet à Mireille Mathieu.",
