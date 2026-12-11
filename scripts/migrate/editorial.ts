@@ -649,6 +649,29 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "sylvie-vartan.jpg": ["Voir la notice de la retransmission du 22 février sur son site officiel", "https://www.sylvie-vartan.com/tv-graphie/"],
     });
   }
+  if (id === 158) {
+    const medal = /<p><img\b[^>]*\ssrc="\/media\/distinctions-legion-honneur\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
+    const ceremony = /<p><img\b[^>]*\ssrc="\/media\/distinctions-commandeur\.jpg"[^>]*><\/p>/i.exec(body)?.[0];
+    if (medal && ceremony) {
+      intro = intro.replace(medal, () => ceremony);
+      body = body.replace(ceremony, () => medal);
+    }
+    body = body
+      .replace("<p>LES PRIX, RECOMPENSES ET DISTINCTIONS HONORIFIQUES</p>\n<hr/>", "")
+      .replace("<p>LES GRANDS PRIX DU DISQUE</p>", "<h2>Les grands prix du disque</h2>")
+      .replace("<p>LES RECOMPENSES CHANSONS</p>", "<h2>Les récompenses chansons</h2>")
+      .replace("<p>AUTRES RECOMPENSES</p>", "<h2>Autres récompenses</h2>")
+      .replace("<p>DECORATIONS ET DISTINCTIONS HONORIFIQUES</p>", "<h2>Décorations et distinctions honorifiques</h2>")
+      .replace(/(?<=">)(?=<img\b[^>]*\ssrc="\/media\/(?:distinctions-chanson-kangourou|distinctions-7-or-1975|distinctions-victoires-musique|distinctions-canet2|distinctions-palmes-academiques-2)\.jpg")/gi, "<br>");
+    body = largerImage(body, "distinctions-ruban-honneur-2.jpg", "ruban-dhonneur.jpg", 458, 410)
+      .replace(/<img (?=[^>]*\ssrc="\/media\/ruban-dhonneur\.jpg")/i,
+        '<img style="clip-path:inset(0 1.97% 1.96% 0)" ');
+    intro = presentArticlePhotos(intro, distinctionsCaptions);
+    body = presentArticlePhotos(body, distinctionsCaptions, {
+      "distinctions-victoires-musique-2.jpg": ["Voir la notice de la cérémonie de 1985 dans le catalogue de l’INA", "https://catalogue.ina.fr/doc/TV-RADIO/DA_CPB85104955/les-victoires-de-la-musique-1985"],
+      "distinctions-beaux-arts.jpg": ["Voir sa notice à l’Académie des beaux-arts", "https://www.academiedesbeauxarts.fr/charles-trenet"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1294,6 +1317,50 @@ const nuitDuJouetCaptions: Record<string, string> = {
   "45t-landru.jpg": "Pochette du 45 tours Landru, paru chez Columbia en 1963.",
   "nuit-du-jouet-1963.jpg": "Charles Trenet sur scène à la Nuit du jouet.",
   "jean-seraphin-02.jpg": "Jean Séraphin, auteur du récit.",
+};
+
+const distinctionsCaptions: Record<string, string> = {
+  "distinctions-commandeur.jpg": "Jacques Chirac remet à Charles Trenet les insignes de commandeur de la Légion d’honneur à l’Élysée, le 3 mars 1998.",
+  "distinctions-legion-honneur.jpg": "Insigne de la Légion d’honneur.",
+  "distinctions-chanson-vous-qui-passez.jpg": "Partition de Vous qui passez sans me voir.",
+  "distinctions-78t-vous-qui-passez.jpg": "Étiquette du 78 tours de Jean Sablon, Vous qui passez sans me voir.",
+  "distinctions-chanson-boum.jpg": "Partition de Boum !",
+  "distinctions-78t-boum.jpg": "Étiquette du 78 tours Columbia de Boum !",
+  "distinctions-voyage-78t.jpg": "Étiquette du 78 tours Columbia de Voyage au Canada.",
+  "distinctions-voyage-canada-2.jpg": "Encart Columbia présentant les succès de Charles Trenet, dont Voyage au Canada.",
+  "distictions-ame-poetes.jpg": "Couverture de la partition de L’âme des poètes, avec les portraits de ses interprètes.",
+  "distictions-45t-rome.jpg": "Pochette du 45 tours Columbia réunissant notamment Où sont-ils donc ? et Rome.",
+  "distinctions-78t-printemps-rio.jpg": "Étiquette du 78 tours Columbia de Printemps à Rio.",
+  "distinctions-kangourou-prix-scotto.jpg": "Charles Trenet avec une figurine de kangourou.",
+  "distinctions-chanson-kangourou.jpg": "Partition de Kangourou.",
+  "distinctions-chanson-horrible-tango.jpg": "Partition de L’horrible tango.",
+  "distinctions-grand-concours-rtl.jpg": "La Mer en tête du Grand Concours RTL de la plus belle chanson du monde.",
+  "distinctions-cd-mon-coeur.jpg": "Charles Trenet avec le disque d’or de Mon cœur s’envole.",
+  "distinctions-django-or.jpg": "Document de la cérémonie des Django d’Or.",
+  "distinctions-4-novembre-55.jpg": "Charles Trenet fête ses vingt ans chez Pathé-Marconi, le 4 novembre 1955.",
+  "distinctions-abeille-dor.jpg": "Coupure de presse sur la remise de l’Abeille d’or de la poésie à la Nuit des Cadres.",
+  "distinctions-rose-valstar.jpg": "Charles Trenet lors de la présentation de la rose qui porte son nom.",
+  "distinctions-prestige-france.jpg": "Diplôme Prestige de la France remis à Charles Trenet en 1965.",
+  "ruban-dhonneur.jpg": "Charles Trenet lors de la remise du Ruban d’honneur de la chanson française, à la salle Pleyel en 1967.",
+  "distinctions-midem-1971.jpg": "Charles Trenet avec le trophée du MIDEM, à Cannes en 1971.",
+  "distinctions-sept-dor-75.jpg": "Photo de groupe lors de la remise du Trophée des 7 d’Or en 1975.",
+  "distinctions-7-or-1975.jpg": "Coupure de presse sur le Trophée des 7 d’Or à Rio de Janeiro.",
+  "distinctions-medaille-or-sacem.jpg": "Coupure de presse annonçant la médaille d’or remise à Charles Trenet par la Sacem.",
+  "distinctions-victoires-musique-2.jpg": "Coupure de presse sur les premières Victoires de la musique, en 1985.",
+  "distinctions-victoires-musique.jpg": "Charles Trenet reçoit son trophée aux premières Victoires de la musique, au Moulin Rouge.",
+  "distinctions-time-for-peace.jpg": "Coupure de presse sur le Time for Peace Award remis à Charles Trenet à New York.",
+  "distinctions-laurent-perrier.jpg": "Coupure de presse sur le prix Grand Siècle Laurent-Perrier.",
+  "distinctions-beaux-arts.jpg": "Coupure de presse annonçant l’élection de Charles Trenet à l’Académie des beaux-arts.",
+  "distinctions-narbonne-avenue.jpg": "Plaque de l’avenue Charles Trenet à Narbonne.",
+  "distinctions-canet.jpg": "Coupure de presse sur l’inauguration de l’avenue Charles Trenet à Canet-en-Roussillon.",
+  "distinctions-canet2.jpg": "L’avenue Charles Trenet à Canet-en-Roussillon.",
+  "distinctions-baume.jpg": "Inauguration de la place Charles Trenet à Baume-les-Dames.",
+  "distinctions-studio-trenet.jpg": "Invitation de Radio France à l’inauguration du studio Charles Trenet.",
+  "distinctions-salon-provence.jpg": "Coupure de presse sur l’inauguration de l’espace Charles Trenet à Salon-de-Provence.",
+  "distinctions-palmes-academiques.jpg": "Invitation à la remise des Palmes académiques, le 1er mars 1989.",
+  "distinctions-palmes-academiques-2.jpg": "Lionel Jospin remet les Palmes académiques à Charles Trenet.",
+  "distinctions-ordre-national-merite.jpg": "François Mitterrand décore Charles Trenet de l’ordre national du Mérite en 1988.",
+  "distinctions-ordre-national-merite2.jpg": "Charles Trenet et François Mitterrand lors de la remise de l’ordre national du Mérite.",
 };
 
 function presentArticlePhotos(
