@@ -712,6 +712,10 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="160"] .prose .article-figure img[src$="/jacques-canetti-1960.jpg"] { width: min(100%, 22rem); }
 [data-article="160"] .prose .article-archive-photos img.article-photo { max-height: none; }
 [data-article="162"] .chapo .article-figure img.article-photo { width: min(100%, 25rem); }
+[data-article="163"] .article-figure img[src$="/leo-chauliac-charles-trenet.png"] { width: min(100%, 24rem); }
+[data-article="163"] .article-figure img[src$="/helene-regelly-1936.jpg"] { width: min(100%, 20rem); }
+[data-article="163"] .article-figure img[src$="/dominic-daussaint-henri-chenut.jpg"] { width: min(100%, 34rem); }
+[data-article="163"] .article-figure figcaption { max-width: 34rem; margin-inline: auto; }
 .prose .live-paris-tracks { columns: 2 15rem; column-gap: 2.5rem; }
 .prose .live-paris-tracks li { break-inside: avoid; }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
