@@ -716,6 +716,12 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "charles-abc.jpg": ["Les débuts du Fou chantant au musée de la Sacem", "https://musee.sacem.fr/index.php/ExhibitionCMS/Chroniques/SimpleExhibitions?id=160"],
     });
   }
+  if (id === 161) {
+    intro = intro.replace(
+      /édition établie par Vincent Lisita, sous la direction de Jean-Paul Liégeois<br>Editions Robert Laffont/,
+      "<small><em>$&</em></small>",
+    );
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
