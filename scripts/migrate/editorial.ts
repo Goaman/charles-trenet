@@ -629,6 +629,25 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "vignette-affiche-congres.jpg": ["Voir l’annonce du récital dans Le Monde", "https://www.lemonde.fr/archives/article/1993/09/09/les-rendez-vous-culturels-de-la-rentree-chanson-jeunesse_3942077_1819218.html"],
     });
   }
+  if (id === 157) {
+    const portrait = /<p>(<img\b[^>]*\ssrc="\/media\/jean-seraphin-vignette\.jpg"[^>]*>)<\/p>/i.exec(intro);
+    const poster = /<p>(<img\b[^>]*\ssrc="\/media\/nuit-du-jouet-1\.jpg"[^>]*>)<\/p>/i.exec(body);
+    if (portrait && poster) {
+      intro = intro.replace(portrait[0], poster[0]);
+      const author = largerImage(portrait[0], "jean-seraphin-vignette.jpg", "jean-seraphin-02.jpg", 133, 200);
+      body = body.replace(poster[0], "").replace(/<p>(?=<strong><em>Le Gala du Jouet et la Presse)/i,
+        () => `${author}\n<p>`);
+    }
+    const stage = /<img\b[^>]*\ssrc="\/media\/nuit-du-jouet-1963\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (stage) {
+      body = body.replace(stage, "").replace(/<p>(?=Il a remporté auprès du public)/i,
+        () => `<p>${stage}</p>\n<p>`);
+    }
+    intro = presentArticlePhotos(intro, nuitDuJouetCaptions);
+    body = presentArticlePhotos(body, nuitDuJouetCaptions, {
+      "sylvie-vartan.jpg": ["Voir la notice de la retransmission du 22 février sur son site officiel", "https://www.sylvie-vartan.com/tv-graphie/"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1264,6 +1283,16 @@ const palais1993Captions: Record<string, string> = {
   "discographie-mon-coeur-s-envole.jpg": "Pochette de l’album studio Mon cœur s’envole, paru en 1992.",
   "recital.jpg": "Pochette de Trenet le Récital.",
   "cd-label-recital.jpg": "Le CD de Trenet le Récital.",
+};
+
+const nuitDuJouetCaptions: Record<string, string> = {
+  "nuit-du-jouet-1.jpg": "La Nuit du jouet à Lyon, le 20 février 1963.",
+  "sylvie-vartan.jpg": "Sylvie Vartan, l’une des invitées du gala.",
+  "leny-escudero.jpg": "Portrait de Leny Escudero.",
+  "rika-zarai.jpg": "Portrait de Rika Zaraï.",
+  "45t-landru.jpg": "Pochette du 45 tours Landru, paru chez Columbia en 1963.",
+  "nuit-du-jouet-1963.jpg": "Charles Trenet sur scène à la Nuit du jouet.",
+  "jean-seraphin-02.jpg": "Jean Séraphin, auteur du récit.",
 };
 
 function presentArticlePhotos(
