@@ -348,6 +348,39 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/«\s*Je chante\s*»/, '<em><a href="/chansons/je-chante">Je chante</a></em>')
       .replace("par le retour des saisons<br>", 'par <em><a href="/chansons/le-retour-des-saisons">le retour des saisons</a></em><br>');
   }
+  if (id === 123) {
+    const lead = /<img\b[^>]*\ssrc="\/media\/mme-trenet-01\.jpg"[^>]*>/i.exec(intro)?.[0];
+    const motherAndSon = /<img\b[^>]*\ssrc="\/media\/mme-trenet-08\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (lead && motherAndSon) {
+      intro = intro.replace(lead, () => motherAndSon);
+      body = body.replace(motherAndSon, () => lead);
+    }
+    intro = intro.replace("<strong><em>Par Elisabeth Duncker</em></strong>", "<small><em>Par Elisabeth Duncker</em></small>")
+      .replace(/sa «\s*Route enchantée\s*»/, 'sa <a href="/chansons/la-route-enchantee">Route enchantée</a>');
+    const characterPortrait = /<img\b[^>]*\ssrc="\/media\/mme-trenet-11\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (characterPortrait) {
+      body = body.replace(characterPortrait, "").replace(/<p>(?=<strong>Le caractère n’était pas tout en or)/i,
+        () => `<p>${characterPortrait}</p>\n<p>`);
+    }
+    const house = cover("maison-natale-charles-trenet-narbonne.jpg", "article-photo");
+    body = body
+      .replace(/<p>(?=<img\b[^>]*\ssrc="\/media\/mme-trenet-benno-13\.jpg")/i, () => `<p>${house}</p>\n<p>`)
+      .replace(/<\/blockquote><br>(<img\b[^>]*\ssrc="\/media\/mme-trenet-04\.jpg"[^>]*>)<br><strong>Sa passion : la lecture<\/strong>/i,
+        "</blockquote>\n<p>$1</p>\n<h2>Sa passion : la lecture</h2>")
+      .replace(/<p><strong>([^<]+)<\/strong><\/p>(?=\s*<(?:p|blockquote)>)/g,
+        "<h2>$1</h2>")
+      .replace("parce que la route enchantée n’a pas", 'parce que <em><a href="/chansons/la-route-enchantee">la route enchantée</a></em> n’a pas')
+      .replace("c’est la mer que Charles a décrite", 'c’est <a href="/chansons/la-mer">la mer</a> que Charles a décrite')
+      .replace(/sous le titre «\s*Mes jeunes années\s*»/, "sous le titre <em>Mes jeunes années</em>")
+      .replace("<strong>« Mes jeunes années »</strong>", "<strong><em>Mes jeunes années</em></strong>");
+    body = largerImage(body, "livre-jeunes-annees.jpg", "mes-jeunes-annees-laffont-1978.webp", 280, 456);
+    intro = presentArticlePhotos(intro, marieLouiseCaptions);
+    body = presentArticlePhotos(body, marieLouiseCaptions, {
+      "maison-natale-charles-trenet-narbonne.jpg": ["Jean-Hugues Roy, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg"],
+      "mes-jeunes-annees-laffont-1978.webp": ["Voir la notice dans le catalogue des bibliothèques de Perpignan", "https://perpinianum.fr/Perpinianum/detailstatic.aspx?RSC_BASE=SYRACUSE&amp;RSC_DOCID=406222"],
+    }).replace("Jean-Hugues Roy, Wikimedia Commons</a></figcaption>",
+      'Jean-Hugues Roy, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></figcaption>');
+  }
   if (id === 128) {
     intro = presentArticlePhotos(intro, epurationCaptions);
     body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
@@ -1559,6 +1592,27 @@ const alhambraCaptions: Record<string, string> = {
   "300-chansons-01.jpg": "Coupure du reportage « 300 chansons en vingt ans », par Jean Portelle.",
   "alhambre-1958-01.jpg": "Charles Trenet sur scène, devant l’orchestre.",
   "alhambra-05-2.jpg": "Deux vues de Charles Trenet en répétition.",
+};
+
+const marieLouiseCaptions: Record<string, string> = {
+  "mme-trenet-08.jpg": "Marie-Louise Caussat-Trenet avec son fils Charles.",
+  "mme-trenet-01.jpg": "Portrait de Marie-Louise Caussat-Trenet.",
+  "lettre-mme-trenet.jpg": "Lettre manuscrite de Marie-Louise Trenet pour les 50 ans de Charles, publiée en mai 1963.",
+  "mme-trenet-elisabeth.jpg": "Marie-Louise Trenet et Elisabeth Duncker, l’autrice de l’article.",
+  "dessin-aix.jpg": "Un dessin de Marie-Louise Trenet représentant le Domaine des Esprits.",
+  "domaines-des-esprits-charles.jpg": "Charles Trenet devant le Domaine des Esprits, à Aix-en-Provence.",
+  "vins.jpg": "Les étiquettes des vins de Charles Trenet, Rouge de Honte, Rosé de Pudeur et Blanc de Rage.",
+  "mme-trenet-10.jpg": "Marie-Louise Trenet et son fils Charles.",
+  "maison-natale-charles-trenet-narbonne.jpg": "À Narbonne, la maison où sont nés Marie-Louise et Charles Trenet. Photo redimensionnée, 2014.",
+  "mme-trenet-benno-13.jpg": "Marie-Louise Trenet et Benno Vigny.",
+  "mme-trenet-11.jpg": "Marie-Louise et Charles Trenet posent ensemble.",
+  "benno-vigny.jpg": "Portrait de Benno Vigny.",
+  "mme-trenet-14.jpg": "Marie-Louise et Charles Trenet à table.",
+  "mme-trenet-06.jpg": "Marie-Louise et Charles Trenet en conversation.",
+  "mme-trenet-04.jpg": "Marie-Louise et Charles Trenet sur une terrasse.",
+  "radio-50-mme-trenet.jpg": "Charles Trenet et sa mère en couverture de Radio 50.",
+  "mes-jeunes-annees-laffont-1978.webp": "Couverture de Mes jeunes années, publié chez Robert Laffont en 1978.",
+  "g-bonheur.jpg": "La chronique de Gaston Bonheur sur Mes jeunes années dans Télé 7 jours.",
 };
 
 function presentArticlePhotos(
