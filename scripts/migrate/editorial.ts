@@ -484,9 +484,22 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(body, captions);
   }
   if (id === 128) {
-    intro = presentArticlePhotos(intro, epurationCaptions);
-    body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
-      "</blockquote>\n<p>$1</p>");
+    const liberation = cover("liberation-paris-hotel-de-ville-1944.jpg", "article-photo");
+    intro = intro
+      .replace(/(<p>J'ai pensé que les comités d'épuration)/, "<p>" + liberation + "</p>\n$1")
+      .replace("« Jazz et société sous l'Occupation » par Régnier Gérard",
+        "<em>Jazz et société sous l'Occupation</em>, de Gérard Régnier");
+    intro = presentArticlePhotos(intro, epurationCaptions, {
+      "liberation-paris-hotel-de-ville-1944.jpg": ["Paris Musées / musée Carnavalet, PH20215 (CC0)", "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/liberation-de-paris-25-aout-1944-reception-a-l-hotel-de-ville-de-l-etat"],
+    });
+    body = body
+      .replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
+        "</blockquote>\n<p>$1</p>")
+      .replace(/<em>Romance de Paris, Frédérica, Adieu Léonard(?:<\/em> et <em>| et )La Cavalcade des heures\s*<\/em>/,
+        "<em>Romance de Paris</em>, <em>Frédérica</em>, <em>Adieu Léonard</em> et <em>La Cavalcade des heures</em> ")
+      .replace(/<\/em>\s*Trenet méconnu<em>\s*, aux\s*<\/em>Échappés\.\./,
+        "</em> <em>Trenet méconnu</em>, aux éditions Les Échappés.")
+      .replace("<em>Trenet méconnu !</em>", "<em>Trenet méconnu</em> !");
     body = presentArticlePhotos(largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 300, 361), epurationCaptions);
   }
   if (id === 129) {
@@ -1098,6 +1111,7 @@ const etoile1961Captions: Record<string, string> = {
 
 const epurationCaptions: Record<string, string> = {
   "vignette-epuration.jpg": "Charles Trenet, le doigt sur les lèvres.",
+  "liberation-paris-hotel-de-ville-1944.jpg": "Le 25 août 1944, l’état-major des Forces françaises de l’intérieur est reçu à l’Hôtel de Ville de Paris.",
   "charles-soucieux.jpg": "Charles Trenet, penché sur des feuillets.",
   "charles-goguenard.jpg": "Charles Trenet, la main au menton.",
   "trenet-mise-au-point.jpg": "Charles Trenet, l’index levé.",
