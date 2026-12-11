@@ -670,11 +670,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-position: center bottom;
 }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"]) .prose .article-figure img.article-photo {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"]) .prose .article-figure img.article-photo {
   max-width: 100%;
   height: auto;
 }
-:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"]) .prose .article-figure figcaption {
+:is([data-article="119"], [data-article="121"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"]) .prose .article-figure figcaption {
   max-width: 33rem;
   margin-inline: auto;
 }
@@ -704,6 +704,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   height: auto;
   max-height: 20rem;
 }
+[data-article="159"] .article-archive-photos:has(img[src$="/pleyel-programme1.jpg"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 46rem;
+}
+[data-article="159"] .prose .article-archive-photos img.article-photo { max-height: none; }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
 .recital-programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem 1.5rem; }
@@ -724,7 +729,9 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="154"] .article-archive-photos,
   [data-article="156"] .article-archive-photos,
   [data-article="157"] .article-archive-photos,
-  [data-article="158"] .article-archive-photos {
+  [data-article="158"] .article-archive-photos,
+  [data-article="159"] .article-archive-photos,
+  [data-article="159"] .article-archive-photos:has(img[src$="/pleyel-programme1.jpg"]) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

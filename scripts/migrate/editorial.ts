@@ -672,6 +672,34 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "distinctions-beaux-arts.jpg": ["Voir sa notice à l’Académie des beaux-arts", "https://www.academiedesbeauxarts.fr/charles-trenet"],
     });
   }
+  if (id === 159) {
+    const poster = /<img\b[^>]*\ssrc="\/media\/pleyel-vignette-2017\.jpg"[^>]*>/i.exec(intro)?.[0];
+    const scene = /<img\b[^>]*\ssrc="\/media\/pleyel-scene2-1999\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (poster && scene) {
+      intro = intro.replace(poster, () => scene);
+      body = body.replace(scene, "").replace(/<p>(?=<img\b[^>]*\ssrc="\/media\/pleyel-billet-1999\.jpg")/i,
+        () => `<h2>Les récitals des 4, 5 et 6 novembre 1999</h2>\n<p>${poster}</p>\n<p>`);
+    }
+    body = largerImage(body, "pleyel-livre-jardin-extraordinaire.jpg", "oeuvres-le-jardin-extraordinaire.jpg", 311, 468);
+    body = largerImage(body, "pleyel-chancel-livre-1999.jpg", "chancel-nouveau-siecle.jpg", 299, 475);
+    body = largerImage(body, "pleyel-cd-1999.jpg", "discographie-a-pleyel.jpg", 312, 312);
+    body = body
+      .replace(/<p>(?=<img\b[^>]*\ssrc="\/media\/pleyel-programme1\.jpg")/i, "<h2>Le programme des concerts</h2>\n<p>")
+      .replace(/<p>(?=<img\b[^>]*\ssrc="\/media\/pleyel-debout-1999\.jpg")/i, "<h2>Les récitals dans la presse</h2>\n<p>")
+      .replace(/<p>(?=<img\b[^>]*\ssrc="\/media\/pleyel-repertoire-1999\.jpg")/i, "<h2>Les chansons du récital</h2>\n<p>");
+    const recordingHeading = "<strong>SON DERNIER ENREGISTREMENT EN PUBLIC</strong>";
+    if (body.includes(recordingHeading)) {
+      body = body.replace(recordingHeading, "").replace(
+        /<p>(?=<img\b[^>]*\ssrc="\/media\/discographie-a-pleyel\.jpg")/i,
+        "<h2>Son dernier enregistrement en public</h2>\n<p>",
+      );
+    }
+    intro = presentArticlePhotos(intro, pleyel1999Captions);
+    body = presentArticlePhotos(body, pleyel1999Captions, {
+      "pleyel-le-monde-1999.jpg": ["Lire la page originale du Monde du 6 novembre 1999", "https://scholar.lib.vt.edu/InterNews/LeMonde/issues/1999/lm991106.pdf#page=29"],
+      "discographie-a-pleyel.jpg": ["Voir la notice du CD et la liste des titres", "https://bibliotheques.caenlamer.fr/BADTPC/doc/ORPHEE/frOr0945028372/charles-trenet-a-pleyel?_lg=fr-FR"],
+    });
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
@@ -1361,6 +1389,31 @@ const distinctionsCaptions: Record<string, string> = {
   "distinctions-palmes-academiques-2.jpg": "Lionel Jospin remet les Palmes académiques à Charles Trenet.",
   "distinctions-ordre-national-merite.jpg": "François Mitterrand décore Charles Trenet de l’ordre national du Mérite en 1988.",
   "distinctions-ordre-national-merite2.jpg": "Charles Trenet et François Mitterrand lors de la remise de l’ordre national du Mérite.",
+};
+
+const pleyel1999Captions: Record<string, string> = {
+  "pleyel-scene2-1999.jpg": "Charles Trenet au micro, à la salle Pleyel en novembre 1999.",
+  "pleyel-vignette-2017.jpg": "Affiche des trois récitals de novembre 1999, dessinée par Gérard Lo Monaco.",
+  "playel-1951-castans.jpg": "La chronique de Raymond Castans dans Paris Match après le récital de janvier 1951.",
+  "pleyel-1951-montand.jpg": "Coupure de presse sur Charles Trenet et Yves Montand en 1951.",
+  "pleyel-billet-1999.jpg": "Billet du récital du samedi 6 novembre 1999 à 20 h 30.",
+  "pleyel-scene-1999.jpg": "Charles Trenet chante assis, l’index levé.",
+  "pleyel-programme1.jpg": "Page du programme rendant hommage à Charles Trenet.",
+  "pleyel-programme2.jpg": "Le mot manuscrit de l’affichiste, reproduit dans le programme.",
+  "pleyel-programme3.jpg": "Une page du programme illustrée de pochettes de disques.",
+  "pleyel-photo-livret-1999.jpg": "Charles Trenet sur scène, sur une photographie du livret de l’album.",
+  "oeuvres-le-jardin-extraordinaire.jpg": "Couverture du recueil Le Jardin extraordinaire, les chansons de toute une vie.",
+  "pleyel-debout-1999.jpg": "Coupure de presse titrée « Trenet a chanté assis devant Debout ».",
+  "pleyel-le-monde-1999.jpg": "Le compte rendu de Sylvain Siclier dans Le Monde du 6 novembre 1999.",
+  "pleyel-figaro-1999.jpg": "Le compte rendu de Bertrand Dicale dans Le Figaro du 6 novembre 1999.",
+  "pleyel-repertoire-1999.jpg": "La première partie du tour de chant dans le programme.",
+  "pleyel-repertoire-1999-2.jpg": "La seconde partie du tour de chant dans le programme.",
+  "discographie-a-pleyel.jpg": "Pochette de Charles Trenet à Pleyel, illustrée par Gérard Lo Monaco.",
+  "pleyel-labelcd-1999.jpg": "Le CD du récital de Pleyel.",
+  "pleyel-cd-livret3.jpg": "Une page du livret du CD avec le piano dessiné par Gérard Lo Monaco.",
+  "pleyel-cd-livret2.jpg": "La liste des titres dans le livret du CD.",
+  "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
+  "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
 
 function presentArticlePhotos(
