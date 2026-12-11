@@ -465,6 +465,24 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("ZeusUpsistos, Wikimedia Commons</a></figcaption>",
       'ZeusUpsistos, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></figcaption>');
   }
+  if (id === 127) {
+    const captions = {
+      "georges-vignette.jpg": "Georges El Assidi croqué dans Charlie Hebdo.",
+      "cabu-trenet.jpg": "Charles Trenet dessiné par Cabu.",
+      "trenet-avion.jpg": "Charles Trenet salue depuis la passerelle d’un avion.",
+      "biblio-trenet-meconnu.jpg": "Trenet méconnu, de Vincent Lisita, aux éditions Les Échappés.",
+      "trenetophiles-exposition-paris-2013.jpg": "Des amis de Charles Trenet devant l’affiche de l’exposition parisienne de 2013, avec Dominic Daussaint et Henri Chenut. Collection D. Daussaint.",
+    };
+    const exhibition = cover("trenetophiles-exposition-paris-2013.jpg", "article-photo");
+    intro = presentArticlePhotos(intro, captions);
+    body = largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 300, 361)
+      .replace(/&lt;\s*(?=<strong>ON PARLE SOUVENT)/, "")
+      .replace(/(<p><em>Il y a beaucoup de monde à l’exposition[\s\S]*?<\/p>)/,
+        (_match, paragraph: string) => paragraph + "\n<p>" + exhibition + "</p>")
+      .replace(/<em>Propos recueillis par Vincent Lisita, auteur de <\/em>\s*Trenet méconnu<em>\s*, aux <\/em>Échappés\./,
+        "Propos recueillis par Vincent Lisita, auteur de <em>Trenet méconnu</em>, aux éditions Les Échappés.");
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 128) {
     intro = presentArticlePhotos(intro, epurationCaptions);
     body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
