@@ -26,7 +26,9 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
     end = edit.end;
   }
   const result = segments.join("") + source.slice(end);
-  return id === 120 ? alhambraSongTitles(field, result) : result;
+  if (id === 120) return alhambraSongTitles(field, result);
+  if (id === 125 && field === "body") return bobinoSongTitles(result);
+  return result;
 }
 
 function alhambraSongTitles(field: Field, html: string): string {
@@ -50,4 +52,32 @@ function alhambraSongTitles(field: Field, html: string): string {
     .replace(/(<a href="\/chansons\/boum">)Boum(<\/a>)/g, "$1Boum !$2")
     .replace(/«\s*La mer\s*»/g, `<em>${mer}</em>`)
     .replace(/«\s*La Mère Michel\s*» ou «\s*À la claire fontaine\s*»/, "La Mère Michel ou À la claire fontaine");
+}
+
+function bobinoSongTitles(html: string): string {
+  return html
+    .replace(/<em>(<a href="\/chansons\/la-dame-de-beziers"[\s\S]*?moi-j-aime-le-music-hall">[^<]+<\/a>)<\/em>/,
+      (_list, titles: string) => titles
+        .replace("A mi-chemin", '<a href="/chansons/a-mi-chemin">À mi-chemin</a>')
+        .replace("La cigale et la fourmi", '<a href="/chansons/la-cigale-et-la-fourmi">La cigale et la fourmi</a>')
+        .replace("Qu’est devenue la Madelon", '<a href="/chansons/qu-est-devenue-la-madelon">Qu’est devenue la Madelon</a>')
+        .replace("La mer", '<a href="/chansons/la-mer">La mer</a>')
+        .replace("Je chante", '<a href="/chansons/je-chante">Je chante</a>'))
+    .replace("<em>Ma pauvre chanson</em>", '<a href="/chansons/ma-pauvre-chanson">Ma pauvre chanson</a>')
+    .replace("« Toi, ma pauvre chanson »", '<a href="/chansons/ma-pauvre-chanson">Toi, ma pauvre chanson</a>')
+    .replace(/« La [Mm]er »/g, '<a href="/chansons/la-mer">La mer</a>')
+    .replace("« L’âme des poètes »", '<a href="/chansons/l-ame-des-poetes">L’âme des poètes</a>')
+    .replace("« Y a d’la joie ».", '<a href="/chansons/y-a-d-la-joie">Y a d’la joie</a> ».')
+    .replace("« Je chante »", '<a href="/chansons/je-chante">Je chante</a>')
+    .replace("« Mamzelle Clio »", '<a href="/chansons/mam-zelle-clio">Mamzelle Clio</a>')
+    .replace("« Tarentelle de Caruso »", '<a href="/chansons/la-tarentelle-de-caruso">Tarentelle de Caruso</a>')
+    .replace('« <a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a> ! »', '<a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a> !')
+    .replace('« <a href="/chansons/une-noix">Une noix</a> – qu’y', '<a href="/chansons/une-noix">Une noix</a> – « qu’y')
+    .replace(">La Mer</a>", ">La mer</a>")
+    .replace(">L’epicière</a>", ">L’épicière</a>")
+    .replace('<em class="song-title">On attendait d’avoir vingt ans</em>',
+      '<a href="/chansons/on-attendait-d-avoir-vingt-ans">On attendait d’avoir vingt ans</a>')
+    .replace("Ce que c’est triste, Venise, avec Aznavour", 'Ce <em class="song-title">que c’est triste, Venise</em>, avec Aznavour')
+    .replace(/<em(?: class="song-title")?>(\s*)(<a href="\/chansons\/[^"]+">[^<]+<\/a>)([.]?)<\/em>/g, "$1$2$3")
+    .replace(/<a href="\/chansons\/[^"]+">[^<]+<\/a>/g, '<em class="song-title">$&</em>');
 }

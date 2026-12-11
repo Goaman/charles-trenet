@@ -403,6 +403,32 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("<br>Bruno Jamin</p>", `</p>\n<p><small><em>Bruno Jamin</em></small></p>\n<p>${sea}</p>`);
     body = presentArticlePhotos(body, captions);
   }
+  if (id === 125) {
+    const captions = {
+      "bobino-1966-16.jpg": "Charles Trenet, les bras ouverts.",
+      "bobino-1966-parisien-suspense.jpg": "Le Parisien annonce le report de la première.",
+      "bobino-1966-rdv-paris.jpg": "Paris-Jour revient sur le rendez-vous manqué.",
+      "bobino-1966-annonce-report.jpg": "À l’entrée de Bobino, le panneau annonce le report au 4 mars.",
+      "bobino-1966-scene-musicien.jpg": "Charles Trenet et ses musiciens sur la scène de Bobino.",
+      "bobino-1966-billet-grand-format.jpg": "Billet d’orchestre pour une représentation du vendredi à 21 h.",
+      "bobino-1966-invitation.jpg": "Invitation au récital de Charles Trenet.",
+      "bobino-1966-facade-bobino.jpg": "La façade de Bobino à l’affiche de Charles Trenet.",
+      "bobino-1966-france-soir.jpg": "Le retour sur scène de Trenet dans France-Soir.",
+      "bobino-1966-scene1.jpg": "Charles Trenet en scène, entouré de ses musiciens.",
+      "bobino-1966-scene-grand-format.jpg": "Charles Trenet au micro de Bobino.",
+      "bobino-1966-candide.jpg": "Le Nouveau Candide consacre un portrait à Charles Trenet.",
+      "bobino-1966-jacob-nv-candide.jpg": "Les dessins de Max Jacob par Charles Trenet, reproduits dans Le Nouveau Candide.",
+      "bobino-1966-programme-interieur.jpg": "Le programme annonce Jo, Jac et Joni, puis le récital de Charles Trenet.",
+      "bobino-1966-pgm-hebey.jpg": "Une page du programme conçu par Émile Hebey.",
+      "33t-barclay.jpg": "Une pochette de Charles Trenet chez Barclay.",
+    };
+    intro = presentArticlePhotos(intro, captions);
+    body = largerImage(body, "bobino-1966-suspense.jpg", "bobino-1966-parisien-suspense.jpg", 351, 480);
+    body = largerImage(body, "bobino-1966ticket.jpg", "bobino-1966-billet-grand-format.jpg", 368, 480);
+    body = largerImage(body, "bobino-1966-scene3.jpg", "bobino-1966-scene-grand-format.jpg", 369, 480);
+    body = largerImage(body, "bobino-1966-pgm.jpg", "bobino-1966-programme-interieur.jpg", 344, 480);
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 128) {
     intro = presentArticlePhotos(intro, epurationCaptions);
     body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
