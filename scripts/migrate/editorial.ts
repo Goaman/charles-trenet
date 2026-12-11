@@ -381,6 +381,28 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("Jean-Hugues Roy, Wikimedia Commons</a></figcaption>",
       'Jean-Hugues Roy, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></figcaption>');
   }
+  if (id === 124) {
+    const captions = {
+      "bruno1.jpg": "Bruno Jamin, auteur de cet hommage.",
+      "charles-piegons.jpg": "Charles Trenet et les pigeons, illustration de l’article.",
+      "canigou-enneige-daussaint.jpg": "Le Canigou enneigé vu de Canet-en-Roussillon, le 3 avril 2026. Photo Dominic Daussaint.",
+      "mer-canet-daussaint.jpg": "La mer à Canet-en-Roussillon, le 9 novembre 2026. Photo Dominic Daussaint.",
+    };
+    const mountain = cover("canigou-enneige-daussaint.jpg", "article-photo");
+    const sea = cover("mer-canet-daussaint.jpg", "article-photo");
+    intro = presentArticlePhotos(intro, captions);
+    body = body
+      .replace(/<tr>\s*<td>([\s\S]*?)(?=\s*<p>J’ai versé une larme)/i,
+        (_stanza, verses) => `<p>${mountain}</p>\n<p>${verses.trim()}</p>`)
+      .replace(/<\/(?:tr|td)>/gi, "")
+      .replace(/qu’\s*«\s*la mer\s*»/, 'qu’<em><a href="/chansons/la-mer">la mer</a></em>')
+      .replace(/«\s*le piano d’la plage\s*»/, '<em><a href="/chansons/le-piano-de-la-plage">le piano d’la plage</a></em>')
+      .replace("Ou la Nationale sept", 'Ou la <em><a href="/chansons/route-nationale-7">Nationale sept</a></em>')
+      .replace("Dans cette douce France", 'Dans cette <em><a href="/chansons/douce-france">douce France</a></em>')
+      .replace("Tomber du ciel.", '<em><a href="/chansons/tombe-du-ciel">Tomber du ciel</a></em>.')
+      .replace("<br>Bruno Jamin</p>", `</p>\n<p><small><em>Bruno Jamin</em></small></p>\n<p>${sea}</p>`);
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 128) {
     intro = presentArticlePhotos(intro, epurationCaptions);
     body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
