@@ -262,6 +262,25 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   if (id === 116) {
     body = presentAccompanistPhotos(body);
   }
+  if (id === 117) {
+    const portraits = {
+      "portrait-albert-bausil.jpg": "Albert Bausil, poète et ami de Charles Trenet.",
+      "bausil-portrait-chapeau.jpg": "Albert Bausil, poète et ami de Charles Trenet.",
+      "bausil-dessin.jpg": "Portrait en couleurs d’Albert Bausil.",
+    };
+    const church = cover("eglise-saint-jacques-perpignan.jpg", "article-photo")
+      .replace('alt=""', 'alt="Le clocher de briques de l’église Saint-Jacques à Perpignan"');
+    intro = presentArticlePhotos(intro, portraits);
+    body = body
+      .replace("<p><strong>SOUS LES CLOCHES D’ICI</strong><br><em>Pour Charles Trenet</em></p>",
+        `<figure class="article-figure">${church}<figcaption>Le clocher de l’église Saint-Jacques à Perpignan, cité dans le poème.<br>Photo de <a href="https://commons.wikimedia.org/wiki/File:Perpignan%2CSt_Jacques002%2Cext%C3%A9rieur2.jpg">Finoskov, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<h2>Sous les cloches d’ici</h2>
+<p><em>Pour Charles Trenet</em></p>`)
+      .replace("chanter les goigs dels ous,", 'chanter les <em class="song-title"><a href="https://gallica.bnf.fr/accueil/fr/html/els-goigs-dels-ous-un-chant-de-paques-en-pays-catalan">goigs dels ous</a></em>,')
+      .replace(/<img (?=[^>]*\bsrc="\/media\/bausil-dessin\.jpg")/,
+        '<img style="clip-path:inset(0 7.4% 4.3% 0)" ');
+    body = presentArticlePhotos(body, portraits);
+  }
   if (id === 118) {
     const first = cover("etoile-1952-columbia-1.jpg", "article-photo")
       .replace('alt=""', 'alt="Pochette rouge de la première partie du récital de Charles Trenet à l’Étoile"');
