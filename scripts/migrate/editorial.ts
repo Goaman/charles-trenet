@@ -722,6 +722,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "<small><em>$&</em></small>",
     );
   }
+  if (id === 162) {
+    intro = intro.replace("<strong>Par Elisabeth Duncker</strong>", "<small><em>Par Elisabeth Duncker</em></small>");
+  }
   if (id === 13) {
     if (intro.includes("<p>FILMOGRAPHIE</p>")) {
       const [lead, films] = filmography(intro);
