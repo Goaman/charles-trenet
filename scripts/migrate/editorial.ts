@@ -331,6 +331,23 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/\s*(<img\b[^>]*src="\/media\/programme-etoile-4\.jpg"[^>]*>)/i, "<br>$1");
     body = presentArticlePhotos(body, etoile1961Captions);
   }
+  if (id === 122) {
+    const portrait = cover("pierre-delanoe-1982.jpg", "article-photo")
+      .replace('alt=""', 'alt="Pierre Delanoë en 1982"');
+    intro = intro.replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/pierre-delanoe\.jpg"[^>]*>\s*<\/p>/i,
+      () => `<figure class="article-figure">${portrait}<figcaption>Pierre Delanoë, auteur du sonnet, le 25 décembre 1982.<br>Photo de <a href="https://commons.wikimedia.org/wiki/File:Pierre_Delano%C3%AB_le_25_d%C3%A9cembre_1982.jpg">Zegilbos, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>`)
+      .replace("“Sonnet pour Charles Trenet”", "<em>Sonnet pour Charles Trenet</em>")
+      .replace("poème (“Ode à Charles Trenet” est signé", "poème (<em>Ode à Charles Trenet</em>) est signé")
+      .replace("“Carnet d'une liberté, un titre qu'aurait certaitement", "<em>Carnet d’une liberté</em>, un titre qu’aurait certainement");
+    body = body
+      .replace(/<\/?(?:tr|td)>/gi, "")
+      .replace(/<strong>SONNET POUR CHARLES TRENET<\/strong><br>/i, "<h2>Sonnet pour Charles Trenet</h2>\n")
+      .replace(/<p><strong>ODE À CHARLES TRENET<\/strong><br><em>([^<]+)<\/em><\/p>/i,
+        "<h2>Ode à Charles Trenet</h2>\n<p><small><em>$1</em></small></p>")
+      .replace("raconter la mer<br>", 'raconter <em><a href="/chansons/la-mer">la mer</a></em><br>')
+      .replace(/«\s*Je chante\s*»/, '<em><a href="/chansons/je-chante">Je chante</a></em>')
+      .replace("par le retour des saisons<br>", 'par <em><a href="/chansons/le-retour-des-saisons">le retour des saisons</a></em><br>');
+  }
   if (id === 128) {
     intro = presentArticlePhotos(intro, epurationCaptions);
     body = body.replace(/<\/blockquote>\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/trenet-mise-au-point\.jpg"[^>]*>)/i,
