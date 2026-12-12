@@ -599,6 +599,42 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("Maxime Raynal, Effet mer, photo redimensionnée</a>",
       'Maxime Raynal, <em>Effet mer</em>, photo redimensionnée</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>');
   }
+  if (id === 35) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + "</a></em>";
+    const belleNuit = song("la-plus-belle-nuit", "La plus belle nuit");
+    const noel = '<p><img src="/media/noel-des-enfants-noirs.jpg" width="264" height="350" alt="Partition illustrée du Noël des enfants noirs avec Charles Trenet et Jacqueline François" loading="lazy" decoding="async"></p>';
+    const album = '<p><img src="/media/notre-dame-album-posthume.png" width="712" height="642" alt="Pochette de l’album posthume Je n’irai pas à Notre-Dame" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<img\b[^>]*\ssrc="\/media\/fleur\.gif"[^>]*>\s*/i, "")
+      .replace(/<em>"Fou Chantant"<\/em>/i, "Fou chantant")
+      .replace(/(l'attente de Noël pour)\s*<br>\s*<em>"\s*\.{3}\s*([\s\S]*?)"\s*<br>\s*\(\s*(?:<a\b[^>]*>)?"?La folle complainte"?\)?(?:<\/a>)?\)?\s*<\/em>\s*<\/p>/i,
+        "$1…</p>\n<blockquote><p>$2</p><cite>" + song("la-folle-complainte", "La folle complainte") + "</cite></blockquote>")
+      .replace("La vie,la mort", "La vie, la mort");
+    body = body
+      .replace(/<em>"Jingle-Bêleries<\/em>"/i, "« Jingle-Bêleries »")
+      .replace(/<a\s+href="\/chansons\/je-chante"[^>]*>[\s\S]*?<\/a>\s+et\s+<a\s+href="\/chansons\/miss-emily"[^>]*>[\s\S]*?<\/a>/i,
+        "(" + song("je-chante", "Je chante") + " et " + song("miss-emily", "Miss Emily") + ")")
+      .replace(/<a\s+href="\/chansons\/le-noel-des-enfants-noirs"[^>]*>[\s\S]*?<\/a>/i, song("le-noel-des-enfants-noirs", "Le Noël des enfants noirs"))
+      .replace("sous le feux", "sous le feu")
+      .replace("ce discours n'étaient", "ce discours n’était")
+      .replace(/(<p>Dans un opus[\s\S]*?<\/p>)/i, "$1\n" + noel)
+      .replace(/<img\b[^>]*\ssrc="\/media\/trenetnoel\.gif"[^>]*>\s*/i, "")
+      .replace(/Autre surprise, cette <a\s+href="\/chansons\/la-plus-belle-nuit"[^>]*>[\s\S]*?<\/a>/i, "Autre surprise, " + belleNuit)
+      .replace(/Dans la lignée d'un <em>"Minuit Chrétien"<\/em>/i, 'Dans la lignée du cantique <em class="song-title">Minuit, chrétiens</em>')
+      .replace(/Une chanson que nous découvrirons sans doute sur l'album à venir\.<\/p>/i,
+        "La chanson, " + song("je-n-irai-pas-a-notre-dame", "Je n’irai pas à Notre-Dame") + ", paraîtra sur l’album posthume du même nom en 2006.</p>\n" + album)
+      .replace(/pourquoi cette <em>"Plus belle nuit",<\/em>/i, "pourquoi " + belleNuit + ",")
+      .replace(/digne du <em>"Divin Enfant"<\/em>/i, 'digne du cantique <em class="song-title">Il est né le divin enfant</em>')
+      .replace(/<em>\s*<a\s+href="\/chansons\/maman-bouquet"[^>]*>[\s\S]*?<\/a>\s*<\/em>/i, song("maman-bouquet", "Maman bouquet"))
+      .replace(/le répertoire de grand Charles propose une troisième œuvre\s*:\s*/i, "le répertoire du grand Charles propose aussi ")
+      .replace(/<a\s+href="\/chansons\/chanson-pour-noel"[^>]*>[\s\S]*?<\/a>\s*,/i, song("chanson-pour-noel", "Chanson pour Noël") + ",");
+    body = presentArticlePhotos(body, {
+      "noel-des-enfants-noirs.jpg": "Couverture de la partition, éditions Vianelly.",
+      "notre-dame-album-posthume.png": "Pochette de l’album posthume paru en 2006.",
+    }, {
+      "notre-dame-album-posthume.png": ["Lire l’article consacré à l’album", "/articles/84-je-n-irai-pas-a-notre-dame-l-album-posthume"],
+    });
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }

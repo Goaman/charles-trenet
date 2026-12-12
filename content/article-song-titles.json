@@ -65,16 +65,6 @@
     ["\"L'enfance\"", "<em class=\"song-title\">L’enfance</em>"],
     ["\"Fais ta vie\"", "Fais ta vie"]
   ]],
-  [35, "intro", [
-    ["\"La folle complainte\"", "La folle complainte"]
-  ]],
-  [35, "body", [
-    ["\"Je chante\"", "Je chante"],
-    ["\"Miss Emily\"", "Miss Emily"],
-    ["\"Le Noël des enfants noirs\"", "Le noël des enfants noirs"],
-    ["\"Maman bouquet\"", "Maman bouquet"],
-    ["\"Chanson pour Noël\"", "Chanson pour Noël"]
-  ]],
   [36, "intro", [
     ["\"Le nid de pies\"", "Le nid de pies"]
   ]],
