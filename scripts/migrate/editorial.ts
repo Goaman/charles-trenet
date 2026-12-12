@@ -916,6 +916,45 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("Maxime Raynal (image redimensionnée)</a>", 'Maxime Raynal (image redimensionnée)</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>')
       .replace("Monster1000</a>", 'Monster1000</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
   }
+  if (id === 46) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const stage = '<p><img src="/media/nuit-du-jouet-1963.jpg" width="288" height="510" alt="Charles Trenet debout devant son micro" loading="lazy" decoding="async"></p>';
+    const collioure = '<p><img src="/media/collioure-plage-gausachs.jpg" width="1024" height="431" alt="Barques sur la plage de Collioure" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/nuit-du-jouet-1963\.jpg"[^>]*>\s*/i, "");
+    body = body
+      .replace(/, l'affaire se terminant par un non-lieu\./i, ".")
+      .replace(/<\/p>(?=\s*<p>J'ai redécouvert)/, '</p>\n<p><small>En 1964, la cour d’appel a annulé la peine de prison avec sursis prononcée en première instance et ramené l’amende à 5 000 francs. <a href="https://kenneseditions.com/wp-content/uploads/2021/02/TRENET_DOSSIER_PRESSE.pdf#page=18">Voir la chronologie du procès dans <em>Trenet hors-chant</em></a>.</small></p>')
+      .replace(/<p>\s*(<img\b[^>]*\ssrc="\/media\/torse\.jpg"[^>]*>)\s*(?=Trenet a dit)/i, "<p>$1</p>\n<p>")
+      .replace(/<em(?: class="song-title")?>\s*<a\s+href="\/chansons\/je-chante"[^>]*>Je chante<\/a>\s*<\/em>\s*/i,
+        song("je-chante", "Je chante") + ", ")
+      .replace(/par un suicide n'est qu'un exemple/, "par un suicide, n’est qu’un exemple")
+      .replace(/<em>\s*(?:&quot;|")il y a parfois des petits regrets qui viennent vous pincer le coeur(?:&quot;|")\s*<em>\(Les petits rerets - 1959\)<\/em>\.<\/em>/i,
+        ' « Il y a parfois des petits regrets qui viennent vous pincer le cœur » (' + song("les-petits-regrets", "Les petits regrets") + ", 1959).")
+      .replace(/<em>(?:&quot;|")(Le Trou de mon quai|Henri, pourquoi n'aimes-tu pas les femmes \?)(?:&quot;|")<\/em>/gi,
+        (_match, title) => '<em class="song-title">' + title.replace("Le Trou", "Le trou").replace("n'aimes", "n’aimes").replace(" ?", " ?") + '</em>')
+      .replace(/<br\s*\/?>\s*[Il]l est vrai que si dans les folles années/i, "</p>\n<p>Il est vrai que si dans les folles années")
+      .replace("déjàtoutes", "déjà toutes")
+      .replace(/Dans ce pays catalan des <em>verts platanes<\/em>/i,
+        "Dans ce pays catalan des « verts platanes » de " + song("la-jolie-sardane", "La jolie sardane"))
+      .replace(/à l'é<em>ternel clocher d'or,<\/em>/i, "à l’« éternel clocher d’or »,")
+      .replace(/dans des <em>sentiers pleins d'oiseaux et de fleurs\s*<\/em>et/i,
+        'dans les « sentiers pleins d’oiseaux et de fleurs » de ' + song("mes-jeunes-annees", "Mes jeunes années") + ", et")
+      .replace(/Sur la plage du <em>(?:&quot;|")Bocal du Tech(?:&quot;|")<\/em> je cherche en vain le piano\.\.\.<\/p>/i,
+        'Sur la plage du Bocal du Tech, je cherche en vain ' + song("le-piano-de-la-plage", "Le piano de la plage") + '…</p>\n' + collioure)
+      .replace(/je me rappelle ses propres paroles\s*:\s*<em>\s*(?:&quot;|")il faut garder quelques sourires pour se moquer des jours sans joie(?:&quot;|")\.\s*<\/em>\s*(?:<br\s*\/?>\s*)*<em>\s*(?:<br\s*\/?>\s*)*/i,
+        'je me rappelle les paroles de ' + song("il-faut-garder-la-poesie", "Il faut garder la poésie") +
+        ' : « Il faut garder quelques sourires pour se moquer des jours sans joie. »</p>\n<blockquote><p>')
+      .replace(/<\/em><\/em><\/p>\s*<p><em>\(\s*<a\s+href="\/chansons\/rien-ne-peut-changer-ma-joie"[^>]*>[^<]+<\/a>\s*-\s*1959\)<\/em><\/p>/i,
+        '</em></p><cite>' + song("rien-ne-peut-changer-ma-joie", "Rien ne peut changer ma joie") + ' (1959)</cite></blockquote>')
+      .replace(/<p>Pour lire les textes des chansons évoquées dans l'article\s*:<\/p>[\s\S]*$/i, "");
+    body = presentArticlePhotos(stage + "\n" + body, {
+      "nuit-du-jouet-1963.jpg": "Charles Trenet sur scène à la Nuit du jouet, à Lyon, le 20 février 1963.",
+      "torse.jpg": "Charles Trenet.",
+      "collioure-plage-gausachs.jpg": "Barques sur la plage de Collioure, entre 1915 et 1930.",
+    }, {
+      "collioure-plage-gausachs.jpg": ["Marcel·lí Gausachs i Gausachs, Centre Excursionista de Catalunya (domaine public)", "https://commons.wikimedia.org/wiki/File:Cotlliure,_vista_des_de_la_platja.jpeg"],
+    });
+  }
   if (id === 47) {
     const photo = cover("le-dernier-troubadour-partition-retouchee.png", "article-photo")
       .replace('alt=""', 'alt="Portrait de Charles Trenet sur la couverture orange de la partition Le dernier troubadour"');
