@@ -380,10 +380,33 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("Mbzt, photo redimensionnée</a>", "Mbzt, photo redimensionnée</a>" + license);
   }
   if (id === 22) {
-    const photo = cover("swing-troubadour-cover.jpg", "article-photo")
-      .replace('alt=""', 'alt="Couverture de la partition Swing Troubadour, avec le portrait de Charles Trenet"');
-    const text = intro.replace(/<img\b[^>]*\ssrc="\/media\/peppino\.jpg"[^>]*>/i, "");
-    intro = `<figure class="article-figure">${photo}</figure>\n${text}`;
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + "</a></em>";
+    const swing = song("swing-troubadour", "Swing troubadour");
+    const familiarSongs = [
+      song("la-mer", "La mer"),
+      song("y-a-d-la-joie", "Y’a d’la joie"),
+      song("boum", "Boum !"),
+      song("le-soleil-et-la-lune", "Le soleil et la lune"),
+    ].join(", ") + " ou de " + song("je-chante", "Je chante");
+    const score = '<p><img src="/media/swing-troubadour-cover.jpg" width="876" height="1376" alt="Partition illustrée de Swing Troubadour, avec le portrait de Charles Trenet" loading="lazy" decoding="async"></p>';
+    const stage = '<p><img src="/media/trenet-sur-scene-etoile-1961.jpg" width="751" height="960" alt="Charles Trenet debout devant son micro, avec son orchestre à l’arrière-plan" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<figure\b[^>]*>\s*<img\b[^>]*\ssrc="\/media\/swing-troubadour-cover\.jpg"[^>]*>\s*<\/figure>\s*|<img\b[^>]*\ssrc="\/media\/peppino\.jpg"[^>]*>/gi, "");
+    body = body
+      .replace(/<em>\s*"Portrait de Charles Trenet"\s*<\/em>/i, "<em>Portrait de Charles Trenet</em>")
+      .replace(/(en compact disk\s*:\s*)[^]*?<\/p>/i, "$1" + swing + ".</p>")
+      .replace(/(<p>)\s*<em>\s*"(?=Tu viens chanter)([\s\S]*?)"\s*<\/em>\s*<\/p>/i, "<blockquote>$1$2</p></blockquote>")
+      .replace(/ne jouit pas de la notoriété de[\s\S]*?Cependant,/i, "ne jouit pas de la notoriété de " + familiarSongs + ". Cependant,")
+      .replace(/(?:<em class="song-title">)?<a href="\/chansons\/swing-troubadour">(?:<em>)?Swing troubadour(?:<\/em>)?<\/a>(?:<\/em>)?(?=\s+nous aide)|"Swing Troubadour"(?=\s+nous aide)/ig, swing)
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/swingtroub\.jpg"[^>]*>\s*/i, stage + "\n<p>")
+      .replace(/dit\s*:\s*swing troubadour, en fait/i, "dit : " + swing + ", en fait")
+      .replace(/<p>\s*<em>\s*Swing\s*!\s*Troubadour\s*<\/em>\s*<\/p>\s*$/i, "<p>" + song("swing-troubadour", "Swing ! Troubadour") + "</p>");
+    body = presentArticlePhotos(score + "\n" + body, {
+      "swing-troubadour-cover.jpg": "Couverture de la partition, éditions Raoul Breton.",
+      "trenet-sur-scene-etoile-1961.jpg": "Charles Trenet sur la scène du Théâtre de l’Étoile, à Paris, en 1961.",
+    }, {
+      "swing-troubadour-cover.jpg": ["Consulter la notice de la partition à la BnF", "https://catalogue.bnf.fr/ark:/12148/cb39601832q"],
+      "trenet-sur-scene-etoile-1961.jpg": ["Retrouver le récit du récital de 1961", "/articles/121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre"],
+    });
   }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
