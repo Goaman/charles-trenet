@@ -408,6 +408,47 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "trenet-sur-scene-etoile-1961.jpg": ["Retrouver le récit du récital de 1961", "/articles/121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre"],
     });
   }
+  if (id === 23) {
+    const pair = '<p><img src="/media/trenet-et-brassens-1961.jpg" width="1921" height="1898" alt="Charles Trenet et Georges Brassens côte à côte" loading="lazy" decoding="async"></p>';
+    const brassens = '<p><img src="/media/brassens-tnp-1966.jpg" width="789" height="1200" alt="Georges Brassens sur scène avec sa guitare" loading="lazy" decoding="async"></p>';
+    const song = (path: string, title: string) => '<em class="song-title"><a href="' + path + '">' + title + "</a></em>";
+    const answers: Record<string, [string, string, number][]> = {
+      "Charles Trenet": [
+        ["les-relations-mondaines", "Les relations mondaines", 1959],
+        ["swing-troubadour", "Swing troubadour", 1941],
+        ["les-coupeurs-de-bois", "Les coupeurs de bois", 1955],
+        ["je-chante", "Je chante", 1937],
+        ["les-gendarmes-s-endorment-sous-la-pluie", "Les gendarmes s’endorment sous la pluie", 1947],
+        ["la-mort-du-chiffonnier", "La mort du chiffonnier", 1973],
+        ["marie-tu-dors", "Marie tu dors", 1981],
+      ],
+      "Georges Brassens": [
+        ["trompettes-de-la-renommee", "Les trompettes de la renommée", 1962],
+        ["la-tondue", "La tondue", 1964],
+        ["supplique-pour-etre-enterre-sur-la-plage-de-sete", "Supplique pour être enterré sur la plage de Sète", 1966],
+        ["la-mauvaise-reputation", "La mauvaise réputation", 1952],
+        ["celui-qui-a-mal-tourne", "Celui qui a mal tourné", 1957],
+        ["le-gorille", "Le gorille", 1952],
+      ],
+    };
+    const songLists = Object.entries(answers).map(([artist, tracks]) => {
+      const section = artist === "Charles Trenet" ? "chansons" : "textes";
+      const items = tracks.map(([slug, title, year]) => "<li>" + song("/" + section + "/" + slug, title) + " (" + year + ")</li>");
+      return "<h2>Chez " + artist + "</h2>\n<ul>\n" + items.join("\n") + "\n</ul>";
+    }).join("\n");
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/(?:brassens3|brassens-tnp-1966)\.jpg"[^>]*>\s*/i, "");
+    body = body
+      .replace(/<em>\s*["«]\s*Swing Troubadour\s*["»]\s*<\/em>/i, song("/chansons/swing-troubadour", "Swing troubadour"))
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/brassens1\.jpg"[^>]*>\s*/i, brassens + "\n<p>")
+      .replace(/<p>\s*<strong>\s*Chez Charles Trenet\b[\s\S]*$/i, () => songLists);
+    body = presentArticlePhotos(pair + "\n" + body, {
+      "trenet-et-brassens-1961.jpg": "Charles Trenet et Georges Brassens en 1961.",
+      "brassens-tnp-1966.jpg": "Georges Brassens au Théâtre national populaire en 1966.",
+    }, {
+      "trenet-et-brassens-1961.jpg": ["Voir l’article sur le récital de Trenet à l’Étoile", "/articles/121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre"],
+      "brassens-tnp-1966.jpg": ["Roger Pic, Bibliothèque nationale de France (Gallica)", "https://commons.wikimedia.org/wiki/File:Brassens_TNP_1966.jpg"],
+    });
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }
