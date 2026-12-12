@@ -857,6 +857,65 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("Latuque88, image redimensionnée</a>",
       'Latuque88, image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
   }
+  if (id === 45) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async">';
+    const house = photo("maison-natale-charles-trenet-narbonne.jpg", 1080, 1440, "La façade de la maison natale de Charles Trenet à Narbonne");
+    const coast = photo("port-la-nouvelle-plage-raynal.jpg", 1600, 768, "Les vagues et le phare de Port-la-Nouvelle");
+    const station = photo("gare-perpignan-2002.jpg", 1024, 768, "Façade de la gare de Perpignan surmontée d’une sculpture représentant Dalí");
+    const avenue = photo("avenuegare.jpg", 208, 136, "Carte postale de l’ancienne avenue de la Gare à Perpignan");
+    const linkTitle = (slug: string) => new RegExp(
+      '<(?:em(?: class="song-title")?|a\\s+href="/chansons/' + slug + '"[^>]*)>\\s*' +
+      '(?:<a\\s+href="/chansons/' + slug + '"[^>]*>|<em(?: class="song-title")?>)\\s*[^<]+\\s*</(?:a|em)>\\s*</(?:em|a)>', "i");
+    intro = intro.replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/medaillon\.jpg"[^>]*>\s*<\/p>\s*/i, "");
+    body = body
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/fresque\.jpg"[^>]*>\s*(?=Narbonne,)/i,
+        '<h2>Narbonne</h2>\n<p>' + photo("fresque.jpg", 156, 147, "La fresque de Charles Trenet à Narbonne") + '</p>\n<p>')
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/ann\.jpg"[^>]*>\s*/i,
+        '<p>' + house + '</p>\n<p>')
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/narbmaison\.jpg"[^>]*>\s*/i,
+        '<p>' + photo("ann.jpg", 128, 184, "Ann Allnatt devant la porte verte de la maison natale") + '</p>\n<p>')
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/phare\.jpg"[^>]*>\s*(De Narbonne aussi,[\s\S]*?)<\/p>/i,
+        (_match, paragraph) => '<p>' + paragraph + '</p>\n<p>' + coast + '</p>')
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/avenuegare\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/i,
+        '<p>' + station + avenue + '</p>\n<p>')
+      .replace(/<p>(?=De Narbonne, j'ai pris le train pour Béziers)/, "<h2>Béziers et Port-la-Nouvelle</h2>\n<p>")
+      .replace(/<p>(?=En quittant Narbonne pour Perpignan)/, "<h2>De Perpignan à la côte</h2>\n<p>")
+      .replace(linkTitle("autour-du-monde"), song("autour-du-monde", "Autour du monde") + " (1947)")
+      .replace(/<\/em>\s*(?=<em>\s*<a href="\/chansons\/narbonne-mon-amie)/i, "</em>, dans ")
+      .replace(/<em(?: class="song-title")?>\s*<a\s+href="\/chansons\/narbonne-mon-amie"[^>]*>\s*[^<]+<\/a>\s*\.?\s*<\/em>/i,
+        song("narbonne-mon-amie", "Narbonne mon amie") + " (1961).")
+      .replace(linkTitle("ne-cherchez-pas-dans-les-pianos"), song("ne-cherchez-pas-dans-les-pianos", "Ne cherchez pas dans les pianos"))
+      .replace(linkTitle("la-jolie-sardane"), song("la-jolie-sardane", "La jolie sardane"))
+      .replace(/et la rue de l'Argenterie qui\s*<em>[\s\S]*?<\/em><\/p>/i,
+        'et la rue de l’Argenterie, où, dans ' + song("france-dimanche", "France dimanche") +
+        ', « la sortie de la grand-messe […] a tout l’air d’une kermesse devant les pâtisseries ».</p>')
+      .replace(/<em>(?:&quot;|")Mes Jeunes Années(?:&quot;|")?<\/em>/gi, "<em>Mes jeunes années</em>")
+      .replace(/<em>(?:&quot;|")Coq Catalan(?:&quot;|")?<\/em>/i, "<em>Coq Catalan</em>")
+      .replace(/(<\/em>)\s+([,.])/g, "$1$2")
+      .replace("Port la Nouvelle", "Port-la-Nouvelle")
+      .replace("Galérande de Villaséca", "Galcéran de Villaseca")
+      .replace("Salvador Dali", "Salvador Dalí")
+      .replace("mecredi", "mercredi").replace("guide,.", "guide.")
+      .replace("garcons élevés comme eux, dans une famille chalheureuse", "garçons élevés comme eux, dans une famille chaleureuse")
+      .replace("C'est passionant", "C’est passionnant");
+    body = presentArticlePhotos(body, {
+      "fresque.jpg": "La fresque dédiée à Charles Trenet à Narbonne.",
+      "maison-natale-charles-trenet-narbonne.jpg": "La maison natale de Charles Trenet à Narbonne, photographiée en 2014.",
+      "ann.jpg": "Ann Allnatt devant la porte de la maison natale.",
+      "port-la-nouvelle-plage-raynal.jpg": "La plage et le phare de Port-la-Nouvelle en 2020.",
+      "gare-perpignan-2002.jpg": "La gare de Perpignan en juin 2002.",
+      "avenuegare.jpg": "L’ancienne avenue de la Gare à Perpignan, sur une carte postale.",
+    }, {
+      "maison-natale-charles-trenet-narbonne.jpg": ["Jean-Hugues Roy (image redimensionnée)", "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg"],
+      "port-la-nouvelle-plage-raynal.jpg": ["Maxime Raynal (image redimensionnée)", "https://commons.wikimedia.org/wiki/File:Effet_mer_-_Flickr_-_Amanclos.jpg"],
+      "gare-perpignan-2002.jpg": ["Monster1000", "https://commons.wikimedia.org/wiki/File:Gare_perpignan.jpg"],
+    })
+      .replace("Jean-Hugues Roy (image redimensionnée)</a>", 'Jean-Hugues Roy (image redimensionnée)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>')
+      .replace("Maxime Raynal (image redimensionnée)</a>", 'Maxime Raynal (image redimensionnée)</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>')
+      .replace("Monster1000</a>", 'Monster1000</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
+  }
   if (id === 47) {
     const photo = cover("le-dernier-troubadour-partition-retouchee.png", "article-photo")
       .replace('alt=""', 'alt="Portrait de Charles Trenet sur la couverture orange de la partition Le dernier troubadour"');
