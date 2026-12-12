@@ -500,6 +500,54 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("Guillaume Calas, photo redimensionnée</a>",
       'Guillaume Calas, photo redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
   }
+  if (id === 30) {
+    const titles: Record<string, string> = {
+      "/textes/sur-le-yang-tse-kiang": "Sur le Yang-Tsé-Kiang",
+      "/chansons/revoir-paris": "Revoir Paris",
+      "/chansons/la-folle-complainte": "La folle complainte",
+      "/chansons/le-jardin-extraordinaire": "Le jardin extraordinaire",
+      "/chansons/il-y-avait-des-arbres": "Il y avait des arbres",
+      "/chansons/mam-zelle-clio": "Mam’zelle Clio",
+      "/chansons/douce-france": "Douce France",
+      "/chansons/debit-de-l-eau-debit-de-lait": "Débit de l’eau, débit de lait",
+      "/chansons/mes-jeunes-annees": "Mes jeunes années",
+      "/chansons/la-mer": "La mer",
+      "/chansons/a-la-porte-du-garage": "À la porte du garage",
+      "/chansons/boum": "Boum !",
+      "/chansons/la-dame-de-beziers": "La dame de Béziers",
+      "/chansons/je-chante": "Je chante",
+      "/chansons/dans-les-pharmacies": "Dans les pharmacies",
+      "/chansons/y-a-d-la-joie": "Y’a d’la joie",
+    };
+    const song = (path: string, title: string) => '<em class="song-title"><a href="' + path + '">' + title + "</a></em>";
+    const stage = '<p><img src="/media/pleyel-plateau-1999.jpg" width="560" height="358" alt="Charles Trenet de dos, face au public de la salle Pleyel" loading="lazy" decoding="async"></p>';
+    const ticket = '<p><img src="/media/pleyel-billet-1999.jpg" width="510" height="327" alt="Billet de la salle Pleyel daté du 6 novembre 1999 pour le récital de Charles Trenet" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/fleur\.gif"[^>]*>\s*/i, "")
+      .replace(/à "L'HEBDO" suisse/i, "à L’Hebdo, en Suisse")
+      .replace(/Salle pleyel/i, "salle Pleyel").replace("<br>A 86 ans", "<br>À 86 ans");
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/adieux\.gif"[^>]*>/i, "")
+      .replace(/<a\s+href="(\/(?:chansons|textes)\/[^"]+)"[^>]*>[\s\S]*?<\/a>/gi,
+        (link, path: string) => titles[path] ? song(path, titles[path]!) : link)
+      .replace("Comme si la route enchantée du", "Comme si " + song("/chansons/la-route-enchantee", "la route enchantée") + " du")
+      .replace(/(il chantait) le (?=<em class="song-title"><a href="\/textes\/sur-le-yang-tse-kiang")/, "$1 ")
+      .replace("était devenu, l'espace de huit chansons, , enflammant une génération.", "avait, l’espace de huit chansons, enflammé une génération.")
+      .replace(/pesanteur du sort\s*:\s*<em>«\s*Les choses méchantes/i,
+        'pesanteur du sort, avec un extrait de ' + song("/chansons/le-visage-de-l-amour", "Le visage de l’amour") + ' : <em>« Les choses méchantes')
+      .replace(/Que la (?=<em class="song-title"><a href="\/chansons\/la-folle-complainte")/, "Que ")
+      .replace(/comme dans le (?=<em class="song-title"><a href="\/chansons\/le-jardin-extraordinaire")/, "comme dans ")
+      .replace("mimer java (celle du Diable) et polka (celle du Roi)", "mimer " + song("/chansons/la-java-du-diable", "La java du diable") + " et " + song("/chansons/la-polka-du-roi", "La polka du roi"))
+      .replace(/(<\/a><\/em>)\s+([,)])/g, "$1$2")
+      .replace(/(<\/a><\/em>,)(?=<em class="song-title")/g, "$1 ")
+      .replace(/, et un (<em class="song-title"><a href="\/chansons\/a-la-porte-du-garage">[^<]+<\/a><\/em>)\s*/, ", et $1 ")
+      .replace(/(<p>Brel, en peignoir)/, ticket + "\n$1");
+    body = presentArticlePhotos(stage + "\n" + body, {
+      "pleyel-plateau-1999.jpg": "Charles Trenet face au public de la salle Pleyel, en novembre 1999.",
+      "pleyel-billet-1999.jpg": "Billet du dernier soir de la série de récitals.",
+    }, {
+      "pleyel-billet-1999.jpg": ["Voir le programme et les autres archives des récitals", "/articles/159-l-enthousiasme-juvenile-de-charles-trenet"],
+    });
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }
