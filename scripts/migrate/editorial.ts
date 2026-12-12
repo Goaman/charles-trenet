@@ -449,6 +449,31 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "brassens-tnp-1966.jpg": ["Roger Pic, Bibliothèque nationale de France (Gallica)", "https://commons.wikimedia.org/wiki/File:Brassens_TNP_1966.jpg"],
     });
   }
+  if (id === 28) {
+    const canal = '<p><img src="/media/narbonne-canal-robine-trutat.jpg" width="900" height="756" alt="Un bateau-lavoir sur le canal de la Robine, vu depuis le pont Voltaire" loading="lazy" decoding="async"></p>';
+    const house = '<p><img src="/media/maison-natale-charles-trenet-narbonne.jpg" width="1080" height="1440" alt="Façade de la maison natale de Charles Trenet à Narbonne" loading="lazy" decoding="async"></p>';
+    // The existing print has a caption in its lower border. The same crop is used in the zoom view.
+    const child = '<p><img style="clip-path:inset(3.75% 3.98% 11% 5.11%)" src="/media/8mois.jpg" width="176" height="160" alt="Portrait de Charles Trenet bébé" loading="lazy" decoding="async"></p>';
+    const sunday = '<em class="song-title"><a href="/chansons/les-enfants-s-ennuient-le-dimanche">les enfants s’ennuient le dimanche</a></em>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/carte\.jpg"[^>]*>\s*/i, "").replace("innondent", "inondent");
+    body = body
+      .replace("le long des avenue bordées", "le long des avenues bordées")
+      .replace(/les enfants s['’]ennuient le dimanche/i, sunday)
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/cours1910\.jpg"[^>]*>\s*(?:<br>\s*)?/i, canal + "\n<p>")
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/8mois\.jpg"[^>]*>\s*([\s\S]*?<\/p>)/i, house + "\n<p>$1\n" + child)
+      .replace(/<em>A la Recheche du Temps Perdu<\/em>/i, "<em>À la recherche du temps perdu</em>")
+      .replace(/<p><em>A suivre\s*\.{3}\s*<\/em><\/p>\s*<p>\.?\s*<a href="\/chronologie">\s*<img\b[^>]*\ssrc="\/media\/route\.gif"[^>]*>\s*<\/a>\s*<\/p>/i,
+        '<p><a href="/chronologie">Poursuivre la lecture avec la chronologie de Charles Trenet</a>.</p>');
+    body = presentArticlePhotos(body, {
+      "narbonne-canal-robine-trutat.jpg": "Le canal de la Robine à Narbonne, à la fin du XIXe siècle.",
+      "maison-natale-charles-trenet-narbonne.jpg": "La maison natale de Charles Trenet, à Narbonne, photographiée en 2014.",
+      "8mois.jpg": "Charles Trenet à huit mois.",
+    }, {
+      "narbonne-canal-robine-trutat.jpg": ["Eugène Trutat, Archives municipales de Toulouse (51Fi464)", "https://commons.wikimedia.org/wiki/File:(Narbonne_(Aude)._Canal_de_la_Robine)_-_Fonds_Trutat_-_51Fi464.jpg"],
+      "maison-natale-charles-trenet-narbonne.jpg": ["Jean-Hugues Roy, photo redimensionnée", "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg"],
+    }).replace("Jean-Hugues Roy, photo redimensionnée</a>",
+      'Jean-Hugues Roy, photo redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }

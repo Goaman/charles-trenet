@@ -667,6 +667,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="22"] .article-figure img.article-photo { width: min(100%, 20rem); }
 [data-article="23"] .article-figure img[src$="/trenet-et-brassens-1961.jpg"] { width: min(100%, 29rem); }
 [data-article="23"] .article-figure img[src$="/brassens-tnp-1966.jpg"] { width: min(100%, 18rem); }
+[data-article="28"] .article-figure img[src$="/narbonne-canal-robine-trutat.jpg"] { width: min(100%, 30rem); }
+[data-article="28"] .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: min(100%, 18rem); }
 .article-book-covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5em 0; align-items: start; }
 [data-article="20"] .prose .article-archive-photos img.article-photo { width: auto; height: clamp(8rem, 38vw, 16rem); object-fit: contain; }
 .prose .article-book-covers .article-figure { margin: 0; }
