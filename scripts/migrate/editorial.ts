@@ -474,6 +474,32 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("Jean-Hugues Roy, photo redimensionnée</a>",
       'Jean-Hugues Roy, photo redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
   }
+  if (id === 29) {
+    const village = '<p><img src="/media/saint-chinian-vue-2006.jpg" width="1320" height="880" alt="Les toits de Saint-Chinian vus depuis les hauteurs" loading="lazy" decoding="async"></p>';
+    const archive = '<p><img style="clip-path:inset(3.64% 3.21% 9% 4.49%)" src="/media/charlesmaison.jpg" width="156" height="220" alt="Charles Trenet dans l’encadrement de la porte de sa maison natale" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/bebe\.jpg"[^>]*>\s*/i, "").replace(/^<p>\s*A Narbonne/, "<p>À Narbonne");
+    body = body
+      .replace(/Saint Chinian, la petite bourgade toute proche où le père de Charles, a son étude/, "Saint-Chinian, la petite bourgade toute proche où le père de Charles a son étude")
+      .replace("du nourisson", "du nourrisson")
+      .replace("s’installe faites", "s’installe, faite")
+      .replace("s'installe faites", "s’installe, faite")
+      .replace(/(<p>Il est temps de regagner Saint-Chinian[\s\S]*?<\/p>)/i, "$1\n" + village)
+      .replace(/<img\b[^>]*\ssrc="\/media\/charlesmaison\.jpg"[^>]*>\s*/i, "")
+      .replace(/Et pourtant\.\.\.\s*<em>\s*"J'étais très mûr,\s*<\/em>racontait Charles\s*<em>\s*,\s*([\s\S]*?)"\.<\/em>\s*\(1966\s*-\s*"La nuit écoute"\)\s*<\/p>/i,
+        'Et pourtant…</p>\n<blockquote><p>J’étais très mûr, $1.</p><cite>Charles Trenet, <em>La nuit écoute</em> (1966).</cite></blockquote>\n' + archive)
+      .replace("lui inspirerant", "lui inspirant")
+      .replace(/(l'accompagneront sa vie durant)\s*:\s*<em>\s*"([\s\S]*?)"\s*<\/em>\s*\(1953\s*\)\s*<\/p>/i,
+        '$1.</p>\n<blockquote><p>$2</p><cite>Charles Trenet, 1953.</cite></blockquote>')
+      .replace(/<p>\s*<em>A suivre\s*\.{3}\s*<\/em>\s*<\/p>[\s\S]*?\/media\/route\.gif[\s\S]*$/i,
+        '<p>Les citations sont tirées de <em>Monsieur Trenet</em>, la biographie de Richard Cannavo (Lieu commun, 1993). <a href="https://catalogue.bnf.fr/ark:/12148/cb35592872b">Consulter la notice de la BnF</a>.</p>\n<p><a href="https://www.narbonne.fr/maison-natale-charles-trenet">Découvrir la maison natale sur le site de la Ville de Narbonne</a>.</p>\n<p><a href="/chronologie">Poursuivre la lecture avec la chronologie de Charles Trenet</a>.</p>');
+    body = presentArticlePhotos(body, {
+      "saint-chinian-vue-2006.jpg": "Saint-Chinian en 2006. Lucien Trenet y avait son étude de notaire.",
+      "charlesmaison.jpg": "Charles Trenet devant sa maison natale, à Narbonne.",
+    }, {
+      "saint-chinian-vue-2006.jpg": ["Guillaume Calas, photo redimensionnée", "https://commons.wikimedia.org/wiki/File:Saint-Chinian-Vue_ensemble-01.jpg"],
+    }).replace("Guillaume Calas, photo redimensionnée</a>",
+      'Guillaume Calas, photo redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }
