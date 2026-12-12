@@ -792,6 +792,41 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("Les Dupondt reprennent Boum ! dans Tintin au pays de l’or noir, d’Hergé.</figcaption>",
         "Les Dupondt reprennent " + song("boum", "Boum !") + " dans <em>Tintin au pays de l’or noir</em>, d’Hergé.</figcaption>");
   }
+  if (id === 43) {
+    const venue = '<p><img src="/media/place-des-arts-montreal-archives.jpg" width="1320" height="815" alt="La façade de la Place des Arts de Montréal vue depuis la rue" loading="lazy" decoding="async"></p>';
+    const archives = '<p><img src="/media/maranda5.jpg" width="176" height="192" alt="François Maranda à côté de l’affiche du spectacle" loading="lazy" decoding="async"><img src="/media/maranda6.jpg" width="176" height="168" alt="François Maranda au micro, chapeau et œillet rouge" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<img\b[^>]*\ssrc="\/media\/maranda4\.jpg"[^>]*>\s*/i, "")
+      .replace(/<em>(?:&quot;|")?Le Fou Chantait(?:&quot;|")?<\/em>/i, "<em>Le Fou chantait</em>")
+      .replace("A Montréal", "À Montréal")
+      .replace("correspondant Québéquois", "correspondant québécois")
+      .replace("dévouvrir", "découvrir")
+      .replace("peut être ? Avis aux producteurs!", "peut-être ? Avis aux producteurs !");
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/maranda5\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/i, "")
+      .replace(/(?:<br\s*\/?>\s*)?<img\b[^>]*\ssrc="\/media\/maranda6\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/i, "</p>\n<p>")
+      .replace(/<p>(?=Maranda a une voix)/, archives + "\n<p>")
+      .replace(/<em(?: class="song-title")?>\s*<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*([^<>]+?)\s*<\/a>\s*<\/em>|<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*(?:<em(?: class="song-title")?>)?\s*([^<>]+?)\s*(?:<\/em>)?\s*<\/a>/gi,
+        (_match, outerHref, outerTitle, href, title) =>
+          '<em class="song-title"><a href="' + (outerHref ?? href) + '">' + (outerTitle ?? title).trim() + '</a></em>')
+      .replace(/(<\/em>)\s*(?=ou\b)/g, "$1 ")
+      .replace(/(<\/em>)\s+([,.])/g, "$1$2")
+      .replace(/(<\/a><\/em>)(?=<\/p>\s*<p>A quel point)/, "$1.")
+      .replace(/(<\/em>)\s*<br\s*\/?>\s*\.\s*<br\s*\/?>\s*A ma connaissance/i, "$1.</p>\n<p>À ma connaissance")
+      .replace("A quel point", "À quel point")
+      .replace("A l'heure", "À l’heure")
+      .replace("1937 à1960", "1937 à 1960")
+      .replace("période converte", "période couverte")
+      .replace("interprètées", "interprétées");
+    body = presentArticlePhotos(venue + "\n" + body, {
+      "place-des-arts-montreal-archives.jpg": "La Place des Arts de Montréal à la fin des années 1960.",
+      "maranda5.jpg": "François Maranda devant l’affiche de son spectacle.",
+      "maranda6.jpg": "François Maranda en scène dans son hommage à Charles Trenet.",
+    }, {
+      "place-des-arts-montreal-archives.jpg": ["Guerinf, image redimensionnée", "https://commons.wikimedia.org/wiki/File:Place_des_arts,_salle_Wilfrid-Pelletier.jpg"],
+    }).replace("Guerinf, image redimensionnée</a>",
+      'Guerinf, image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
+  }
   if (id === 44) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/www3\.sympatico\.ca\/gaston\.careau\/pourl\.html"[^>]*>[^\n]*?<\/a>\s*<\/p>\s*$/i, "");
   }
