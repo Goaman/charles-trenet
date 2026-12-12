@@ -829,6 +829,33 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 44) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/www3\.sympatico\.ca\/gaston\.careau\/pourl\.html"[^>]*>[^\n]*?<\/a>\s*<\/p>\s*$/i, "");
+    const dolbeau = '<p><img src="/media/dolbeau-boulevard-wallberg.jpg" width="1320" height="990" alt="Le boulevard Wallberg et ses commerces à Dolbeau-Mistassini" loading="lazy" decoding="async"></p>';
+    const portrait = '<p><img src="/media/mrgaston.jpg" width="151" height="188" alt="Portrait de Gaston Careau" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<img\b[^>]*\ssrc="\/media\/gaston2\.jpg"[^>]*>\s*/i, "")
+      .replace(/<a\b[^>]*\bhref="https?:\/\/www\.archim\.com\/v\.htm"[^>]*>coups de gueule<\/a>/i, "coups de gueule")
+      .replace(/<a\b[^>]*\bhref="https?:\/\/www\.archim\.com\/v\.htm"[^>]*>[^<]*Souvenirs et divagations de Monsieur Gaston[^<]*<\/a>/i,
+        '<a href="https://www.archim.com/v.htm"><em>Souvenirs et divagations</em></a>')
+      .replace("A la retraite", "À la retraite")
+      .replace("du pain-maison..", "du pain maison.")
+      .replace("des années '50", "des années 1950")
+      .replace("au bord du Lac Saint-Jean", "dans la région du lac Saint-Jean");
+    body = body
+      .replace(/(?:<br\s*\/?>\s*)?<img\b[^>]*\ssrc="\/media\/mrgaston\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>\s*<strong>\s*(?:&quot;|")?Dolbeau, Lac St-Jean\.\s*(?:&quot;|")?<\/strong>\s*<br\s*\/?>/i,
+        '<h2>Dolbeau, au Lac-Saint-Jean</h2>\n' + dolbeau + '\n<p>')
+      .replace(/accent méditerranéen\s*:\s*:/, "accent méditerranéen : ")
+      .replace(/<em>«Mais qu'est ce que c'est ça \?/i, "<em>« Mais qu’est-ce que c’est, ça ?")
+      .replace(/verre !»<\/em>/, "verre ! »</em>")
+      .replace(/<em>«On va te montrer/i, "<em>« On va te montrer")
+      .replace(/vivre chez nous\.»<\/em>/, "vivre chez nous. »</em>");
+    body = presentArticlePhotos(portrait + "\n" + body, {
+      "mrgaston.jpg": "Gaston Careau, auteur du récit.",
+      "dolbeau-boulevard-wallberg.jpg": "Le boulevard Wallberg à Dolbeau-Mistassini, vue contemporaine.",
+    }, {
+      "dolbeau-boulevard-wallberg.jpg": ["Latuque88, image redimensionnée", "https://commons.wikimedia.org/wiki/File:Boulevard_Wallberg_CV_Dolbeau.jpg"],
+    }).replace("Latuque88, image redimensionnée</a>",
+      'Latuque88, image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
   }
   if (id === 47) {
     const photo = cover("le-dernier-troubadour-partition-retouchee.png", "article-photo")
