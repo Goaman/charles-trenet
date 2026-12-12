@@ -744,6 +744,53 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const portrait = '<p><img src="/media/trenet-comet-1951-portrait.jpg" width="899" height="1200" alt="Charles Trenet souriant, coiffé d’un chapeau" loading="lazy" decoding="async"></p>';
+    const dupondt = '<p><img src="/media/tintin1.jpg" width="515" height="170" alt="Trois cases montrant les Dupondt en voiture et l’explosion qui suit" loading="lazy" decoding="async"></p>';
+    const tintinImage = /<img\b[^>]*\ssrc="\/media\/hergelune\.jpg"[^>]*>\s*/i;
+    const tintin = tintinImage.exec(body)?.[0].trim();
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/allumechapeau\.jpg"[^>]*>\s*/i, "");
+    if (tintin) {
+      body = body.replace(tintinImage, "").replace(/<\/p>(?=\s*<p>\s*Par après, j'ai appris)/i, '</p>\n<p>' + tintin + '</p>');
+    }
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/image1\.gif"[^>]*>\s*/gi, "")
+      .replace(/<em(?: class="song-title")?>\s*La mer,\s*<a\s+href="\/chansons\/que-reste-t-il-de-nos-amours"[^>]*>[^<]+<\/a>\s*<\/em>/i,
+        song("la-mer", "La mer") + ", " + song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"))
+      .replace(/<em(?: class="song-title")?>\s*<a\s+href="\/chansons\/le-soleil-et-la-lune"[^>]*>Le soleil a rendez-vous avec la lune<\/a>\s*\.\s*<\/em>/i,
+        '« Le soleil a rendez-vous avec la lune ».')
+      .replace(/du <em>Soleil et la lune \(Sur le toit de l'hôtel où je vis avec toi\.\.\.<\/em>\)/i,
+        "de " + song("le-soleil-et-la-lune", "Le soleil et la lune") + " (« Sur le toit de l'hôtel où je vis avec toi… »)")
+      .replace(/<em>Je chante<\/em>(?= est l)/g, song("je-chante", "Je chante"))
+      .replace(/<em>Les bœufs<\/em>/g, song("les-boeufs", "Les bœufs"))
+      .replace(/<em>\s*(?:Y['’])?a d['’]la joie\s*<\/em>(?=\s+où la joie)/i, song("y-a-d-la-joie", "Y’a d’la joie"))
+      .replace(/(<\/a>(?:<\/em>)?) avec\s*,\s*elle s'affirme/i, "$1, elle s’affirme")
+      .replace(/<\/em>Malheureusement/, "</em> Malheureusement")
+      .replace(/<em(?: class="song-title")?>\s*<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*([^<>]+?)\s*<\/a>\s*<\/em>|<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*(?:<em(?: class="song-title")?>)?\s*([^<>]+?)\s*(?:<\/em>)?\s*<\/a>/gi,
+        (_match, outerHref, outerTitle, href, title) => {
+          const slug = (outerHref ?? href).slice("/chansons/".length);
+          const label = (outerTitle ?? title).trim();
+          return song(slug, slug === "la-mer" ? "La mer" : label);
+        })
+      .replace(/(<\/em>)\s+([,.])/g, "$1$2")
+      .replace(/(<\/em>)\s*<em>\.<\/em>/g, "$1.")
+      .replace(/(\/chansons\/la-chance-aux-chansons">La chance aux chansons<\/a><\/em>), que regardait/i,
+        "$1, qui donnait son titre à l’émission que regardait")
+      .replace(/qu'\s+Hergé/, "qu’Hergé")
+      .replace(/se trouvent dans leur voiture alors que la radio diffuse\s*:/,
+        "reprennent dans leur voiture " + song("boum", "Boum !") + " avec des paroles adaptées :");
+    body = presentArticlePhotos(portrait + "\n" + body + "\n" + dupondt, {
+      "trenet-comet-1951-portrait.jpg": "Charles Trenet en 1951.",
+      "hergelune.jpg": "Le capitaine Haddock reprend Le soleil et la lune dans Le Temple du Soleil, d’Hergé.",
+      "tintin1.jpg": "Les Dupondt reprennent Boum ! dans Tintin au pays de l’or noir, d’Hergé.",
+    }, {
+      "trenet-comet-1951-portrait.jpg": ["Comet Photo AG, ETH-Bibliothek Zürich (Com_X-T011-001), portrait recadré et redimensionné", "https://commons.wikimedia.org/wiki/File:Charles_Trenet_-_1951_-_1_(cropped).jpg"],
+    }).replace("portrait recadré et redimensionné</a>",
+      'portrait recadré et redimensionné</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>')
+      .replace("Le capitaine Haddock reprend Le soleil et la lune dans Le Temple du Soleil, d’Hergé.</figcaption>",
+        'Le capitaine Haddock reprend ' + song("le-soleil-et-la-lune", "Le soleil et la lune") + ' dans <em>Le Temple du Soleil</em>, d’Hergé. <a href="https://www.tintin.com/fr/news/6109/enchanter-en-chantant">Voir la vignette sur Tintin.com</a>.</figcaption>')
+      .replace("Les Dupondt reprennent Boum ! dans Tintin au pays de l’or noir, d’Hergé.</figcaption>",
+        "Les Dupondt reprennent " + song("boum", "Boum !") + " dans <em>Tintin au pays de l’or noir</em>, d’Hergé.</figcaption>");
   }
   if (id === 44) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/www3\.sympatico\.ca\/gaston\.careau\/pourl\.html"[^>]*>[^\n]*?<\/a>\s*<\/p>\s*$/i, "");
