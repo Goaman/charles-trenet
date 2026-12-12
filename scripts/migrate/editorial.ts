@@ -320,6 +320,42 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "leo-chauliac-charles-trenet.png": "Charles Trenet et son pianiste Léo Chauliac, cités dans le témoignage de Léo Campion.",
     });
   }
+  if (id === 20) {
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/(?:faubert\.gif|flaubert-nadar\.jpg)"[^>]*>\s*/i, "");
+    const portraits = presentArticlePhotos(
+      '<p><img src="/media/flaubert-nadar.jpg" width="984" height="1084" alt="Gustave Flaubert photographié par Nadar" loading="lazy" decoding="async">' +
+      '<img src="/media/trenet-comet-1951-portrait.jpg" width="899" height="1200" alt="Portrait de Charles Trenet en 1951" loading="lazy" decoding="async"></p>',
+      {
+        "flaubert-nadar.jpg": "Gustave Flaubert, vers 1865–1869.",
+        "trenet-comet-1951-portrait.jpg": "Charles Trenet en 1951.",
+      },
+      {
+        "flaubert-nadar.jpg": ["Nadar · Bibliothèque nationale de France, Gallica", "https://gallica.bnf.fr/ark:/12148/btv1b100502719/f1"],
+        "trenet-comet-1951-portrait.jpg": ["Comet Photo AG · ETH-Bibliothek Zürich, Com_X-T011-001 · portrait recadré et redimensionné", "https://commons.wikimedia.org/wiki/File:Charles_Trenet_-_1951_-_1_(cropped).jpg"],
+      },
+    ).replace("portrait recadré et redimensionné</a>", 'portrait recadré et redimensionné</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
+    const songs: [RegExp, string, string][] = [
+      [/L['’]héritage infernal/i, "l-heritage-infernal", "L’héritage infernal"],
+      [/Que reste-t-il de nos amours\s*\?/i, "que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"],
+      [/Je chante/i, "je-chante", "Je chante"],
+      [/Le soleil a des rayons de pluie/i, "le-soleil-a-des-rayons-de-pluie", "Le soleil a des rayons de pluie"],
+      [/La folle complainte/i, "la-folle-complainte", "La folle complainte"],
+    ];
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/faubert2\.gif"[^>]*>\s*/i, "")
+      .replace(/<p class="cover-credit">[\s\S]*?<\/p>\s*$/i, "")
+      .replace(/<p>\s*["«]\s*En France et dans le monde/i, "<blockquote><p>En France et dans le monde")
+      .replace(/plus réjouissant\s*!["»]?\s*<\/p>\s*$/i, "plus réjouissant !</p>\n<cite>Jean-Claude Hemmerlin, plaquette des Éditions Salabert pour les 80 ans de Charles Trenet.</cite></blockquote>")
+      .replace(/"Mémoires d['’]un fou"/i, "<em>Mémoires d’un fou</em>")
+      .replace(/"L['’]éducation sentimentale"/i, "<em>L’Éducation sentimentale</em>");
+    for (const [label, slug, title] of songs) {
+      const wrappers = '(?:<\\/?em\\b[^>]*>|<a\\b[^>]*>|<\\/a>|["«»]\\s*)';
+      const formatted = new RegExp(wrappers + "*" + label.source + wrappers + "*", "i");
+      body = body.replace(formatted, '<em class="song-title"><a href="/chansons/' + slug + '">' + title + "</a></em>");
+    }
+    body = body.replace(/(amours \?<\/a><\/em>)\s*!/, "$1");
+    body = portraits + "\n" + body;
+  }
   if (id === 22) {
     const photo = cover("swing-troubadour-cover.jpg", "article-photo")
       .replace('alt=""', 'alt="Couverture de la partition Swing Troubadour, avec le portrait de Charles Trenet"');
