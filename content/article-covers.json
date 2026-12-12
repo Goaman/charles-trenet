@@ -1,4 +1,5 @@
 [
+  {"id": 2, "cover": "dagobert-trenet-cocteau.jpg"},
   {"id": 6, "cover": "film-frederica-3.jpg"},
   {"id": 11, "cover": "oeuvres-tombe-du-ciel.jpg", "lead": {"from": "tombeciel.jpg", "alt": "Pochette du livre Tombé du ciel de Charles Trenet"}},
   {"id": 13, "cover": "film-je-chante-2.jpg", "lead": {"from": "video.gif", "alt": "Charles Trenet dans une scène du film Je chante (1938)"}},

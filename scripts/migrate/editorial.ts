@@ -13,7 +13,25 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 2) {
-    body = body.replaceAll(/http:\/\/www\.empereurs-romains\.net\/?/g, "https://www.empereurs-romains.com/");
+    const captions = {
+      "dagobert-partition-compagnons.jpg": "Couverture de la partition du Roi Dagobert, avec les Compagnons de la chanson, aux éditions Raoul Breton.",
+      "dagobert-trenet-cocteau.jpg": "Jean Cocteau et Charles Trenet.",
+    };
+    intro = intro
+      .replace(/<a\s+href="\/chansons\/le-roi-dagobert"[^>]*><em>"Dada-gogo-bébert"<\/em><\/a>/i,
+        '<em class="song-title"><a href="/chansons/le-roi-dagobert">Dada-gogo-bébert</a></em>')
+      .replace('chanson traditionnelle française du "Bon roi Dagobert"',
+        'chanson traditionnelle française <em class="song-title">Le bon roi Dagobert</em>');
+    const dagobertTitle = '<em class="song-title"><a href="/chansons/le-roi-dagobert">Le roi Dagobert</a></em>';
+    body = largerImage(body, "cocteautrenet.jpg", "dagobert-trenet-cocteau.jpg", 325, 391)
+      .replaceAll(/http:\/\/www\.empereurs-romains\.net\/?/g, "https://www.empereurs-romains.com/")
+      .replace(/<p>(?:<em class="song-title"><a href="\/chansons\/le-roi-dagobert">Le roi Dagobert<\/a><\/em>|Le "Roi Dagobert)"/i,
+        "<p>" + dagobertTitle)
+      .replace(/(<p>Écoutez cette chanson[\s\S]*?Que voilà un bien étrange Dagobert !<\/p>)/,
+        '$1\n<p><img src="/media/dagobert-partition-compagnons.jpg" width="370" height="480" alt="" loading="lazy" decoding="async"></p>')
+      .replace(/(?:<br\s*\/?>\s*)?<a\s+href="\/chansons\/ne-cherchez-pas-dans-les-pianos"[^>]*>"(?:<em class="song-title">)?Ne cherchez pas dans les pianos(?:<\/em>)?\s+ce qu'il n'y a pas"<\/a>/i,
+        ' <em class="song-title"><a href="/chansons/ne-cherchez-pas-dans-les-pianos">Ne cherchez pas dans les pianos</a></em> « ce qu’il n’y a pas »');
+    body = presentArticlePhotos(body, captions);
   }
   if (id === 8) {
     intro = largerImage(intro, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
