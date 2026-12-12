@@ -714,6 +714,34 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("image redimensionnée</a>",
       'image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
   }
+  if (id === 41) {
+    const portrait = '<p><img src="/media/cabu-salon-livre-2008.jpg" width="1320" height="878" alt="Cabu à sa table de dédicaces au Salon du livre de Paris" loading="lazy" decoding="async"></p>';
+    const strip = '<p><img src="/media/paris-trenet-cabu.jpg" width="601" height="286" alt="Trois vignettes dans lesquelles apparaît le visage de Charles Trenet" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<img\b[^>]*\ssrc="\/media\/cabu\.jpg"[^>]*>\s*/i, "")
+      .replace(/<em>(?:&quot;|")?Ma 5e République(?:&quot;|")?<\/em>/i, "<em>Ma Vᵉ République</em>")
+      .replace(/<em>Charlie-Hebdo<\/em>\s*,\s*<em>Hara-Kiri\s*<\/em>et du <em>Canard Enchaîné<\/em>\s*\./i,
+        "<em>Charlie Hebdo</em>, <em>Hara-Kiri</em> et du <em>Canard enchaîné</em>.");
+    body = body
+      .replace(/<p>(<img\b[^>]*\ssrc="\/media\/showbizz\.gif"[^>]*>)\s*([\s\S]*?)<\/p>/i, "<p>$2</p>\n<p>$1</p>")
+      .replace(/<em>\s*Show Bizz \(Editions Albin Michel, 1986\)<\/em>/i, "<em>Showbiz</em> (Albin Michel, 1986)")
+      .replace(/<em>Monsieur Trenet\s*<\/em>\s*-\s*Editions Lieu Commun\s*\)\s*\?/i,
+        "<em>Monsieur Trenet</em>, éditions Lieu Commun).")
+      .replace(/<p><em>(Charles Trenet, je t'ai vu[\s\S]*?)<\/em><\/p>\s*<p>(Charles Trenet, je suis allé[\s\S]*?)<\/p>/i,
+        '<blockquote><p>$1</p>\n<p>$2</p></blockquote>\n<p><cite>Cabu, préface de <em>Monsieur Trenet</em>, 1993.</cite></p>')
+      .replace(/<p>Plus récemment, Cabu confirme/, strip + "\n<p>Plus récemment, Cabu confirme")
+      .replace(/<a\s+href="\/chansons\/le-piano-de-la-plage"[^>]*>\s*(?:<em(?: class="song-title")?>)?\s*["«]?\s*Le piano de la plage\s*["»]?\s*(?:<\/em>)?\s*<\/a>/i,
+        '<em class="song-title"><a href="/chansons/le-piano-de-la-plage">Le piano de la plage</a></em>');
+    body = presentArticlePhotos(portrait + "\n" + body, {
+      "cabu-salon-livre-2008.jpg": "Cabu en dédicace au Salon du livre de Paris, en 2008.",
+      "showbizz.gif": "La couverture de Showbiz, l’album de Cabu paru en 1986.",
+      "paris-trenet-cabu.jpg": "Charles Trenet en trois vignettes, sous le crayon de Cabu.",
+      "cabu2.jpg": "Charles Trenet sur scène, croqué par Cabu.",
+    }, {
+      "cabu-salon-livre-2008.jpg": ["Georges Seguin (Okki), correction colorimétrique de Gilles Mairet, image redimensionnée", "https://commons.wikimedia.org/wiki/File:Cabu_20080318_Salon_du_livre_3.jpg"],
+    }).replace("image redimensionnée</a>",
+      'image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }
