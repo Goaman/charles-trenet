@@ -209,6 +209,43 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "douce-france-gerbeau.jpg": `Couverture de la partition de ${song("Douce France", "/chansons/douce-france")}, éditions Salabert.`,
     });
   }
+  if (id === 14) {
+    const portraits = {
+      "pleyel-scene2-1999.jpg": "Charles Trenet au micro, à la salle Pleyel en novembre 1999.",
+      "dagobert-trenet-cocteau.jpg": "Jean Cocteau et Charles Trenet.",
+      "derniere.jpg": "Charles Trenet au volant en 2000.",
+    };
+    const pleyel = '<p><img src="/media/pleyel-scene2-1999.jpg" width="386" height="260" alt="" loading="lazy" decoding="async"></p>';
+    const cocteau = '<p><img src="/media/dagobert-trenet-cocteau.jpg" width="325" height="391" alt="" loading="lazy" decoding="async"></p>';
+    intro = presentArticlePhotos(intro.replace(/<img\b[^>]*\ssrc="\/media\/dernier\.jpg"[^>]*>\s*<br\s*\/?>/i, "").trim() + "\n" + pleyel, portraits);
+    body = body
+      .replace(/<p><strong><em>"J'AI REVE DE CHAUMIERES ET J'AI CONSTRUIT DES PALAIS"<\/em><\/strong><\/p>/,
+        "<h2>« J’ai rêvé de chaumières et j’ai construit des palais »</h2>")
+      .replace(/<br>\s*(<img\b[^>]*\ssrc="\/media\/derniere\.jpg"[^>]*>)\s*<\/em>\s*<br>(?=<img\b)/,
+        "</em></p>\n<p>$1</p>\n<p>")
+      .replace(/(Connaissez-vous également le nombre de chansons que vous avez écrites \?)\s*(?=<em>)/, "$1<br>")
+      .replace(/<p>\(\.\.\.\)<br>(?=<img\b)/, "<p>(…)</p>\n<p>")
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/image1\.gif"[^>]*>\s*([\s\S]*?)<br>([\s\S]*?)<\/p>/gi,
+        (_paragraph, question: string, answer: string) => {
+          const text = answer.replace(/<img\b[^>]*\ssrc="\/media\/pose\.jpg"[^>]*>\s*/i, "")
+            .replace(/<\/?em(?: class="song-title")?>/g, "")
+            .replace(/^\s*-\s*/, "").trim();
+          return `<p><strong>${question.trim()}</strong></p>\n<p>${text}</p>`;
+        })
+      .replace(/<a\s+href="\/chansons\/y-a-d-la-joie"[^>]*>[\s\S]*?<\/a>\s+n'a pas apprécié que vous repreniez ce titre \?\s*"/i,
+        '<a href="/chansons/y-a-d-la-joie">Y’a d’la joie !</a>, n’a pas apprécié que vous repreniez ce titre ?')
+      .replace(/"(<a\s+href="\/chansons\/y-a-d-la-joie"[^>]*>)Y’a d’la joie<\/a>\s*!",/i, "$1Y’a d’la joie !</a>,")
+      .replace(/<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*(?:<em(?: class="song-title")?>)?\s*([^<>]+?)\s*(?:<\/em>)?\s*<\/a>/gi,
+        (_link, href: string, rawTitle: string) => {
+          const label = rawTitle.trim();
+          const title = label.replace(/,$/, "").replace(/ !$/, " !");
+          return `<em class="song-title"><a href="${href}">${title}</a></em>${label.endsWith(",") ? "," : ""}`;
+        })
+      .replace('"Jean, tu nous manques"', '<em class="song-title">Jean, tu nous manques</em>')
+      .replace('de sa poésie. "</p>', `de sa poésie. "</p>\n${cocteau}`)
+      .replace('"Monsieur Verdoux"', "<em>Monsieur Verdoux</em>");
+    body = presentArticlePhotos(body, portraits);
+  }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);

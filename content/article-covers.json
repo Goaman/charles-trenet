@@ -8,6 +8,7 @@
   {"id": 11, "cover": "notre-dame-album-posthume.png"},
   {"id": 12, "cover": "la-mer-gerbeau.jpg"},
   {"id": 13, "cover": "film-je-chante-2.jpg", "lead": {"from": "video.gif", "alt": "Charles Trenet dans une scène du film Je chante (1938)"}},
+  {"id": 14, "cover": "pleyel-scene2-1999.jpg"},
   {"id": 17, "cover": "oeuvres-dodo-manieres.jpg"},
   {"id": 18, "cover": "discographie-les-poetes-descendent-dans-la-rue.jpg", "lead": {"from": "poetes-rues.jpg", "alt": "Pochette de l’album Les poètes descendent dans la rue"}},
   {"id": 20, "cover": "flaubert-nadar.jpg", "lead": {"from": "faubert.gif", "alt": "Gustave Flaubert photographié par Nadar"}, "credit": {"label": "Nadar, Bibliothèque nationale de France (Gallica)", "source": "https://commons.wikimedia.org/wiki/File:Gustave_Flaubert.jpg"}},
