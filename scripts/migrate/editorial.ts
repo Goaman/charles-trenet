@@ -33,6 +33,26 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         ' <em class="song-title"><a href="/chansons/ne-cherchez-pas-dans-les-pianos">Ne cherchez pas dans les pianos</a></em> « ce qu’il n’y a pas »');
     body = presentArticlePhotos(body, captions);
   }
+  if (id === 3) {
+    body = body
+      .replace(/<a\s+href="\/chansons\/papa-peint-dans-les-bois"[^>]*><em(?: class="song-title")?>["«]?\s*Papa peint dans les bois\s*["»]?<\/em><\/a>/i,
+        '<em class="song-title"><a href="/chansons/papa-peint-dans-les-bois">Papa peint dans les bois</a></em>')
+      .replace(/(À l'école des Beaux-Arts,)\s*\x60(?=<br>)/, "$1")
+      .replace(/<a\s+href="\/chansons\/le-jardin-extraordinaire"[^>]*><em>["«]Le jardin extraordinaire["»]<\/em><\/a>/i,
+        '<em class="song-title"><a href="/chansons/le-jardin-extraordinaire">Le jardin extraordinaire</a></em>')
+      .replace(/<a\s+href="#[^"]*"[^>]*><em(?: class="song-title")?>["«]?Coin de rue["»]?<\/em><\/a>/i,
+        '<em class="song-title"><a href="/chansons/coin-de-rue">Coin de rue</a></em>')
+      .replace(/,\s*<a\s+href="\/chansons\/fons-godail"[^>]*><em(?: class="song-title")?>["«]?Fons-Godail["»]?<\/em><\/a>/i,
+        ', <em class="song-title"><a href="/chansons/fons-godail">Fons-Godail</a></em>')
+      .replace(/,\s*<a\s+href="\/chansons\/le-peintre-perdu"[^>]*><em(?: class="song-title")?>["«]?Le peintre perdu["»]?<\/em><\/a>/i,
+        ', <em class="song-title"><a href="/chansons/le-peintre-perdu">Le peintre perdu</a></em>')
+      .replace(/(<p>Dans ses propriétés[\s\S]*?<\/p>)/,
+        '$1\n<p><img src="/media/toile-2-photo.jpg" width="584" height="410" alt="" loading="lazy" decoding="async"></p>');
+    body = presentArticlePhotos(body, {
+      "paysage.jpg": "Un paysage peint par Charles Trenet.",
+      "toile-2-photo.jpg": "Charles Trenet en train de peindre.",
+    });
+  }
   if (id === 8) {
     intro = largerImage(intro, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
     body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
