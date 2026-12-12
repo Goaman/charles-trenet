@@ -77,6 +77,27 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "film-frederica-5.jpg": "Une scène du film Frédérica, de Jean Boyer.",
     });
   }
+  if (id === 7) {
+    intro = intro
+      .replace(/<p>(?:(?!<\/p>)[\s\S])*?Eddy Przybylski[\s\S]*?<\/p>/i,
+        "<p><em>D’après un article d’Eddy Przybylski paru dans La Dernière Heure le 20 août 2001.</em></p>")
+      .replace("Julot Verbeeck, prend sa retraite aujourd'hui.", "Julot Verbeeck prend sa retraite en 2001.")
+      .replace("Trenet, injustement soupçonné de collaboration avec l'occupant allemand, avait, bien au contraire, aidé la résistance belge !",
+        "selon Julot, Trenet, qu’il estime injustement soupçonné de collaboration avec l’occupant allemand, avait aidé la résistance belge.");
+    body = body
+      .replace("Julot Verbeck", "Julot Verbeeck")
+      .replace(/<br>\s*<em>\s*"J'avais/, "</p>\n<blockquote><p>J'avais")
+      .replace("le rencontrais.</em></p>", "le rencontrais.</p>")
+      .replace('"Tu restes avec nous"', "« Tu restes avec nous »")
+      .replace(/pour l'Amérique en 1947\."\s*<\/p>/,
+        'pour l’Amérique en 1947.</p></blockquote>\n<p><img src="/media/cirque-royal-1943.jpg" width="231" height="219" alt="" loading="lazy" decoding="async"></p>');
+    body = presentArticlePhotos(body, {
+      "julot.jpg": "Charles Trenet et Julot Verbeeck.",
+      "cirque-royal-1943.jpg": "Charles Trenet en 1943.",
+    }, {
+      "cirque-royal-1943.jpg": ["Le dossier sur les récitals de Trenet au Cirque royal", "/articles/111-charles-trenet-a-bruxelles-au-cirque-royal"],
+    });
+  }
   if (id === 8) {
     intro = largerImage(intro, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
     body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
