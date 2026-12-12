@@ -689,6 +689,31 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "ford-torpedo-runabout-catalogue-1912.png": ["Catalogue Ford d’avril 1912, p. 4", "https://commons.wikimedia.org/wiki/File:1912_April_Ford_Catalog_-_Model_T_Torpedo_Runabout.png"],
     });
   }
+  if (id === 38) {
+    const stage = '<p><img src="/media/trenet-comet-1951.jpg" width="1200" height="851" alt="Charles Trenet au micro sur une scène, à côté d’un piano" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<img\b[^>]*\ssrc="\/media\/desfact\.jpg"[^>]*>\s*/i, "")
+      .replace(/Ce lundi 18 février, il y aura tout juste un an que le poète ailé s'est envolé\. L'hebdommadaire belge\s*(?:&quot;|")Ciné-Télé-Revue(?:&quot;|") s'en souvient et, du même coup, nous fait l'honneur/i,
+        "En ce lundi 18 février 2002, à la veille du premier anniversaire de la disparition du poète ailé, l’hebdomadaire belge Ciné-Télé-Revue nous fait l’honneur");
+    const finalPhoto = /<p>\s*<img\b[^>]*\ssrc="\/media\/finale\.jpg"[^>]*>\s*<\/p>/i.exec(body)?.[0] ?? "";
+    body = body
+      .replace(finalPhoto, "")
+      .replace(/<p class="cover-credit">[\s\S]*?<\/p>\s*$/i, "")
+      .replace("Chantant,il", "Chantant, il")
+      .replace("Dansant,il", "Dansant, il")
+      .replace("Il aura vu la mer et ce jardin si extraordinaire.",
+        'Il aura vu <em class="song-title"><a href="/chansons/la-mer">la mer</a></em> et ce <em class="song-title"><a href="/chansons/le-jardin-extraordinaire">jardin si extraordinaire</a></em>.')
+      .replace("trainant langoureusement", "traînant langoureusement")
+      .replace("une déstinée", "une destinée")
+      .replace("traverse l'avenir:<br>", "traverse l’avenir :<br>");
+    body = presentArticlePhotos(stage + "\n" + body.trim() + "\n" + finalPhoto, {
+      "trenet-comet-1951.jpg": "Charles Trenet sur scène en 1951.",
+      "finale.jpg": "Charles Trenet saluant le public, chapeau à la main.",
+    }, {
+      "trenet-comet-1951.jpg": ["Comet Photo AG, ETH-Bibliothek Zürich, Bildarchiv (Com_X-T011-002), image redimensionnée", "https://commons.wikimedia.org/wiki/File:Charles_Trenet_-_1951_-_2.jpg"],
+    }).replace("image redimensionnée</a>",
+      'image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }
