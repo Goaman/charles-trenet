@@ -53,6 +53,30 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "toile-2-photo.jpg": "Charles Trenet en train de peindre.",
     });
   }
+  if (id === 6) {
+    intro = intro.replace("</em>Pirouette", "</em> Pirouette");
+    body = body
+      .replace('"Morocco"', "<em>Morocco</em>")
+      .replaceAll(/<em>"(Bariole|La Route enchantée|Je chante|Romance de Paris|Frédérica|Adieu Léonard)"<\/em>/g, "<em>$1</em>")
+      .replace("En 1942, avec le réalisateur Jean Boyer", "En 1941, avec le réalisateur Jean Boyer")
+      .replace("où il interprète la chanson du même nom.",
+        'où il interprète la chanson <em class="song-title"><a href="/chansons/la-romance-de-paris">La romance de Paris</a></em>.')
+      .replace(/<p><img\b[^>]*\ssrc="\/media\/fred\.jpg"[^>]*><\/p>\s*/, "")
+      .replace("<p>L'année suivante, toujours sous la direction", "<p>Puis, toujours sous la direction")
+      .replace("un véritable phénomène de société !</p>",
+        '$&\n<p><img src="/media/film-je-chante-2.jpg" width="640" height="423" alt="" loading="lazy" decoding="async"></p>')
+      .replace("qui lui colle à la peau, lui ressemble.</p>",
+        '$&\n<p><img src="/media/film-frederica-5.jpg" width="418" height="300" alt="" loading="lazy" decoding="async"></p>')
+      .replace(/<a\s+href="\/chansons\/(le-serpent-python|gangsters-et-documentaires)"[^>]*>[\s\S]*?<\/a>/gi,
+        (_link, slug: string) => {
+          const title = slug === "le-serpent-python" ? "Le serpent python" : "Gangsters et documentaires";
+          return `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+        });
+    body = presentArticlePhotos(body, {
+      "film-je-chante-2.jpg": "Charles Trenet dans le film Je chante (1938).",
+      "film-frederica-5.jpg": "Une scène du film Frédérica, de Jean Boyer.",
+    });
+  }
   if (id === 8) {
     intro = largerImage(intro, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
     body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
