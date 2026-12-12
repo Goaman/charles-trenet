@@ -662,6 +662,33 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("Jamain, photo redimensionnée</a>",
       'Jamain, photo redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
   }
+  if (id === 37) {
+    const runabout = '<p><img src="/media/ford-torpedo-runabout-catalogue-1912.png" width="912" height="445" alt="Ford Model T Torpedo Runabout vue de profil dans un catalogue de 1912" loading="lazy" decoding="async"></p>';
+    const archive = '<p><img src="/media/charlesauto.jpg" width="220" height="220" alt="Charles Trenet au volant d’une voiture décapotable" loading="lazy" decoding="async"></p>';
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + "</a></em>";
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/autovignette\.jpg"[^>]*>\s*/i, "");
+    body = body
+      .replace("automibile", "automobile")
+      .replace("une Runabout", "une runabout")
+      .replace(/et, dans <em>\s*L['’]âme d['’]un poète\s*<\/em>\s*\(de Jacques Pessis\), Charles se rappelle de sa première rencontre avec cette Caroline ronronnante\s*:\s*<em>\s*"([\s\S]*?)"\s*<\/em>\s*<\/p>/i,
+        'et Charles se rappelle sa première rencontre avec cette Caroline ronronnante.</p>\n<blockquote><p>$1</p><cite>Charles Trenet, cité par Jacques Pessis dans <em>Trenet, l’âme d’un poète</em> (1993).</cite></blockquote>\n' + runabout)
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/charlesauto\.jpg"[^>]*>\s*(?:<br>\s*)?/i, "<p>")
+      .replace(/n'a oublié\s*<a\s+href="\/chansons\/a-la-porte-du-garage"[^>]*>[\s\S]*?<\/a>\s*mais/i,
+        "n’a oublié " + song("a-la-porte-du-garage", "À la porte du garage") + ", mais")
+      .replace(/<a\s+href="\/chansons\/gilles-je-t-achete-une-automobile"[^>]*>[\s\S]*?<\/a>\s*\.{3}/i,
+        song("gilles-je-t-achete-une-automobile", "Gilles, je t’achète une automobile") + "…")
+      .replace(/<a\s+href="\/chansons\/le-tulbetuque-de-papa"[^>]*>[\s\S]*?<\/a>\s*\?/i,
+        song("le-tulbetuque-de-papa", "Le tulbétulque de papa") + " ?")
+      .replace(/(<p>Mais, comme dans les chansons du poète)/, archive + "\n$1")
+      .replace(/<p>\s*<em>A suivre\s*\.{3}\s*<\/em>\s*<\/p>\s*<p>\.?\s*<a href="\/chronologie">\s*<img\b[^>]*\ssrc="\/media\/route\.gif"[^>]*>\s*<\/a>\s*<\/p>/i,
+        '<p><a href="/chronologie">Poursuivre la lecture avec la chronologie de Charles Trenet</a>.</p>');
+    body = presentArticlePhotos(body, {
+      "ford-torpedo-runabout-catalogue-1912.png": "Un exemple de runabout d’époque, la Ford Model T Torpedo de 1912.",
+      "charlesauto.jpg": "Charles Trenet au volant d’une décapotable.",
+    }, {
+      "ford-torpedo-runabout-catalogue-1912.png": ["Catalogue Ford d’avril 1912, p. 4", "https://commons.wikimedia.org/wiki/File:1912_April_Ford_Catalog_-_Model_T_Torpedo_Runabout.png"],
+    });
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }
