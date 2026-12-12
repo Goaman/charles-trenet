@@ -140,6 +140,28 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "dedidace-max-jacob.jpg": "Dédicace manuscrite de Max Jacob à Charles Trenet.",
     });
   }
+  if (id === 10) {
+    const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+    const piano = '<p><img src="/media/charles-piano-1936.jpg" width="503" height="312" alt="" loading="lazy" decoding="async"></p>';
+    const score = '<p><img src="/media/distictions-ame-poetes.jpg" width="300" height="393" alt="Couverture illustrée de la partition L’âme des poètes, éditions Raoul Breton" loading="lazy" decoding="async"></p>';
+    body = body
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/bourges\.jpg"[^>]*>\s*[EÉ]coutez/i, `${piano}\n<p>Écoutez`)
+      .replace(/<a\s+href="\/chansons\/(l-ame-des-poetes|la-jolie-sardane)"[^>]*>([\s\S]*?)<\/a>/gi,
+        (_link, slug: string, label: string) => {
+          const title = slug === "l-ame-des-poetes" ? "L’âme des poètes" : "La jolie sardane";
+          const prefix = label.trimStart().startsWith("Les paroles de") ? "Les paroles de " : "";
+          return prefix + song(slug, title) + (/\.\s*$/.test(label) ? "." : "");
+        })
+      .replace("</a></em> Le début", "</a></em>. Le début")
+      .replace("un champ de fleurs.</p>", `un champ de fleurs.</p>\n${score}`)
+      .replace("comme les canards du Jardin extraordinaire", `comme les canards dans ${song("le-jardin-extraordinaire", "Le jardin extraordinaire")}`);
+    body = presentArticlePhotos(body, {
+      "charles-piano-1936.jpg": "Charles Trenet au piano.",
+      "distictions-ame-poetes.jpg": `Couverture de la partition de ${song("l-ame-des-poetes", "L’âme des poètes")} aux éditions Raoul Breton.`,
+    }, {
+      "distictions-ame-poetes.jpg": ["Voir la partition au Musée Sacem", "https://musee.sacem.fr/index.php/Detail/objects/62091"],
+    });
+  }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
