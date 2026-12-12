@@ -277,8 +277,25 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 18) {
-    intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
-    body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
+    const lastAlbum = '<p><img src="/media/discographie-les-poetes-descendent-dans-la-rue.jpg" width="1200" height="1182" alt="Pochette de l’album Les poètes descendent dans la rue" loading="lazy" decoding="async"></p>';
+    const previousAlbum = '<p><img src="/media/discographie-fais-ta-vie.jpg" width="800" height="800" alt="Pochette de l’album Fais ta vie" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/(?:pochette\.jpg|poetes-rues\.jpg|discographie-les-poetes-descendent-dans-la-rue\.jpg)"[^>]*>\s*/i, "");
+    body = body
+      .replace(/<a\s+href="\/chansons\/les-poetes-descendent-dans-la-rue"[^>]*>[\s\S]*?<\/a>\s*\./i,
+        "<em>Les poètes descendent dans la rue</em>.")
+      .replace(/<a\s+href="\/chansons\/l-enfance"[^>]*>[\s\S]*?<\/a>\s*\./i,
+        '<em class="song-title"><a href="/chansons/l-enfance">L’enfance</a></em>.')
+      .replace("qui s’appelle Un noir éblouissant,", "qui s’appelle <cite>Un noir éblouissant</cite>,")
+      .replace(/<img\b[^>]*\ssrc="\/media\/(?:faistavie\.gif|fais-ta-vie\.jpg)"[^>]*>/i, "")
+      .replace(/<a\s+href="\/chansons\/fais-ta-vie"[^>]*>[\s\S]*?<\/a>\s*(?:&gt;|>)?\s*,/i,
+        "<em>Fais ta vie</em>,")
+      .replace(/(il vous reste»\.<\/em><\/p>|vous voulez qu’il reste»\.<\/em><\/p>)/, `$1\n${previousAlbum}`);
+    body = presentArticlePhotos(`${lastAlbum}\n${body}`, {
+      "discographie-les-poetes-descendent-dans-la-rue.jpg": "Pochette de l’album <em>Les poètes descendent dans la rue</em> (1999).",
+      "discographie-fais-ta-vie.jpg": "Pochette de l’album <em>Fais ta vie</em> (1995).",
+    }, {
+      "discographie-les-poetes-descendent-dans-la-rue.jpg": ["Voir l’enregistrement de la chanson-titre le 5 mars 1999 (INA)", "https://www.youtube.com/watch?v=XHcsUNLKYd4"],
+    });
   }
   if (id === 22) {
     const photo = cover("swing-troubadour-cover.jpg", "article-photo")
