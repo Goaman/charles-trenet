@@ -3,7 +3,14 @@ import { cover } from "./additions.ts";
 /** Editorial changes to articles inherited from the old site. */
 export function reviseArticle(id: number, intro: string, body: string): [string, string] {
   if (id === 1) {
-    body = body.replace(/<p>Antoine Mondor - <a href="http:\/\/www\.zoomrang\.com\/?"[^>]*>[^<]*<\/a><\/p>/i, "");
+    body = body
+      .replace(/<p>Antoine Mondor - <a href="http:\/\/www\.zoomrang\.com\/?"[^>]*>[^<]*<\/a><\/p>/i, "")
+      .replace("La terre, le ciel. La mer. La Douce France", 'La terre, le ciel. <em class="song-title"><a href="/chansons/la-mer">La mer</a></em>. La <em class="song-title"><a href="/chansons/douce-france">Douce France</a></em>')
+      .replace(/<a\s+href="\/chansons\/le-soleil-et-la-lune"[^>]*>Les paroles de\s*[\s\S]*?<\/a>/i,
+        'Les paroles de <em class="song-title"><a href="/chansons/le-soleil-et-la-lune">Le soleil et la lune</a></em>');
+    body = presentArticlePhotos(body, {
+      "cocteaublanc.jpg": "Charles Trenet dessiné par Jean Cocteau.",
+    });
   }
   if (id === 2) {
     body = body.replaceAll(/http:\/\/www\.empereurs-romains\.net\/?/g, "https://www.empereurs-romains.com/");

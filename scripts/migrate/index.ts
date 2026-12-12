@@ -111,6 +111,7 @@ for (const t of rows("nuke_topics")) {
 
 /** Titles the automatic re-casing cannot get right (proper names of venues…). */
 const TITLE_OVERRIDES: Record<number, string> = {
+  1: "Le soleil a rendez-vous avec la lune",
   31: "1913-2001, le siècle Trenet",
   33: "Le petit Charles et la musique des sphères",
   35: "Chantons Noël ! Une crise de foi pour le Fou chantant ?",
