@@ -356,6 +356,29 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace(/(amours \?<\/a><\/em>)\s*!/, "$1");
     body = portraits + "\n" + body;
   }
+  if (id === 21) {
+    const portrait = '<p><img src="/media/trenet-bourges-1977.jpg" width="431" height="468" alt="Charles Trenet souriant, vu de profil" loading="lazy" decoding="async"></p>';
+    const brasserie = '<p><img src="/media/brasserie-lipp-paris-2014.jpg" width="910" height="1200" alt="Façade et enseigne de la brasserie Lipp à Paris" loading="lazy" decoding="async"></p>';
+    const license = ' · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/color\.jpg"[^>]*>\s*/i, "");
+    body = body
+      .replace(/<em>\s*"boire la nuit"\s*<\/em>/i, "« boire la nuit »")
+      .replace('<em>"Brasserie Lipp"</em>', "brasserie Lipp")
+      .replace('<em>"Fouquet\'s"</em>', "Fouquet’s")
+      .replace(/(<p>C'est à la brasserie Lipp[\s\S]*?<\/p>)/i, "$1\n" + brasserie)
+      .replace(/<br>\s*(<img\b[^>]*\ssrc="\/media\/table\.jpg"[^>]*>)\s*(Spectacle réjouissant,[\s\S]*?<\/p>)/i,
+        "</p>\n<p>$2\n<p>$1</p>");
+    body = presentArticlePhotos(portrait + "\n" + body, {
+      "trenet-bourges-1977.jpg": "Charles Trenet au premier Printemps de Bourges, en avril 1977.",
+      "brasserie-lipp-paris-2014.jpg": "La brasserie Lipp, boulevard Saint-Germain à Paris, en 2014.",
+      "table.jpg": "Charles Trenet à table.",
+    }, {
+      "trenet-bourges-1977.jpg": ["Paul kiujcom, recadrage par Gilbertus", "https://commons.wikimedia.org/wiki/File:Charles_Trenet-1977.jpg"],
+      "brasserie-lipp-paris-2014.jpg": ["Mbzt, photo redimensionnée", "https://commons.wikimedia.org/wiki/File:P1240306_Paris_VI_bd_Saint-Germain_brasserie_Lipp_rwk.jpg"],
+    })
+      .replace("recadrage par Gilbertus</a>", "recadrage par Gilbertus</a>" + license)
+      .replace("Mbzt, photo redimensionnée</a>", "Mbzt, photo redimensionnée</a>" + license);
+  }
   if (id === 22) {
     const photo = cover("swing-troubadour-cover.jpg", "article-photo")
       .replace('alt=""', 'alt="Couverture de la partition Swing Troubadour, avec le portrait de Charles Trenet"');
