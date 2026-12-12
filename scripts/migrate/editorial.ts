@@ -1247,7 +1247,7 @@ const olympia1975Captions: Record<string, string> = {
   "presse-olympia-2.jpg": "France-Soir rend compte de l’avant-première à l’Olympia.",
   "olympia-1975-pub.jpg": "Annonce de la première de Charles Trenet à l’Olympia.",
   "olympia-invitation.jpg": "Invitation de Bruno Coquatrix à la générale du 10 avril 1975.",
-  "avec-dali-1.jpg": "Charles Trenet et Salvador Dalí posent avec une invitée.",
+  "avec-dali-1.jpg": "Charles Trenet pose avec Gala et Salvador Dalí.",
   "avec-dali.jpg": "Charles Trenet avec Salvador Dalí.",
   "sur-le-fil.jpg": "Charles Trenet au téléphone.",
   "sur-scene-03.jpg": "Charles Trenet sur scène, le visage tourné vers le public.",
