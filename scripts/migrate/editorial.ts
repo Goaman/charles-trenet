@@ -99,8 +99,24 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 8) {
-    intro = largerImage(intro, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
-    body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255);
+    intro = "<p>Charles Trenet n’a que quatorze ans quand l’une de ses premières toiles est exposée à Perpignan. Dans le numéro du 3 mars 1928 du <em>Coq catalan</em>, Cyprien Lloansi livre un regard prémonitoire sur ce paysage de Collioure.</p>";
+    const photo = '<p><img src="/media/collioure-plage-gausachs.jpg" width="1024" height="431" alt="" loading="lazy" decoding="async"></p>';
+    body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255)
+      .replace(/(<p>\s*<img\b[^>]*\ssrc="\/media\/coq-catalan\.jpg"[^>]*>\s*<\/p>)\s*([\s\S]+)/,
+        (_article, masthead: string, quotation: string) => {
+          const text = quotation
+            .replace(/<p>\s*<em>(Une toile de Charles Trenet[\s\S]*?)<\/em>\s*<\/p>/, "<p>$1</p>")
+            .replace('"J\'accepte la Révolution avec les massacres de septembre", disait Clémenceau',
+              "« J’accepte la Révolution avec les massacres de septembre », disait Clemenceau");
+          const source = 'Cyprien Lloansi, « Une toile de Ch. Trénet », <a href="https://perpinianum.fr/doc/SYRACUSE/3460304"><em>Le Coq catalan</em>, nº 9 du 3 mars 1928, p. 2 (Médiathèque de la Ville de Perpignan)</a>.';
+          return `${masthead}\n<blockquote>${text.trim()}\n<cite>${source}</cite></blockquote>\n${photo}`;
+        });
+    body = presentArticlePhotos(body, {
+      "coq-catalan.jpg": "En-tête de l’hebdomadaire Le Coq catalan, fondé par Albert Bausil.",
+      "collioure-plage-gausachs.jpg": "Barques de pêche sur la plage de Collioure, entre 1915 et 1930.",
+    }, {
+      "collioure-plage-gausachs.jpg": ["Vue stéréoscopique de Marcel·lí Gausachs i Gausachs, Centre Excursionista de Catalunya (domaine public)", "https://commons.wikimedia.org/wiki/File:Cotlliure,_vista_des_de_la_platja.jpeg"],
+    });
   }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
