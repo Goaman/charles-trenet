@@ -162,6 +162,29 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "distictions-ame-poetes.jpg": ["Voir la partition au Musée Sacem", "https://musee.sacem.fr/index.php/Detail/objects/62091"],
     });
   }
+  if (id === 11) {
+    const titles = [
+      "<em class=\"song-title\">Je n’irai pas à Notre-Dame</em>",
+      '<em class="song-title"><a href="/chansons/soleil-d-octobre">Soleil d’octobre</a></em>',
+      '<em class="song-title">Le millefeuille de Satan</em>',
+      '<em class="song-title">La tramontane</em>',
+      '<em class="song-title">Le manège du temps</em>',
+    ];
+    const book = '<p><img src="/media/oeuvres-tombe-du-ciel.jpg" width="280" height="398" alt="Couverture du livre Tombé du ciel de Charles Trenet" loading="lazy" decoding="async"></p>';
+    const album = '<p><img src="/media/notre-dame-album-posthume.png" width="712" height="642" alt="Pochette de l’album Je n’irai pas à Notre-Dame de Charles Trenet" loading="lazy" decoding="async"></p>';
+    body = body
+      .replace(/<em>\s*Je n['’]irai pas à Notre-Dame,[\s\S]*?Les indiens\.<\/em>/i,
+        `${titles.join(", ")} et <em class="song-title">Les indiens</em>.`)
+      .replace(/<img\b[^>]*\ssrc="\/media\/(?:tombeciel|oeuvres-tombe-du-ciel)\.jpg"[^>]*>\s*/, "")
+      .replace('"Tombé du ciel", Editions Plon', "<em>Tombé du ciel</em>, éditions Plon")
+      .replace("Charles Trenet les interpréter.</p>", `Charles Trenet les interpréter.</p>\n${book}`)
+      .trim();
+    body += `\n<p>L’album est finalement paru en février 2006. <a href="/articles/84-je-n-irai-pas-a-notre-dame-l-album-posthume">Lire l’article consacré à sa sortie</a>.</p>\n${album}`;
+    body = presentArticlePhotos(body, {
+      "oeuvres-tombe-du-ciel.jpg": "<em>Tombé du ciel. L’intégrale</em>, Plon, 1993.",
+      "notre-dame-album-posthume.png": "Pochette de l’album <em>Je n’irai pas à Notre-Dame</em>, paru en 2006.",
+    });
+  }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
