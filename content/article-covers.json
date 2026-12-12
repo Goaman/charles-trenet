@@ -6,6 +6,7 @@
   {"id": 9, "cover": "trenet-bausil.jpg"},
   {"id": 10, "cover": "charles-piano-1936.jpg"},
   {"id": 11, "cover": "notre-dame-album-posthume.png"},
+  {"id": 12, "cover": "la-mer-gerbeau.jpg"},
   {"id": 13, "cover": "film-je-chante-2.jpg", "lead": {"from": "video.gif", "alt": "Charles Trenet dans une scène du film Je chante (1938)"}},
   {"id": 17, "cover": "oeuvres-dodo-manieres.jpg"},
   {"id": 18, "cover": "discographie-les-poetes-descendent-dans-la-rue.jpg", "lead": {"from": "poetes-rues.jpg", "alt": "Pochette de l’album Les poètes descendent dans la rue"}},

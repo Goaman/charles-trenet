@@ -185,6 +185,30 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "notre-dame-album-posthume.png": "Pochette de l’album <em>Je n’irai pas à Notre-Dame</em>, paru en 2006.",
     });
   }
+  if (id === 12) {
+    const song = (title: string, href: string) => `<em class="song-title"><a href="${href}">${title}</a></em>`;
+    const normalizeLinks = (html: string) => html.replace(
+      /<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*<em(?: class="song-title")?>\s*["«]?\s*([^<"]+?)\s*["»]?\s*<\/em>\s*<\/a>/gi,
+      (_link, href: string, title: string) => song(title, href),
+    );
+    const seaScore = '<p><img src="/media/la-mer-gerbeau.jpg" width="400" height="551" alt="Couverture illustrée de la partition La mer, éditions Raoul Breton" loading="lazy" decoding="async"></p>';
+    const franceScore = '<p><img src="/media/douce-france-gerbeau.jpg" width="679" height="1051" alt="Couverture de la partition Douce France avec Charles Trenet et Roland Gerbeau" loading="lazy" decoding="async"></p>';
+    intro = normalizeLinks(intro).replace(/(Sur le fil<\/em>)\s+,/, "$1,");
+    body = normalizeLinks(body)
+      .replace(/<a\s+href="\/chansons\/le-temps-qui-passe-nous-a-voles"[^>]*>\s*["«]?\s*Terre\s*!\s*["»]?\s*<\/a>/i,
+        song("Terre !", "https://musee.sacem.fr/index.php/Detail/objects/23761"))
+      .replaceAll('>La Mer</a>', '>La mer</a>')
+      .replace(/(<p>)\s*<img\b[^>]*\ssrc="\/media\/trenet46\.jpg"[^>]*>\s*/, "$1")
+      .replace("à racheter cette scie ?</p>", `à racheter cette scie ?</p>\n${seaScore}`)
+      .replace("serait sourd ou obtus ?</p>", `serait sourd ou obtus ?</p>\n${franceScore}`)
+      .replace('cette "Danse des canards"', '<em class="song-title">La danse des canards</em>')
+      .replace(/"Histoire d['’]un monsieur"/, song("L’histoire d’un monsieur", "/chansons/l-histoire-d-un-monsieur"))
+      .replace(/>Ding, dong\s*!?<\/a>/, ">Ding, dong !</a>");
+    body = presentArticlePhotos(body, {
+      "la-mer-gerbeau.jpg": `Couverture de la partition de ${song("La mer", "/chansons/la-mer")}, éditions Raoul Breton.`,
+      "douce-france-gerbeau.jpg": `Couverture de la partition de ${song("Douce France", "/chansons/douce-france")}, éditions Salabert.`,
+    });
+  }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);

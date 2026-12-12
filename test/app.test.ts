@@ -292,7 +292,8 @@ describe("SEO", () => {
   });
   test("song names in articles are italicized and link to lyrics without changing quotations or film titles", async () => {
     const mer = await (await get("/articles/12-la-mer-danse-comme-un-pied")).text();
-    expect(mer).toContain('<em class="song-title"><a href="/chansons/la-mer">La Mer</a></em>');
+    expect(mer).toContain('<em class="song-title"><a href="/chansons/la-mer">La mer</a></em>');
+    expect(mer).toContain('<em class="song-title"><a href="https://musee.sacem.fr/index.php/Detail/objects/23761">Terre !</a></em>');
     const sports = await (await get("/articles/97-sports-dimanche-1960")).text();
     expect(sports).toContain('<em class="song-title"><a href="/chansons/rome">Rome</a></em>');
     expect(sports).toMatch(/film intitulé[^<]*«\s*Je chante\s*»/);
