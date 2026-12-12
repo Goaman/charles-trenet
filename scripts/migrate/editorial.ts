@@ -246,6 +246,20 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace('"Monsieur Verdoux"', "<em>Monsieur Verdoux</em>");
     body = presentArticlePhotos(body, portraits);
   }
+  if (id === 15) {
+    intro = intro
+      .replace(/<img\b[^>]*\ssrc="\/media\/charlie\.gif"[^>]*>\s*/i, "")
+      .replace('<em>"Charlie-Hebdo"</em>', "<em>Charlie Hebdo</em>")
+      .replace("au lendemain de son décès", "après son décès")
+      .replace('<em>("Monsieur Trenet", Lieu Commun, edima, Paris, 1993).</em>',
+        '(<em><a href="https://catalogue.bnf.fr/ark:/12148/cb35592872b">Monsieur Trenet</a></em>, Lieu commun, Paris, 1993).');
+    const image = '<p><img src="/media/charlie-hebdo-453-cabu-trenet.jpg" width="835" height="1131" alt="Dessin de Cabu avec Charles Trenet souriant, sous le titre La légèreté est morte, la lourdeur triomphe" loading="lazy" decoding="async"></p>';
+    body = presentArticlePhotos(`${image}\n${body}`, {
+      "charlie-hebdo-453-cabu-trenet.jpg": 'Dessin de Cabu en une de <em>Charlie Hebdo</em>, nº 453 du 21 février 2001. La couronne fait allusion à <em class="song-title"><a href="/chansons/a-la-porte-du-garage">À la porte du garage</a></em>.',
+    }, {
+      "charlie-hebdo-453-cabu-trenet.jpg": ["Photographie de l’exemplaire par gaudaine (Delcampe)", "https://www.delcampe.net/fr/collections/livres-bd-revues/journaux-quotidiens/1950-a-nos-jours/charlie-hebdo-2001-n-453-charles-trenet-cabu-2690834549.html"],
+    });
+  }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
