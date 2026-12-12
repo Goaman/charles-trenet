@@ -118,6 +118,28 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "collioure-plage-gausachs.jpg": ["Vue stéréoscopique de Marcel·lí Gausachs i Gausachs, Centre Excursionista de Catalunya (domaine public)", "https://commons.wikimedia.org/wiki/File:Cotlliure,_vista_des_de_la_platja.jpeg"],
     });
   }
+  if (id === 9) {
+    const poetryLink = '<em><a href="/textes/jeunesse">Jeunesse</a></em>';
+    body = body
+      .replace('"Coq Catalan"', "<em>Coq catalan</em>")
+      .replace(/<br>\s*<em>(Il s'est assis comme un monarque[\s\S]*?)<br>Charles Trenet - 1928<\/em><\/p>/,
+        '</p>\n<blockquote><p>$1</p><cite>Charles Trenet, 1928</cite></blockquote>\n<p><img src="/media/trenet-bausil.jpg" width="745" height="520" alt="" loading="lazy" decoding="async"></p>')
+      .replace("en province, En 1929", "en province. En 1929")
+      .replace('"Les Rois Fainéants"', "<em>Les Rois Fainéants</em>")
+      .replace(/<br>\s*<img\b[^>]*\ssrc="\/media\/autographe\.jpg"[^>]*>\s*<\/p>/,
+        '</p>\n<p><img src="/media/dedidace-max-jacob.jpg" width="335" height="388" alt="" loading="lazy" decoding="async"></p>')
+      .replace(/le poème\s*<a\s+href="\/textes\/jeunesse"[^>]*>\s*"Jeunesse"\s*<\/a>/i, `le poème ${poetryLink}`)
+      .replace('le prestigieux "Mercure de France".',
+        'le prestigieux <em>Mercure de France</em> du 1er février 1933 (<a href="https://archive.org/details/mercure-de-france-1890_1933-02-01_241_831/page/n61/mode/1up">nº 831, p. 564</a>).')
+      .replace('<em>"Dodo Manières" (1939), "La Bonne Planète" (1949), "Un Noir éblouissant" (1965)</em> et <em>"Pierre, Juliette et l\'Automate" (1983)</em>',
+        '<em>Dodo Manières</em> (1939), <em>La Bonne Planète</em> (1949), <em>Un Noir éblouissant</em> (1965) et <em>Pierre, Juliette et l’Automate</em> (1983)')
+      .replace('<em>"Mes jeunes années" (1978)</em>', "<em>Mes jeunes années</em> (1978)")
+      .replace(/<a\s+href="\/textes\/jeunesse"[^>]*>\s*Lire le poème "Jeunesse"\s*<\/a>/i, `Lire le poème ${poetryLink}`);
+    body = presentArticlePhotos(body, {
+      "trenet-bausil.jpg": "Albert Bausil et le jeune Charles Trenet.",
+      "dedidace-max-jacob.jpg": "Dédicace manuscrite de Max Jacob à Charles Trenet.",
+    });
+  }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
