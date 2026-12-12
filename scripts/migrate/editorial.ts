@@ -260,6 +260,22 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "charlie-hebdo-453-cabu-trenet.jpg": ["Photographie de l’exemplaire par gaudaine (Delcampe)", "https://www.delcampe.net/fr/collections/livres-bd-revues/journaux-quotidiens/1950-a-nos-jours/charlie-hebdo-2001-n-453-charles-trenet-cabu-2690834549.html"],
     });
   }
+  if (id === 16) {
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/clementine\.gif"[^>]*>\s*/i, "");
+    const album = '<p><img src="/media/chansons-en-liberte-pochette-1973.jpg" width="395" height="395" alt="Charles Trenet salue de la main sur la pochette de Chansons en liberté" loading="lazy" decoding="async"></p>';
+    body = body
+      .replace(/<a\s+href="\/chansons\/ma-soeur-n-oubliez-pas"[^>]*>\s*"\s*(?:<em(?: class="song-title")?>)?Ma s(?:œ|oe)ur, n['’]oubliez pas(?:<\/em>)?\s*!\s*"\s*<\/a>\s*<\/p>/i,
+        `<em class="song-title"><a href="/chansons/ma-soeur-n-oubliez-pas">Ma sœur, n’oubliez pas</a></em>.</p>\n${album}`)
+      .replace(/<em>"<a\s+href="\/chansons\/ma-soeur-n-oubliez-pas"[^>]*>([^<]+)<\/a>/i, '<em>"$1')
+      .replace(/formation(<img\b[^>]*\ssrc="\/media\/charlesgirls\.gif"[^>]*>)([\s\S]*?l'entreprise sombre, implacablement\.<\/p>)/i,
+        "formation$2\n<p>$1</p>");
+    body = presentArticlePhotos(body, {
+      "chansons-en-liberte-pochette-1973.jpg": "Pochette du 33 tours <em>Chansons en liberté</em> (CBS, 1973).",
+      "charlesgirls.gif": "Charles Trenet entouré de danseuses.",
+    }, {
+      "chansons-en-liberte-pochette-1973.jpg": ["Reproduction de la collection Vinylmaniaque", "https://www.vinylmaniaque.com/repertoire3/lps-chanson-seventies.html"],
+    });
+  }
   if (id === 18) {
     intro = largerImage(intro, "pochette.jpg", "poetes-rues.jpg", 265, 265);
     body = largerImage(body, "faistavie.gif", "fais-ta-vie.jpg", 265, 265);
