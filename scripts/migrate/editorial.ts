@@ -297,6 +297,29 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "discographie-les-poetes-descendent-dans-la-rue.jpg": ["Voir l’enregistrement de la chanson-titre le 5 mars 1999 (INA)", "https://www.youtube.com/watch?v=XHcsUNLKYd4"],
     });
   }
+  if (id === 19) {
+    const drawing = /<img\b[^>]*\ssrc="\/media\/dessincamp\.jpg"[^>]*>/i.exec(intro)?.[0];
+    const portrait = /<img\b[^>]*\ssrc="\/media\/campion1992\.jpg"[^>]*>/i.exec(body)?.[0];
+    if (drawing && portrait) {
+      intro = intro.replace(drawing, "").replace("Léo Campion</a> .", "Léo Campion</a>.");
+      body = body.replace(portrait, "").replace(/(<p>Campion, grand résistant[^<]*<\/p>)/, "$1\n<p>" + portrait + drawing + "</p>");
+    }
+    const archive = '<p><img src="/media/leo-chauliac-charles-trenet.png" width="598" height="602" alt="Charles Trenet et Léo Chauliac dans une coupure de presse" loading="lazy" decoding="async"></p>';
+    body = body
+      .replace(/<em>\s*"J'ai réussi ma vie"<\/em>/i, "<em>J’ai réussi ma vie</em>")
+      .replace(/<p>\s*<em>\s*"Pendant la drôle de guerre/i, "<blockquote><p>Pendant la drôle de guerre")
+      .replace(/j'ai beaucoup travaillé avec Charles Trenet\.<\/em><\/p>\s*<p><em>(Nous faisions[\s\S]*?)<\/em><\/p>/i,
+        "j'ai beaucoup travaillé avec Charles Trenet.</p>\n<p>$1</p>")
+      .replace(/la célèbre vedette italienne\."\s*<\/p>\s*<p>\(extrait de[\s\S]*?1985\)<\/p>/i,
+        "la célèbre vedette italienne.</p>\n<cite>Léo Campion, <em>J’ai réussi ma vie</em>, Éditions du Borrego, 1985.</cite></blockquote>\n" + archive)
+      .replace(/\.\.\. et pour en savoir plus sur Léo Campion, savourez cet autoportait !\s*/i, "Lire l’autoportrait de Léo Campion")
+      + '\n<p><a href="https://tresorsdelacademie.be/fr/archives/autographes/dedicace-de-leon-campion-adressee-a-georges-brassens-circa-1955">Voir la dédicace de Léo Campion à Georges Brassens (Académie royale de Belgique)</a>.</p>';
+    body = presentArticlePhotos(body, {
+      "campion1992.jpg": "Léo Campion en 1992.",
+      "dessincamp.jpg": "Dessin paru avec le texte d’origine.",
+      "leo-chauliac-charles-trenet.png": "Charles Trenet et son pianiste Léo Chauliac, cités dans le témoignage de Léo Campion.",
+    });
+  }
   if (id === 22) {
     const photo = cover("swing-troubadour-cover.jpg", "article-photo")
       .replace('alt=""', 'alt="Couverture de la partition Swing Troubadour, avec le portrait de Charles Trenet"');

@@ -13,6 +13,7 @@
   {"id": 16, "cover": "chansons-en-liberte-pochette-1973.jpg"},
   {"id": 17, "cover": "oeuvres-dodo-manieres.jpg"},
   {"id": 18, "cover": "discographie-les-poetes-descendent-dans-la-rue.jpg"},
+  {"id": 19, "cover": "leo-chauliac-charles-trenet.png"},
   {"id": 20, "cover": "flaubert-nadar.jpg", "lead": {"from": "faubert.gif", "alt": "Gustave Flaubert photographié par Nadar"}, "credit": {"label": "Nadar, Bibliothèque nationale de France (Gallica)", "source": "https://commons.wikimedia.org/wiki/File:Gustave_Flaubert.jpg"}},
   {"id": 23, "cover": "brassens-tnp-1966.jpg", "lead": {"from": "brassens3.jpg", "alt": "Georges Brassens sur la scène du Théâtre national populaire en 1966"}, "credit": {"label": "Roger Pic, Bibliothèque nationale de France (Gallica)", "source": "https://commons.wikimedia.org/wiki/File:Brassens_TNP_1966.jpg"}},
   {"id": 28, "cover": "maison-natale-charles-trenet-narbonne.jpg"},
