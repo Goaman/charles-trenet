@@ -548,6 +548,33 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "pleyel-billet-1999.jpg": ["Voir le programme et les autres archives des récitals", "/articles/159-l-enthousiasme-juvenile-de-charles-trenet"],
     });
   }
+  if (id === 32) {
+    const violin = '<p><img src="/media/papa1.jpg" width="68" height="81" alt="Petit portrait de Lucien Trenet jouant du violon" loading="lazy" decoding="async"></p>';
+    const house = '<p><img src="/media/perpignan-maison-villaseca.jpg" width="1440" height="1080" alt="Façade de la maison des Trenet, rue Galcéran de Villaseca à Perpignan" loading="lazy" decoding="async"></p>';
+    const shop = '<p><img style="clip-path:inset(4.08% 3.75% 12% 4.38%)" src="/media/papa2.jpg" width="160" height="147" alt="Charles Trenet et son père à l’intérieur du magasin" loading="lazy" decoding="async"></p>';
+    const song = '<em class="song-title"><a href="/chansons/la-famille-musicienne">La famille musicienne</a></em>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/papa1\.jpg"[^>]*>\s*/i, "").replace("Guynemeer", "Guynemer");
+    body = body
+      .replace(/au personnage du "Sous-Préfet aux champs" croqué par Alphonse Daudet/i,
+        "au personnage croqué par Alphonse Daudet dans <em>Le sous-préfet aux champs</em>")
+      .replace(/(<p>Excellent violoniste[\s\S]*?<\/p>)/i, "$1\n" + violin)
+      .replace(/<a\s+href="\/chansons\/la-famille-musicienne"[^>]*>[\s\S]*?<\/a>\s*,|"La famille musicienne"\s*,/i, song + ",")
+      .replace("volait beaucoup haut", "volait beaucoup plus haut")
+      .replace("s'y cotoyaient", "s’y côtoyaient")
+      .replace(/(<p>)\s*<img\b[^>]*\ssrc="\/media\/papa2\.jpg"[^>]*>\s*/i, "$1")
+      .replace(/\s*(<p>Bien plus tard[\s\S]*?<\/p>)/i, "\n" + house + "\n$1\n" + shop)
+      .replace("rue Saint Sulpice", "rue Saint-Sulpice")
+      .replace(/<p>\s*<em>A suivre\s*\.{3}\s*<\/em>\s*<\/p>\s*<p>\.?\s*<a href="\/chronologie">\s*<img\b[^>]*\ssrc="\/media\/route\.gif"[^>]*>\s*<\/a>\s*<\/p>/i,
+        '<p><a href="/chronologie">Poursuivre la lecture avec la chronologie de Charles Trenet</a>.</p>');
+    body = presentArticlePhotos(body, {
+      "papa1.jpg": "Lucien Trenet au violon.",
+      "perpignan-maison-villaseca.jpg": "La maison des Trenet à Perpignan, côté rue Galcéran de Villaseca. Photo D. Daussaint, 2026.",
+      "papa2.jpg": "Charles Trenet et son père dans le magasin de la rue Saint-Sulpice, à Paris.",
+    }, {
+      "perpignan-maison-villaseca.jpg": ["L’Itinéraire enchanté des Trenet, Ville de Perpignan", "https://www.mairie-perpignan.fr/sites/default/files/documents/qr-code-2-rue-villaseca.pdf#page=1"],
+      "papa2.jpg": ["Voir aussi Lucien Trenet et ses enfants dans le magasin en 1947 (Frémeaux & Associés)", "https://www.fremeaux.com/img/cms/Livret%2024P%20Trenet%20V13%20FA093.pdf#page=18"],
+    });
+  }
   if (id === 42) {
     body = body.replace(/<p>\s*<a\b[^>]*\bhref="https?:\/\/spazioweb\.inwind\.it\/zenoni\/home\.htm"[^>]*>[^<]*<\/a>\s*<\/p>\s*$/i, "");
   }
