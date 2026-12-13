@@ -998,6 +998,30 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "sacha-guitry-gerschel-carnavalet.jpg": ["Charles Gerschel, Paris Musées / musée Carnavalet (PH9098, CC0, image redimensionnée)", "https://commons.wikimedia.org/wiki/File:Portrait_de_Sacha_Guitry_(1885-1957),_acteur_et_auteur_dramatique._PH9098.jpg"],
     });
   }
+  if (id === 48) {
+    const venue = '<p><img src="/media/cabaret-la-rose-rouge.jpg" width="1920" height="1507" alt="Un groupe sous l’enseigne du cabaret parisien La Rose Rouge" loading="lazy" decoding="async"></p>';
+    const portrait = '<p><img src="/media/boris-vian-harcourt-1948.jpg" width="460" height="650" alt="Portrait en noir et blanc de Boris Vian" loading="lazy" decoding="async"></p>';
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    intro = intro
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/vian\.gif"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/un cabaret de la Rive-Gauche où débutera Juliette Gréco, Les Frères Jacques et Barbara\./i,
+        'un <a href="https://classes.bnf.fr/echo/grand/ech_113.php">cabaret de la rive gauche</a>, au 76, rue de Rennes, où se produisaient notamment les Frères Jacques.')
+      .replace("<em>L'écume des jours</em>", "<em>L’Écume des jours</em>");
+    body = body
+      .replace(/<\/?em(?: class="song-title")?>/gi, "")
+      .replace(/<a\s+href="\/chansons\/mam-zelle-clio"[^>]*>[^<]+<\/a>\s+\./i, song("mam-zelle-clio", "Mam’zelle Clio") + ".")
+      .replace(/<a\s+href="\/chansons\/paule-sur-mes-epaules"[^>]*>[^<]+<\/a>\s+\./i, song("paule-sur-mes-epaules", "Paule sur mes épaules") + ".")
+      .replace("fou chantant .", "fou chantant.")
+      .replace("A suivre .", "<em>À suivre</em>.")
+      .replace(/\s+<\/p>/g, "</p>");
+    const source = '<cite>Boris Vian, <em>Arts</em>, nº 469, juin 1954. <a href="https://mosaique.limedia.fr/presse-en-ligne/numero/charles-trenet-4578/">Voir la référence dans Limédia</a>.</cite>';
+    body = presentArticlePhotos(venue + "\n<blockquote>\n" + body + "\n" + source + "\n</blockquote>\n" + portrait, {
+      "cabaret-la-rose-rouge.jpg": "Devant le cabaret La Rose Rouge, à Paris.",
+      "boris-vian-harcourt-1948.jpg": "Boris Vian en 1948.",
+    }, {
+      "boris-vian-harcourt-1948.jpg": ["Studio Harcourt, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Vian_Harcourt_1948_3.jpg"],
+    });
+  }
   if (id === 49) {
     const photo = (file: string, alt: string) =>
       cover(`perpignan-${file}.jpg`, "article-photo").replace('alt=""', `alt="${alt}"`);
