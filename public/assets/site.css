@@ -718,6 +718,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="65"] .primeroses-dedication { font-style: normal; }
 [data-article="65"] .primeroses-poems { border-top: 1px solid var(--line); margin-top: 1.75rem; padding-top: 1rem; }
 [data-article="65"] .primeroses-poems :is(h2, h3) { margin-top: 1.3em; }
+[data-article="67"] .article-figure img[src$="/charlie-chaplin-violoncelle-1915.jpg"] { width: min(100%, 22rem); }
+[data-article="67"] .song-excerpt { margin: 1.4em 0; }
+[data-article="67"] .song-excerpt figcaption { margin: 0 0 .4rem; font-weight: 600; }
+[data-article="67"] .song-excerpt blockquote { margin: 0; }
+[data-article="67"] .song-excerpt blockquote p { margin: 0; }
 [data-article="61"] .film-song-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

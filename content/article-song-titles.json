@@ -144,19 +144,6 @@
     ["L'oiseau de paradis", "L’oiseau de paradis"],
     ["Hop ! Hop !", "Hop ! Hop !"]
   ]],
-  [67, "intro", [
-    ["La romance de Paris", "<em class=\"song-title\">La romance de Paris</em>"]
-  ]],
-  [67, "body", [
-    ["a composé <em>Revoir Paris</em>) sur une", "a composé <em><a href=\"/chansons/revoir-paris\">Revoir Paris</a></em>) sur une"],
-    ["Il faudrait toujours</em> :<br><em>Il faudrait toujours", "<a href=\"/chansons/il-faudrait-toujours\">Il faudrait toujours</a></em> :<br><em><a href=\"/chansons/il-faudrait-toujours\">Il faudrait toujours</a>"],
-    [" de la vie<br>Il faudrait toujours garder un p’t", " de la vie<br><a href=\"/chansons/il-faudrait-toujours\">Il faudrait toujours</a> garder un p’t"],
-    ["xtrait de <em>Pauvre Georges-André</em> :<br><em", "xtrait de <em><a href=\"/chansons/pauvre-georges-andre\">Pauvre Georges-André</a></em> :<br><em"],
-    ["Pauvre Georges André", "<a href=\"/chansons/pauvre-georges-andre\">Pauvre Georges-André</a>"],
-    ["trait de <em> Pauvre Georges-André</em> :<br><em", "trait de <em> <a href=\"/chansons/pauvre-georges-andre\">Pauvre Georges-André</a></em> :<br><em"],
-    ["xtrait de <em>L’inquiet</em> : <br><e", "xtrait de <em><a href=\"/chansons/l-inquiet\">L’inquiet</a></em> : <br><e"],
-    ["La mer", "La Mer"]
-  ]],
   [68, "body", [
     ["-la-joie\"><em>Y'a d'la joie</em></a> ! Po", "-la-joie\"><em>Y’a d’la joie</em></a> ! Po"],
     ["Boum !", "Boum !"],

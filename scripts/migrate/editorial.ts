@@ -1559,6 +1559,26 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
     body = comicsAndSongs(body);
   }
+  if (id === 67) {
+    const chaplin = "charlie-chaplin-violoncelle-1915.jpg";
+    const manuscript = "revoir-paris-manuscrit.jpg";
+    intro = largerImage(intro, "chaplin.jpg", chaplin, 1226, 1536)
+      .replace(/(<img\b[^>]*src="\/media\/charlie-chaplin-violoncelle-1915\.jpg"[^>]*?)\balt="[^"]*"/,
+        '$1alt="Charlie Chaplin assis, jouant du violoncelle"')
+      .replace(/<em>\s*la Comtesse de Hong Kong<\/em>/i, "<cite>La Comtesse de Hong Kong</cite>")
+      .replace(/<a href="\/chansons\/la-romance-de-paris">\s*<em(?: class="song-title")?>\s*La romance de Paris\s*<\/em>\s*<\/a>/i,
+        '<em class="song-title"><a href="/chansons/la-romance-de-paris">La romance de Paris</a></em>');
+    intro = presentArticlePhotos(songComparisons(intro), {
+      [chaplin]: "Charlie Chaplin au violoncelle, en 1915.",
+    }, {
+      [chaplin]: ["Library of Congress, cph.3b11417 · domaine public", "https://lccn.loc.gov/2005689014"],
+    });
+    body = songComparisons(body);
+    body = presentArticlePhotos(body, {
+      "cloclo.jpg": "Claude François avec Charles Trenet.",
+      [manuscript]: 'Manuscrit de <em class="song-title"><a href="/chansons/revoir-paris">Revoir Paris</a></em>, daté du 1er janvier 1947.',
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
@@ -3292,6 +3312,50 @@ const marieLouiseCaptions: Record<string, string> = {
   "mes-jeunes-annees-laffont-1978.webp": "Couverture de Mes jeunes années, publié chez Robert Laffont en 1978.",
   "g-bonheur.jpg": "La chronique de Gaston Bonheur sur Mes jeunes années dans Télé 7 jours.",
 };
+
+function songComparisons(html: string): string {
+  const song = (title: string, slug?: string) =>
+    `<em class="song-title">${slug ? `<a href="/chansons/${slug}">${title}</a>` : title}</em>`;
+  const externalTitles = new Map([
+    ["Je sais", "Je sais"], ["Je sais !", "Je sais"], ["Pigalle", "Pigalle"],
+    ["Ça sent si bon la France", "Ça sent si bon la France"], ["Prosper", "Prosper"],
+    ["Je reviendrai à Montréal", "Je reviendrai à Montréal"], ["Ça vient sans qu’on y pense", "Ça vient sans qu’on y pense"],
+    ["Ca vient sans qu’on pense", "Ça vient sans qu’on y pense"], ["Mathilde", "Mathilde"], ["Julie", "Julie"],
+    ["La petite tonkinoise", "La Petite Tonkinoise"],
+  ]);
+  const linkedTitles = new Map([
+    ["Revoir Paris", "revoir-paris"], ["Il faudrait toujours", "il-faudrait-toujours"],
+    ["Pauvre Georges-André", "pauvre-georges-andre"], ["L’inquiet", "l-inquiet"],
+  ]);
+  const verses = (text: string) => text.replace(/<\/?a\b[^>]*>/g, "").trim();
+  return html
+    .replace(/(<img\b[^>]*src="\/media\/cloclo\.jpg"[^>]*?)\balt="[^"]*"/,
+      '$1alt="Claude François et Charles Trenet côte à côte"')
+    .replace(/<p>Extrait de\s*:\s*<br>\s*(?=<em>Un matin, Julie)/i, "<p>Extrait de <em>Julie</em> :<br>")
+    .replace(/\bla\s+<em>\s*Petite Tonkinoise\s*<\/em>/i, "<em>La petite tonkinoise</em>")
+    .replace(/(<p>Extrait de <em>La petite tonkinoise<\/em>\s*:\s*<br>)([^<]+)<\/p>\s*<p>([^<]+)<br>\s*<em>([\s\S]*?)<\/em><\/p>/i,
+      "$1<em>$2<br>$3<br>$4</em></p>")
+    .replace(/<br>\s*(Dans ce cas, l’air, plus que les paroles, peut porter à confusion\.)\s*<\/em><\/p>/i, "</em></p>\n<p>$1</p>")
+    .replace(/<p><em>(Je reviendrai à Montréal<br>[\s\S]*?)<\/em><\/p>/i,
+      (_paragraph, text: string) => `<blockquote><p>${verses(text)}</p></blockquote>`)
+    .replace(/<a href="\/chansons\/([^"]+)">\s*<em>\s*([^<]+?)\s*<\/em>\s*<\/a>/g,
+      (_link, slug: string, title: string) => song(title, slug))
+    .replace(/<em>\s*<a href="\/chansons\/([^"]+)">\s*([^<]+?)\s*<\/a>\s*<\/em>/g,
+      (_link, slug: string, title: string) => song(title, slug))
+    .replace(/<em>\s*([^<]+?)\s*<\/em>/g, (original, title: string) => {
+      const label = externalTitles.get(title);
+      const slug = linkedTitles.get(title);
+      return label ? song(label) : slug ? song(title, slug) : original;
+    })
+    .replace(/<p>Extrait de\s+(<em class="song-title">[\s\S]*?<\/em>)\s*:\s*<br>\s*<em>([\s\S]*?)<\/em>(?:\s*<br>\s*(…))?\s*<\/p>/gi,
+      (_paragraph, title: string, text: string, ellipsis?: string) =>
+        `<figure class="song-excerpt"><figcaption>${title}</figcaption><blockquote><p>${verses(text)}${ellipsis ? "<br>…" : ""}</p></blockquote></figure>`)
+    .replace('href="/chansons/la-mer">La Mer', 'href="/chansons/la-mer">La mer')
+    .replace(/l’histoire de chacune d’elles doit être aussi intéressante que celle de la Mer/i,
+      `l’histoire de chacune d’elles doit être aussi intéressante que celle de ${song("La mer", "la-mer")}`)
+    .replace(/(<p>La nostalgie prend place[\s\S]*?<\/p>)/i,
+      '$1\n<p><img src="/media/revoir-paris-manuscrit.jpg" width="255" height="360" alt="Manuscrit de Revoir Paris signé et daté par Charles Trenet" loading="lazy" decoding="async"></p>');
+}
 
 function comicsAndSongs(html: string): string {
   const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
