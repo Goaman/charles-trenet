@@ -1547,6 +1547,18 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [rostand]: ["Léopold-Émile Reutlinger, Wikimedia Commons · domaine public", "https://commons.wikimedia.org/wiki/File:Edmond_Rostand.jpg"],
     });
   }
+  if (id === 66) {
+    const book = "biblio-bulles-enchantees.jpg";
+    intro = intro.replace(/<p>\s*<img\b[^>]*src="\/media\/dessincharles\.(?:jpg|gif)"[^>]*>\s*/i,
+      `<p><img src="/media/${book}" width="280" height="385" alt="Couverture de Bulles enchantées, illustré par Filipandré" loading="lazy" decoding="async"></p>\n<p>`)
+      .replace("Georges Remy", "Georges Remi");
+    intro = presentArticlePhotos(intro, {
+      [book]: "<cite>Bulles enchantées</cite>, chansons de Charles Trenet illustrées par Filipandré (Éditions DS, 1993).",
+    }, {
+      [book]: ["Voir la bibliographie de Charles Trenet", "/bibliographie"],
+    });
+    body = comicsAndSongs(body);
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
@@ -3280,6 +3292,64 @@ const marieLouiseCaptions: Record<string, string> = {
   "mes-jeunes-annees-laffont-1978.webp": "Couverture de Mes jeunes années, publié chez Robert Laffont en 1978.",
   "g-bonheur.jpg": "La chronique de Gaston Bonheur sur Mes jeunes années dans Télé 7 jours.",
 };
+
+function comicsAndSongs(html: string): string {
+  const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+  const panels = [
+    { after: "Dans <em>Astérix</em>, les citations", file: "asterix1.jpg", width: 120, height: 272, caption: "Obélix taille un menhir dans <cite>La Serpe d’or</cite>." },
+    { after: "Dans <em>Astérix et les Goths</em>", file: "asterix2.jpg", width: 248, height: 136, caption: "La patrouille dans <cite>Astérix et les Goths</cite>." },
+    { after: "Dans le même album, un autre hommage", file: "asterix3.jpg", width: 196, height: 140, caption: "Panoramix chante devant les Goths." },
+    { after: "Dans <em>Astérix gladiateur</em>", file: "asterix4.jpg", width: 132, height: 136, caption: "Assurancetourix chante dans son cachot romain." },
+    { after: "C’est dans <em>Astérix et les Normands</em>", file: "asterix5.jpg", width: 264, height: 128, caption: "Le barde et les Normands." },
+    { after: "Un sympathique hommage", file: "asterix6.jpg", width: 304, height: 128, caption: "Un soldat romain chante dans <cite>Astérix chez les Belges</cite>." },
+    { after: "Encore un hommage", file: "asterix7.jpg", width: 407, height: 124, caption: "La marche des Romains dans <cite>Astérix chez les Belges</cite>." },
+    { after: "Il y a deux citations", file: "asterix8.jpg", width: 415, height: 121, caption: "Assurancetourix sous la pluie dans <cite>Astérix chez Rahàzade</cite>." },
+    { after: "La seconde de", file: "asterix9.jpg", width: 550, height: 345, caption: "Assurancetourix chante en mer dans <cite>Astérix chez Rahàzade</cite>." },
+    { after: "Dans <em>Le Temple du Soleil</em>", file: "tintin2.jpg", width: 155, height: 170, caption: "Haddock chante après l’éclipse dans <cite>Le Temple du Soleil</cite>." },
+    { after: "Pour finir, une scène très amusante", file: "tintin1.jpg", width: 515, height: 170, caption: "Les Dupondt en voiture dans <cite>Tintin au pays de l’or noir</cite>." },
+  ];
+  const available = new Set<string>();
+  const edited = html
+    .replace(/<img\b[^>]*src="\/media\/((?:asterix[1-9]|tintin[12])\.jpg)"[^>]*>/gi,
+      (_image, file: string) => { available.add(file); return ""; })
+    .replace(/<p>(?:\s|<br\s*\/?>)*<\/p>/gi, "")
+    .replace(/(?:\s*<br\s*\/?>)+\s*(?=<\/p>)/gi, "")
+    .replace(/<a href="\/chansons\/([^"]+)">\s*<em>\s*([^<]+?)\s*<\/em>\s*<\/a>/g,
+      (_title, slug: string, label: string) => song(slug, label))
+    .replace(/<em>\s*(<a href="\/chansons\/[^"]+">[^<]+<\/a>)\s*<\/em>/g, '<em class="song-title">$1</em>')
+    .replace('href="/chansons/a-la-porte-du-garage">A la porte', 'href="/chansons/a-la-porte-du-garage">À la porte')
+    .replace(/<em>La marche des jeunes<\/em>(?=, toujours)/i, song("la-marche-des-jeunes", "La marche des jeunes"))
+    .replace(/(<a href="\/chansons\/la-mer">)La Mer(?=<\/a>)/g, "$1La mer")
+    .replace(/(<a href="\/chansons\/le-soleil-et-la-lune">)[^<]+<\/a>/, "$1Le soleil et la lune</a>")
+    .replace(/(Boum\s*!)<\/a><\/em>\s*!/, "$1</a></em>")
+    .replace(/<em>J’ai deux amours<\/em>/i, '<em class="song-title">J’ai deux amours</em>')
+    .replace(/à l’<em>Air des Bijoux<\/em> de Faust/i, 'à l’<em class="song-title">Air des bijoux</em> de <cite>Faust</cite>')
+    .replace(/<em>Astérix et la Serpe D[’']or<\/em>/i, "<em>La Serpe d’or</em>")
+    .replace(/<em>Astérix chez les Goths<\/em>/i, "<em>Astérix et les Goths</em>")
+    .replace(/Astérix chez Rah[ãà]zade/gi, "Astérix chez Rahàzade")
+    .replace(/<em>dans Astérix chez les Belges<\/em>/i, "dans <em>Astérix chez les Belges</em>")
+    .replace(/<em>Tintin au Pays de l’Or Noir<\/em>/i, "<em>Tintin au pays de l’or noir</em>")
+    .replace(/<em>Revoir Lutèce<\/em>…\s*/i, "« Revoir Lutèce… » ")
+    .replace(/<em>Menhir Montant, mais oui madame<\/em>…/i, "« Menhir Montant, mais oui madame… »")
+    .replace("<em>Bil</em>l", "<em>Bill</em>")
+    .replace("Un air inspir, bien sûr", "Un air inspiré, bien sûr")
+    .replace("Cette album", "Cet album");
+
+  return edited.replace(/<p>([\s\S]*?)<\/p>/g, (paragraph, wording: string) => {
+    const panel = panels.find(({ after, file }) => wording.startsWith(after) && available.has(file));
+    const source = panel?.file === "tintin1.jpg"
+      ? '<br><a href="https://www.tintin.com/fr/albums/tintin-au-pays-de-l-or-noir">Voir l’extrait sur le site officiel de Tintin</a>'
+      : "";
+    const photo = panel
+      ? `\n<figure class="article-figure"><img class="article-photo" src="/media/${panel.file}" width="${panel.width}" height="${panel.height}" alt="${panel.caption.replace(/<\/?cite>/g, "")}" loading="lazy" decoding="async"><figcaption>${panel.caption}${source}</figcaption></figure>`
+      : "";
+    const heading = wording.startsWith("En bande dessinée, une citation") ? "<h2>Boule et Bill</h2>\n"
+      : wording.startsWith("Dans <em>Astérix</em>, les citations") ? "<h2>Astérix</h2>\n"
+      : wording.startsWith("Passons maintenant à un autre") ? "<h2>Tintin</h2>\n"
+      : "";
+    return heading + paragraph + photo;
+  });
+}
 
 function songsByFilm(): string {
   const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;

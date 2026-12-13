@@ -144,12 +144,6 @@
     ["L'oiseau de paradis", "L’oiseau de paradis"],
     ["Hop ! Hop !", "Hop ! Hop !"]
   ]],
-  [66, "body", [
-    ["A la porte du garage", "À la porte du garage"],
-    ["hommage à <em>La marche des jeunes</em>, toujour", "hommage à <em><a href=\"/chansons/la-marche-des-jeunes\">La marche des jeunes</a></em>, toujour"],
-    ["La mer", "La Mer"],
-    ["Boum !", "Boum !"]
-  ]],
   [67, "intro", [
     ["La romance de Paris", "<em class=\"song-title\">La romance de Paris</em>"]
   ]],
