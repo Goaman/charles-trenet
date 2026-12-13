@@ -36,6 +36,7 @@
   {"id": 47, "cover": "le-dernier-troubadour-partition-retouchee.png"},
   {"id": 48, "cover": "cabaret-la-rose-rouge.jpg"},
   {"id": 49, "cover": "perpignan-maison.jpg"},
+  {"id": 50, "cover": "bruel-aznavour.jpg"},
   {"id": 51, "cover": "noel-coward-allan-warren.jpg", "lead": {"from": "coward1.jpg", "alt": "Portrait de Noël Coward en 1972"}, "credit": {"label": "Allan Warren, portrait redimensionné", "source": "https://commons.wikimedia.org/wiki/File:Noel_Coward_Allan_warren.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/", "licenseLabel": "CC BY-SA 3.0"}},
   {"id": 53, "cover": "album-fidele-71.jpg"},
   {"id": 55, "cover": "trenet-bausil.jpg"},

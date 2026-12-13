@@ -1056,16 +1056,40 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         "Côté rue Galcéran de Villaseca. Photo D. Daussaint, 2026.");
   }
   if (id === 50) {
-    const bruel = /<img\b[^>]*\ssrc="\/media\/bruel\.jpg"[^>]*>/.exec(intro)?.[0];
-    const trenetAndBruel = /<img\b[^>]*\ssrc="\/media\/trenbru\.jpg"[^>]*>/.exec(body)?.[0];
-    if (bruel && trenetAndBruel) {
-      intro = intro.replace(bruel, trenetAndBruel);
-      body = body.replace(trenetAndBruel, bruel);
-    }
-    const photo = cover("bruel-aznavour.jpg", "article-photo")
+    const oldPhotos = /<img\b[^>]*\ssrc="\/media\/(?:bruel|trenbru)\.jpg"[^>]*>\s*/gi;
+    const duo = '<p><img src="/media/trenbru.jpg" width="256" height="184" alt="Charles Trenet et Patrick Bruel chantent côte à côte, un micro à la main" loading="lazy" decoding="async"></p>';
+    const portrait = '<p><img src="/media/patrick-bruel-harcourt-2002.jpg" width="591" height="735" alt="Portrait de Patrick Bruel par le Studio Harcourt" loading="lazy" decoding="async"></p>';
+    const aznavour = cover("bruel-aznavour.jpg", "article-photo")
       .replace('alt=""', 'alt="Patrick Bruel et Charles Aznavour se saluent"');
-    const figure = `<figure class="article-figure">${photo}<figcaption>Patrick Bruel et Charles Aznavour.</figcaption></figure>`;
-    body = body.replace(/<p>Parlons maintenant des réussites[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+    const aznavourFigure = '<figure class="article-figure">' + aznavour + '<figcaption>Patrick Bruel et Charles Aznavour.</figcaption></figure>';
+    intro = intro.replace(oldPhotos, "")
+      .replace(/<p>\s*<br\s*\/?>\s*/i, "<p>")
+      .replace(/<em>\s*l['’]Entre-Deux<\/em>/i, 'l’album <em>Entre deux</em>');
+    body = body
+      .replace(oldPhotos, "")
+      .replace(/<em>(Mon amant de Saint[- ]Jean|Comme ils disent|Qu'est-ce qu'on attend pour être heureux \?|A Paris dans chaque faubourg|La complainte de la butte)\s*<\/em>/g,
+        (_match, title: string) => '<em class="song-title">' + title.replace("Saint Jean", "Saint-Jean")
+          .replace("Qu'est-ce qu'on", "Qu’est-ce qu’on").replace(" ?", " ?").replace("A Paris", "À Paris")
+          .replace("de la butte", "de la Butte") + '</em>')
+      .replace(/<em(?: class="song-title")?>\s*<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*([^<>]+?)\s*<\/a>\s*<\/em>|<a\s+href="(\/chansons\/[^"]+)"[^>]*>\s*<em(?: class="song-title")?>\s*([^<>]+?)\s*<\/em>\s*<\/a>/gi,
+        (_match, outerHref, outerTitle, href, title) =>
+          '<em class="song-title"><a href="' + (outerHref ?? href) + '">' + (outerTitle ?? title).trim() + '</a></em>')
+      .replace(/(<\/em>)\s+\./g, "$1.")
+      .replace(/(<\/em>)\.(?=\s*<br\s*\/?>\s*N'est-il)/, "$1")
+      .replace("« Entre-Deux »", "<em>Entre deux</em>")
+      .replace(/<p>Note du webmaster\s*:[\s\S]*?<\/p>\s*$/i,
+        '<p><small>La <a href="https://www.patrickbruel.com/musique/entre-deux/">liste des titres d’<em>Entre deux</em></a> figure sur le site officiel de Patrick Bruel. Les paroles de <a href="https://catalogue.bnf.fr/ark:/12148/cb48742563c"><em class="song-title">Mon amant de Saint-Jean</em></a> sont de Léon Agel et la musique d’Émile Carrara.</small></p>')
+      .replace(/<p>(?=Dommage que les producteurs)/i, portrait + "\n<p>");
+    if (!body.includes("/media/bruel-aznavour.jpg")) {
+      body = body.replace(/<p>Parlons maintenant des réussites[\s\S]*?<\/p>/, (paragraph) => paragraph + "\n" + aznavourFigure);
+    }
+    body = presentArticlePhotos(duo + "\n" + body, {
+      "trenbru.jpg": "Charles Trenet et Patrick Bruel, micro en main.",
+      "patrick-bruel-harcourt-2002.jpg": "Patrick Bruel en 2002.",
+    }, {
+      "patrick-bruel-harcourt-2002.jpg": ["Studio Harcourt Paris", "https://commons.wikimedia.org/wiki/File:BRUEL_Patrick-24x30-2002.jpg"],
+    }).replace("Studio Harcourt Paris</a>",
+      'Studio Harcourt Paris</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>');
   }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
