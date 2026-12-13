@@ -42,7 +42,7 @@
   {"id": 53, "cover": "album-fidele-71.jpg"},
   {"id": 54, "cover": "godefroid-de-bouillon-place-royale.jpg"},
   {"id": 55, "cover": "trenet-bausil.jpg"},
-  {"id": 56, "cover": "bausil-portrait-chapeau.jpg", "lead": {"from": "bausil.jpg", "alt": "Portrait d’Albert Bausil"}},
+  {"id": 56, "cover": "bausil-portrait-chapeau.jpg"},
   {"id": 57, "cover": "discographie-integrale-6.jpg", "lead": {"from": "integrale6.jpg", "alt": "Pochette du volume 6 de l’Intégrale Charles Trenet, L’âme des poètes"}},
   {"id": 61, "cover": "adieu-leonard2.jpg"},
   {"id": 66, "cover": "asterix9.jpg"},

@@ -1261,16 +1261,44 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
           .replace('alt=""', 'alt="En-tête de l’hebdomadaire Le Coq catalan"');
         return `<figure class="article-figure">${logo}</figure>\n<p>`;
       });
-    const portrait = cover("bausil-portrait-chapeau.jpg", "article-photo")
-      .replace('alt=""', 'alt="Portrait d’Albert Bausil coiffé d’un chapeau"');
-    const jardin = cover("bausil-portrait-assis.jpg", "article-photo")
-      .replace('alt=""', 'alt="Albert Bausil, coiffé d’un béret, assis près d’un arbre"');
+    if (!body.includes("/media/bausil-portrait-chapeau.jpg")) {
+      const portrait = cover("bausil-portrait-chapeau.jpg", "article-photo")
+        .replace('alt=""', 'alt="Portrait d’Albert Bausil coiffé d’un chapeau"');
+      const jardin = cover("bausil-portrait-assis.jpg", "article-photo")
+        .replace('alt=""', 'alt="Albert Bausil, coiffé d’un béret, assis près d’un arbre"');
+      body = body
+        .replace(/(Et moi sur le quai de la gare,[^<]*?au bout de la nuit\.)\s*»(?=<\/p>)/, "<em>$1</em>")
+        .replace(/<p>Charles a 16 ans\. La bande à Bausil[\s\S]*?<\/p>/, (paragraph) =>
+          `${paragraph}\n<figure class="article-figure">${portrait}<figcaption>Albert Bausil.</figcaption></figure>`)
+        .replace(/<p>Le poète Paul Pugnaud,[\s\S]*?<\/p>/, (paragraph) =>
+          `${paragraph}\n<figure class="article-figure">${jardin}<figcaption>Albert Bausil en plein air.</figcaption></figure>`);
+    }
+    const poster = '<p><img src="/media/vernet-les-bains-steinlen-1896.jpg" width="960" height="1345" alt="Affiche illustrée par Steinlen pour la station thermale de Vernet-les-Bains" loading="lazy" decoding="async"></p>';
+    const book = '<p><img src="/media/biblio-folle-jeunesse.jpg" width="401" height="605" alt="Couverture du livre La folle jeunesse de Charles Trenet, de Bernard Revel" loading="lazy" decoding="async"></p>';
+    const song = '<em class="song-title"><a href="/chansons/en-quittant-une-ville-j-entends">En quittant une ville (J’entends)</a></em>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/(?:bausil|bausil-portrait-chapeau)\.jpg"[^>]*>\s*/i, "")
+      .replace(/des extraits du dernier livre\s*\((?:"|&quot;)LA FOLLE JEUNESSE DE CHARLES TRENET(?:"|&quot;)\) de notre membre Bernard Revel/i,
+        'des extraits de <cite>La folle jeunesse de Charles Trenet</cite>, de notre membre Bernard Revel,')
+      .replace(">1ère partie</a>", ">première partie</a>");
+    const masthead = /<figure\b[^>]*>\s*<img\b[^>]*\ssrc="\/media\/coq-catalan\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const logo = masthead.exec(body)?.[0];
+    if (logo) {
+      body = body.replace(masthead, "").replace(/<p>(?=Charles peint et expose)/i,
+        () => logo.replace("</figure>", "<figcaption>En-tête de l’hebdomadaire <em>Le Coq catalan</em>.</figcaption></figure>") + "\n<p>");
+    }
     body = body
-      .replace(/(Et moi sur le quai de la gare,[^<]*?au bout de la nuit\.)\s*»(?=<\/p>)/, "<em>$1</em>")
-      .replace(/<p>Charles a 16 ans\. La bande à Bausil[\s\S]*?<\/p>/, (paragraph) =>
-        `${paragraph}\n<figure class="article-figure">${portrait}<figcaption>Albert Bausil.</figcaption></figure>`)
-      .replace(/<p>Le poète Paul Pugnaud,[\s\S]*?<\/p>/, (paragraph) =>
-        `${paragraph}\n<figure class="article-figure">${jardin}<figcaption>Albert Bausil en plein air.</figcaption></figure>`);
+      .replace(/(<p>Mais la goutte d'eau[\s\S]*?<\/p>)/i, "$1\n" + poster)
+      .replace(/(<p>A son retour à[\s\S]*?Paris au bout de la nuit\.<\/em><\/p>)/i,
+        "$1\n<p>Ces vers sont tirés de " + song + " (1938).</p>")
+      .replace("le 2 –mars 1943", "le 2 mars 1943")
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/follejeunesse\.jpg"[^>]*>[\s\S]*?<\/p>\s*$/i,
+        '<p>Extrait de <em><a href="https://catalogue.bnf.fr/ark:/12148/cb38897957v">La folle jeunesse de Charles Trenet</a></em>, de Bernard Revel (Mare Nostrum, 2002).</p>\n' + book);
+    body = presentArticlePhotos(body, {
+      "vernet-les-bains-steinlen-1896.jpg": "Affiche de Steinlen pour la station thermale de Vernet-les-Bains, 1896.",
+      "biblio-folle-jeunesse.jpg": "La couverture du livre de Bernard Revel.",
+    }, {
+      "vernet-les-bains-steinlen-1896.jpg": ["BnF, département des Estampes et de la photographie (domaine public)", "https://commons.wikimedia.org/wiki/File:Vernet-Les-Bains._Pyr%C3%A9n%C3%A9es-orientales._Grand_%C3%A9tablissement_thermal_au_Canigou,_Casino,_Chemins_de_fer_du_Midi_affiche,_Steinlen.jpg"],
+    });
   }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
