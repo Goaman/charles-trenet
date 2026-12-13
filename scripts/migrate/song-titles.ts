@@ -26,12 +26,58 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
     end = edit.end;
   }
   const result = segments.join("") + source.slice(end);
+  if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 120) return alhambraSongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
   if (id === 126) return theatreDeLaVilleSongTitles(field, result);
   if (id === 129 && field === "body") return olympia1971SongTitles(result);
   if (id === 131 && field === "body") return olympia1975SongTitles(result);
   return result;
+}
+
+function integrale6SongTitles(html: string): string {
+  const song = (title: string, slug?: string) =>
+    `<em class="song-title">${slug ? `<a href="/chansons/${slug}">${title}</a>` : title}</em>`;
+  return html
+    .replace(/<em>(?:"|&quot;)L'âme des poètes(?:"|&quot;)<\/em>/, "<em>L’âme des poètes</em>")
+    .replace(/<p>• Carillon[\s\S]*?<\/p>/, (paragraph) => {
+      const tracks = paragraph
+        .replace("Carillon d'Avranche", "Carillon d’Avranches")
+        .replace("Grapelli", "Grappelli")
+        .replace("Aglaé", "Aglaë")
+        .replace("BEYOND THE SEA (LA MER)", `${song("Beyond the Sea")} (${song("La mer", "la-mer")})`)
+        .replace(": LA MER", `: ${song("La mer", "la-mer")}`)
+        .replace("JARDINS DU MOIS DE MAI", song("Jardin du mois de mai", "jardin-du-mois-de-mai"))
+        .replace("FORMIDABLE", song("Formidable", "formidable"))
+        .replace("COQUELICOT", song("Coquelicot", "coquelicot"))
+        .replace(">Eve</a>", ">Ève</a>")
+        .replace("DERNIER TROUBADOUR", song("Le dernier troubadour", "le-dernier-troubadour"))
+        .replace("L’HÉRITAGE INFERNAL", song("L’héritage infernal"))
+        .replace("MES JEUNES ANNÉES", song("Mes jeunes années", "mes-jeunes-annees"))
+        .replace("MÉNILMONTANT", song("Ménilmontant", "menilmontant"))
+        .replace("(Dada-Gogo-Bébert)", `(${song("Dada-gogo-bébert", "le-roi-dagobert")})`)
+        .replace(">Ohé Paris</a>", ">Ohé ! Paris</a>")
+        .replace("HELLO PARIS (REVOIR PARIS) - in English",
+          `${song("Hello Paris")} (${song("Revoir Paris", "revoir-paris")}, en anglais)<br>• ${song("The Royal Polka")} (${song("La polka du roi", "la-polka-du-roi")}, en anglais)`)
+        .replace("GRAND’MAMA, IT’S NEW YORK - in English",
+          `${song("Grand’mama, It’s New York")} (${song("Grand-maman, c’est New York", "grand-maman-c-est-new-york")}, en anglais)`)
+        .replace("HOLDING HANDS (J’AI TA MAIN) - in English", `${song("Holding Hands")} (${song("J’ai ta main", "j-ai-ta-main")}, en anglais)`)
+        .replace("DOUCE FRANCE", song("Douce France", "douce-france"))
+        .replace("POT-POURRI D’ANCIENS SUCCÈS", "Pot-pourri d’anciens succès")
+        .replace("Ah ! Dis, Ah ! Bonjour", song("Ah, dis, ah, dis, ah, bonjour !", "ah-dis-ah-dis-ah-bonjour"))
+        .replace("Chanson du joli Feu de Bois", song("La chanson du joli feu de bois", "la-chanson-du-joli-feu-de-bois"))
+        .replace("/<em", "/ <em")
+        .replace("Y’a d’la joie</a></em> !", "Y’a d’la joie !</a></em>")
+        .replace("Où irons-nous dimanche prochain</a></em> ?", "Où irons-nous dimanche prochain ?</a></em>")
+        .replace("MA MAISON", song("Ma maison", "ma-maison"))
+        .slice(3, -4).split(/(?:<br\s*\/?>\s*)?•\s*/).filter(Boolean);
+      const discs = [tracks.slice(0, 24), tracks.slice(24)];
+      const lists = discs.map((disc, index) => {
+        const items = disc.map((track) => `<li>${track.trim()}</li>`).join("");
+        return `<section><h3>CD ${index + 1}</h3><ol>${items}</ol></section>`;
+      });
+      return `<div class="fiche-tracks"><div class="fiche-tracklists">${lists.join("")}</div></div>`;
+    });
 }
 
 function alhambraSongTitles(field: Field, html: string): string {

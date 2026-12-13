@@ -1300,6 +1300,18 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "vernet-les-bains-steinlen-1896.jpg": ["BnF, département des Estampes et de la photographie (domaine public)", "https://commons.wikimedia.org/wiki/File:Vernet-Les-Bains._Pyr%C3%A9n%C3%A9es-orientales._Grand_%C3%A9tablissement_thermal_au_Canigou,_Casino,_Chemins_de_fer_du_Midi_affiche,_Steinlen.jpg"],
     });
   }
+  if (id === 57) {
+    const filename = "discographie-integrale-6.jpg";
+    intro = largerImage(intro, "integrale6.jpg", filename, 813, 696);
+    intro = intro.replace(/<img\b[^>]*src="\/media\/discographie-integrale-6\.jpg"[^>]*>/,
+      (image) => image.replace(/\s(?:width|height|alt)="[^"]*"/g, "")
+        .replace("<img ", '<img width="813" height="696" alt="Pochette du volume 6 de l’Intégrale Charles Trenet" '));
+    intro = presentArticlePhotos(intro, {
+      [filename]: "L’Intégrale Charles Trenet, volume 6 (1939–1951).",
+    }, {
+      [filename]: ["Frémeaux &amp; Associés", "https://www.fremeaux.com/fr/538-charles-trenet-integrale-vol-6-1939-1951-3448960208628-fa086.html"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
