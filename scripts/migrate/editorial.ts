@@ -1441,6 +1441,34 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [instrument]: ["ForgottenFuturesBB, Wikimedia Commons · image redimensionnée", "https://commons.wikimedia.org/wiki/File:Classic50sModelOndioline-1-A6A1448-Cleaned--Sam-Valle-Retouch.jpg"],
     });
   }
+  if (id === 63) {
+    const concert = "trenet-montreal-delorimier-1946.jpg";
+    const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+    intro = largerImage(intro, "lorimer.jpg", concert, 960, 1285)
+      .replace(/(<img\b[^>]*src="\/media\/trenet-montreal-delorimier-1946\.jpg"[^>]*?)\balt="[^"]*"/,
+        '$1alt="Charles Trenet sur scène, le bras levé, au stade De Lorimier"');
+    intro = presentArticlePhotos(intro, {
+      [concert]: "Charles Trenet au stade De Lorimier, à Montréal, le 24 juillet 1946.",
+    }, {
+      [concert]: ["Conrad Poirier, BAnQ, P48,S1,P12764 · première reproduction transmise par Patrick Tremblay", "https://commons.wikimedia.org/wiki/File:Action._Rodeo_Charles_Trenet_(50618312902).jpg"],
+    });
+    body = body
+      .replace(/Je vais vous raconter l['’]histoire d['’]un monsieur\./i,
+        `Je vais vous raconter ${song("l-histoire-d-un-monsieur", "l’histoire d’un monsieur")}.`)
+      .replace("un peu de mes jeunes années qui courent", `un peu de ${song("mes-jeunes-annees", "mes jeunes années")} qui courent`)
+      .replace(/Boum\s*!\s+J'n'ai pas aimé La Mer, j'n'ai pas aimé la Mort du chiffonnier\./i,
+        `${song("boum", "Boum !")} J’n’ai pas aimé ${song("la-mer", "La mer")}, j’n’ai pas aimé ${song("la-mort-du-chiffonnier", "La mort du chiffonnier")}.`)
+      .replace(/<a href="\/chansons\/([^"]+)">\s*<em>\s*([^<]+?)\s*<\/em>\s*<\/a>/g,
+        (_title, slug: string, label: string) => song(slug, label))
+      .replace(/<em>\s*«\s*Le Soleil a rendez-vous avec la lune\s*»\s*<\/em>/i, "<cite>Le Soleil a rendez-vous avec la lune</cite>")
+      .replace("Radio-Canada fit jouer la fameuse chanson sur ses ondes",
+        `Radio-Canada fit jouer ${song("le-soleil-et-la-lune", "Le soleil et la lune")} sur ses ondes`)
+      .replace(/<img\b[^>]*src="\/media\/cassette\.jpg"[^>]*>/,
+        (image) => image.replace(/\sstyle="[^"]*"/, "")
+          .replace(/alt="[^"]*"/, 'alt="Cassette audio de Caroline avec une étiquette au nom de Charles Trenet"'))
+      .replace(/<hr\s*\/?>\s*<p><strong>CREDIT PHOTO<\/strong>[\s\S]*?<\/p>\s*$/i, "");
+    body = presentArticlePhotos(body, { "cassette.jpg": "La cassette de Caroline." });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
