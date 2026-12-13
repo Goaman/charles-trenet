@@ -1928,10 +1928,51 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(body, { [stage]: "Les cinq musiciens des Pommes de ma Douche en concert." });
   }
   if (id === 75) {
-    const affiche = cover("la-route-enchantee-affiche-banquet.png", "article-photo")
-      .replace('alt=""', 'alt="Affiche de La Route enchantée, avec des convives en costume autour d’un banquet au château"');
-    const figure = `<figure class="article-figure">${affiche}<figcaption>Affiche de <em>La Route enchantée</em>, avec Marguerite Moreno et Charles Trenet.</figcaption></figure>`;
-    body = body.replace(/<p>Jacques y est accueilli par la châtelaine,[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+    const poster = "la-route-enchantee-affiche-banquet.png";
+    const still = "route-enchantee5.jpg";
+    const score = "chanson-route-enchantee.jpg";
+    const song = (slug: string, title: string) =>
+      '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const photo = (file: string, width: number, height: number, alt: string) =>
+      '<img src="/media/' + file + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async">';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/route-enchantee-2\.jpg"[^>]*>\s*/i, "")
+      .replace(/<a href="\/textes\/la-route-enchantee-synopsis"><em>La route enchantée<\/em><\/a>/i,
+        '<cite><a href="/textes/la-route-enchantee-synopsis">La Route enchantée</a></cite>')
+      .replace(/(<p>De tous les films[\s\S]*?<\/p>)/i, '$1\n<p>' +
+        photo(poster, 1132, 774, "Affiche de La Route enchantée montrant un banquet au château") + '</p>');
+    intro = presentArticlePhotos(intro, {
+      [poster]: "Affiche de <cite>La Route enchantée</cite>, film de Pierre Caron avec Charles Trenet et Marguerite Moreno (1938).",
+    }, {
+      [poster]: ["Fiche du film à la Cinémathèque française", "https://www.cinematheque.fr/film/47338.html"],
+    });
+
+    body = body
+      .replace(/\s*<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/la-route-enchantee-affiche-banquet\.png"[^>]*>[\s\S]*?<\/figure>/i, "")
+      .replace(/(<p>Jacques y est accueilli par la châtelaine[\s\S]*?<\/p>)/i, '$1\n<p>' +
+        photo(still, 222, 250, "Charles Trenet dans son costume de troubadour, auprès de deux autres personnages") + '</p>')
+      .replace(/\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/route-enchantee-2-2\.jpg"[^>]*>)\s*<br\s*\/?>\s*(Cette histoire[\s\S]*?<\/p>)/i,
+        '</p>\n<p>$2\n<p>$1</p>')
+      .replace(/<img\b[^>]*src="\/media\/route-enchantee-3\.jpg"[^>]*>\s*/i, "")
+      .replace(/<a href="\/chansons\/([^"]+)">\s*<em(?: class="song-title")?>([^<]+)<\/em>\s*<\/a>/gi,
+        (_link, slug: string, title: string) => song(slug, slug === "boum" ? "Boum !" :
+          slug === "si-le-coeur-vous-en-dit" ? "Si le cœur vous en dit" : title.trim()))
+      .replace(/<p>Et quelles chansons ! On y trouve (?:<em class="song-title"><a href="\/chansons\/je-chante">Je chante<\/a><\/em>),\s*([\s\S]*?soixante ans après\.<\/p>)/i,
+        '<h2>Les chansons du film</h2>\n<p>Et quelles chansons ! Parmi les titres repris dans les extraits de la bande originale, on retrouve $1\n<p>Le ' +
+        '<a href="https://www.fremeaux.com/fr/557-charles-trenet-integrale-vol-3-1937-1941-3700368474884-fa083.html">volume 3 de l’Intégrale</a> réunit ces extraits et une version studio de ' +
+        song("je-chante", "Je chante") + ' enregistrée en 1937.</p>\n<p>' +
+        photo(score, 199, 300, "Couverture rouge et crème de la partition de La Route enchantée") + '</p>')
+      .replace(/<p>(?=Et d['’]ailleurs, ce besoin)/i, '<h2>Le goût de la grande route</h2>\n<p>')
+      .replace(/<em>["«]\s*Adieu Léonard\s*["»]<\/em>/i, "<cite>Adieu Léonard</cite>")
+      .replace(/<p>\s*<em>["«]\s*(A quoi bon tant de choses quotidiennes[\s\S]*?portée de la main)\s*["»]\.?<\/em>\s*<\/p>/i,
+        '<blockquote><p>$1</p></blockquote>')
+      .replace(">Voir la vidéo sur YouTube</a>", ">Voir l’extrait de La Route enchantée sur YouTube</a>");
+    body = presentArticlePhotos(body, {
+      [still]: "Charles Trenet en troubadour dans <cite>La Route enchantée</cite>.",
+      [score]: "Partition de " + song("la-route-enchantee", "La route enchantée") + ", aux éditions Raoul Breton.",
+      "route-enchantee-2-2.jpg": "La scène des faux fantômes dans La Route enchantée.",
+    });
   }
   if (id === 77) {
     intro = largerImage(intro, "arielle-dombasle.jpg", "arielle-dombasle-portrait.jpg", 200, 300)
