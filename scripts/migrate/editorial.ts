@@ -1469,6 +1469,53 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<hr\s*\/?>\s*<p><strong>CREDIT PHOTO<\/strong>[\s\S]*?<\/p>\s*$/i, "");
     body = presentArticlePhotos(body, { "cassette.jpg": "La cassette de Caroline." });
   }
+  if (id === 64) {
+    const portrait = "trenet-sur-scene-olympia-1975.jpg";
+    const nightingale = "rossignol-philomele-warrieboy.jpg";
+    const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+    const songLinks = (html: string) => html.replace(/<a href="\/chansons\/([^"]+)">\s*<em>\s*([^<]+?)\s*<\/em>\s*<\/a>/g,
+      (_title, slug: string, label: string) => song(slug, label));
+    intro = songLinks(largerImage(intro, "oiseau.jpg", portrait, 1622, 2048))
+      .replace(/(<img\b[^>]*src="\/media\/trenet-sur-scene-olympia-1975\.jpg"[^>]*?)\balt="[^"]*"/,
+        '$1alt="Charles Trenet sur scène, le chapeau à la main"');
+    intro = presentArticlePhotos(intro, {
+      [portrait]: "Charles Trenet sur la scène de l’Olympia en 1975.",
+    }, {
+      [portrait]: ["Voir le récit de ce récital", "/articles/131-trenet-notre-prince-charles-de-la-chanson"],
+    });
+    body = songLinks(body)
+      .replace(/ou à ces\s+(<em class="song-title"><a href="\/chansons\/les-oiseaux-de-paris">[^<]+<\/a><\/em>) auquel le chanteur, profitant de leur retour de migration, charge de remettre le bonjour a ses amis/i,
+        "ou encore à $1, que le chanteur charge, à leur retour de migration, de remettre le bonjour à ses amis")
+      .replace(/(<p>Comme Charles a dû les aimer[\s\S]*?<\/p>)/i,
+        `$1\n<p><img src="/media/${nightingale}" width="1280" height="853" alt="Rossignol philomèle perché sur une branche" loading="lazy" decoding="async"></p>`)
+      .replace(/Plus joyeux, ces <em class="song-title"><a href="\/chansons\/les-oiseaux-me-donnent-envie-de-chanter">[^<]+<\/a><\/em>, le printemps venu/i,
+        `Plus joyeuse, la chanson ${song("les-oiseaux-me-donnent-envie-de-chanter", "Les oiseaux me donnent envie de chanter")} évoque le printemps`)
+      .replace('href="/chansons/la-mer">La Mer', 'href="/chansons/la-mer">La mer')
+      .replace(/les canards anglophones d'un <em class="song-title"><a href="\/chansons\/le-jardin-extraordinaire">[^<]+<\/a><\/em>/i,
+        `les canards anglophones dans ${song("le-jardin-extraordinaire", "Le jardin extraordinaire")}`)
+      .replace(/auxquels il restait si <em class="song-title"><a href="\/chansons\/fidele">[^<]+<\/a><\/em>/i,
+        `dans ${song("fidele", "Fidèle")}`)
+      .replace(/Quant au bon <em class="song-title"><a href="\/chansons\/le-roi-dagobert">[^<]+<\/a><\/em>, sa chanson/i,
+        `Dans ${song("le-roi-dagobert", "Le roi Dagobert")}, la chanson du bon roi`)
+      .replace("j'ai oublié le <em", "j’ai oublié <em")
+      .replace(/<img\b[^>]*src="\/media\/charleschante\.jpg"[^>]*>\s*/i, "")
+      .replace(/le poème <em>Les corbeaux<\/em>/i, `le poème ${song("les-corbeaux", "Les corbeaux")}`)
+      .replace("Un couple très sympathiques", "Un couple très sympathique")
+      .replace(/baptisés\s+(?:<em>)?Augustine et Augustin(?:<\/em>)?/i,
+        `baptisés ${song("augustine-et-augustin", "Augustine et Augustin")}`)
+      .replace(/(<p>Dans l'annexe de son livre[\s\S]*?<\/p>)/i,
+        '$1\n<p>Un enregistrement de Trenet sur scène figure dans le <a href="https://www.fremeaux.com/fr/7039-integrale-charles-trenet-vol-13-3448960209328-fa093.html">volume 13 de l’Intégrale</a>.</p>')
+      .replace(/En 1939, il a appellée? la jeune fille jolie de sa chanson <em>mon petit oiseau<\/em>/i,
+        `Dans ${song("vous-etes-jolie", "Vous êtes jolie")}, enregistrée en 1938, il appelle la jeune fille « mon petit oiseau »`)
+      .replace(/<p>il semble bien/i, "<p>Il semble bien")
+      .replace(/<p><em>["«]\s*(Dans le soir merveilleux)<\/em><\/p>\s*<p>([^<]+)<\/p>\s*<p>([^<]+)<\/p>\s*<p>([^<]+?)["»]\.\s*<\/p>/i,
+        "<blockquote><p>$1<br>$2<br>$3<br>$4</p></blockquote>");
+    body = presentArticlePhotos(body, {
+      [nightingale]: `Un rossignol philomèle, comme celui de ${song("la-petite-musique", "La petite musique")}. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>`,
+    }, {
+      [nightingale]: ["Warrieboy, Wikimedia Commons · image redimensionnée", "https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal.jpg"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');

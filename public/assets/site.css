@@ -712,6 +712,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="62"] .article-figure img[src$="/ondioline-modele-annees-1950.jpg"] { width: min(100%, 31rem); }
 [data-article="63"] .article-figure img[src$="/trenet-montreal-delorimier-1946.jpg"] { width: min(100%, 25rem); }
 [data-article="63"] .article-figure img[src$="/cassette.jpg"] { width: min(100%, 208px); }
+[data-article="64"] .article-figure img[src$="/trenet-sur-scene-olympia-1975.jpg"] { width: min(100%, 23rem); }
+[data-article="64"] .article-figure img[src$="/rossignol-philomele-warrieboy.jpg"] { width: min(100%, 33rem); }
 [data-article="61"] .film-song-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
