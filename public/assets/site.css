@@ -742,6 +742,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="74"] .album-tracks li { break-inside: avoid; }
 }
 [data-article="75"] .article-figure img[src$="/la-route-enchantee-affiche-banquet.png"] { width: min(100%, 41rem); }
+[data-article="76"] .article-figure img[src$="/trenet-alain-meilland-bourges-1977.jpg"] { width: min(100%, 28rem); }
 [data-article="61"] .film-song-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

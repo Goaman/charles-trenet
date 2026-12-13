@@ -1974,6 +1974,33 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "route-enchantee-2-2.jpg": "La scène des faux fantômes dans La Route enchantée.",
     });
   }
+  if (id === 76) {
+    const bourges = "trenet-alain-meilland-bourges-1977.jpg";
+    const bourgesPhoto = '<img src="/media/' + bourges + '" width="820" height="816" alt="Charles Trenet souriant auprès d’Alain Meilland" loading="lazy" decoding="async">';
+    const leclerc = '<cite><a href="https://fondationlionelgroulx.org/bibliotheque/felix-leclerc-le-roi-heureux">Félix Leclerc, le roi heureux</a></cite>';
+    intro = intro
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/jacques-bertin\.jpg"[^>]*>)\s*(<em>[\s\S]*?<\/p>)/i, '<p>$2\n<p>$1</p>')
+      .replace(/<a href="https?:\/\/velen\.chez\.tiscali\.fr\/bertin\/index1\.htm"[^>]*>([^<]+)<\/a>/i, "$1")
+      .replace(/<a href="https?:\/\/velen\.chez\.tiscali\.fr\/bertin\/leclerc\.htm"[^>]*>[^<]+<\/a>/i, leclerc)
+      .replace("ne laissera personne indifférent .", "ne laissera personne indifférent.");
+    intro = presentArticlePhotos(intro, { "jacques-bertin.jpg": "Jacques Bertin, auteur de cette tribune." });
+
+    body = body
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/(?:paris-match|chirac-trenet)\.jpg"[^>]*>)\s*([\s\S]*?<\/p>)/gi,
+        '<p>$2\n<p>$1</p>')
+      .replace(/<p>(?=Les médias unanimes)/i, '<h2>Le texte de Jacques Bertin</h2>\n<p>')
+      .replace(/["«]\s*l['’][aâ]me des poètes\s*["»]\s*:/i,
+        '<em class="song-title"><a href="/chansons/l-ame-des-poetes">L’âme des poètes</a></em> :')
+      .replace(/<br\s*\/?>\s*<img\b[^>]*src="\/media\/bourges\.jpg"[^>]*>\s*<\/p>/i,
+        '</p>\n<p>' + bourgesPhoto + '</p>');
+    body = presentArticlePhotos(body, {
+      "paris-match.jpg": "La une de Paris Match consacrée à Charles Trenet après sa mort en 2001.",
+      "chirac-trenet.jpg": "Charles Trenet avec Jacques Chirac.",
+      [bourges]: 'Charles Trenet et Alain Meilland au premier Printemps de Bourges, en avril 1977. Photo de Paul kiujcom · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.',
+    }, {
+      [bourges]: ["Photo sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Alain_Meilland_Charles_Trenet_printemps_de_bourges_1977.jpg"],
+    });
+  }
   if (id === 77) {
     intro = largerImage(intro, "arielle-dombasle.jpg", "arielle-dombasle-portrait.jpg", 200, 300)
       .replace(/(<img\b[^>]*src="\/media\/arielle-dombasle-portrait\.jpg"[^>]*?)alt=""/,
