@@ -694,6 +694,13 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="47"] .article-figure img[src$="/sacha-guitry-gerschel-carnavalet.jpg"] { width: min(100%, 20rem); }
 [data-article="48"] .prose blockquote { font-style: normal; }
 [data-article="48"] .article-figure img[src$="/boris-vian-harcourt-1948.jpg"] { width: min(100%, 12rem); }
+[data-article="49"] .article-figure img[src$="/perpignan-park-hotel.jpg"] { width: min(100%, 20rem); }
+[data-article="49"] .article-figure img[src$="/perpignan-bausil-trenet.jpg"] { width: min(100%, 28rem); }
+[data-article="49"] .article-house-views img { width: 100%; max-height: none; }
+@media (max-width: 560px) {
+  [data-article="49"] .article-photo-gallery img:first-child { grid-column: span 2; grid-row: auto; width: min(100%, 14rem); }
+  [data-article="49"] .article-house-views { grid-template-columns: minmax(0, 1fr); }
+}
 [data-article="116"] .article-figure figcaption { hyphens: none; }
 [data-article="117"] .article-figure img[src$="/bausil-portrait-chapeau.jpg"] { width: min(100%, 19rem); }
 [data-article="117"] .article-figure img[src$="/eglise-saint-jacques-perpignan.jpg"] { width: min(100%, 24rem); }

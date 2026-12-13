@@ -1034,15 +1034,26 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const bausil = photo("bausil-trenet", "Albert Bausil à gauche, avec le jeune Charles Trenet");
     const maison = photo("maison", "Façade de la maison de Charles Trenet à Perpignan, côté piscine");
     const maisonCoteRue = photo("maison-villaseca", "Façade de la maison de Charles Trenet, rue Galcéran de Villaseca");
+    if (!body.includes("/media/perpignan-park-hotel.jpg")) {
+      body = body
+        .replace(/<p>Dans l['’]établissement du boulevard Bourrat,[\s\S]*?<\/p>/,
+          `$&\n<figure class="article-figure">${park}<figcaption>Le Park Hôtel, boulevard Bourrat à Perpignan.</figcaption></figure>`)
+        .replace(/<p>Bon vivant, Trénet a laissé[\s\S]*?<\/p>/,
+          `$&\n<figure class="article-figure"><div class="article-photo-gallery">${templiers}</div><figcaption>Les Templiers à Collioure. Photos du <a href="https://www.collioure-locals-guide.com/fr/les-templiers-restaurant" rel="noopener nofollow">Collioure Locals Guide</a>.</figcaption></figure>`)
+        .replace(/<p>L['’]historien local, Yves Hoffmann,[\s\S]*?<\/p>/, (paragraph) =>
+          `${paragraph}\n<figure class="article-figure">${bausil}<figcaption>Albert Bausil et le jeune Charles Trenet.</figcaption></figure>`)
+        .replace(/<p>Aux souvenirs succèdent les anecdotes[\s\S]*?<\/p>/,
+          `$&\n<figure class="article-figure">${maison}<figcaption>La maison de Charles Trenet à Perpignan, côté piscine.</figcaption></figure>\n<figure class="article-figure">${maisonCoteRue}<figcaption>La maison de Charles Trenet à Perpignan, côté rue Galcéran de Villaseca. Photo D. Daussaint, 2026.</figcaption></figure>`);
+    }
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/dernphoto\.jpg"[^>]*>\s*/i, "");
     body = body
-      .replace(/<p>Dans l['’]établissement du boulevard Bourrat,[\s\S]*?<\/p>/,
-        `$&\n<figure class="article-figure">${park}<figcaption>Le Park Hôtel, boulevard Bourrat à Perpignan.</figcaption></figure>`)
-      .replace(/<p>Bon vivant, Trénet a laissé[\s\S]*?<\/p>/,
-        `$&\n<figure class="article-figure"><div class="article-photo-gallery">${templiers}</div><figcaption>Les Templiers à Collioure. Photos du <a href="https://www.collioure-locals-guide.com/fr/les-templiers-restaurant" rel="noopener nofollow">Collioure Locals Guide</a>.</figcaption></figure>`)
-      .replace(/<p>L['’]historien local, Yves Hoffmann,[\s\S]*?<\/p>/, (paragraph) =>
-        `${paragraph}\n<figure class="article-figure">${bausil}<figcaption>Albert Bausil et le jeune Charles Trenet.</figcaption></figure>`)
-      .replace(/<p>Aux souvenirs succèdent les anecdotes[\s\S]*?<\/p>/,
-        `$&\n<figure class="article-figure">${maison}<figcaption>La maison de Charles Trenet à Perpignan, côté piscine.</figcaption></figure>\n<figure class="article-figure">${maisonCoteRue}<figcaption>La maison de Charles Trenet à Perpignan, côté rue Galcéran de Villaseca. Photo D. Daussaint, 2026.</figcaption></figure>`);
+      .replace("de sa Mer.", 'de sa <em class="song-title"><a href="/chansons/la-mer" aria-label="La mer">Mer</a></em>.')
+      .replace("fidèle en amitié comme dans la chanson.", 'fidèle en amitié, comme dans la chanson <em class="song-title"><a href="/chansons/fidele">Fidèle</a></em>.')
+      .replace("qu'ilsjugeaient", "qu’il jugeait")
+      .replace(/(<figure\b[^>]*>\s*<img\b[^>]*\ssrc="\/media\/perpignan-maison\.jpg"[^>]*>[\s\S]*?<\/figure>)\s*(<figure\b[^>]*>\s*<img\b[^>]*\ssrc="\/media\/perpignan-maison-villaseca\.jpg"[^>]*>[\s\S]*?<\/figure>)/i,
+        '<div class="article-book-covers article-house-views">$1\n$2</div>')
+      .replace("La maison de Charles Trenet à Perpignan, côté rue Galcéran de Villaseca. Photo D. Daussaint, 2026.",
+        "Côté rue Galcéran de Villaseca. Photo D. Daussaint, 2026.");
   }
   if (id === 50) {
     const bruel = /<img\b[^>]*\ssrc="\/media\/bruel\.jpg"[^>]*>/.exec(intro)?.[0];
