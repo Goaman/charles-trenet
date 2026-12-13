@@ -1747,6 +1747,43 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [thau]: ["Photo sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:%C3%89tang_de_Thau_and_S%C3%A8te.jpg"],
     }));
   }
+  if (id === 71) {
+    const venue = "chez-gerard-rue-saint-paul-1946.jpg";
+    const venuePhoto = '<img src="/media/' + venue + '" width="960" height="1239" alt="Façade et enseigne de Chez Gérard, rue Saint-Paul à Québec" loading="lazy" decoding="async">';
+    const song = (slug: string, title: string) =>
+      '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    intro = intro
+      .replace(/<em>(Chez Gérard, la petite scène des grandes vedettes)<\/em>/i, "<cite>$1</cite>")
+      .replace(/(<p>Avec l['’]aimable collaboration[\s\S]*?<\/p>)/i, '$1\n<p>' + venuePhoto + '</p>')
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/gerard-thibault\.jpg"[^>]*>)\s*([\s\S]*?)<br\s*\/?>\s*(En 1949,[\s\S]*?<\/p>)/i,
+        '<p>$2</p>\n<p>$1</p>\n<p>$3')
+      .replace(/Gérard Thibault\. Incontournable référence du développement de la chanson au Québec, et à Québec, vient de mourir\. À 86 ans\./i,
+        "Gérard Thibault (1917–2003) a marqué l’histoire de la chanson au Québec, et tout particulièrement dans la ville de Québec.");
+    intro = presentArticlePhotos(intro, {
+      [venue]: "Le restaurant Chez Gérard, rue Saint-Paul, à Québec en 1946. Fonds Gérard Thibault, Bibliothèque et Archives nationales du Québec.",
+      "gerard-thibault.jpg": "Gérard Thibault, restaurateur et impresario.",
+    }, {
+      [venue]: ["Photographie d’archives sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Chez_Gerard,_rue_Saint-Paul,_1946.jpg"],
+    });
+    body = body
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/(?:trenet-thibault|dans-les-rues-de-quebec)\.jpg"[^>]*>)\s*([\s\S]*?<\/p>)/gi,
+        '<p>$2\n<p>$1</p>')
+      .replace(/(<img\b[^>]*src="\/media\/dans-les-rues-de-quebec\.jpg"[^>]*?)\balt="[^"]*"/i,
+        '$1alt="Manuscrit signé par Charles Trenet avec un dessin de rue dans la marge"')
+      .replace(/<p>\s*<em>«\s*(Allô, Monsieur Gérard\s*\?)<\/em>([\s\S]*?Charles Trenet\.)\s*»<\/p>/i,
+        '<blockquote><p>$1$2</p></blockquote>')
+      .replace(/<p>(?=Grâce à une publicité radio)/i, '<h2>Les premiers soirs</h2>\n<p>')
+      .replace(/<p>(?=Seul un contrat aux)/i, '<h2>Un cabaret qui transforme le quartier</h2>\n<p>')
+      .replace(/<a href="\/chansons\/([^"]+)">\s*<em(?: class="song-title")?>([^<]+)<\/em>\s*<\/a>/gi,
+        (_link, slug: string, title: string) => song(slug, title.trim().replace(/J'ai/, "J’ai")))
+      .replace(/<em>«\s*(Chez Gérard, la petite scène des grandes vedettes)\s*»<\/em>/i, "<cite>$1</cite>");
+    body = presentArticlePhotos(body, {
+      "trenet-thibault.jpg": "Charles Trenet sur la scène de Chez Gérard, à Québec.",
+      "dans-les-rues-de-quebec.jpg": "Manuscrit illustré de " + song("dans-les-rues-de-quebec", "Dans les rues de Québec") + ", signé par Charles Trenet.",
+    });
+    body += '\n<p>En 1995, Trenet évoque encore Gérard Thibault dans ' + song("helicoptere", "Hélicoptère") +
+      '. <a href="https://www.ordre-national.gouv.qc.ca/membres/membre.asp?id=327">Notice de l’Ordre national du Québec</a>.</p>';
+  }
   if (id === 72) {
     body = largerImage(body, "wagon-foudres.jpg", "wagon-foudres-orleans.webp", 740, 470)
       .replace(/<br>(<img\b[^>]*src="\/media\/wagon-foudres-orleans\.webp"[^>]*>)<br>/, (_, image: string) => {

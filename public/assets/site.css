@@ -730,6 +730,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="69"] .article-figure img[src$="/cezanne-sainte-victoire-gardanne-nga.jpg"] { width: min(100%, 36rem); }
 [data-article="70"] .article-figure img:is([src$="/douce-france-gerbeau.jpg"], [src$="/la-mer-gerbeau.jpg"]) { width: min(100%, 22rem); }
 [data-article="70"] .article-figure img[src$="/etang-de-thau-sete-ferrer.jpg"] { width: min(100%, 36rem); }
+[data-article="71"] .article-figure img[src$="/chez-gerard-rue-saint-paul-1946.jpg"] { width: min(100%, 24rem); }
 [data-article="61"] .film-song-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
