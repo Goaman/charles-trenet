@@ -1830,10 +1830,48 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 73) {
-    const photo = cover("la-coupole-paris.jpg", "article-photo")
-      .replace('alt=""', 'alt="Clients attablés et serveurs dans la salle de La Coupole"');
-    const figure = `<figure class="article-figure">${photo}<figcaption>La Coupole, à Montparnasse.</figcaption></figure>`;
-    body = body.replace(/<p>Charles fréquente Montparnasse\.[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+    const montmartre = "montmartre-rue-caulaincourt-carnavalet.jpg";
+    const catalogue = "discographie-charles-et-johnny-1934.jpg";
+    const coupole = "la-coupole-paris.jpg";
+    const song = (slug: string, title: string) =>
+      '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const photo = (file: string, width: number, height: number, alt: string) =>
+      '<img src="/media/' + file + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async">';
+
+    intro = intro.replace(/<img\b[^>]*src="\/media\/charles-et-johnny\.jpg"[^>]*>\s*/i, "");
+    intro = presentArticlePhotos(intro + '\n<p>' +
+      photo(montmartre, 1320, 928, "Vue ancienne du moulin de la Galette et de Montmartre depuis la rue Caulaincourt") + '</p>', {
+      [montmartre]: "Montmartre et le moulin de la Galette vus de la rue Caulaincourt, vers 1900.",
+    }, {
+      [montmartre]: ["Paris Musées / musée Carnavalet, PH12184 (CC0)", "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/moulin-de-la-galette-de-la-rue-caulaincourt-montmartre-18eme-arrondissement"],
+    });
+    body = body
+      .replace(/<p>(?=Très vite, Charles déménage)/i, '<h2>Les premières adresses</h2>\n<p>')
+      .replace(/(<p>La mère de Charles Trenet rentra[\s\S]*?<\/p>)\s*<p>\s*(<img\b[^>]*src="\/media\/trenet-17-ans\.jpg"[^>]*>)\s*<em>([\s\S]*?)<\/em>\s*<\/p>/i,
+        (_section, context: string, portrait: string, quote: string) => {
+          const paragraphs = quote.replace(/<br\s*\/?>\s*(?=Enfin je vis|Mon interlocuteur|Nous montâmes|Je déposai)/gi, "</p>\n<p>");
+          return '<p>' + portrait.replace(/\sstyle="[^"]*"/, "") + '</p>\n' + context +
+            '\n<blockquote><p>' + paragraphs + '</p></blockquote>';
+        })
+      .replace(/<p>(Charles fréquente Montparnasse\.[\s\S]*?)<br\s*\/?>\s*(En même temps,[\s\S]*?<\/p>)(?:\s*<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/la-coupole-paris\.jpg"[^>]*>[\s\S]*?<\/figure>)?/i,
+        '<h2>Montparnasse et les rencontres</h2>\n<p>$1</p>\n<p>' +
+        photo(coupole, 960, 1218, "Clients attablés et serveurs dans la salle de La Coupole") + '</p>\n<p>$2')
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/trenet-hess\.jpg"[^>]*>)\s*(C['’]est également durant cette période[\s\S]*?<\/p>)/i, '<p>$2\n<p>$1</p>')
+      .replace(/<p>(?=Les deux jeunes hommes deviennent)/i, '<h2>La naissance de Charles et Johnny</h2>\n<p>')
+      .replace(/<p>\s*<em>(Vacances[\s\S]*?)<\/em><br\s*\/?>\s*\(<a href="\/chansons\/quand-les-beaux-jours-seront-la">(?:<em class="song-title">)?Quand les beaux jours seront là(?:<\/em>)?\s*[-–]\s*1933<\/a>\)\s*<\/p>/i,
+        '<figure class="song-excerpt"><blockquote><p>$1</p></blockquote><figcaption>' +
+        song("quand-les-beaux-jours-seront-la", "Quand les beaux jours seront là") + ' (1933)</figcaption></figure>')
+      .replace(/<p>(Heureusement pour eux,[\s\S]*?<\/p>)/i, '<p>$1\n<p>' +
+        photo(catalogue, 216, 300, "Le duo Charles et Johnny sur la couverture du catalogue Pathé d’avril 1934") + '</p>')
+      .replace(/<em>«\s*le roi des resquilleurs\s*»<\/em>/i, "<cite>Le Roi des resquilleurs</cite>")
+      .replace(/<em>«\s*le roi du cirage\s*»<\/em>/i, "<cite>Le Roi du cirage</cite>");
+    body = presentArticlePhotos(body, {
+      "trenet-17-ans.jpg": "Charles Trenet à dix-sept ans.",
+      [coupole]: "La Coupole, à Montparnasse.",
+      "trenet-hess.jpg": "Charles Trenet et Johnny Hess.",
+      [catalogue]: "Charles et Johnny en couverture du catalogue Pathé d’avril 1934.",
+    });
+    body += '\n<p>Retrouvez aussi les paroles de ' + song("si-tu-vas-a-paris", "Si tu vas à Paris") + '.</p>';
   }
   if (id === 74) {
     intro = largerImage(intro, "pommes-de-ma-douche.jpg", "pommes-de-ma-douche-pochette.jpg", 280, 250)
