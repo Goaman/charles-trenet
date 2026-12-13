@@ -708,6 +708,25 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 :is([data-article="55"], [data-article="56"]) .article-figure img[src$="/biblio-folle-jeunesse.jpg"] { width: min(100%, 14rem); }
 [data-article="56"] .article-figure img[src$="/vernet-les-bains-steinlen-1896.jpg"] { width: min(100%, 22rem); }
 [data-article="60"] .article-figure img[src$="/album-vrai-1981-cbs.jpg"] { width: min(100%, 21rem); }
+[data-article="61"] .film-song-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem 1.5rem;
+  align-content: start;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+[data-article="61"] .film-song-entry:has(figure) { grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); }
+[data-article="61"] .film-song-entry > :not(figure) { grid-column: 1; margin-block: 0; }
+[data-article="61"] .film-song-entry h2 { font-size: 1.4rem; }
+[data-article="61"] .film-song-entry h2 span { font: 500 .9rem var(--ui); color: var(--muted); white-space: nowrap; }
+[data-article="61"] .film-song-entry figure { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+[data-article="61"] .film-song-entry img { max-height: 15rem; width: auto; object-fit: contain; }
+@media (max-width: 560px) {
+  [data-article="61"] .film-song-entry:has(figure) { grid-template-columns: minmax(0, 1fr); }
+  [data-article="61"] .film-song-entry figure { grid-area: auto / 1; order: 1; margin-top: .5rem; }
+}
 [data-article="57"] .article-figure img.article-photo { width: min(100%, 30rem); }
 [data-article="57"] .fiche-tracklists { margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 [data-article="57"] .fiche-tracklists h3 { margin: 0 0 .4rem; font: 700 1rem/1.5 var(--ui); }

@@ -136,21 +136,6 @@
     ["ma maison", "Ma maison"],
     ["Vrai ! Vrai ! Vrai !", "Vrai ! Vrai ! Vrai !"]
   ]],
-  [61, "body", [
-    ["Boum !", "Boum !"],
-    ["Ah dis ah dis ah bonjour", "Ah, dis, ah, dis, ah, bonjour"],
-    ["Quand j'étais petit", "Quand j’étais petit"],
-    ["J'ai ta main", "J’ai ta main"],
-    ["J'ai connu de vous", "J’ai connu de vous"],
-    ["Tout ça c'est pour nous", "Tout ça c’est pour nous"],
-    ["LA BOURSE OU LA VIE", "<em class=\"song-title\"><a href=\"/chansons/la-bourse-ou-la-vie\">La bourse ou la vie</a></em>"],
-    ["Quand un facteur s'envole", "Quand un facteur s’envole"],
-    ["Je n'y suis pour personne", "Je n’y suis pour personne"],
-    ["La Chanson du vitrier", "La chanson du vitrier"],
-    ["BOUQUET DE JOIE", "<em class=\"song-title\"><a href=\"/chansons/bouquet-de-joie\">Bouquet de joie</a></em>"],
-    ["L'âme des poètes", "L’âme des poètes"],
-    ["La cité de Carcassonne", "La cite de Carcassonne"]
-  ]],
   [62, "body", [
     ["La chanson de l'ours", "<a href=\"/chansons/la-chanson-de-l-ours\">La chanson de l’ours</a>"]
   ]],

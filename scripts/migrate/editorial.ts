@@ -1395,6 +1395,14 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [album]: ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/70728.html"],
     });
   }
+  if (id === 61) {
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/leonard\.jpg"[^>]*>\s*/i, "")
+      .replace(/<a href="http:\/\/www\.monsieurcinema\.tiscali\.fr\/"[^>]*>\s*<em>Monsieur Cinéma<\/em>\s*<\/a>/i, "<cite>Monsieur Cinéma</cite>")
+      .replace(/http:\/\/www\.imdb\.com\//gi, "https://www.imdb.com/")
+      .replace("inmanquablement", "immanquablement");
+    body = songsByFilm();
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
@@ -3128,6 +3136,78 @@ const marieLouiseCaptions: Record<string, string> = {
   "mes-jeunes-annees-laffont-1978.webp": "Couverture de Mes jeunes années, publié chez Robert Laffont en 1978.",
   "g-bonheur.jpg": "La chronique de Gaston Bonheur sur Mes jeunes années dans Télé 7 jours.",
 };
+
+function songsByFilm(): string {
+  const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+  const film = (title: string, year: number, songs: string[], image?: [string, number, number, string], note = "") => {
+    const illustration = image
+      ? `<figure class="article-figure"><img class="article-photo" src="/media/${image[0]}" width="${image[1]}" height="${image[2]}" alt="${image[3]}" loading="lazy" decoding="async"></figure>`
+      : "";
+    return `<section class="film-song-entry">
+<h2><cite>${title}</cite> <span>(${year})</span></h2>
+${illustration}
+<ul>${songs.map((item) => `<li>${item}</li>`).join("")}</ul>
+${note}
+</section>`;
+  };
+  const volume3 = "https://www.fremeaux.com/fr/557-charles-trenet-integrale-vol-3-1937-1941-3700368474884-fa083.html";
+  const fouChantant = "https://www.fremeaux.com/fr/551-charles-trenet-3700368474822-fa5013.html";
+  const entries = [
+    film("La Route enchantée", 1938, [
+      song("la-route-enchantee", "La route enchantée"),
+      song("il-pleut-dans-ma-chambre", "Il pleut dans ma chambre"),
+      song("vous-etes-jolie", "Vous êtes jolie"),
+      song("boum", "Boum !"),
+    ], ["la-route-enchantee-affiche-banquet.png", 1132, 774, "Affiche de La Route enchantée, avec une scène de banquet"]),
+    film("Je chante", 1938, [
+      song("les-oiseaux-de-paris", "Les oiseaux de Paris"),
+      song("la-vie-qui-va", "La vie qui va"),
+      song("ah-dis-ah-dis-ah-bonjour", "Ah, dis, ah, dis, ah, bonjour !"),
+      song("quand-j-etais-petit", "Quand j’étais petit"),
+    ], ["dvd-je-chante-gaumont.jpg", 850, 1491, "Jaquette de l’édition Gaumont de Je chante"],
+    `<p>Trenet ne chante pas ${song("je-chante", "Je chante")} dans le film du même nom. <a href="${volume3}">Livret du volume 3 de l’Intégrale</a>.</p>`),
+    film("Une histoire en carton", 1938, [
+      song("fleur-bleue", "Fleur bleue"),
+      song("j-ai-ta-main", "J’ai ta main"),
+      song("j-ai-connu-de-vous", "J’ai connu de vous"),
+    ], undefined, '<p><a href="https://www.garance-patrimoine.fr/l/4702329">Notice du court métrage d’animation</a>.</p>'),
+    film("Romance de Paris", 1941, [
+      song("la-romance-de-paris", "La romance de Paris"),
+      song("la-chanson-de-lormel", "La chanson de Lormel"),
+      song("tout-ca-c-est-pour-nous", "Tout ça c’est pour nous") + " (dans une version différente de celle du disque)",
+      song("un-rien-me-fait-chanter", "Un rien me fait chanter"),
+    ], ["film-romance-paris-affiche2-2017.jpg", 220, 300, "Affiche illustrée de Romance de Paris"],
+    `<p>Le <a href="${volume3}">livret de l’Intégrale</a> confirme le souvenir de l’auteur au sujet de la dernière chanson.</p>`),
+    film("Frédérica", 1942, [
+      song("frederica", "Frédérica"),
+      song("une-noce-dans-un-carrosse", "Une noce dans un carrosse") + " (relevée par l’auteur)",
+      song("marie-toi", "Marie-toi"),
+      song("c-est-bon", "C’est bon"),
+      song("le-bonheur-ne-passe-qu-une-fois", "Le bonheur ne passe qu’une fois"),
+    ], ["film-frederica-1.jpg", 230, 300, "Affiche illustrée de Frédérica"],
+    `<p>Le <a href="${fouChantant}">livret du <cite>Fou Chantant</cite></a> mentionne les deux derniers titres.</p>`),
+    film("Adieu Léonard", 1943, [
+      song("la-chanson-du-vitrier", "La chanson du vitrier"),
+      song("quand-un-facteur-s-envole", "Quand un facteur s’envole"),
+      song("je-n-y-suis-pour-personne", "Je n’y suis pour personne"),
+    ], ["adieu-leonard2.jpg", 332, 450, "Affiche illustrée d’Adieu Léonard"],
+    '<p>Autre titre du film : <cite>La Bourse ou la Vie</cite>. Les deux dernières chansons ont été coupées dans certains montages. <a href="https://www.marcel-carne.com/la-bande-a-carne/jacques-prevert/la-filmographie-de-pierre-prevert-photographies/">Filmographie de Pierre Prévert</a>.</p>'),
+    film("La Cavalcade des heures", 1943, [
+      song("debit-de-l-eau-debit-de-lait", "Débit de l’eau, débit de lait"),
+      song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"),
+    ], ["cavalcade.jpg", 298, 450, "Affiche illustrée de La Cavalcade des heures"]),
+    film("Bouquet de joie", 1951, [
+      song("votre-visage", "Votre visage"),
+      song("l-ame-des-poetes", "L’âme des poètes"),
+      song("la-cite-de-carcassonne", "La cité de Carcassonne"),
+      song("bouquet-de-joie", "Bouquet de joie"),
+      song("les-boeufs", "Les bœufs"),
+      song("au-revoir-mes-amis", "Au revoir, mes amis !"),
+    ], ["bouquet-de-joie.jpg", 338, 450, "Affiche illustrée de Bouquet de joie"],
+    '<p><a href="https://www.cnc.fr/professionnels/visas-et-classification/11297">Visa du CNC daté de 1951</a>. Pour les chansons, voir le <a href="https://www.fremeaux.com/en/3910-charles-trenet-integrale-vol-8-1951-1952-3448960208826-fa088.html">livret du volume 8 de l’Intégrale</a>.</p>'),
+  ];
+  return `${entries.join("\n")}\n<p><a href="/articles/13-toute-sa-filmographie">Voir aussi la filmographie de Charles Trenet</a>.</p>`;
+}
 
 function presentArticlePhotos(
   html: string,
