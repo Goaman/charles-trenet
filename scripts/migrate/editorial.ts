@@ -1675,15 +1675,77 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 70) {
-    const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
-      .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
-    const laMer = cover("la-mer-gerbeau.jpg", "article-photo")
-      .replace('alt=""', 'alt="Partition de La Mer avec un portrait de Charles Trenet et le nom de Roland Gerbeau"');
+    const song = (title: string, slug?: string) =>
+      '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + '</em>';
+    const douceFrance = song("Douce France", "douce-france");
+    const laMer = song("La mer", "la-mer");
+    const bougies = song("Soufflez, soufflez les bougies", "soufflez-soufflez-les-bougies");
+    const titles: Record<string, string> = {
+      "douce-france": "Douce France",
+      "la-mer": "La mer",
+      "que-reste-t-il-de-nos-amours": "Que reste-t-il de nos amours ?",
+      "bonsoir-jolie-madame": "Bonsoir, jolie madame",
+      "soleil-d-octobre": "Soleil d’octobre",
+      "soufflez-soufflez-les-bougies": "Soufflez, soufflez les bougies",
+    };
+    const thau = "etang-de-thau-sete-ferrer.jpg";
+    const photo = (file: string, width: number, height: number, alt: string) =>
+      '<img src="/media/' + file + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async">';
+    const formatLinks = (html: string) => html.replace(
+      /(<em(?: class="song-title")?>\s*)?<a href="\/chansons\/([^"]+)">\s*(?:<em(?: class="song-title")?>\s*)?([^<]+?)(?:\s*<\/em>)?\s*<\/a>(\s*<\/em>)?/gi,
+      (_markup, opening: string | undefined, slug: string, label: string, closing: string | undefined) =>
+        (opening && !closing ? opening : "") + song(titles[slug] ?? label.trim(), slug) + (!opening && closing ? closing : ""),
+    );
+
+    intro = intro.replace(/<img\b[^>]*src="\/media\/roland-gerbeau\.jpg"[^>]*>\s*/i, "");
+    intro = intro.replace(/<br\s*\/?>\s*(C['’]est lui qui déclarait[^<]+)<em>([\s\S]+?)<br\s*\/?>\s*(?=Chanteur-sans-chance)/i,
+      (_section, credit: string, quote: string) => {
+        const words = quote.replace(/<\/?em(?: class="song-title")?>/gi, "")
+          .trim().replace(/^["«]\s*|\s*["»]$/g, "")
+          .replace("qui lancé", "qui ai lancé")
+          .replace("La vie en rose", song("La vie en rose"))
+          .replace("Ma cabane au Canada", song("Ma cabane au Canada"));
+        return '</p>\n<p>' + credit.trim() + '</p>\n<blockquote><p>' + words + '</p></blockquote>\n<p>';
+      });
+    intro = formatLinks(intro);
+
     body = body
-      .replace(/<p>Ce sera <em>Douce France<\/em>[\s\S]*?<\/p>/, (paragraph) =>
-        `${paragraph}\n<figure class="article-figure">${douceFrance}<figcaption>Partition de <em>Douce France</em>, aux éditions Salabert.</figcaption></figure>`)
-      .replace(/<p>Mais Trenet n['’]avait, semble-t-il,[\s\S]*?<\/p>/, (paragraph) =>
-        `${paragraph}\n<figure class="article-figure">${laMer}<figcaption>Partition de <em>La Mer</em>, aux éditions Raoul Breton.</figcaption></figure>`);
+      .replace(/<p>\s*[.]?\s*(<img\b[^>]*src="\/media\/fidel-castro\.jpg"[^>]*>)\s*<br\s*\/?>\s*<strong>([^<]+)<\/strong>\s*<\/p>\s*(<p>La carrière[\s\S]*?<\/p>)/i,
+        '<h2>$2</h2>\n$3\n<p>$1</p>')
+      .replace(/<p>\s*<strong>((?:La rencontre|Un moment unique|Depuis les Amériques|Des années Pathé|Un inédit)[\s\S]*?)<\/strong>\s*<\/p>/gi, '<h2>$1</h2>')
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/(?:trenet-gerbeau-liberation|the-beatles|gerbeau-dedicace)\.jpg"[^>]*>)\s*([\s\S]*?<\/p>)/gi,
+        '<p>$2\n<p>$1</p>')
+      .replace(/<img\b[^>]*src="\/media\/(?:trenet-gerbeau-liberation|fidel-castro|the-beatles|gerbeau-dedicace)\.jpg"[^>]*>/gi,
+        (image) => image.replace(/\sstyle="[^"]*"/, ""))
+      .replace(/<h2>Un moment unique[.\u2026]*<\/h2>/i, '<h2>La naissance de ' + laMer + '</h2>')
+      .replace(/<p>Ce sera[\s\S]*?<\/p>(?:\s*<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/douce-france-gerbeau\.jpg"[^>]*>[\s\S]*?<\/figure>)?/i,
+        (section) => section.replace(/<\/p>[\s\S]*$/, '</p>') +
+          '\n<p>Gerbeau situe cet enregistrement en 1943 dans son témoignage. La discographie de Frémeaux &amp; Associés date sa version Polydor du <a href="https://www.fremeaux.com/images/stories/livrets_pdf/FA490.pdf#page=6">6 mai 1944</a>.</p>\n<p>' +
+          photo("douce-france-gerbeau.jpg", 679, 1051, "Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau") + '</p>')
+      .replace(/<p>Mais Trenet n['’]avait, semble-t-il,[\s\S]*?<\/p>(?:\s*<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/la-mer-gerbeau\.jpg"[^>]*>[\s\S]*?<\/figure>)?/i,
+        (section) => section.replace(/<\/p>[\s\S]*$/, '</p>') + '\n<p>' +
+          photo("la-mer-gerbeau.jpg", 400, 551, "Partition de La mer avec un portrait de Charles Trenet et le nom de Roland Gerbeau") + '</p>')
+      .replace(/<p>Autre souvenir mémorable[\s\S]*?<\/p>/i, (paragraph) => paragraph + '\n<p>' +
+        photo(thau, 1280, 720, "L’étang de Thau photographié depuis Mèze, avec Sète à l’horizon") + '</p>')
+      .replace(/<em>(Douce France|La mer)<\/em>/gi, (_match, title: string) => /^douce/i.test(title) ? douceFrance : laMer)
+      .replace(/(ut écrit| chanter)\s*<\/em>Douce France\s*<em>/g, "$1 </em>" + douceFrance + "<em>")
+      .replace(/(composer|a SACEM,)\s*<\/em>La mer/gi, "$1 </em>" + laMer)
+      .replace(/<em>(Ma cabane au Canada|Sainte Rita)<\/em>/gi, (_match, title: string) => song(title))
+      .replace(/(<h2>Un inédit\s*:\s*)(?:<em>)?Soufflez,?\s*soufflez les bougies(?:<\/em>)?(<\/h2>)/i, "$1" + bougies + "$2")
+      .replace(/(<li>Les versions de [\s\S]*?)<em>Marie\s*-?\s*Marie<\/em>/i, '$1' + song("Marie Marie", "marie-marie"))
+      .replace(/<ul>\s*<br\s*\/?>/gi, "<ul>")
+      .replace("Frémeaux & Associéss", "Frémeaux &amp; Associés");
+    body = formatLinks(presentArticlePhotos(body, {
+      "trenet-gerbeau-liberation.jpg": "Charles Trenet et Roland Gerbeau.",
+      "douce-france-gerbeau.jpg": "Partition de " + douceFrance + ", aux éditions Salabert.",
+      "la-mer-gerbeau.jpg": "Partition de " + laMer + ", aux éditions Raoul Breton.",
+      "fidel-castro.jpg": "Roland Gerbeau rencontre Fidel Castro à Cuba.",
+      "the-beatles.jpg": "Roland Gerbeau avec les Beatles en 1965.",
+      "gerbeau-dedicace.jpg": "Portrait dédicacé de Roland Gerbeau.",
+      [thau]: 'L’étang de Thau et Sète, vus depuis Mèze en 2022. Christian Ferrer · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · photo redimensionnée.',
+    }, {
+      [thau]: ["Photo sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:%C3%89tang_de_Thau_and_S%C3%A8te.jpg"],
+    }));
   }
   if (id === 72) {
     body = largerImage(body, "wagon-foudres.jpg", "wagon-foudres-orleans.webp", 740, 470)

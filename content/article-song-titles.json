@@ -144,25 +144,6 @@
     ["L'oiseau de paradis", "L’oiseau de paradis"],
     ["Hop ! Hop !", "Hop ! Hop !"]
   ]],
-  [70, "intro", [
-    ["La mer", "La Mer"],
-    ["Que reste-t-il de nos amours ?", "Que reste-t-il de nos amours ?"]
-  ]],
-  [70, "body", [
-    ["p>Ce sera <em>Douce France</em>, ni plus", "p>Ce sera <em><a href=\"/chansons/douce-france\">Douce France</a></em>, ni plus"],
-    ["ut écrit </em>Douce France<em>, qu'il me", "ut écrit </em><em class=\"song-title\"><a href=\"/chansons/douce-france\">Douce France</a></em><em>, qu'il me"],
-    [" chanter </em>Douce France <em>, cette a", " chanter </em><em class=\"song-title\"><a href=\"/chansons/douce-france\">Douce France</a></em> <em>, cette a"],
-    ["tition de <em>Douce France</em>, aux édi", "tition de <em><a href=\"/chansons/douce-france\">Douce France</a></em>, aux édi"],
-    ["d succès, <em>La mer</em>. On conn", "d succès, <em><a href=\"/chansons/la-mer\">La Mer</a></em>. On conn"],
-    ["composer </em>La mer.</p>\n<p>Mais ", "composer </em><em class=\"song-title\"><a href=\"/chansons/la-mer\">La Mer</a></em>.</p>\n<p>Mais "],
-    ["a SACEM, </em>La mer<em> a elle se", "a SACEM, </em><em class=\"song-title\"><a href=\"/chansons/la-mer\">La Mer</a></em><em> a elle se"],
-    ["registrer <em>La mer</em> !</p>\n<f", "registrer <em><a href=\"/chansons/la-mer\">La Mer</a></em> !</p>\n<f"],
-    ["tition de <em>La Mer</em>, aux édi", "tition de <em><a href=\"/chansons/la-mer\">La Mer</a></em>, aux édi"],
-    ["Bonsoir jolie madame", "Bonsoir, jolie madame"],
-    ["Soufflez, soufflez les bougies", "<em class=\"song-title\"><a href=\"/chansons/soufflez-soufflez-les-bougies\">Soufflez, soufflez les bougies</a></em>"],
-    ["Soufflez soufflez les bougies", "Soufflez, soufflez les bougies"],
-    ["Douce France</em>, <em>La mer</em> et <em>Marie - Marie", "<a href=\"/chansons/douce-france\">Douce France</a></em>, <em><a href=\"/chansons/la-mer\">La Mer</a></em> et <em><a href=\"/chansons/marie-marie\">Marie Marie</a>"]
-  ]],
   [71, "body", [
     ["J'ai ta main", "J’ai ta main"]
   ]],
