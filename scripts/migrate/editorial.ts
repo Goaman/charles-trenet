@@ -1623,6 +1623,57 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [statue]: ["Voir « Un dimanche au bord de l’eau… »", "/articles/102-un-dimanche-au-bord-de-l-eau-la-varenne-juillet-2012"],
     });
   }
+  if (id === 69) {
+    const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+    const chagall = "la-vie-chagall.jpg";
+    const monet = "monet-allee-des-iris-met.jpg";
+    const cezanne = "cezanne-sainte-victoire-gardanne-nga.jpg";
+    const chagallPhoto = '<img src="/media/la-vie-chagall.jpg" width="370" height="280" alt="La Vie de Marc Chagall, avec un soleil rouge entouré de personnages" loading="lazy" decoding="async">';
+    const monetPhoto = '<img src="/media/monet-allee-des-iris-met.jpg" width="1280" height="1421" alt="Une allée bordée d’iris dans le jardin de Claude Monet" loading="lazy" decoding="async">';
+    const cezannePhoto = '<img src="/media/cezanne-sainte-victoire-gardanne-nga.jpg" width="1280" height="940" alt="La montagne Sainte-Victoire derrière des maisons aux toits de tuiles" loading="lazy" decoding="async">';
+    const titles: Record<string, string> = {
+      "hop-hop": "Hop ! Hop !",
+      "quand-un-facteur-s-envole": "Quand un facteur s’envole",
+    };
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/chagall-jongleur\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>(?=\s*En regard)/i, '<p>' + chagallPhoto + '</p>\n<p>')
+      .replace(/<em>\s*La Vie\s*<\/em>/i, "<cite>La Vie</cite>")
+      .replace("puisqu'elles se sont rencontrées !", "puisqu’elles se sont rencontrées, comme dans " + song("le-soleil-et-la-lune", "Le soleil et la lune") + " !")
+      .replace("Tour Eiffel en ballade", "tour Eiffel en balade")
+      .replace("qui fontaussi", "qui font aussi")
+      .replace(/<a href="\/chansons\/([^"]+)">\s*<em(?: class="song-title")?>([^<]+)<\/em>\s*<\/a>/gi,
+        (_link, slug: string, title: string) => song(slug, titles[slug] ?? title.trim()));
+    intro = presentArticlePhotos(intro, {
+      [chagall]: "Marc Chagall, <cite>La Vie</cite>, 1964.",
+    }, {
+      [chagall]: ["Voir la notice et la reproduction de la Fondation Maeght", "https://www.fondation-maeght.com/la-vie-marc-chargall/"],
+    });
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/chagall-poete-endormi\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/i, "")
+      .replace(/\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/la-vie-chagall\.jpg"[^>]*>\s*<br\s*\/?>\s*/i,
+        '</p>\n<h2>De Collioure à la Sainte-Victoire</h2>\n<p>')
+      .replace(/\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/sainte-victoire-cezanne\.jpg"[^>]*>\s*<br\s*\/?>\s*/i,
+        '</p>\n<p>' + cezannePhoto + '</p>\n<h2>De la peinture à la chanson</h2>\n<p>')
+      .replace(/<a href="\/chansons\/la-jolie-sardane">\s*<em[^>]*>\s*La jolie sardane\s*<\/em>\s*<\/a>/i,
+        song("la-jolie-sardane", "La jolie sardane"))
+      .replace(/Un beau jardin de Monet rappelle deux autres jardins,[\s\S]*?(?=Les dessins de Jean Cocteau)/,
+        'Un beau jardin de Monet rappelle deux autres jardins, ceux de ' + song("jardin-du-mois-de-mai", "Jardin du mois de mai") +
+        ' et de ' + song("le-jardin-extraordinaire", "Le jardin extraordinaire") + '.</p>\n<p>' + monetPhoto + '</p>\n<p>')
+      .replace(/<a href="\/chansons\/(chanson-pour-noel|fons-godail)">\s*\(\s*<em[^>]*>([^<]+)<\/em>\s*[-–]\s*(\d{4})\s*\)\s*<\/a>/gi,
+        (_link, slug: string, title: string, year: string) => song(slug, title.trim()) + ' (' + year + ')')
+      .replace(/<em>Montmartre qui s['’]endort sur une toile d['’]Utrillo<\/em> devient une valse douce au son des accordéons\. <em>Quel bal il y a dans ma tête<\/em> fait songer à <em>un tableau de Renoir<\/em>\./,
+        'dans ' + song("le-coeur-de-paris", "Le cœur de Paris") + ', « Montmartre qui s’endort dans une toile d’Utrillo » devient une valse douce au son des accordéons. Dans ' +
+        song("les-accordeons", "Les accordéons") + ', « Quel bal il y a dans ma tête » fait songer à « un tableau de Renoir ».')
+      .replace(/<em>Montagne Saint Victoire<\/em>/, "montagne Sainte-Victoire");
+    body = presentArticlePhotos(body, {
+      [monet]: "Claude Monet, <cite>L’Allée des iris</cite>, 1914–1917.",
+      [cezanne]: "Paul Cézanne, <cite>La Montagne Sainte-Victoire, vue des environs de Gardanne</cite>, vers 1887.",
+    }, {
+      [monet]: ["The Metropolitan Museum of Art · domaine public", "https://www.metmuseum.org/art/collection/search/438007"],
+      [cezanne]: ["National Gallery of Art · domaine public", "https://www.nga.gov/artworks/53122-montagne-sainte-victoire-near-gardanne"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
