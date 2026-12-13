@@ -144,18 +144,6 @@
     ["L'oiseau de paradis", "L’oiseau de paradis"],
     ["Hop ! Hop !", "Hop ! Hop !"]
   ]],
-  [74, "intro", [
-    ["ître : </em> »J’ai connu de vous… Monsieur Tre", "ître : </em> »<em class=\"song-title\"><a href=\"/chansons/j-ai-connu-de-vous\">J’ai connu de vous</a></em>… Monsieur Tre"]
-  ]],
-  [74, "body", [
-    ["QUAND J’ETAIS PETIT", "<em class=\"song-title\">Quand j’étais petit</em>"],
-    ["BONSOIR JOLIE MADAME", "<em class=\"song-title\">Bonsoir, jolie madame</em>"],
-    ["VOUS ETES JOLIE", "<em class=\"song-title\">Vous êtes jolie</em>"],
-    ["J’AI CONNU DE VOUS", "<em class=\"song-title\">J’ai connu de vous</em>"],
-    ["N’Y PENSEZ PAS TROP", "<em class=\"song-title\">N’y pensez pas trop</em>"],
-    ["LE SOLEIL ET LA LUNE", "<em class=\"song-title\">Le soleil et la lune</em>"],
-    ["VOUS QUI PASSEZ SANS ME VOIR", "<em class=\"song-title\">Vous qui passez sans me voir</em>"]
-  ]],
   [75, "body", [
     ["Boum !", "Boum !"],
     ["Si le coeur vous en dit", "Si le cœur vous en dit"]

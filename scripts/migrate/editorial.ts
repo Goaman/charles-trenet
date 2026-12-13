@@ -1874,12 +1874,58 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body += '\n<p>Retrouvez aussi les paroles de ' + song("si-tu-vas-a-paris", "Si tu vas à Paris") + '.</p>';
   }
   if (id === 74) {
-    intro = largerImage(intro, "pommes-de-ma-douche.jpg", "pommes-de-ma-douche-pochette.jpg", 280, 250)
-      .replace(/(<img\b[^>]*src="\/media\/pommes-de-ma-douche-pochette\.jpg"[^>]*?)alt=""/,
-        '$1alt="Pochette de J’ai connu de vous… monsieur Trenet, par Les Pommes de ma Douche"');
-    body = largerImage(body, "quintet-scene.jpg", "pommes-de-ma-douche-sur-scene.jpg", 480, 360)
-      .replace(/(<img\b[^>]*src="\/media\/pommes-de-ma-douche-sur-scene\.jpg"[^>]*?)alt=""/,
-        '$1alt="Les cinq musiciens des Pommes de ma Douche sur scène"');
+    const sleeve = "pommes-de-ma-douche-pochette.jpg";
+    const stage = "pommes-de-ma-douche-sur-scene.jpg";
+    const album = "<cite>J’ai connu de vous… Monsieur Trenet</cite>";
+    const song = (slug: string, title: string) =>
+      '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const tracks = [
+      ["boum", "Boum !"],
+      ["fleur-bleue", "Fleur bleue"],
+      ["quand-j-etais-petit", "Quand j’étais petit"],
+      ["menilmontant", "Ménilmontant"],
+      ["bonsoir-jolie-madame", "Bonsoir, jolie madame"],
+      ["vous-etes-jolie", "Vous êtes jolie"],
+      ["fidele", "Fidèle"],
+      ["j-ai-connu-de-vous", "J’ai connu de vous"],
+      ["devant-la-mer", "Devant la mer"],
+      ["n-y-pensez-pas-trop", "N’y pensez pas trop"],
+      ["revoir-paris", "Revoir Paris"],
+      ["le-soleil-et-la-lune", "Le soleil et la lune"],
+      ["vous-qui-passez-sans-me-voir", "Vous qui passez sans me voir"],
+      ["la-vie-qui-va", "La vie qui va"],
+      ["l-ame-des-poetes", "L’âme des poètes"],
+    ] as const;
+    const tracklist = '<h2>Les titres de l’album</h2>\n<ol class="album-tracks">\n' +
+      tracks.map(([slug, title]) => '<li>' + song(slug, title) + '</li>').join("\n") + '\n</ol>';
+
+    intro = largerImage(intro, "pommes-de-ma-douche.jpg", sleeve, 1267, 1129)
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/pommes-de-ma-douche-pochette\.jpg"[^>]*>)\s*(<em>)?\s*(?:<br\s*\/?>\s*)?/i,
+        (_paragraph, coverImage: string, emphasis: string | undefined) => '<p>' +
+          coverImage.replace(/\bwidth="\d+"/, 'width="1267"').replace(/\bheight="\d+"/, 'height="1129"')
+            .replace('alt=""', 'alt="Les cinq musiciens en chapeau sur la pochette de J’ai connu de vous… Monsieur Trenet"') +
+          '</p>\n<p>' + (emphasis ?? ""))
+      .replace(/dans l['’]esprit du Maître\s*:\s*<\/em>\s*[«»"]?\s*(?:<em(?: class="song-title")?><a href="\/chansons\/j-ai-connu-de-vous">)?J['’]ai connu de vous(?:<\/a><\/em>)?\s*…\s*Monsieur Trenet\s*[«»"]?\s*<em>\s*par le quintet manouche\s*<\/em>\s*Les Pommes de ma douche\s*<em>/i,
+        'dans l’esprit du Maître, </em>' + album + '<em> par le quintette manouche Les Pommes de ma Douche')
+      .replace(/\s+et, surtout, avec l['’]accord de l['’]éditeur, d['’]écouter quelques extraits de cette musique qui pétille…/i,
+        ' et à découvrir les chansons retenues par le quintette.');
+    intro = presentArticlePhotos(intro, { [sleeve]: "Les Pommes de ma Douche, " + album + ", 2004." });
+
+    body = largerImage(body, "quintet-scene.jpg", stage, 480, 360)
+      .replace(/\s*<br\s*\/?>\s*(<img\b[^>]*src="\/media\/pommes-de-ma-douche-sur-scene\.jpg"[^>]*>)\s*<br\s*\/?>\s*((?:Un peu plus tard)[\s\S]*?<\/p>)/i,
+        (_passage, stageImage: string, paragraph: string) => '</p>\n<p>' + paragraph + '\n<p>' +
+          stageImage.replace('alt=""', 'alt="Les cinq musiciens des Pommes de ma Douche sur scène"') + '</p>')
+      .replace(/<p>\s*Le quintet\s+<em>Les Pommes de ma douche<\/em>, c['’]est\s*:\s*<br\s*\/?>\s*([\s\S]*?)<\/p>/i,
+        (_paragraph, players: string) => '<h2>Les musiciens du quintette</h2>\n<ul>\n' +
+          players.split(/<br\s*\/?>/i).map((player) => '<li>' + player.trim().replace("David RIVIERE", "David RIVIÈRE") + '</li>').join("\n") + '\n</ul>')
+      .replace(/<p>Quelques extraits pour la mise en[\s\S]*?<\/p>\s*<p>\s*1\s*[-–][\s\S]*?<\/p>/i, tracklist)
+      .replace(/<p>En France, vous le trouverez chez votre disquaire[\s\S]*?<\/p>/i,
+        '<p><a href="https://bcd.ville-issy.fr/index.php?lvl=notice_display&amp;id=18789">Notice du disque et liste des pistes au catalogue des BCD d’Issy-les-Moulineaux</a>.</p>')
+      .replace(/<p>(With their very first acclaimed 2003 album[\s\S]*?)<\/p>/i, '<h2>Présentation en anglais</h2>\n<p lang="en">$1</p>')
+      .replace(/“Il va tomber des cordes”/i, "<cite>Il va tomber des cordes</cite>")
+      .replace(/<em>Il va tomber des cordes<\/em>/i, "<cite>Il va tomber des cordes</cite>")
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/banner-pommes\.jpg"[^>]*>\s*<\/p>/i, "");
+    body = presentArticlePhotos(body, { [stage]: "Les cinq musiciens des Pommes de ma Douche en concert." });
   }
   if (id === 75) {
     const affiche = cover("la-route-enchantee-affiche-banquet.png", "article-photo")
