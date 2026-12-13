@@ -714,6 +714,10 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="63"] .article-figure img[src$="/cassette.jpg"] { width: min(100%, 208px); }
 [data-article="64"] .article-figure img[src$="/trenet-sur-scene-olympia-1975.jpg"] { width: min(100%, 23rem); }
 [data-article="64"] .article-figure img[src$="/rossignol-philomele-warrieboy.jpg"] { width: min(100%, 33rem); }
+[data-article="65"] .article-figure img[src$="/edmond-rostand-reutlinger-1903.jpg"] { width: min(100%, 21rem); }
+[data-article="65"] .primeroses-dedication { font-style: normal; }
+[data-article="65"] .primeroses-poems { border-top: 1px solid var(--line); margin-top: 1.75rem; padding-top: 1rem; }
+[data-article="65"] .primeroses-poems :is(h2, h3) { margin-top: 1.3em; }
 [data-article="61"] .film-song-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

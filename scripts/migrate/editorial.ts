@@ -1516,6 +1516,37 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [nightingale]: ["Warrieboy, Wikimedia Commons · image redimensionnée", "https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal.jpg"],
     });
   }
+  if (id === 65) {
+    const bausil = "bausilnico.jpg";
+    const rostand = "edmond-rostand-reutlinger-1903.jpg";
+    const book = "<cite>Primeroses et rimes roses</cite>";
+    intro = intro
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/nicolas\.jpg"[^>]*>\s*/i,
+        `<p><img src="/media/${bausil}" width="157" height="321" alt="Albert Bausil jeune, debout et coiffé d’un chapeau" loading="lazy" decoding="async"></p>\n<p>`)
+      .replace(/<em>Primeroses et Rimes roses<\/em>/gi, book)
+      .replace(/<br>\s*<em>«\s*(Ah, les premières fleurs,[\s\S]*?)\s*»\s*<\/em>\s*<br>\s*Paul Verlaine<\/p>/i,
+        "</p>\n<blockquote><p>$1</p><cite>Paul Verlaine</cite></blockquote>");
+    intro = presentArticlePhotos(intro, {
+      [bausil]: `Le jeune Albert Bausil, portrait reproduit dans ${book}.`,
+    });
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/bausilnico\.jpg"[^>]*>\s*/i, "")
+      .replace(/<em>Primeroses et Rimes roses<\/em>/gi, book)
+      .replace(/(<p>S’ensuit un texte qu’Albert offre à son Maître, Edmond Rostand\s*:<\/p>)\s*<p><em>\s*«\s*Maître,\s*<\/em><\/p>([\s\S]*?)<p>ALBERT BAUSIL<\/p>\s*<p>Perpignan, mars 1905\.<\/p>/i,
+        `<p><img src="/media/${rostand}" width="960" height="1353" alt="Edmond Rostand de profil, en habit d’académicien" loading="lazy" decoding="async"></p>\n$1\n<blockquote class="primeroses-dedication"><p>Maître,</p>$2<p>Albert Bausil<br>Perpignan, mars 1905.</p></blockquote>`)
+      .replace(/<hr\s*\/?>\s*(?=<p><em>Pour moi Maître aimé)/i, '<section class="primeroses-poems" aria-label="Poèmes extraits du recueil">')
+      .replace(/<hr\s*\/?>/gi, "")
+      .replace(/<p><strong>LA MUSE AU POÈTE<\/strong><\/p>/i, "<h2>La Muse au poète</h2>")
+      .replace(/<p><strong>L’Âme des cloches<\/strong><\/p>/i, "<h2>L’Âme des cloches</h2>")
+      .replace(/<p><strong>CLOCHES (D’(?:HIVER|ÉTÉ|AUTOMNE)|DE PRINTEMPS)<\/strong><\/p>/gi,
+        (_heading, season: string) => `<h3>Cloches ${season.toLocaleLowerCase("fr")}</h3>`)
+      .replace(/(<p>Novembre 1901\.<\/p>)\s*$/i, "$1\n</section>");
+    body = presentArticlePhotos(body, {
+      [rostand]: "Edmond Rostand en habit d’académicien, en 1903.",
+    }, {
+      [rostand]: ["Léopold-Émile Reutlinger, Wikimedia Commons · domaine public", "https://commons.wikimedia.org/wiki/File:Edmond_Rostand.jpg"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
