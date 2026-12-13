@@ -959,7 +959,44 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const photo = cover("le-dernier-troubadour-partition-retouchee.png", "article-photo")
       .replace('alt=""', 'alt="Portrait de Charles Trenet sur la couverture orange de la partition Le dernier troubadour"');
     const figure = `<figure class="article-figure">${photo}<figcaption>Couverture retouchée de la partition du <em>Dernier Troubadour</em> (éditions Raoul Breton).</figcaption></figure>`;
-    body = body.replace("qu’il enregistrera en 1947.</p>", `qu’il enregistrera en 1947.</p>\n${figure}`);
+    if (!body.includes("le-dernier-troubadour-partition-retouchee.png")) body = body.replace("qu’il enregistrera en 1947.</p>", `qu’il enregistrera en 1947.</p>\n${figure}`);
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const guitry = '<p><img src="/media/sacha-guitry-gerschel-carnavalet.jpg" width="950" height="1440" alt="Sacha Guitry debout, coiffé d’un chapeau et appuyé sur une canne" loading="lazy" decoding="async"></p>';
+    const drawings = '<p><img src="/media/dessincharles.gif" width="120" height="184" alt="Autoportrait dessiné de Charles Trenet" loading="lazy" decoding="async"><img src="/media/dessinguitry.gif" width="120" height="146" alt="Autoportrait dessiné de Sacha Guitry" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/guitry\.gif"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/n’avait il/, "n’avait-il")
+      .replace(/avait été le seul à donner sa voix/, "avait donné sa voix")
+      .replace(/<em>Dodo manière\s*<\/em>\s*\?/i, "<em>Dodo Manières</em> ?");
+    body = body
+      .replace(/<p>\s*<strong>LES RENCONTRES\s*<\/strong>\s*<\/p>/i, "<h2>Les rencontres</h2>")
+      .replace(/<p>\s*<strong>LE DERNIER TROUBADOUR\s*<\/strong>\s*<\/p>/i, "<h2>Le dernier troubadour</h2>")
+      .replace(/<p>\s*<strong>DES GOÛTS ET DES COULEURS\s*<\/strong>\s*<\/p>/i, "<h2>Des goûts et des couleurs</h2>")
+      .replace(/<img\b[^>]*\ssrc="\/media\/(?:dessincharles|dessinguitry)\.gif"[^>]*>\s*/gi, "")
+      .replace(/les deux autoportraits au début de cet article\.<\/p>/i, "les deux autoportraits ci-dessous.</p>\n" + drawings)
+      .replace("Le 12 mai 1941 Sacha Guitry organisa", "Le 10 mai 1941, Sacha Guitry organisa")
+      .replace("dans la salle de la Comédie Française, celui-ci ayant pour titre<em> Le triomphe d’Antoine</em>",
+        'à la Comédie-Française, intitulé <em><a href="https://commons.wikimedia.org/wiki/File:Recueil._%22Le_triomphe_d%27Antoine%22_gala_organis%C3%A9_par_Sacha_Guitry_et_Ren%C3%A9_Benjamin_-_btv1b105094839_%28008_of_109%29.jpg">Le triomphe d’Antoine</a></em>')
+      .replace(/<a\s+href="\/chansons\/le-temps-qui-passe-nous-a-voles"[^>]*>\s*<em>Terre\s*!<\/em>\s*<\/a>/i,
+        '<em class="song-title"><a href="https://www.youtube.com/watch?v=0sqbmmrPf2M">Terre !</a></em>')
+      .replace(/<a\s+href="\/chansons\/([^"]+)"[^>]*>\s*<em(?: class="song-title")?>\s*([^<>]+?)\s*<\/em>\s*<\/a>/gi,
+        (_match, slug: string, label: string) => slug === "le-soleil-et-la-lune"
+          ? '(' + song(slug, "Le soleil et la lune") + ', 1939)'
+          : song(slug, label.replace(/\s*-\s*1947$/, "").trim()) + (slug === "le-dernier-troubadour" ? " (1947)" : ""))
+      .replace(/(<\/em>)\s+([,.])/g, "$1$2")
+      .replace("Cette polka du Roi, Charles la composa", song("la-polka-du-roi", "La polka du roi") + ", Charles la composa")
+      .replace("La scène doit se situer au alentour de 1942. Elle nous rapporte", "La date de la scène reste incertaine. Elle nous rapporte")
+      .replace("une chanson portant le même titre que la comédie musicale, qu’il enregistrera en 1947.",
+        "la chanson " + song("le-dernier-troubadour", "Le dernier troubadour") + ", qu’il enregistrera en 1947.")
+      .replace("puis devinrent collaborateurs à la libération", "puis furent accusés de collaboration à la Libération")
+      .replace("du <em>Dernier Troubadour</em>", "de la chanson " + song("le-dernier-troubadour", "Le dernier troubadour"));
+    body = presentArticlePhotos(guitry + "\n" + body, {
+      "sacha-guitry-gerschel-carnavalet.jpg": "Sacha Guitry, vers 1905–1915.",
+      "dessincharles.gif": "Autoportrait de Charles Trenet.",
+      "dessinguitry.gif": "Autoportrait de Sacha Guitry.",
+    }, {
+      "sacha-guitry-gerschel-carnavalet.jpg": ["Charles Gerschel, Paris Musées / musée Carnavalet (PH9098, CC0, image redimensionnée)", "https://commons.wikimedia.org/wiki/File:Portrait_de_Sacha_Guitry_(1885-1957),_acteur_et_auteur_dramatique._PH9098.jpg"],
+    });
   }
   if (id === 49) {
     const photo = (file: string, alt: string) =>
