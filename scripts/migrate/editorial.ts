@@ -1091,6 +1091,44 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }).replace("Studio Harcourt Paris</a>",
       'Studio Harcourt Paris</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>');
   }
+  if (id === 51) {
+    const portraits = '<p><img src="/media/noel-coward-allan-warren.jpg" width="913" height="1200" alt="Portrait de Noël Coward photographié par Allan Warren" loading="lazy" decoding="async"><img src="/media/trenet-bourges-1977.jpg" width="431" height="468" alt="Charles Trenet souriant, vu de profil" loading="lazy" decoding="async"></p>';
+    const youth = '<p><img src="/media/coward5.jpg" width="168" height="180" alt="Noël Coward et son frère enfants" loading="lazy" decoding="async"></p>';
+    const stage = '<p><img src="/media/noel-coward-gertrude-lawrence-private-lives.jpg" width="890" height="500" alt="Gertrude Lawrence et Noël Coward sur un canapé dans la pièce Private Lives" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/(?:coward1|noel-coward-allan-warren)\.jpg"[^>]*>\s*/i, "")
+      .replace("Noel Coward", "Noël Coward").replace("petit garcon", "petit garçon");
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/coward[345]\.jpg"[^>]*>\s*/gi, "")
+      .replace(/<p class="cover-credit">[\s\S]*?<\/p>\s*$/i, "")
+      .replace(/<p>(?=Son premier grand succès)/i, youth + "\n<p>")
+      .replace(/<p>(?=Ses succès sur la scène de Londres)/i, stage + "\n<p>")
+      .replace(/<em>(Poor Little Rich Girl|Mad Dogs and Englishmen|The Stately Homes of England)<\/em>/g,
+        (_match, title: string) => '<em class="song-title">' + title + '</em>')
+      .replace(/<em>The Vortex \(1924\)<\/em>/i, "<em>The Vortex</em> (1924)")
+      .replace(/"Douce-amère" fut d’ailleurs le titre de son plus grand succès\./i,
+        "<em>Bitter Sweet</em> fut d’ailleurs l’un de ses plus grands succès.")
+      .replace(/<em>In Which We Serve<\/em>, qui a pour cadre la marine marchande en temps de guerre, a été portée à l'écran et lui a même rapporté un <em>Oscar<\/em> pour le scénario\./i,
+        'Le film <em>In Which We Serve</em> (1942), coréalisé avec David Lean, suit l’équipage d’un destroyer de la marine britannique. Il vaut à Coward un <a href="https://www.noelcowardarchive.com/works">Oscar d’honneur en 1943</a>.')
+      .replace("troupe professionelle", "troupe professionnelle").replace("londoniene", "londonienne")
+      .replace("son operette", "son opérette")
+      .replaceAll("son coté", "son côté").replace("un coté", "un côté")
+      .replace("leur facon", "leur façon").replaceAll("Jamaique", "Jamaïque")
+      .replace("Noël a la Jamaïque", "Noël à la Jamaïque").replace("Noël dû aussi", "Noël dut aussi")
+      .replace("la scéne", "la scène").replace("dans nos coeurs", "dans nos cœurs");
+    body = presentArticlePhotos(portraits + "\n" + body, {
+      "noel-coward-allan-warren.jpg": "Noël Coward en 1972.",
+      "trenet-bourges-1977.jpg": "Charles Trenet au Printemps de Bourges en 1977.",
+      "coward5.jpg": "Noël Coward et son frère, enfants.",
+      "noel-coward-gertrude-lawrence-private-lives.jpg": "Gertrude Lawrence et Noël Coward dans Private Lives, à Broadway en 1931.",
+    }, {
+      "noel-coward-allan-warren.jpg": ["Allan Warren, portrait redimensionné", "https://commons.wikimedia.org/wiki/File:Noel_Coward_Allan_warren.jpg"],
+      "trenet-bourges-1977.jpg": ["Paul kiujcom, recadrage par Gilbertus", "https://commons.wikimedia.org/wiki/File:Charles_Trenet-1977.jpg"],
+      "noel-coward-gertrude-lawrence-private-lives.jpg": ["Studio Vandamm, Theatre Magazine, mars 1931", "https://commons.wikimedia.org/wiki/File:Private-Lives-1931-2.jpg"],
+    })
+      .replace(/(portrait redimensionné|recadrage par Gilbertus)<\/a>/g,
+        '$1</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>')
+      .replace("dans Private Lives, à Broadway", "dans <em>Private Lives</em>, à Broadway");
+  }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
   }
