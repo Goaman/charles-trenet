@@ -2002,9 +2002,41 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 77) {
-    intro = largerImage(intro, "arielle-dombasle.jpg", "arielle-dombasle-portrait.jpg", 200, 300)
-      .replace(/(<img\b[^>]*src="\/media\/arielle-dombasle-portrait\.jpg"[^>]*?)alt=""/,
-        '$1alt="Portrait d’Arielle Dombasle"');
+    const portrait = "arielle-dombasle-portrait.jpg";
+    const banner = "duos-de-l-impossible-tf1.jpg";
+    const score = "que-reste-t-il.jpg";
+    const linkedSong = '<em class="song-title"><a href="/chansons/que-reste-t-il-de-nos-amours">Que reste-t-il de nos amours ?</a></em>';
+    const portraitPhoto = '<img src="/media/' + portrait + '" width="400" height="600" alt="Portrait en noir et blanc d’Arielle Dombasle" loading="lazy" decoding="async">';
+    const scorePhoto = '<img src="/media/' + score + '" width="183" height="275" alt="Partition de Que reste-t-il de nos amours avec les portraits de Charles Trenet et de Lucienne Boyer" loading="lazy" decoding="async">';
+    const songs: Record<string, string> = {
+      "plus bleu que tes yeux": "Plus bleu que tes yeux",
+      "la foule": "La foule",
+      "le port d’amsterdam": "Amsterdam",
+      "le bal perdu": "C’était bien (Au petit bal perdu)",
+    };
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/(?:arielle-dombasle|arielle-dombasle-portrait)\.jpg"[^>]*>\s*/i, "")
+      .replace(/«\s*LES DUOS DE L['’]IMPOSSIBLE\s*»/i, "<cite>Les Duos de l’impossible</cite>")
+      .replace("car il a encore", "car il y a encore");
+    body = body
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/duos-de-l-impossible-tf1\.jpg"[^>]*>)\s*<br\s*\/?>\s*/i, "<p>$1</p>\n<p>")
+      .replace(/<em>\s*«\s*(Plus bleu que tes yeux|La Foule|Le port d['’]Amsterdam|Le bal perdu)\s*»\s*<\/em>/gi,
+        (_markup, title: string) => '<em class="song-title">' + songs[title.toLowerCase().replace("d'", "d’")] + '</em>')
+      .replace(/(?:<em(?: class="song-title")?>\s*)?(?:<a href="\/chansons\/que-reste-t-il-de-nos-amours">|«\s*)Que reste-t-il de nos amours\s*\?(?:<\/a>|\s*»)(?:\s*<\/em>)?/i, linkedSong)
+      .replace(/(<p>Puis il y eut… Trenet\.[\s\S]*?)<br\s*\/?>\s*(Mais qui allaient-ils[\s\S]*?<\/p>)/i,
+        '<h2>Le duo avec Charles Trenet</h2>\n$1</p>\n<p>' + portraitPhoto + scorePhoto + '</p>\n<p>$2')
+      .replace("Arielle Domsbale", "Arielle Dombasle")
+      .replace("avec Edith Piaf", "avec Édith Piaf")
+      .replace("Elodie Frégé", "Élodie Frégé");
+    body = presentArticlePhotos(body, {
+      [banner]: "L’émission de TF1 du 7 mai 2005, présentée par Jean-Pierre Foucault.",
+      [portrait]: "Arielle Dombasle.",
+      [score]: "Partition de " + linkedSong + ", aux éditions Salabert.",
+    }, {
+      [banner]: ["Émission répertoriée par l’INA", "https://w.inatheque.fr/medias/inatheque_fr/fonds_audiovisuels/guides_thematiques/Guide_des_sources_les_varietes_dans_les_collections_de_l_INA.pdf#page=40"],
+      [score]: ["Notice de la partition au Mucem", "https://mucem.org/notice/c/292362/"],
+    });
   }
   if (id === 78) {
     const barbican = cover("barbican-centre-londres.jpg", "article-photo")

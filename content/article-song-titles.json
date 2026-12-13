@@ -144,9 +144,6 @@
     ["L'oiseau de paradis", "L’oiseau de paradis"],
     ["Hop ! Hop !", "Hop ! Hop !"]
   ]],
-  [77, "body", [
-    ["« Que reste-t-il de nos amours ? »", "<a href=\"/chansons/que-reste-t-il-de-nos-amours\">Que reste-t-il de nos amours ?</a>"]
-  ]],
   [79, "body", [
     [" un disque de \"NARBONNE MON AMIE\" qui représent", " un disque de <em class=\"song-title\"><a href=\"/chansons/narbonne-mon-amie\">Narbonne mon amie</a></em> qui représent"],
     ["trong></p>\n<p>\"NARBONNE MON AMIE\"… à propos de ", "trong></p>\n<p><em class=\"song-title\"><a href=\"/chansons/narbonne-mon-amie\">Narbonne mon amie</a></em>… à propos de "]
