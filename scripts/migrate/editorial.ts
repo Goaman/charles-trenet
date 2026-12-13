@@ -1403,6 +1403,44 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("inmanquablement", "immanquablement");
     body = songsByFilm();
   }
+  if (id === 62) {
+    const instrument = "ondioline-modele-annees-1950.jpg";
+    const django = "django-reinhardt-gottlieb-1946.jpg";
+    const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+    const ame = song("l-ame-des-poetes", "L’âme des poètes");
+    const songLinks = (html: string) => html
+      .replace(/<a href="\/chansons\/([^"]+)">\s*<em>\s*([^<]+?)\s*<\/em>\s*<\/a>/g,
+        (_title, slug: string, label: string) => song(slug, label))
+      .replace(/<em>\s*(<a href="\/chansons\/[^"]+">[^<]+<\/a>)\s*<\/em>/g, '<em class="song-title">$1</em>');
+    intro = songLinks(intro.replace(/<img\b[^>]*src="\/media\/micro\.jpg"[^>]*>\s*/i, ""));
+    body = songLinks(body)
+      .replace(/son (?=<em>\s*[ÂA]me des poètes)/gi, "la chanson ")
+      .replace(/cette damnée\s+<em>\s*[ÂA]me des poètes\s*<\/em>/i, `cette damnée chanson, ${ame},`)
+      .replace(/<em>\s*(?:L['’])?[ÂA]me des poètes\s*<\/em>/gi, ame)
+      .replace('href="/chansons/le-diable-au-village">Dimanche prochain', 'href="/chansons/dimanche-prochain">Où irons-nous dimanche prochain ?')
+      .replace(/<em>Padam Padam, Mon manège à moi…<\/em>/i,
+        '<em class="song-title">Padam, padam…</em> et <em class="song-title">Mon manège à moi</em>')
+      .replace("ce jour-là, c'était un dimanche et pour payer", "pour payer")
+      .replace(" avait battu le rappel de tout les musiciens", ", avait battu le rappel de tous les musiciens")
+      .replace(/(<p>Nous sommes le 8 janvier 1951\.[\s\S]*?<\/p>)/i,
+        `$1\n<p><img src="/media/${django}" width="1280" height="1344" alt="Django Reinhardt jouant de la guitare" loading="lazy" decoding="async"></p>`)
+      .replace(/<img\b[^>]*src="\/media\/ondioline\.jpg"[^>]*>\s*/i, "")
+      .replace(/(<p>[-–]\s*C'est l'ondioline du père Jenny[^<]+<\/p>)/i,
+        `$1\n<p><img src="/media/${instrument}" width="1280" height="1280" alt="Clavier et meuble en bois d’une Ondioline de Georges Jenny" loading="lazy" decoding="async"></p>`)
+      .replace(/inventé par Georges Jenny à la fin des années '30/i, "mis au point par Georges Jenny au début des années 1940")
+      .replace(/du moins à en juger par la description qu'en fait <a href="http:\/\/granuvox\.com\/AVE_Aventuriers_Son\/ave_Ondioline\.htm"[^>]*>Alain de Filippis<\/a>[\s\S]*?(?= C'est ainsi que le miracle se produisit)/i,
+        'comme le montre le <a href="https://ondioline.com/about/">dossier consacré à l’Ondioline</a>. La pression des doigts sur les touches modulait l’attaque, un mouvement latéral du clavier produisait le vibrato et une genouillère permettait de régler le volume pendant le jeu.</p>\n<p>')
+      .replace(/<p>\s+C'est ainsi/, "<p>C'est ainsi")
+      .replace("même s'il fut fabriqué jusqu'à la mort de son inventeur en 1976, cet instrument est aujourd'hui bien oublié", "fabriquée jusque dans les années 1970, elle est longtemps restée méconnue")
+      .replace("Alain de Filippis, rapporte", "Alain de Filippis rapporte");
+    body = presentArticlePhotos(body, {
+      [django]: "Django Reinhardt au club Aquarium, à New York, vers novembre 1946.",
+      [instrument]: 'Une Ondioline de Georges Jenny, modèle des années 1950. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+    }, {
+      [django]: ["William P. Gottlieb, Library of Congress · restauration Adam Cuerden · domaine public", "https://commons.wikimedia.org/wiki/File:Django_Reinhardt_(Gottlieb_07301).jpg"],
+      [instrument]: ["ForgottenFuturesBB, Wikimedia Commons · image redimensionnée", "https://commons.wikimedia.org/wiki/File:Classic50sModelOndioline-1-A6A1448-Cleaned--Sam-Valle-Retouch.jpg"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');

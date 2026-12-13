@@ -708,6 +708,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 :is([data-article="55"], [data-article="56"]) .article-figure img[src$="/biblio-folle-jeunesse.jpg"] { width: min(100%, 14rem); }
 [data-article="56"] .article-figure img[src$="/vernet-les-bains-steinlen-1896.jpg"] { width: min(100%, 22rem); }
 [data-article="60"] .article-figure img[src$="/album-vrai-1981-cbs.jpg"] { width: min(100%, 21rem); }
+[data-article="62"] .article-figure img[src$="/django-reinhardt-gottlieb-1946.jpg"] { width: min(100%, 24rem); }
+[data-article="62"] .article-figure img[src$="/ondioline-modele-annees-1950.jpg"] { width: min(100%, 31rem); }
 [data-article="61"] .film-song-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
