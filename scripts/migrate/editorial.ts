@@ -1131,6 +1131,36 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 52) {
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const stage = '<p><img src="/media/trenet-comet-1951.jpg" width="1200" height="851" alt="Charles Trenet sur scène, à côté d’un piano" loading="lazy" decoding="async"></p>';
+    const liberation = '<p><img src="/media/liberation-paris-hotel-de-ville-1944.jpg" width="1280" height="950" alt="Réception de l’état-major des Forces françaises de l’intérieur à l’Hôtel de Ville de Paris" loading="lazy" decoding="async"></p>';
+    const portraits = '<p><img src="/media/bru2.jpg" width="156" height="216" alt="Charles Trenet souriant, coiffé d’un chapeau" loading="lazy" decoding="async"><img src="/media/bru3.jpg" width="160" height="110" alt="Charles Trenet les bras écartés, devant son ombre" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/vampire\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>\s*<em>\s*A force d’être gentil, on finit par être suspect\s*"\s*\(Charles Trenet\)\s*<\/em>\s*<\/p>/i,
+        '<p><em>« À force d’être gentil, on finit par être suspect »</em> (Charles Trenet)</p>');
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/bru[123]\.jpg"[^>]*>\s*/gi, "")
+      .replace(/<p>\s*<strong>\s*TRENET COLLABO \?\s*<\/strong>\s*<\/p>/i, "<h2>Trenet collabo ?</h2>")
+      .replace(/<p>\s*<strong>\s*TRENET PEDOPHILE \?\s*<\/strong>\s*<\/p>/i, "<h2>Trenet pédophile ?</h2>")
+      .replace(/<p>\s*<strong>\s*TRENET VAMPIRE \?\s*<\/strong>\s*<\/p>/i, "<h2>Trenet vampire ?</h2>")
+      .replace(/les <em>sanglots long<\/em>s de Verlaine/i,
+        'les vers de Paul Verlaine dans ' + song("verlaine", "Verlaine"))
+      .replace(/<a\s+href="\/chansons\/(si-tu-vas-a-paris|douce-france)"[^>]*>\s*<em(?: class="song-title")?>\s*([^<>]+?)\s*<\/em>\s*<\/a>\s*/gi,
+        (_match, slug: string, title: string) => song(slug, title) + (slug === "si-tu-vas-a-paris" ? " " : ""))
+      .replace("fut convoqué à comparaître devant un de ces affreux tribunaux d’épuration", "fut convoqué devant le comité d’épuration")
+      .replace(/Il n'y avait rien à lui reprocher, il fut donc totalement blanchi\. Aucun blâme, aucun jugement\.{2,}/i,
+        'Le comité lui interdit de se produire pendant dix mois, une sanction ensuite ramenée à trois mois. <a href="/articles/128-1945-charles-trenet-face-au-comite-d-epuration">Le dossier du comité d’épuration revient sur cette décision.</a>')
+      .replace(/<h2>Trenet pédophile \?<\/h2>/, liberation + '\n<h2>Trenet pédophile ?</h2>')
+      .replace(/<h2>Trenet vampire \?<\/h2>/, portraits + '\n<h2>Trenet vampire ?</h2>');
+    body = presentArticlePhotos(stage + '\n' + body, {
+      "trenet-comet-1951.jpg": "Charles Trenet sur scène en 1951.",
+      "liberation-paris-hotel-de-ville-1944.jpg": "À la Libération de Paris, l’état-major des FFI est reçu à l’Hôtel de Ville, le 25 août 1944.",
+      "bru2.jpg": "Portrait de Charles Trenet.",
+      "bru3.jpg": "Charles Trenet, les bras écartés, devant son ombre.",
+    }, {
+      "trenet-comet-1951.jpg": ["Comet Photo AG, ETH-Bibliothek Zürich (Com_X-T011-002), image redimensionnée", "https://commons.wikimedia.org/wiki/File:Charles_Trenet_-_1951_-_2.jpg"],
+      "liberation-paris-hotel-de-ville-1944.jpg": ["Paris Musées / musée Carnavalet, PH20215 (CC0)", "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/liberation-de-paris-25-aout-1944-reception-a-l-hotel-de-ville-de-l-etat"],
+    }).replace("image redimensionnée</a>", 'image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
   }
   if (id === 55) {
     const castillet = cover("trenet-castillet.jpg", "article-photo")

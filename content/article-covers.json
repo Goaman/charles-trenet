@@ -38,6 +38,7 @@
   {"id": 49, "cover": "perpignan-maison.jpg"},
   {"id": 50, "cover": "bruel-aznavour.jpg"},
   {"id": 51, "cover": "noel-coward-allan-warren.jpg"},
+  {"id": 52, "cover": "trenet-comet-1951.jpg"},
   {"id": 53, "cover": "album-fidele-71.jpg"},
   {"id": 55, "cover": "trenet-bausil.jpg"},
   {"id": 56, "cover": "bausil-portrait-chapeau.jpg", "lead": {"from": "bausil.jpg", "alt": "Portrait d’Albert Bausil"}},
