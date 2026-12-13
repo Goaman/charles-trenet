@@ -1162,6 +1162,42 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "liberation-paris-hotel-de-ville-1944.jpg": ["Paris Musées / musée Carnavalet, PH20215 (CC0)", "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/liberation-de-paris-25-aout-1944-reception-a-l-hotel-de-ville-de-l-etat"],
     }).replace("image redimensionnée</a>", 'image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>');
   }
+  if (id === 53) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const olympia = '<p><img src="/media/facade-olympia-71.jpg" width="247" height="310" alt="La façade de l’Olympia où s’affichent les noms de Charles Trenet et de Jacqueline Boyer" loading="lazy" decoding="async"></p>';
+    const profile = '<p><img src="/media/profil.jpg" width="176" height="238" alt="Charles Trenet de profil, micro à la main" loading="lazy" decoding="async"></p>';
+    const father = '<p><img src="/media/papafidel.jpg" width="91" height="213" alt="Le père de Claude Le Saint déguisé en Charles Trenet" loading="lazy" decoding="async"></p>';
+    const author = '<p><img src="/media/fidel.jpg" width="100" height="120" alt="Portrait de Claude Le Saint" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/fidel\.jpg"[^>]*>\s*/i, "")
+      .replace("bien évidement", "bien évidemment");
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/profil\.jpg"[^>]*>\s*/i, "")
+      .replace(/<em(?: class="song-title")?>\s*<a\s+href="\/chansons\/ou-sont-ils-donc"[^>]*>[^<]+<\/a>\s*,\s*<\/em>/i,
+        song("ou-sont-ils-donc", "Où sont-ils donc ?") + ",")
+      .replace("A l'instar de sa chanson", "À l’instar de sa chanson")
+      .replace("c'est moi qui faisait", "c’est moi qui faisais")
+      .replace("s'il sortait à Quel", "s’il sortait ? Quel")
+      .replace("me demanda-t-il ?", " me demanda-t-il ?")
+      .replace("fixé sur un pied? à 1 mètre", "fixé sur un pied, à 1 mètre")
+      .replace("je ne comprend pas", "je ne comprends pas")
+      .replace(/<em>"Oh oui, je me souviens c’était aux "\s*Etoiles de la chanson",<\/em>s'exclama-t-il\.\s*<em>([^<]+?)"<\/em>/i,
+        "<em>« Oh oui, je me souviens, c’était aux Étoiles de la chanson »</em>, s’exclama-t-il. <em>« $1 »</em>")
+      .replace(/(?:<br\s*\/?>\s*)?<img\b[^>]*\ssrc="\/media\/papafidel\.jpg"[^>]*>\s*/i,
+        '</p>\n' + profile + '\n<p>')
+      .replace("Pendant qu'il dédicaçait mes photos. Je m'enhardis", "Pendant qu’il dédicaçait mes photos, je m’enhardis")
+      .replace(/Charles s'en souvenait et rigola\.<\/p>/, "Charles s'en souvenait et rigola.</p>\n" + father)
+      .replace(/<em>\s*La romance de Paris,\s*<a\s+href="\/chansons\/boum"[^>]*>[^<]+<\/a>,\s*<a\s+href="\/chansons\/je-chante"[^>]*>[^<]+<\/a>,\s*<\/em>/i,
+        song("la-romance-de-paris", "La romance de Paris") + ", " + song("boum", "Boum !") + ", " + song("je-chante", "Je chante"))
+      .replace("Très touché par ses gentilles paroles, à la demande unanime, entonna alors",
+        "J’étais très touché par ses gentilles paroles. À la demande unanime du public, Charles entonna alors");
+    const more = '<p><small>Voir aussi <a href="/articles/129-1971-charles-trenet-a-l-olympia">le programme et les archives de l’Olympia 1971</a> et <a href="https://www.lemonde.fr/archives/article/1971/05/10/charles-trenet-a-l-olympia_2477350_1819218.html">le compte rendu de Claude Sarraute dans <em>Le Monde</em></a>.</small></p>';
+    body = presentArticlePhotos(olympia + "\n" + body + "\n" + author + "\n" + more, {
+      "facade-olympia-71.jpg": "Charles Trenet et Jacqueline Boyer à l’affiche de l’Olympia en 1971.",
+      "profil.jpg": "Charles Trenet de profil, photographié par Claude Le Saint sur son téléviseur.",
+      "papafidel.jpg": "Le père de Claude Le Saint, lui aussi admirateur de Charles Trenet.",
+      "fidel.jpg": "Claude Le Saint, dit Fidel, auteur du témoignage.",
+    });
+  }
   if (id === 55) {
     const castillet = cover("trenet-castillet.jpg", "article-photo")
       .replace('alt=""', 'alt="Charles Trenet fait un signe de la main près du Castillet"');
