@@ -1198,6 +1198,29 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "fidel.jpg": "Claude Le Saint, dit Fidel, auteur du témoignage.",
     });
   }
+  if (id === 54) {
+    const statue = '<p><img src="/media/godefroid-de-bouillon-place-royale.jpg" width="868" height="1320" alt="Statue équestre de Godefroid de Bouillon sur la place Royale à Bruxelles" loading="lazy" decoding="async"></p>';
+    const crusader = '<p><img src="/media/croisade.jpg" width="100" height="208" alt="Illustration d’un croisé à cheval" loading="lazy" decoding="async"></p>';
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/jld\.jpg"[^>]*>\s*/i, "");
+    body = body
+      .replace(/Ce mari d'une certaine\s*<a\s+href="\/chansons\/la-dame-de-beziers"[^>]*>\s*<em(?: class="song-title")?>Dame de Béziers<\/em>\s*<\/a>/i,
+        'Prenez le mari de ' + song("la-dame-de-beziers", "La dame de Béziers"))
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/croisade\.jpg"[^>]*>\s*/i, crusader + "\n<p>")
+      .replace(/<a\s+href="\/chansons\/pauvre-georges-andre"[^>]*>\s*<em(?: class="song-title")?>\s*Pauvre Georges-André\s*<\/em>\s*<\/a>\s*\?/i,
+        song("pauvre-georges-andre", "Pauvre Georges-André") + " ?")
+      .replace("Geprges-André", "Georges-André")
+      .replace("la transformer un piège", "la transformer en piège")
+      .replace("perpétuité…et", "perpétuité… et")
+      .replace(/(constat horrifique\s*:)\s*<br\s*\/?>\s*<em>(Quand il revint[\s\S]*?)<\/em>\s*<br\s*\/?>\s*\(Maman était passée par là\)\.\s*<br\s*\/?>\s*<em>(Les garde-manger[\s\S]*?)"\s*<\/em>\s*<br\s*\/?>\s*\(Quelle horreur !\)\s*<br\s*\/?>\s*<em>(Le gaz coupé[\s\S]*?)<\/em><\/p>/i,
+        '$1</p>\n<blockquote><p>$2<br>(Maman était passée par là.)</p><p>$3<br>(Quelle horreur !)</p><p>$4</p></blockquote>');
+    body = presentArticlePhotos(statue + "\n" + body, {
+      "godefroid-de-bouillon-place-royale.jpg": "La statue équestre de Godefroid de Bouillon, œuvre d’Eugène Simonis, place Royale à Bruxelles.",
+      "croisade.jpg": "Un croisé à cheval.",
+    }, {
+      "godefroid-de-bouillon-place-royale.jpg": ["Romainbehar, Wikimedia Commons (CC0, photo redimensionnée)", "https://commons.wikimedia.org/wiki/File:Bruxelles_-_Place_Royale_-_Statue_%C3%A9questre_de_Godefroid_de_Bouillon_(Louis-Eug%C3%A8ne_Simonis).jpg"],
+    });
+  }
   if (id === 55) {
     const castillet = cover("trenet-castillet.jpg", "article-photo")
       .replace('alt=""', 'alt="Charles Trenet fait un signe de la main près du Castillet"');
