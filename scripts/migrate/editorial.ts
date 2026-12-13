@@ -1340,6 +1340,30 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [score]: 'Couverture de la partition de <em class="song-title"><a href="/chansons/je-chante">Je chante</a></em>, éditions Raoul Breton.',
     });
   }
+  if (id === 59) {
+    const book = "mes-jeunes-annees-laffont-1978.webp";
+    const journal = "biblio-europe-805.jpg";
+    const quay = "bouquiniste-quai-megisserie-paris.jpg";
+    const bookTitle = '<cite>Mes jeunes années</cite>';
+    const quotedBookTitle = /<em>\s*["“«]\s*Mes Jeunes Années\s*["”»]\s*<\/em>/gi;
+    intro = intro.replace(/<img\b[^>]*src="\/media\/autographe2\.jpg"[^>]*>\s*/i, "")
+      .replace(quotedBookTitle, bookTitle);
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/mesjeunes\.gif"[^>]*>\s*/i, "")
+      .replace(quotedBookTitle, bookTitle)
+      .replace(/<em>\s*["“«]\s*Europe\s*-\s*revue littéraire mensuelle\s*["”»]\s*<\/em>/i, "<cite>Europe</cite>")
+      .replace(/(<p>Il y a un an,[\s\S]*?<\/p>)/i,
+        `$1\n<p><img src="/media/${quay}" width="1280" height="853" alt="Boîtes de bouquinistes ouvertes quai de la Mégisserie, à Paris" loading="lazy" decoding="async"></p>`)
+      .replace(/(<p>Il y avait beaucoup de monde\.[\s\S]*?<\/p>)/i,
+        `$1\n<p><img src="/media/${journal}" width="200" height="344" alt="Couverture de la revue Europe consacrée à Charles Trenet" loading="lazy" decoding="async"> <img src="/media/${book}" width="280" height="456" alt="Couverture du livre Mes jeunes années" loading="lazy" decoding="async"></p>`);
+    body = presentArticlePhotos(body, {
+      [quay]: 'Un bouquiniste quai de la Mégisserie, à Paris, en 2020. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+      [journal]: 'La revue <cite>Europe</cite>, n° 805, mai 1996.',
+      [book]: `${bookTitle}, Charles Trenet et Marie-Louise Caussat-Trenet, Robert Laffont, 1978.`,
+    }, {
+      [quay]: ["Photo de Polymagou, Wikimedia Commons, version redimensionnée", "https://commons.wikimedia.org/wiki/File:Bouquiniste,_quai_de_la_M%C3%A9gisserie,_Paris_1er.jpg"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
