@@ -27,6 +27,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   }
   const result = segments.join("") + source.slice(end);
   if (id === 57 && field === "body") return integrale6SongTitles(result);
+  if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
   if (id === 120) return alhambraSongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
   if (id === 126) return theatreDeLaVilleSongTitles(field, result);
@@ -78,6 +79,37 @@ function integrale6SongTitles(html: string): string {
       });
       return `<div class="fiche-tracks"><div class="fiche-tracklists">${lists.join("")}</div></div>`;
     });
+}
+
+function lesMotsDeTrenetSongTitles(html: string): string {
+  const songList = (fragment: string) => {
+    const entries = fragment
+      .replace(/<\/?em\b[^>]*>/g, "")
+      .replace(/<br\s*\/?>\s*<\/a>/g, "</a><br>")
+      .replace(/\s+<\/a>/g, "</a>")
+      .replace(/<\/a>\s*(?=\()/g, "</a> ")
+      .split(/<br\s*\/?>/);
+    const items = entries.map((entry) => {
+      const titles = emphasizeSongLinks(entry.trim())
+        .replace(/<a href="\/textes\/[^"]+">[^<]+<\/a>/g, "<em>$&</em>");
+      return `<li>${titles}</li>`;
+    });
+    return `<ul>${items.join("")}</ul>`;
+  };
+  return html
+    .replace(/<em>Les oiseaux me donnent envie de chanter<\/em>/i,
+      '<em class="song-title"><a href="/chansons/les-oiseaux-me-donnent-envie-de-chanter">Les oiseaux me donnent envie de chanter</a></em>')
+    .replace(/<em>\s*je n'ai pas aimé la mort\s*<\/em>\s*<a href="\/chansons\/la-folle-complainte">\s*<em>\s*\(La folle complainte\)\s*<\/em>\s*<\/a>/i,
+      '« je n’ai pas aimé la mort » (<em class="song-title"><a href="/chansons/la-folle-complainte">La folle complainte</a></em>)')
+    .replace(/<p>(<em>Mourir au printemps[\s\S]*?)<\/p>/i,
+      (_paragraph, titles: string) => songList(titles.replace("Mourir au printemps", '<a href="/chansons/mourir-au-printemps">Mourir au printemps</a>')))
+    .replace(/<p>(<a href="\/chansons\/je-chante">[\s\S]*?)<br>\s*\.{3}\s*<br>([^<]+)<\/p>/i,
+      (_paragraph, titles: string, closing: string) => songList(titles
+        .replace("Histoire d'un monsieur", "L’histoire d’un monsieur")
+        .replace(/(<a href="\/chansons\/sans-famille">)<em>Scène de famille<\/em>\s*<\/a>/i, "$1Sans famille (Scène de famille)</a>")
+        .replace(/\(un japonais tué\)/, "(un Japonais tué)")) + `<p>${closing}</p>`)
+    .replace(/<a href="\/chansons\/si-tu-vas-a-paris">\s*<em>Si tu vas à Paris<\/em>\s*<\/a>/i,
+      (link) => emphasizeSongLinks(link.replace(/<\/?em>/g, "").replace(/\s+<\/a>/, "</a>")));
 }
 
 function alhambraSongTitles(field: Field, html: string): string {

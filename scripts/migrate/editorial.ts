@@ -1312,6 +1312,34 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [filename]: ["Frémeaux &amp; Associés", "https://www.fremeaux.com/fr/538-charles-trenet-integrale-vol-6-1939-1951-3448960208628-fa086.html"],
     });
   }
+  if (id === 58) {
+    const portrait = "trenet-comet-1951-portrait.jpg";
+    const score = "petit-format-je-chante.jpg";
+    intro = largerImage(intro, "cartecoul.jpg", portrait, 899, 1200)
+      .replace(/(<img\b[^>]*src="\/media\/trenet-comet-1951-portrait\.jpg")([^>]*?)\s+alt="[^"]*"/,
+        '$1$2 alt="Portrait de Charles Trenet en 1951"');
+    intro = presentArticlePhotos(intro, {
+      [portrait]: 'Charles Trenet en 1951. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+    }, {
+      [portrait]: ["Comet Photo AG, ETH-Bibliothek Zürich (Com_X-T011-001), portrait recadré et redimensionné", "https://commons.wikimedia.org/wiki/File:Charles_Trenet_-_1951_-_1_(cropped).jpg"],
+    });
+    body = body
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/partitions\.jpg"[^>]*>([\s\S]*?)<\/p>/,
+        (_paragraph, words: string) => {
+          const entries = [...words.matchAll(/(?:^|<br\s*\/?>)\s*(\d+)\s+([^<]+)/g)];
+          if (entries.length !== 20) return `<p>${words}</p>`;
+          const items = entries.map(([, count, label]) => {
+            const word = label!.trim().toLocaleLowerCase("fr").replace("ami (e)", "ami(e)");
+            return `<li><span>${word}</span> <strong>${count}</strong></li>`;
+          });
+          return `<ul class="word-frequencies">${items.join("")}</ul>`;
+        })
+      .replace(/(?=<p>Ne comptez pas sur moi)/,
+        `<p><img src="/media/${score}" width="276" height="450" alt="Couverture illustrée de la partition Je chante" loading="lazy" decoding="async"></p>\n`);
+    body = presentArticlePhotos(body, {
+      [score]: 'Couverture de la partition de <em class="song-title"><a href="/chansons/je-chante">Je chante</a></em>, éditions Raoul Breton.',
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');

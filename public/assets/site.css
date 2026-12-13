@@ -711,6 +711,24 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="57"] .fiche-tracklists { margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 [data-article="57"] .fiche-tracklists h3 { margin: 0 0 .4rem; font: 700 1rem/1.5 var(--ui); }
 [data-article="57"] .fiche-tracklists li + li { margin-top: .25rem; }
+[data-article="58"] .article-figure img[src$="/trenet-comet-1951-portrait.jpg"] { width: min(100%, 20rem); }
+[data-article="58"] .article-figure img[src$="/petit-format-je-chante.jpg"] { width: min(100%, 276px); }
+[data-article="58"] .word-frequencies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .25rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+[data-article="58"] .word-frequencies li {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: 0;
+  padding: .2rem .35rem;
+  border-bottom: 1px solid var(--line);
+}
+[data-article="58"] .word-frequencies strong { font-variant-numeric: tabular-nums; }
 [data-article="116"] .article-figure figcaption { hyphens: none; }
 [data-article="117"] .article-figure img[src$="/bausil-portrait-chapeau.jpg"] { width: min(100%, 19rem); }
 [data-article="117"] .article-figure img[src$="/eglise-saint-jacques-perpignan.jpg"] { width: min(100%, 24rem); }
