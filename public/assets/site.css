@@ -723,6 +723,9 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="67"] .song-excerpt figcaption { margin: 0 0 .4rem; font-weight: 600; }
 [data-article="67"] .song-excerpt blockquote { margin: 0; }
 [data-article="67"] .song-excerpt blockquote p { margin: 0; }
+
+[data-article="68"] .article-figure img[src$="/opera-comique-salle-favart-2008.jpg"],
+[data-article="68"] .article-figure img[src$="/ile-d-amour-statue-la-varenne.jpg"] { width: min(100%, 22rem); }
 [data-article="61"] .film-song-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

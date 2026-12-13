@@ -1579,6 +1579,50 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [manuscript]: 'Manuscrit de <em class="song-title"><a href="/chansons/revoir-paris">Revoir Paris</a></em>, daté du 1er janvier 1947.',
     });
   }
+  if (id === 68) {
+    const favart = "opera-comique-salle-favart-2008.jpg";
+    const statue = "ile-d-amour-statue-la-varenne.jpg";
+    const favartPhoto = '<img src="/media/' + favart + '" width="960" height="1280" alt="Balcons dorés de la salle Favart à l’Opéra-Comique" loading="lazy" decoding="async">';
+    const statuePhoto = cover(statue, "article-photo")
+      .replace('alt=""', 'alt="Deux amoureux en bronze, assis face à la Marne"');
+    const songNames: Record<string, string> = {
+      "y-a-d-la-joie": "Y’a d’la joie !",
+      "boum": "Boum !",
+      "que-reste-t-il-de-nos-amours": "Que reste-t-il de nos amours ?",
+      "la-mer": "La mer",
+      "a-la-porte-du-garage": "À la porte du garage",
+    };
+    intro = intro.replace(/<img\b[^>]*src="\/media\/legion\.jpg"[^>]*>\s*/i, "");
+    body = body
+      .replace(/<p>(?=\s*En entrant)/i, "<h2>18 mai 2003</h2>\n<p>")
+      .replace(/<br\s*\/?>\s*(<img\b[^>]*src="\/media\/conference\.jpg"[^>]*>)\s*<br\s*\/?>\s*(Le lendemain, le 19 mai,[\s\S]*?<\/p>)/i,
+        '</p>\n<h2>19 mai 2003 à l’Opéra-Comique</h2>\n<p>$2\n<p>' + favartPhoto + '</p>\n<p>$1</p>')
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/(?:lebon|orange1)\.jpg"[^>]*>)\s*([\s\S]*?<\/p>)/gi,
+        (_paragraph, photo: string, prose: string) => '<p>' + prose + '\n<p>' + photo.replace(/\sstyle="[^"]*"/, "") + '</p>')
+      .replace(/<p>Quelques jours plus tard, en flânant[\s\S]*?<\/p>/,
+        (paragraph) => '<h2>À La Varenne</h2>\n' + paragraph.replace("des vers connus :", 'des vers de <em class="song-title"><a href="/chansons/revoir-paris">Revoir Paris</a></em> :') + '\n<p>' + statuePhoto + '</p>')
+      .replace(/<em>L['’]âme d['’]un poète<\/em>/, "<cite>L’âme d’un poète</cite>")
+      .replace(/<a href="\/chansons\/y-a-d-la-joie">\s*<em>[^<]+<\/em>\s*<\/a>\s*[!]/gi,
+        '<a href="/chansons/y-a-d-la-joie"><em>Y’a d’la joie</em></a>')
+      .replace(/<a href="\/chansons\/([^"]+)">\s*<em>([^<]+)<\/em>\s*<\/a>|<em>\s*<a href="\/chansons\/([^"]+)">([^<]+)<\/a>\s*<\/em>/gi,
+        (_markup, linkedSlug: string | undefined, linkedTitle: string | undefined, italicSlug: string | undefined, italicTitle: string | undefined) => {
+          const slug = linkedSlug ?? italicSlug!;
+          const title = songNames[slug] ?? (linkedTitle ?? italicTitle!).trim();
+          return '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+        })
+      .replace(/<em>\s*Y['’]\s*a d['’]la joie\s*!?\s*<\/em>(?:\s*!)?/gi,
+        '<em class="song-title"><a href="/chansons/y-a-d-la-joie">Y’a d’la joie !</a></em>');
+    body = presentArticlePhotos(body, {
+      "lebon.jpg": "Christian Lebon et Charles Trenet.",
+      "conference.jpg": "Billet de la conférence-concert en hommage à Charles Trenet, le 19 mai 2003.",
+      "orange1.jpg": "Georges El Assidi, Christian Lebon, Jacques Pessis et Charles Trenet.",
+      [favart]: 'La salle Favart, à l’Opéra-Comique, photographiée en 2008 par Andreas Praefcke. Image redimensionnée · <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>.',
+      [statue]: "La sculpture de l’Île d’Amour sur les bords de Marne, à La Varenne.",
+    }, {
+      [favart]: ["Photo sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Salle_Favart_auditorium.jpg"],
+      [statue]: ["Voir « Un dimanche au bord de l’eau… »", "/articles/102-un-dimanche-au-bord-de-l-eau-la-varenne-juillet-2012"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');
