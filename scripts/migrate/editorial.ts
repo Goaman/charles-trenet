@@ -1364,6 +1364,37 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [quay]: ["Photo de Polymagou, Wikimedia Commons, version redimensionnée", "https://commons.wikimedia.org/wiki/File:Bouquiniste,_quai_de_la_M%C3%A9gisserie,_Paris_1er.jpg"],
     });
   }
+  if (id === 60) {
+    const drawing = "cocteaublanc.jpg";
+    const album = "album-vrai-1981-cbs.jpg";
+    const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+    const vrai = song("vrai-vrai-vrai", "Vrai ! Vrai ! Vrai !");
+    intro = largerImage(intro, "cocteaublanc2.jpg", drawing, 200, 306)
+      .replace(/(<img\b[^>]*src="\/media\/cocteaublanc\.jpg"[^>]*?)\balt="[^"]*"/,
+        '$1alt="Charles Trenet représenté avec des ailes d’ange dans un dessin de Jean Cocteau"')
+      .replace(/<em>l['’]Âne qui mange des roses<\/em>/i, "<cite>L’Âne qui mange des roses</cite>");
+    intro = presentArticlePhotos(intro, {
+      [drawing]: "Charles Trenet en ange, dessin de Jean Cocteau.",
+    });
+    body = body
+      .replace(/<em>\s*<a href="\/chansons\/johnny-tu-me-manques">[\s\S]*?<\/em>/i,
+        [song("johnny-tu-me-manques", "Johnny, tu me manques"), song("banlieue-de-banlieue", "Banlieue de banlieue"),
+          song("l-abbe-a-l-harmonium", "L’abbé à l’harmonium")].join(", "))
+      .replace(/<em>\s*<a href="\/chansons\/y-a-un-grillon-dans-la-maison">[^<]+<\/a>\s*<\/em>\s*(?=<\/p>)/i,
+        song("y-a-un-grillon-dans-la-maison", "Y’a un grillon dans la maison") + ".")
+      .replace(/, Frédérica, confirme que <em>\s*<a href="\/chansons\/michelle-j-aimerais-tant">[^<]+<\/a>\s*<\/em>/i,
+        `, ${song("frederica", "Frédérica")}, confirme, dans ${song("michelle-j-aimerais-tant", "Michelle, j’aimerais tant")}, que le prénom`)
+      .replace(/du <em>\s*<a href="\/chansons\/le-jardin-extraordinaire">[^<]+<\/a>\s*<\/em>/i,
+        `dans ${song("le-jardin-extraordinaire", "Le jardin extraordinaire")}`)
+      .replace(/<img\b[^>]*src="\/media\/interrogation\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>\s*<em>(vrai le petit pensionnaire[\s\S]*?)<\/em>\s*<br\s*\/?>\s*\(<em>\s*<a href="\/chansons\/vrai-vrai-vrai">[^<]+<\/a>\s*<\/em>\)\s*<\/p>/i,
+        `<blockquote><p>$1</p></blockquote>\n<p>${vrai} (1981)</p>\n<p><img src="/media/${album}" width="857" height="859" alt="Pochette du 33-tours de Charles Trenet paru chez CBS en 1981" loading="lazy" decoding="async"></p>`);
+    body = presentArticlePhotos(body, {
+      [album]: "<cite>Vrai ! Vrai ! Vrai !</cite>, 33-tours paru chez CBS en 1981.",
+    }, {
+      [album]: ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/70728.html"],
+    });
+  }
   if (id === 70) {
     const douceFrance = cover("douce-france-gerbeau.jpg", "article-photo")
       .replace('alt=""', 'alt="Partition de Douce France avec les portraits de Charles Trenet et Roland Gerbeau"');

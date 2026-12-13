@@ -707,6 +707,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="54"] .article-figure img[src$="/godefroid-de-bouillon-place-royale.jpg"] { width: min(100%, 22rem); }
 :is([data-article="55"], [data-article="56"]) .article-figure img[src$="/biblio-folle-jeunesse.jpg"] { width: min(100%, 14rem); }
 [data-article="56"] .article-figure img[src$="/vernet-les-bains-steinlen-1896.jpg"] { width: min(100%, 22rem); }
+[data-article="60"] .article-figure img[src$="/album-vrai-1981-cbs.jpg"] { width: min(100%, 21rem); }
 [data-article="57"] .article-figure img.article-photo { width: min(100%, 30rem); }
 [data-article="57"] .fiche-tracklists { margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 [data-article="57"] .fiche-tracklists h3 { margin: 0 0 .4rem; font: 700 1rem/1.5 var(--ui); }
