@@ -1785,11 +1785,49 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       '. <a href="https://www.ordre-national.gouv.qc.ca/membres/membre.asp?id=327">Notice de l’Ordre national du Québec</a>.</p>';
   }
   if (id === 72) {
-    body = largerImage(body, "wagon-foudres.jpg", "wagon-foudres-orleans.webp", 740, 470)
-      .replace(/<br>(<img\b[^>]*src="\/media\/wagon-foudres-orleans\.webp"[^>]*>)<br>/, (_, image: string) => {
-        const postcard = image.replace('alt=""', 'alt="Convoi de wagons-foudres chargés de tonneaux de vin en gare d’Orléans" class="article-photo"');
-        return `</p>\n<figure class="article-figure">${postcard}<figcaption>Carte postale montrant des wagons-foudres en gare d’Orléans.</figcaption></figure>\n<p>`;
-      });
+    const expo = "wagon-bi-foudre-train-capitale-2003.jpg";
+    const drawing = "train-notes-trenet.jpg";
+    const postcard = "wagon-foudres-orleans.webp";
+    const song = (slug: string, title: string) =>
+      '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const expoPhoto = '<img src="/media/' + expo + '" width="1280" height="960" alt="Deux grands tonneaux en bois sur un wagon exposé sur les Champs-Élysées" loading="lazy" decoding="async">';
+    const drawingPhoto = intro.match(/<img\b[^>]*src="\/media\/train-notes-trenet\.jpg"[^>]*>/i)?.[0];
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/train-notes-trenet\.jpg"[^>]*>\s*/i, "")
+      .replace("découvrir les trains d'autrefois.", 'découvrir les trains d’autrefois à l’exposition <a href="https://www.50ans-citedutrain.com/chapitre/1976-2005/">« Train Capitale »</a>.')
+      .replace("Champs Elysées, entre la Place de la Concorde et le Rond Point", "Champs-Élysées, entre la place de la Concorde et le Rond-Point")
+      .replace(/chataigniers/g, "châtaigniers")
+      .replace("Il y avaient", "Il y avait");
+    intro = presentArticlePhotos(intro + '\n<p>' + expoPhoto + '</p>', {
+      [expo]: 'Le wagon bi-foudre à l’exposition « Train Capitale », sur les Champs-Élysées le 29 mai 2003. Photo de Patrick Giraud, redimensionnée · <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>.',
+    }, {
+      [expo]: ["Photo sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:France_Paris_Champs_Elysees_Wagon_bi_foudres.JPG"],
+    });
+
+    body = largerImage(body, "wagon-foudres.jpg", postcard, 740, 470)
+      .replace(/<figure\b[^>]*>\s*(<img\b[^>]*src="\/media\/wagon-foudres-orleans\.webp"[^>]*>)\s*<figcaption>[\s\S]*?<\/figcaption>\s*<\/figure>/i, '<p>$1</p>')
+      .replace(/(<img\b[^>]*src="\/media\/wagon-foudres-orleans\.webp"[^>]*?)\balt="[^"]*"/i,
+        '$1alt="Convoi de wagons-foudres en gare d’Orléans sur une carte postale ancienne"')
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/trenet-train\.jpg"[^>]*>)\s*(Dans un interview[\s\S]*?<\/p>)/i, '<p>$2\n<p>$1</p>')
+      .replace(/<p>Dans un interview accordé a Claude Chebel, Charles a confié\s*<em>([\s\S]*?)<\/em>\s*<\/p>/i,
+        '<p>Dans un entretien accordé à Claude Chebel, Charles a confié :</p>\n<blockquote><p>$1</p></blockquote>')
+      .replace(/<p>(Il s['’]est même dessiné[\s\S]*?<\/p>)/i, (paragraph) =>
+        drawingPhoto ? paragraph + '\n<p>' + drawingPhoto + '</p>' : paragraph)
+      .replace(/<a href="\/chansons\/je-fais-la-course-avec-le-train">\s*\(\s*<em>Je fais la course avec le train\s*[-–]\s*(\d{4})<\/em>\s*\)\s*<\/a>/i,
+        '(' + song("je-fais-la-course-avec-le-train", "Je fais la course avec le train") + ', $1)')
+      .replace(/<em>\s*(?:<a href="\/chansons\/la-mer">)?La Mer(?:<\/a>)?\s*<\/em>/gi, song("la-mer", "La mer"))
+      .replace(/<a href="\/chansons\/(le-revenant|fidele)">\s*<em(?: class="song-title")?>([^<]+)<\/em>\s*<\/a>/gi,
+        (_link, slug: string, title: string) => song(slug, title.trim()))
+      .replace(/<p>(?=Depuis le jour de sa naissance)/i, '<h2>Les trains de son enfance</h2>\n<p>')
+      .replace(/(les express<\/em>\.)\s*(?=Parmi ces vieux wagons)/i, '$1</p>\n<h2>Les wagons de l’exposition</h2>\n<p>')
+      .replace("Il consistait d'un plateforme avec deux énormes tonneaux, fabriqués en bois, installés côte à côte.", "Il portait deux énormes tonneaux en bois montés sur une plateforme.")
+      .replace(/<p>(?=Dans un entretien accordé)/i, '<h2>Les trains dans ses chansons et ses dessins</h2>\n<p>')
+      .replace(/chataigniers/g, "châtaigniers");
+    body = presentArticlePhotos(body, {
+      [postcard]: "Les wagons-foudres de la maison Dessaux fils à leur arrivée en gare d’Orléans, sur une carte postale ancienne.",
+      "trenet-train.jpg": "Charles Trenet et ses compagnons à la fenêtre d’un train.",
+      [drawing]: "Autoportrait de Charles Trenet en locomotive, avec des notes de musique au-dessus de la cheminée.",
+    });
   }
   if (id === 73) {
     const photo = cover("la-coupole-paris.jpg", "article-photo")
