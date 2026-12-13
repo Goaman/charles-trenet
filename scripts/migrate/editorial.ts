@@ -1226,11 +1226,33 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace('alt=""', 'alt="Charles Trenet fait un signe de la main près du Castillet"');
     const bausil = cover("trenet-bausil.jpg", "article-photo")
       .replace('alt=""', 'alt="Albert Bausil, à gauche, avec le jeune Charles Trenet"');
+    if (!body.includes("/media/trenet-castillet.jpg")) {
+      body = body
+        .replace(/<p>C['’]est \(\.\.\.\) en 1926,[\s\S]*?<\/p>/, (paragraph) =>
+          `${paragraph}\n<figure class="article-figure">${castillet}<figcaption>Charles Trenet près du Castillet, à Perpignan.</figcaption></figure>`)
+        .replace(/<p>Mais le grand initiateur,[\s\S]*?<\/p>/, (paragraph) =>
+          `${paragraph}\n<figure class="article-figure">${bausil}<figcaption>Albert Bausil et le jeune Charles Trenet.</figcaption></figure>`);
+    }
+    const postcard = '<p><img src="/media/perpignan-palmarium-1909.jpg" width="1625" height="1090" alt="Carte postale ancienne du café du Palmarium, place Arago à Perpignan" loading="lazy" decoding="async"></p>';
+    const book = '<p><img src="/media/biblio-folle-jeunesse.jpg" width="401" height="605" alt="Couverture du livre La folle jeunesse de Charles Trenet, de Bernard Revel" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/revel\.jpg"[^>]*>\s*/i, "")
+      .replace(/ouvrage\s*(?:"|&quot;)LA FOLLE JEUNESSE DE CHARLES TRENET(?:"|&quot;)\.<\/em>/i,
+        'ouvrage</em> <em>La folle jeunesse de Charles Trenet</em>.');
     body = body
-      .replace(/<p>C['’]est \(\.\.\.\) en 1926,[\s\S]*?<\/p>/, (paragraph) =>
-        `${paragraph}\n<figure class="article-figure">${castillet}<figcaption>Charles Trenet près du Castillet, à Perpignan.</figcaption></figure>`)
-      .replace(/<p>Mais le grand initiateur,[\s\S]*?<\/p>/, (paragraph) =>
-        `${paragraph}\n<figure class="article-figure">${bausil}<figcaption>Albert Bausil et le jeune Charles Trenet.</figcaption></figure>`);
+      .replace(/(<p>Voici la version Trenet\s*:[\s\S]*?<\/p>)/i, "$1\n" + postcard)
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/trenetbausil\.jpg"[^>]*>\s*/i,
+        '<p><img src="/media/trenetbausil.jpg" width="152" height="220" alt="Le jeune Charles Trenet et Albert Bausil debout" loading="lazy" decoding="async"></p>\n<p>')
+      .replace('il a créé <em>Le Coq catalan</em>', 'il a créé <em><a href="https://presselocaleancienne.bnf.fr/ark:/12148/cb327483295">Le Coq catalan</a></em>')
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/follejeunesse\.jpg"[^>]*>[\s\S]*?<\/p>\s*$/i,
+        '<p>Extrait de <em><a href="https://catalogue.bnf.fr/ark:/12148/cb38897957v">La folle jeunesse de Charles Trenet</a></em>, de Bernard Revel (Mare Nostrum, 2002).</p>\n' + book)
+      .replace(/Lire la 2ème partie\.\.\./i, "Lire la deuxième partie");
+    body = presentArticlePhotos(body, {
+      "perpignan-palmarium-1909.jpg": "Le Palmarium, place Arago à Perpignan, sur une carte postale oblitérée en novembre 1909.",
+      "trenetbausil.jpg": "Le jeune Charles Trenet avec Albert Bausil, son mentor.",
+      "biblio-folle-jeunesse.jpg": "La couverture du livre de Bernard Revel.",
+    }, {
+      "perpignan-palmarium-1909.jpg": ["Carte postale, Wikimedia Commons (domaine public)", "https://commons.wikimedia.org/wiki/File:Palmarium-18_novembre_1909.jpg"],
+    });
   }
   if (id === 56) {
     body = largerImage(body, "coqcat.jpg", "coq-catalan.jpg", 500, 255)
