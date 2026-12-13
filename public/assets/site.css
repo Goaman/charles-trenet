@@ -659,6 +659,15 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .prose .cover-credit { clear: both; margin-top: 2rem; color: var(--muted); font: .85rem/1.5 var(--ui); }
 .prose .article-figure img.article-photo:not(.inline-img) { margin: 0 auto; }
 .article-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+.prose .article-archive-note {
+  margin: 1.5rem 0 2rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-inline-start: .25rem solid var(--red);
+  background: var(--card);
+}
+.prose .article-archive-note h2 { margin-top: 0; }
+.prose .article-archive-note p:last-child { margin-bottom: 0; }
+[data-article="78"] .article-figure img[src$="/sothebys-new-bond-street-2006.jpg"] { width: min(100%, 24rem); }
 [data-article="12"] .article-figure img.article-photo { width: min(100%, 24rem); }
 [data-article="15"] .article-figure img.article-photo { width: min(100%, 29rem); }
 [data-article="18"] .article-figure img.article-photo { width: min(100%, 24rem); }

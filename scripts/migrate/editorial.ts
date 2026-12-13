@@ -2039,10 +2039,35 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 78) {
-    const barbican = cover("barbican-centre-londres.jpg", "article-photo")
-      .replace('alt=""', 'alt="Vue panoramique des bâtiments du Barbican Centre et de son enseigne"');
-    const figure = `<figure class="article-figure">${barbican}<figcaption>Le Barbican Centre, à Londres.</figcaption></figure>`;
-    body = body.replace(/<p>J['’]ai téléphoné au Barbican Cent(?:er|re)[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+    const barbican = "barbican-centre-londres.jpg";
+    const drawing = "cocteaublanc.jpg";
+    const sothebys = "sothebys-new-bond-street-2006.jpg";
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<img\b[^>]*src="\/media\/chapeau-melon\.jpg"[^>]*>\s*/i, "");
+    body = body
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/barbican-centre-londres\.jpg"[^>]*>[\s\S]*?<\/figure>\s*/i, "")
+      .replace(/<img\b[^>]*src="\/media\/(?:barbican-center|sothebys)\.jpg"[^>]*>\s*/gi, "")
+      .replace("Barbican Center", "Barbican Centre")
+      .replace(/<em>\s*["«]\s*Le Grand Charles\s*["»]\s*<\/em>/i, "<cite>Le Grand Charles</cite>")
+      .replace("voyage àç Londres", "voyage à Londres")
+      .replace(/<p>J['’]ai téléphoné au Barbican Centre[\s\S]*?<\/p>/i,
+        (paragraph) => paragraph + "\n" + photo(barbican, 1440, 532, "Vue panoramique du Barbican Centre et de son enseigne"))
+      .replace(/<p>Pourtant, une étude des biographies[\s\S]*?<\/p>/i,
+        (paragraph) => paragraph + "\n" + photo(drawing, 200, 306, "Dessin de Charles Trenet par Jean Cocteau, avec des ailes et un œillet à la boutonnière"))
+      .replace(/<p>Charles a aussi fréquenté les hôtels de ventes[\s\S]*?<\/p>/i,
+        (paragraph) => paragraph + "\n" + photo(sothebys, 1280, 1707, "Façade et entrée de Sotheby’s sur New Bond Street, à Londres"));
+    body = presentArticlePhotos(body, {
+      [barbican]: "Le Barbican Centre, à Londres.",
+      [drawing]: "Charles Trenet, dessiné par Jean Cocteau en 1938.",
+      [sothebys]: "Sotheby’s sur New Bond Street, à Londres, en 2006. Photo de <a href=\"https://commons.wikimedia.org/wiki/File:Sotheby%27s_london_new-bond-street.jpg\">Claus Hoppe</a>, redimensionnée · <a href=\"https://creativecommons.org/licenses/by/2.5/\">CC BY 2.5</a>.",
+    });
+    const archiveNote = '<aside class="article-archive-note" aria-labelledby="trenet-londres-archives">\n'
+      + '<h2 id="trenet-londres-archives">Ce que les archives ont révélé depuis</h2>\n'
+      + '<p>Ces éléments ont été retrouvés après la rédaction de l’article d’Ann, qui nous a quittés depuis. Nous les publions en hommage à celle qui avait ouvert cette enquête.</p>\n'
+      + '<p>Une <a href="https://www.alamy.com/stock-photo-charles-trenet-1950-charles-trenet-d2001-the-french-singer-and-composer-106560028.html">photo de la Press Association</a> montre Charles Trenet à la gare Victoria le 11 novembre 1950. Sa légende annonce un spectacle au Saville Theatre. En 1975, le producteur Richard Jackson présente Trenet en concert au Royal Albert Hall, comme le rappelle sa biographie dans un <a href="https://www.um.edu.mt/library/oar/bitstream/123456789/130770/1/%281990%29%20The%20Human%20Voice%20Programme%20Souvenir%20version%20%281282%29.pdf#page=6">programme de 1990</a>.</p>\n'
+      + '<p>Le <a href="https://natorecords.bandcamp.com/album/lextraordinaire-jardin-de-charles-trenet">label nato</a> rapporte que Steve Beresford et Andrew Brenner ont assisté à un concert londonien de Trenet pendant l’enregistrement de leur album hommage. Le label évoque aussi une adaptation anglaise de <em class="song-title"><a href="/chansons/le-jardin-extraordinaire">Le jardin extraordinaire</a></em>. Le récital évoqué au <a href="https://www.barbican.org.uk/s/barbicanat35/">Barbican Centre</a>, inauguré en 1982, reste à confirmer.</p>' + '\n</aside>';
+    body = archiveNote + "\n" + body;
   }
   if (id === 80) {
     const portrait = '<img src="/media/francis-blanche-portrait.png" width="330" height="332" alt="Francis Blanche, une pipe à la bouche" loading="lazy" decoding="async" class="article-photo">';
