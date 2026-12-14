@@ -2983,6 +2983,50 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
             "Rappelez-vous " + song("kangourou", "Kangourou") + " et ce kangourou qui saute le mur parce qu’il s’ennuyait…")
         + "\n" + presentArticlePhotos(street, { "rue-saint-paulin-2.jpg": "La rue Saint-Paulin, évoquée dans la chanson." }));
   }
+  if (id === 103) {
+    const dedication = '<img src="/media/dedicace-jean-seraphin.jpg" width="658" height="600" alt="Dédicace manuscrite de Charles Trenet à Jean Séraphin sur le coffret Toutes mes chansons" loading="lazy" decoding="async">';
+    const chapters: [RegExp, string, string][] = [
+      [/STUDIO PATH[EÉ] A BOULOGNE,\s*LE 17 NOVEMBRE 1964/i, "Studio Pathé à Boulogne, le 17 novembre 1964", "seance-novembre"],
+      [/STUDIO PATH[EÉ] A BOULOGNE,\s*LES 29 ET 31 D[EÉ]CEMBRE 1964/i, "Studio Pathé à Boulogne, les 29 et 31 décembre 1964", "seances-decembre"],
+      [/FRANCE[- ]INTER,\s*[EÉ]MISSION\s*[«"]\s*FAITES COMME CHEZ VOUS\s*[»"]\s*DU 14 MAI 1968/i, "France Inter, le 14 mai 1968", "entretien"],
+      [/LE MOT DE LA FIN DE JEAN S[EÉ]RAPHIN/i, "Le mot de la fin de Jean Séraphin", "mot-de-la-fin"],
+    ];
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/trenet-1960\.jpg"[^>]*>\s*/, "")
+      .replace(/<p>Notre reportage se déroule en 3 temps\s*:[\s\S]*?<\/p>/, () =>
+        '<nav class="sessions-sommaire" aria-label="Sommaire de l’article"><ul>'
+        + chapters.map(([, title, id]) => '<li><a href="#' + id + '">' + title + '</a></li>').join("\n") + '</ul></nav>');
+    body = body
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/(?:jean-seraphin|claude-chebel)\.jpg"[^>]*>)\s*(<strong>[^<]+<\/strong><br\s*\/?>\s*<em>[\s\S]*?<\/em><\/p>)/gi,
+        "<p>$2\n<p>$1</p>")
+      .replace(/<p>((?:(?!<\/p>)[\s\S])*?)(?:<br\s*\/?>\s*)?(<img\b[^>]*src="\/media\/coffret-33tours\.jpg"[^>]*>)\s*<\/p>\s*(<p><em>Quelques mois auparavant[\s\S]*?<\/p>)/,
+        (_, before: string, pressRelease: string, paragraph: string) =>
+          '<p>' + before.trimEnd() + '</p>\n' + paragraph + "\n<p>" + pressRelease + " " + dedication + "</p>")
+      .replace(/(les 14 titres manquants sont\s*:\s*)([\s\S]*?)\s*\.<\/p>/i,
+        (_, lead: string, list: string) => {
+          const tracks = list.split(/\s+–\s+|\s+-\s+|(?<=Les soldats)-\s+/);
+          return lead.trimEnd().replace(/les 14 titres manquants sont\s*:$/i, "voici les 14 titres manquants.") + '</p>\n<ul class="sessions-titres">\n'
+            + tracks.map((title) => "<li>" + title.trim() + "</li>").join("\n") + "\n</ul>";
+        });
+    for (const [pattern, title, id] of chapters) {
+      body = body.replace(/<p>\s*<strong>([^<]+)<\/strong>\s*(?:<br\s*\/?>\s*)?/gi,
+        (paragraph, heading: string) => pattern.test(heading) ? '<h2 id="' + id + '">' + title + '</h2>\n<p>' : paragraph);
+    }
+    body = presentArticlePhotos(body, {
+      "jean-seraphin.jpg": "Jean Séraphin avec Charles Trenet.",
+      "epiciere-45t.jpg": "Le 45 tours Columbia paru en 1965. La pochette montre Charles Trenet en studio.",
+      "coffret-33tours.jpg": "Le bulletin de Pathé-Marconi annonce le coffret de treize disques en décembre 1964.",
+      "dedicace-jean-seraphin.jpg": "Le coffret Toutes mes chansons, dédicacé à Jean Séraphin.",
+      "henri-chenut.jpg": "Photographie d’archive accompagnant le témoignage d’Henri Chenut.",
+      "chansons-sans-epoque.jpg": "Pochette du 33 tours Chansons sans époque, Columbia, 1968.",
+      "claude-chebel.jpg": "Claude Chebel, qui mène l’entretien sur France Inter.",
+      "raoul-breton.jpg": "Papier à en-tête des éditions Raoul Breton, évoqué par Charles Trenet.",
+      "preface-chansons-sans-epoque.jpg": "Préface manuscrite de Charles Trenet pour le disque Chansons sans époque.",
+    }, {
+      "epiciere-45t.jpg": ["Notice du 45 tours à la BnF", "https://catalogue.bnf.fr/ark:/12148/cb37829542m"],
+      "chansons-sans-epoque.jpg": ["Notice du 33 tours à la BnF", "https://catalogue.bnf.fr/ark:/12148/cb37834806k"],
+    });
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }

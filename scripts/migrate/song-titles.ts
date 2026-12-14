@@ -29,12 +29,66 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
   if (id === 92 && field === "body") return integrale9SongTitles(result);
+  if (id === 103 && field === "body") return chansonsSansEpoque(result);
   if (id === 120) return alhambraSongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
   if (id === 126) return theatreDeLaVilleSongTitles(field, result);
   if (id === 129 && field === "body") return olympia1971SongTitles(result);
   if (id === 131 && field === "body") return olympia1975SongTitles(result);
   return result;
+}
+
+function chansonsSansEpoque(html: string): string {
+  const song = (title: string, slug?: string) =>
+    '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + '</em>';
+  const entries: [string, string, string?][] = [
+    ["Ma pauvre chanson", "Ma pauvre chanson", "ma-pauvre-chanson"],
+    ["Ah quand l’amour", "Ah ! quand l’amour", "ah-quand-l-amour"],
+    ["L’epicière", "L’épicière", "l-epiciere"],
+    ["Vous qui me quittez", "Vous qui me quittez", "vous-qui-me-quittez"],
+    ["Cow-boy mon ami", "Cowboy mon ami", "cowboy-mon-ami"],
+    ["Lettre à Poly", "Lettre à Poly", "lettre-a-poly"],
+    ["Mourir au printemps", "Mourir au printemps", "mourir-au-printemps"],
+    ["Quand nous irons en vacances", "Quand nous irons en vacances", "quand-nous-irons-en-vacances"],
+    ["La situation de Tartempion", "La situation de Tartempion"],
+    ["Sous le lit de Lily", "Sous le lit de Lily"],
+    ["Le violon du diable", "Le violon du diable", "le-violon-du-diable"],
+    ["La minou, la Cançon, la Baya", "La minou, la Cançon, la Baya", "la-minou-la-cancon-la-baya"],
+    ["Si le bon vent", "Si le bon vent", "si-le-bon-vent"],
+    ["Sérénade portugaise", "Sérénade portugaise", "serenade-portugaise"],
+    ["Les feux de la Saint Jean", "Les feux de la Saint-Jean", "les-feux-de-la-saint-jean"],
+    ["Le diable au village", "Le diable au village", "le-diable-au-village"],
+    ["Quartier latin", "Quartier latin", "quartier-latin"],
+    ["La terre est une grosse boule", "La terre est une grosse boule", "la-terre-est-une-grosse-boule"],
+    ["Espoir", "Espoir", "espoir"],
+    ["Arc en ciel", "Arc-en-ciel"],
+    ["Rachel", "Rachel", "rachel-dans-ta-maison"],
+    ["Fils de la femme poisson", "Le fils de la femme poisson", "le-fils-de-la-femme-poisson"],
+    ["Chanson du joli feu de bois", "La chanson du joli feu de bois", "la-chanson-du-joli-feu-de-bois"],
+    ["Valse des amours passés", "Valse des amours passées", "la-valse-des-amours-passees"],
+    ["En tournée", "En tournée", "en-tournee"],
+    ["Les soldats", "Les soldats", "les-soldats"],
+    ["La petite Didi", "La petite Didi", "la-p-tite-didi"],
+  ];
+  const byTitle = new Map(entries.map(([source, title, slug]) => [source, song(title, slug)]));
+  const formatted = html
+    .replace(/(?:<em class="song-title">)?<a href="\/chansons\/([^"]+)">([^<]+)<\/a>(<\/em>)?/g,
+      (original, slug: string, title: string, closing: string | undefined) => {
+        const wording = slug === "la-mer" ? "La mer" : title;
+        const formattedTitle = byTitle.get(wording) ?? song(wording, slug);
+        return closing && !original.startsWith("<em") ? formattedTitle + closing : formattedTitle;
+      })
+    .replace(/<em class="song-title">([^<]+)<\/em>|[«"]\s*([^«»"<]+?)\s*[»"]|<li>([^<]+)<\/li>/g,
+      (original, italic: string | undefined, quoted: string | undefined, listed: string | undefined) => {
+        const title = byTitle.get((italic ?? quoted ?? listed ?? "").trim());
+        return title ? (listed ? "<li>" + title + "</li>" : title) : original;
+      })
+    .replace(/(réunissant |en son temps |s’appelle )(Ma pauvre chanson|Sérénade portugaise|Lettre à Poly)(?=[ ,.<])/g,
+      (original, prefix: string, title: string) => prefix + (byTitle.get(title) ?? original))
+    .replace(/de <em class="song-title"><a href="\/chansons\/ah-quand-l-amour">([^<]+)<\/a><\/em>… »/g,
+      (_, title: string) => "de " + song(title, "ah-quand-l-amour") + "…")
+    .replace(/du (<em class="song-title"><a href="\/chansons\/le-fils-de-la-femme-poisson">Le fils)/, "de $1");
+  return formatted;
 }
 
 function integrale9SongTitles(html: string): string {

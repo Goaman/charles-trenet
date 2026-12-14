@@ -748,6 +748,15 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   margin-block-start: max(-6.35rem, calc(1.5em - 17.43%));
 }
 [data-article="102"] .article-figure img[src$="/rue-saint-paulin-2.jpg"] { width: min(100%, 17rem); }
+[data-article="103"] :is(.sessions-sommaire ul, .sessions-titres) { columns: 2 14rem; }
+[data-article="103"] :is(.sessions-sommaire ul, .sessions-titres) li { break-inside: avoid; }
+[data-article="103"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  max-width: 39rem;
+  margin-block: 1.5rem;
+  align-items: center;
+}
+[data-article="103"] .prose .song-title { font-style: italic; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;
