@@ -66,7 +66,7 @@
   {"id": 78, "cover": "barbican-centre-londres.jpg"},
   {"id": 79, "cover": "narbonne-hotel-de-ville-descouens.jpg"},
   {"id": 80, "cover": "recital-la-varenne-ina-2005.jpg"},
-  {"id": 81, "cover": "brialy-le-ruisseau-des-singes.jpg", "lead": {"from": "brialy.jpg", "alt": "Couverture du Ruisseau des singes de Jean-Claude Brialy"}},
+  {"id": 81, "cover": "brialy-le-ruisseau-des-singes.jpg"},
   {"id": 82, "cover": "trenet-antibes2.jpg"},
   {"id": 85, "cover": "avenue-charles-trenet-narbonne.jpg"},
   {"id": 86, "cover": "sevran-la-vie-sans-lui.png"},

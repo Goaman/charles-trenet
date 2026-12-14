@@ -2170,13 +2170,59 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 81) {
-    const book = cover("brialy-le-ruisseau-des-singes.jpg", "article-photo")
-      .replace('alt=""', 'alt="Couverture du Ruisseau des singes avec un portrait de Jean-Claude Brialy"');
-    const sequel = '<img src="/media/brialy-j-ai-oublie-de-vous-dire.jpg" width="230" height="365" alt="Couverture de J’ai oublié de vous dire…, avec Jean-Claude Brialy et un papillon" loading="lazy" decoding="async" class="article-photo">';
-    body = `<div class="article-book-covers">
-  <figure class="article-figure">${book}<figcaption><em>Le Ruisseau des singes</em>, autobiographie de Jean-Claude Brialy.</figcaption></figure>
-  <figure class="article-figure">${sequel}<figcaption><em>J’ai oublié de vous dire…</em>, de Jean-Claude Brialy.</figcaption></figure>
-</div>\n${body}`;
+    const firstBook = "brialy-le-ruisseau-des-singes.jpg";
+    const sequel = "brialy-j-ai-oublie-de-vous-dire-xo.jpg";
+    const portrait = "souvenirs-brialy.jpg";
+    const publisher = "https://xoeditions.com/livres/jai-oublie-de-vous-dire/";
+    const festival = "https://www.festivalderamatuelle.com/1988";
+    const memoirTitle = "<cite>J’ai oublié de vous dire…</cite>";
+    const quote = (passage: string) => "<blockquote><p>" + passage.trim().replace(/^«\s*/, "") + "</p></blockquote>";
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async">';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/(?:brialy|brialy-le-ruisseau-des-singes)\.jpg"[^>]*>\s*/i, "")
+      .replace(/<em>\s*Le Ruisseau des Singes\s*<\/em>/i, "<cite>Le Ruisseau des singes</cite>")
+      .replace(/<em>\s*J[’']ai oublié de vous dire(?:…|\.\.\.)\s*<\/em>/i, memoirTitle)
+      .replace("qu’il a rencontré.", "qu’il a rencontrés.")
+      .replace("se cotoyent", "se côtoient")
+      .replace("est toutefois ponctués", "est toutefois ponctué")
+      .replace(/en précisant\s*:<br\s*\/?>\s*<em>(Souvent,[\s\S]*?)<\/em><\/p>/i,
+        (_markup, passage: string) => "en précisant&nbsp;:</p>\n" + quote(passage.replace("aoir", "avoir")));
+
+    const books = "<p>"
+      + photo(firstBook, 631, 855, "Couverture du Ruisseau des singes, avec le portrait de Jean-Claude Brialy en noir et blanc")
+      + photo(sequel, 390, 608, "Couverture de J’ai oublié de vous dire…, avec Jean-Claude Brialy et un papillon bleu") + "</p>";
+    const concertArchive = '<p>Les archives du festival présentent le récital de Charles Trenet et sa photographie dans <a href="'
+      + festival + '">la galerie de l’édition 1988</a>.</p>';
+    body = body
+      .replace(/^<div class="article-book-covers">[\s\S]*?<\/div>\s*/i, "")
+      .replace(/<img\b[^>]*src="\/media\/souvenirs-brialy\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>Brialy brocarde[\s\S]*?<br\s*\/?>\s*<em>(Il habitait La Varenne[\s\S]*?)<\/em><\/p>/i,
+        (paragraph, passage: string) => paragraph.replace(/<br\s*\/?>[\s\S]*$/i, "</p>\n" + quote(passage)))
+      .replace(/<p>Dans le même esprit,/i, "<h2>Le gala de Ramatuelle</h2>\n<p>Dans le même esprit,")
+      .replace(/<p>En 1987,/i, concertArchive + "\n<p>En 1987,")
+      .replace(/<p>Enfin,\s*<em>([\s\S]*?)<\/em><\/p>/i,
+        (_markup, passage: string) => "<h2>Les dernières minutes avant le spectacle</h2>\n" + quote(passage))
+      .replace(/<p><em>(«?\s*J’avais les larmes aux yeux[\s\S]*?)<\/em><\/p>/i,
+        (_markup, passage: string) => quote(passage) + "\n<p>"
+          + photo(portrait, 498, 320, "Charles Trenet souriant, un œillet rouge à la boutonnière") + "</p>")
+      .replace(/<p>[AÀ] la fin du spectacle/i, "<h2>Le dîner après le spectacle</h2>\n<p>À la fin du spectacle")
+      .replace(/<p><em>((?:Charles grogne|Pierre Elsen)[\s\S]*?)<\/em><\/p>/gi,
+        (_markup, passage: string) => quote(passage))
+      .replace(/<p>Pour Jean-Claude Brialy,([\s\S]*?)<br\s*\/?>\s*<em>([\s\S]*?)<\/em><\/p>/i,
+        (_markup, lead: string, passage: string) => "<p>Pour Jean-Claude Brialy," + lead + "</p>\n" + quote(passage))
+      .replace(/<p>Sources\s*:[\s\S]*?XO Editions, Paris 2004<\/p>/i,
+        '<p>Extraits de <a href="' + publisher + '">' + memoirTitle + '</a>, Jean-Claude Brialy, XO Éditions, 2004.</p>');
+
+    body = presentArticlePhotos(books + "\n" + body, {
+      [firstBook]: "<cite>Le Ruisseau des singes</cite>, autobiographie de Jean-Claude Brialy.",
+      [sequel]: memoirTitle + ", XO Éditions, 2004.",
+      [portrait]: "Charles Trenet.",
+    }, {
+      [firstBook]: ["Notice de la BnF", "https://catalogue.bnf.fr/ark:/12148/cb37117870s"],
+      [sequel]: ["Fiche de l’éditeur", publisher],
+    });
   }
   if (id === 84) {
     intro = largerImage(intro, "trenet-notre-dame.jpg", "notre-dame-album-posthume.png", 280, 252)
