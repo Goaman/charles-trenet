@@ -3188,6 +3188,43 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       }) + "\n<p>",
     );
   }
+  if (id === 108) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const papa = song("papa-pique-et-maman-coud", "Papa pique");
+    const captions = {
+      "maubeuge-freddy.jpg": "Freddy Lienhart au piano à Maubeuge.",
+      "maubeuge-trenet-hebey.jpg": "Charles Trenet et son manager Émile Hebey à la kermesse de Maubeuge.",
+    };
+    const arrival = /<img\b[^>]*src="\/media\/maubeuge-trenet-hebey\.jpg"[^>]*>/i.exec(body)?.[0];
+    const opening = arrival ? presentArticlePhotos("<p>" + arrival + "</p>", captions) + "\n" : "";
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/maubeuge\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p><em>\s*(?:<br\s*\/?>\s*)?11 juillet 1964<br\s*\/?>/i, '<p><em><time datetime="1964-07-11">11 juillet 1964</time></em></p>\n<p><em>')
+      .replace(/«\s*L’auberge du cheval blanc\s*»/i, "<cite>L’Auberge du Cheval-Blanc</cite>");
+
+    body = body
+      .replace(/<p>(<img\b[^>]*src="\/media\/maubeuge-freddy\.jpg"[^>]*>)\s*/i, (_, photo: string) =>
+        "<h2>Avec Freddy Lienhart</h2>\n" + presentArticlePhotos("<p>" + photo + "</p>", captions) + "\n<p>")
+      .replace(/<img\b[^>]*src="\/media\/maubeuge-trenet-hebey\.jpg"[^>]*>\s*/i, "")
+      .replace(/(?=<p>Et puis Monsieur Hebey, qui s’est éclipsé)/, "<h2>L’arrivée de Charles Trenet</h2>\n")
+      .replace(/(?=<p>Que va annoncer Charles)/, "<h2>Le tour de chant</h2>\n")
+      .replace(/(?=<p>Retour à la loge et aux journalistes)/, "<h2>Après le récital</h2>\n")
+      .replace(/«\s*La mer\s*»/gi, song("la-mer", "La mer"))
+      .replace(/«\s*Mes jeunes années\s*»/gi, song("mes-jeunes-annees", "Mes jeunes années"))
+      .replace(/«\s*Je chante\s*»/gi, song("je-chante", "Je chante"))
+      .replace(/«\s*Boum\s*»|<em class="song-title"><a href="\/chansons\/boum">Boum<\/a><\/em>/gi, song("boum", "Boum !"))
+      .replace(/«\s*Papa pique\s*»/gi, papa)
+      .replace(/Six mille personnes disent avec une grande conscience professionnelle\s*:\s*«\s*[\s\S]*?\s*»<\/p>/i,
+        "Six mille personnes reprennent le refrain avec une grande conscience professionnelle.</p>\n"
+        + "<blockquote><p>Papa pique et maman coud, Papa pique et maman coud, Maman coud, Maman coud – Papa pique et maman coud.</p></blockquote>")
+      .replace(/<em class="song-title"><a href="\/chansons\/chacun-son-reve">Chacun son rêve<\/a><\/em>/g, "Chacun son rêve")
+      .replace(/<br\s*\/?>\s*<img\b[^>]*src="\/media\/voix-du-nord\.jpg"[^>]*>/i, "")
+      .replace(/<p><em>Compte-rendu paru[\s\S]*?<\/em><\/p>/i,
+        '<p><em>Compte rendu paru dans le bulletin <cite>Y a d’la joie</cite>, nº 83, juillet 1964, du Club des Amis de Charles Trenet.</em></p>')
+      .replace(/<p>Photo 1\s*:[\s\S]*?<\/p>/i, '<p><a href="https://lesbrasseriesdelavesnois.fr/c_m_mau_kbm_prog.html">Consulter le programme de la kermesse de 1964</a> dans les archives des Brasseries de l’Avesnois.</p>');
+    body = opening + body;
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }

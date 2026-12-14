@@ -782,6 +782,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="106"] .article-figure img[src$="/charles-et-sa-mere.jpg"],
 [data-article="106"] .article-figure img[src$="/johnny-hess-1950.jpg"] { width: min(100%, 21rem); }
 [data-article="107"] .article-figure img[src$="/grand-hotel-noailles-marseille-2014.jpg"] { width: min(100%, 35rem); }
+[data-article="108"] .article-figure img[src$="/maubeuge-trenet-hebey.jpg"] { width: min(100%, 25rem); }
+[data-article="108"] .article-figure img[src$="/maubeuge-freddy.jpg"] { width: min(100%, 12rem); }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

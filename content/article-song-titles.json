@@ -242,11 +242,8 @@
   [108, "body", [
     ["« La famille musicienne » ? Pas du tout. C’est « Douce France »", "<em class=\"song-title\"><a href=\"/chansons/la-famille-musicienne\">La famille musicienne</a></em> ? Pas du tout. C’est <em class=\"song-title\"><a href=\"/chansons/douce-france\">Douce France</a></em>"],
     ["« J’ai ta main »", "<em class=\"song-title\"><a href=\"/chansons/j-ai-ta-main\">J’ai ta main</a></em>"],
-    ["« Boum »", "<em class=\"song-title\"><a href=\"/chansons/boum\">Boum</a></em>"],
     ["« Fleur bleue », « Y’a d’la joie » et « L’âme des poètes »", "<em class=\"song-title\"><a href=\"/chansons/fleur-bleue\">Fleur bleue</a></em>, <em class=\"song-title\"><a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a></em> et <em class=\"song-title\"><a href=\"/chansons/l-ame-des-poetes\">L’âme des poètes</a></em>"],
     ["« Papa pique et Maman coud »", "<em class=\"song-title\"><a href=\"/chansons/papa-pique-et-maman-coud\">Papa pique et maman coud</a></em>"],
-    ["Papa pique et Maman coud, Papa pique et Maman coud, Maman coud, Maman coud – Papa pique et Maman coud", "<em class=\"song-title\"><a href=\"/chansons/papa-pique-et-maman-coud\">Papa pique et maman coud</a></em>, <em class=\"song-title\"><a href=\"/chansons/papa-pique-et-maman-coud\">Papa pique et maman coud</a></em>, Maman coud, Maman coud – <em class=\"song-title\"><a href=\"/chansons/papa-pique-et-maman-coud\">Papa pique et maman coud</a></em>"],
-    ["Chacun son rêve", "<em class=\"song-title\"><a href=\"/chansons/chacun-son-reve\">Chacun son rêve</a></em>"],
     ["« A la porte du garage » et « Bonsoir jolie madame »", "<em class=\"song-title\"><a href=\"/chansons/a-la-porte-du-garage\">À la porte du garage</a></em> et <em class=\"song-title\"><a href=\"/chansons/bonsoir-jolie-madame\">Bonsoir, jolie madame</a></em>"],
     ["« Revoir Paris »", "<em class=\"song-title\"><a href=\"/chansons/revoir-paris\">Revoir Paris</a></em>"],
     ["« Moi j’aime le music-hall »", "<em class=\"song-title\"><a href=\"/chansons/moi-j-aime-le-music-hall\">Moi j’aime le music-hall</a></em>"]
