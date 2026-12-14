@@ -4053,6 +4053,79 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p><strong>LE CENTENAIRE DU MOULIN ROUGE<\/strong><br>/i, "<h2>Le centenaire du Moulin Rouge</h2>\n<p>")
       .replace(/<p><strong>SACRÉE SOIRÉE<\/strong><\/p>/i, "<h2>Sacrée Soirée</h2>");
   }
+  if (id === 147) {
+    const captions = {
+      "autoportrait-texte.jpg": "Autoportrait dessiné par Charles Trenet à douze ans, avec une dédicace à sa mère Marie-Louise.",
+      "toile-20-paysages.jpg": "Nature morte aux récipients et aux reflets bleus.",
+      "toile-1-paysages.jpg": "Nature morte aux fruits et aux pots.",
+      "toile-3-paysages.jpg": "Une maison à toit rouge, entre les arbres et la mer.",
+      "toile-4-paysages.jpg": "Un village au clocher rouge, au milieu des collines.",
+      "toile-11-expo.jpg": "Coupure de presse montrant Charles Trenet en train de préparer une exposition de peinture.",
+      "toile-2-paysage.jpg": "Un paysage de collines et de maisons aux toits rouges.",
+      "toile-18-paysages.jpg": "Une maison claire derrière un portail vert.",
+      "toile-5-utrillo.jpg": "Maurice Utrillo, Charles Trenet et Lucie Valore.",
+      "toile-9-utrillo.jpg": "Charles Trenet tend des pinceaux à Maurice Utrillo.",
+      "croquis-cocteau.jpg": "Jean Cocteau, croqué de profil.",
+      "croquis-max-jacob.jpg": "Max Jacob, croqué de profil.",
+      "son-violon-ingres-10.jpg": "Charles Trenet, palette à la main, devant un tableau.",
+      "toile-1-paysage.jpg": "Vue d’un village aux toits rouges sous un ciel nuageux.",
+      "toile-1-photo.jpg": "Charles Trenet peint en plein air, sur une terrasse.",
+      "toile-2-photo.jpg": "Charles Trenet se penche sur une toile fleurie.",
+      "toile-19-suisse.jpg": "Charles Trenet devant son chevalet en plein air.",
+      "toile-15-photo.jpg": "Charles Trenet au travail devant un tableau encadré.",
+      "toile-12-photo.jpg": "Charles Trenet retouche un paysage au pinceau.",
+      "toile-7-photo.jpg": "Charles Trenet montre un paysage encadré.",
+      "toile-6-photo.jpg": "Charles Trenet peint à La Varenne.",
+      "toile-21-photo.jpg": "Charles Trenet tient sa palette et son pinceau.",
+      "toile-16-photo.jpg": "Charles Trenet, assis à une table au bord d’une piscine.",
+      "peinture-originale-ct.jpg": "Reproduction d’un paysage portuaire sur un document au nom de Charles Trenet.",
+      "toile-10-vignette.jpg": "Charles Trenet, debout, palette et pinceau en main.",
+    };
+    const clips: Record<string, string> = {
+      "autoportrait-texte.jpg": "inset(15% 0 0 0)",
+      "toile-9-utrillo.jpg": "inset(0 1.93% 23% 0)",
+      "croquis-cocteau.jpg": "inset(0 3.13% 11% 0)",
+      "croquis-max-jacob.jpg": "inset(0 3.11% 11% 0)",
+      "toile-6-photo.jpg": "inset(0 3% 11% 0)",
+    };
+    const photos = new Map(
+      [...(intro + body).matchAll(/<img\b[^>]*src="\/media\/([^"]+)"[^>]*>/g)].map(([tag, name]) => [name, tag]),
+    );
+    const gallery = (...names: (keyof typeof captions)[]) => presentArticlePhotos("<p>" + names.map((name) => {
+      const photo = photos.get(name) ?? "";
+      const clip = clips[name];
+      return clip ? photo.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:' + clip + '" ') : photo;
+    }).join("") + "</p>", captions);
+
+    intro = intro.replace(/<p>\s*<img\b[^>]*src="\/media\/toile-10-vignette\.jpg"[^>]*>\s*<\/p>\s*/i, "");
+    body = body
+      .replace(/<img\b[^>]*>/g, "")
+      .replace(/(?:<p>(?:\s|<br\s*\/?>)*<\/p>\s*)+/gi, "")
+      .replace(/<p><em>\s*<strong>LE PETIT PEINTRE AUX MOLLETS NUS[\s\S]*?<\/p>/i,
+        '<h2>Le petit peintre aux mollets nus</h2>\n<p><cite>Le Coq catalan</cite>, nº 48 du 26 novembre 1927.</p>')
+      .replace(/<p>(?:\s|<br\s*\/?>)*<strong>PAYSAGES DE MEMOIRE<\/strong><\/p>/i, "<h2>Paysages de mémoire</h2>")
+      .replace(/<p><strong>\s*FONS-GODAIL<\/strong><\/p>/i, "<h2>Fons-Godail et les jardins de Saint-Jacques</h2>")
+      .replace(/(?=<p>Un jour d’été 1952)/i, "<h2>Une visite à Maurice Utrillo</h2>\n")
+      .replace(/(une de ses dernières créations )L’âme des poètes\.(<\/p>)/i,
+        '$1<em class="song-title"><a href="/chansons/l-ame-des-poetes">L’âme des poètes</a></em>.$2')
+      .replace(/Le souvenir de ce vieil artiste lui inspira une chanson consacrée à ce peintre/, 'Le souvenir de ce vieil artiste lui inspira <em class="song-title"><a href="/chansons/fons-godail">Fons-Godail</a></em>, une chanson consacrée à ce peintre')
+      .replace(/<p><em><em>(J’étais enfant[\s\S]*?)<\/em><\/p>\s*<p>\(Editions Raoul Breton - 1972\)<\/p>/i,
+        (_, verses: string) => '<blockquote class="painting-quote"><p>' + verses.replace(/<\/em>/g, "").trim()
+          + '</p><footer>Éditions Raoul Breton, 1972</footer></blockquote>')
+      .replace(/(?=<p>Le 28 mai 1927)/i, () => gallery("autoportrait-texte.jpg") + "\n")
+      .replace(/(?=<h2>Le petit peintre aux mollets nus)/, () => gallery("toile-20-paysages.jpg", "toile-1-paysages.jpg") + "\n")
+      .replace(/(?=<p>Quelques critiques loueront le lyrisme)/i, () =>
+        gallery("toile-3-paysages.jpg", "toile-4-paysages.jpg", "toile-2-paysage.jpg", "toile-18-paysages.jpg", "toile-1-paysage.jpg", "toile-11-expo.jpg")
+        + '\n<p>En 2022, l’exposition <cite>Charles Trenet, peintre, poète et chanteur</cite> aux Dominicaines, à Pont-l’Évêque, a remis son travail de peintre à l’honneur. '
+        + '<a href="https://www.pontleveque.fr/wp-content/uploads/2022/12/Magazine-Expression-janvier-2023-Telechargement.pdf#page=4">Voir la rétrospective de la Ville</a>.</p>\n')
+      .replace(/(?=<h2>Fons-Godail et les jardins)/, () =>
+        gallery("toile-5-utrillo.jpg", "toile-9-utrillo.jpg")
+        + "\n<h2>Deux croquis</h2>\n" + gallery("croquis-cocteau.jpg", "croquis-max-jacob.jpg") + "\n")
+      .replace(/(?=<hr\s*\/?>)/i, () => "<h2>Charles Trenet, pinceau en main</h2>\n"
+        + gallery("toile-10-vignette.jpg", "toile-1-photo.jpg", "toile-2-photo.jpg", "toile-19-suisse.jpg", "toile-15-photo.jpg", "toile-12-photo.jpg",
+          "toile-7-photo.jpg", "toile-6-photo.jpg", "toile-21-photo.jpg", "toile-16-photo.jpg", "peinture-originale-ct.jpg") + "\n");
+    body = gallery("son-violon-ingres-10.jpg") + "\n" + body;
+  }
   if (id === 150) {
     const vignette = /<img\b[^>]*\ssrc="\/media\/adieu2-vignette\.jpg"[^>]*>/i.exec(intro)?.[0];
     const madeleine = /<img\b[^>]*\ssrc="\/media\/adieu1\.jpg"[^>]*>/i.exec(body)?.[0];
