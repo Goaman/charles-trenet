@@ -3108,6 +3108,64 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(Maintenant c['’]est fini,\s*)y['’]a d['’]la joie/i, "$1" + song("y-a-d-la-joie", "y’a d’la joie"))
       .replace(/(Il y a )l['’]âme des poètes(?=,\s*je l['’]ai chantée)/i, "$1" + song("l-ame-des-poetes", "l’âme des poètes"));
   }
+  if (id === 106) {
+    const captions = {
+      "charles-trenet-radio-50.jpg": "Charles Trenet dans le reportage de Radio 50.",
+      "article-radio-50.jpg": "Le titre du reportage de Marc Andry dans Radio 50.",
+      "affiche-concert-lavarenne.jpg": "L’affiche du récital du vendredi 16 juin 1950 au cinéma Le Dôme.",
+      "charles-et-sa-mere.jpg": "Charles Trenet et sa mère, dans le reportage de Radio 50.",
+      "trenet-1950-2.jpg": "Charles Trenet sur scène, le chapeau à la main.",
+      "johnny-hess-1950.jpg": "Johnny Hess, à droite, parmi les spectateurs.",
+      "couverture-radio-50-no-296.jpg": "La couverture de Radio 50, nº 296, datée du 24 juin 1950.",
+    };
+    const photos = new Map(
+      [...(intro + body).matchAll(/<img\b[^>]*src="\/media\/([^"]+)"[^>]*>/g)]
+        .map(([tag, filename]) => [filename, tag]),
+    );
+    const gallery = (...filenames: (keyof typeof captions)[]) => presentArticlePhotos(
+      '<p>' + filenames.map((filename) => photos.get(filename) ?? "").join("") + '</p>',
+      captions,
+    );
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const titles: Record<string, [string, string]> = {
+      "oh\u00E9 paris": ["ohe-paris", "Oh\u00E9 Paris"],
+      "revoir paris": ["revoir-paris", "Revoir Paris"],
+      "dans les rues de qu\u00E9bec": ["dans-les-rues-de-quebec", "Dans les rues de Qu\u00E9bec"],
+      "le voyage au canada.": ["voyage-au-canada", "Le voyage au Canada"],
+      "la polka du roi": ["la-polka-du-roi", "La polka du roi"],
+      "formidable": ["formidable", "Formidable"],
+      "la mer": ["la-mer", "La mer"],
+      "le d\u00E9bit de lait": ["debit-de-l-eau-debit-de-lait", "Le d\u00E9bit de lait"],
+      "que reste-t-il de nos amours\u202F?": ["que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours\u202F?"],
+      "j\u2019ai ta main": ["j-ai-ta-main", "J\u2019ai ta main"],
+      "y\u2019a d\u2019la joie.": ["y-a-d-la-joie", "Y\u2019a d\u2019la joie"],
+    };
+    intro = intro.replace(
+      /Extrait de\s*:\s*RADIO 50 No\. 296 du 24 juin 1950\.<img\b[^>]*>\s*/,
+      'Reportage de Marc Andry, paru dans <cite>Radio 50</cite> (nº 296, 24 juin 1950).</p>\n<p>',
+    );
+    body = body
+      .replace(/<img\b[^>]*>|<br>(?=Près de moi)/g, "")
+      .replace(/^<p><br>\s*/, "<p>")
+      .replace(/<p>\s*<\/p>\s*/g, "")
+      .replace(/<p>(\s*Quand il apparut)/, (_, opening: string) =>
+        gallery("affiche-concert-lavarenne.jpg", "charles-trenet-radio-50.jpg") + "\n<p>" + opening.trimStart())
+      .replace(/(?=<p>Elle était au premier rang)/, gallery("charles-et-sa-mere.jpg") + "\n")
+      .replace(/(?=<p>Après cette note bouffonne)/, gallery("trenet-1950-2.jpg") + "\n")
+      .replace(/(?=<p>\s*Près de moi, Johnny Hess)/, gallery("johnny-hess-1950.jpg") + "\n")
+      .replace(/<p><em>Crédit photos\s*:\s*André Gardé<\/em><\/p>/, () =>
+        '<h2>Le reportage dans <cite>Radio 50</cite></h2>\n'
+        + gallery("article-radio-50.jpg", "couverture-radio-50-no-296.jpg")
+        + '\n<p><em>Photographies d’André Gardé.</em></p>'
+        + '\n<p>À lire aussi, <a href="/articles/80-recital-inedit-a-la-varenne-en-1954">le récit du concert de 1954 au même cinéma</a>.</p>')
+      .replace(/<em>(?:<a href="\/chansons\/[^"]+">)?([^<]+)(?:<\/a>)?\s*<\/em>/g, (original, title: string) => {
+        const name = title.trim().replace(/\s+\?/g, "\u202F?");
+        const entry = titles[name.toLowerCase()];
+        if (!entry) return original;
+        return song(...entry) + (name.endsWith(".") ? "." : "") + (title.endsWith(" ") ? " " : "");
+      })
+      .replace(/<p>(Nous irons à Toronto[\s\S]*?cheval…)<\/p>/, "<blockquote><p>$1</p></blockquote>");
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }
