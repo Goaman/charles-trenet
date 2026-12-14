@@ -2618,13 +2618,40 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Daniel NEVERS<\/p>/, '<p><small>Daniel Nevers · <a href="https://www.fremeaux.com/fr/3944-charles-trenet-integrale-vol-9-1952-1953-3448960208925-fa089.html">Livret original chez Frémeaux &amp; Associés</a></small></p>');
   }
   if (id === 93) {
-    intro = intro.replace(/<a\b[^>]*href="https?:\/\/www\.midilibre\.com\/articles\/2011\/02\/14\/[^"]+\.php5"[^>]*>([^<]*)<\/a>/, "$1");
+    const song = (title: string, slug?: string) =>
+      '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + '</em>';
+    const douceFrance = song("Douce France", "douce-france");
+    const portrait = '<img src="/media/carla-bruni-vivement-dimanche-2013.jpg" width="510" height="720" alt="Portrait de Carla Bruni, les lunettes de soleil relevées sur la tête" loading="lazy" decoding="async" class="article-photo">';
     const record = '<img src="/media/douce-france-pochette-pathe.webp" width="600" height="580" alt="Pochette de Douce France, avec une rue de Montmartre et le Sacré-Cœur" loading="lazy" decoding="async" class="article-photo">';
-    const figure = `<figure class="article-figure">${record}<figcaption>Pochette de <em>Douce France</em>, Disques Pathé.</figcaption></figure>`;
+    const score = '<img src="/media/douce-france-gerbeau.jpg" width="679" height="1051" alt="Partition de Douce France avec les portraits de Charles Trenet et de Roland Gerbeau" loading="lazy" decoding="async" class="article-photo">';
+    intro = '<p>En février 2011, <i>Midi Libre</i> annonce que Carla Bruni prépare un nouvel album dans un studio parisien. Au programme, une adaptation italienne de ' + douceFrance + ', une chanson de Charles Trenet.</p>';
     body = body
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/douce-france-pochette-pathe\.webp"[^>]*>[\s\S]*?<\/figure>\s*/, "")
       .replace(/<p>Les Français, qui continuent d['’]aimer les chansons de Charles Trenet,[\s\S]*?<\/p>/,
-        (paragraph) => `${paragraph}\n${figure}`)
-      .replace(/<p><a\b[^>]*>Lire ici l['’]intégralité de l['’]article du "Midi Libre"<\/a>\.<\/p>\s*$/, "");
+        '<p>La reprise sort en 2013 sous le titre ' + song("Dolce Francia") + ', sur l’album <cite>Little French Songs</cite>. '
+        + '<a href="https://www.youtube.com/watch?v=FgluK8plI3I">Écouter Carla Bruni sur sa chaîne officielle</a>.</p>\n'
+        + '<figure class="article-figure">' + portrait + '<figcaption>Carla Bruni à l’enregistrement de <cite>Vivement dimanche</cite>, en septembre 2013. '
+        + '<a href="https://commons.wikimedia.org/wiki/File:Carla_Bruni_2013.jpg">Photo de Georges Biard</a> · '
+        + '<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>.</figcaption></figure>')
+      .replace(/<p>C['’]est l['’]occasion de revoir Charles Trenet[\s\S]*?<\/p>/,
+        '<figure class="article-figure">' + record + '<figcaption>Pochette de ' + douceFrance + ', Disques Pathé.</figcaption></figure>\n'
+        + '<p><a href="https://www.youtube.com/watch?v=snXXOBMlqBU">Voir Charles Trenet interpréter la chanson en 1967, dans les archives de l’INA</a>.</p>')
+      .replace(/<p>Le même [«"]\s*Midi Libre\s*[»"] en profite pour publier les conclusions d['’]un sondage BVA/,
+        '<h2>Un sondage de 2011</h2>\n<p><i>Midi Libre</i> publie alors les conclusions d’un '
+        + '<a href="https://www.bva-xsight.com/wp-content/uploads/2017/02/fichier_les_francais_et_charles_trenetdf4c6.pdf">sondage BVA</a>')
+      .replace(/<img\b[^>]*src="\/media\/douce-france\.jpg"[^>]*>\s*/, "")
+      .replace(/(<p>Revenons à [\s\S]*?<\/p>)/,
+        '<h2>Le témoignage de Roland Gerbeau</h2>\n$1\n<figure class="article-figure">' + score + '</figure>')
+      .replace("l'Ocupation", "l’Occupation")
+      .replace(/<p><em>["«]\s*(?:\.\.\.|…)\s*([\s\S]*?on enregistrait surtout les très grandes vedettes[\s\S]*?)<\/em><\/p>/,
+        (_, testimony: string) => '<blockquote><p>…' + testimony.trim().replace(/["»]\s*$/, "") + '</p></blockquote>')
+      .replace(/<p><a\b[^>]*>Lire ici l['’]intégralité de l['’]article du "Midi Libre"<\/a>\.<\/p>\s*$/, "")
+      .replace(/<em(?: class="song-title")?><a href="\/chansons\/douce-france">Douce France<\/a><\/em>|<a href="\/chansons\/douce-france">Douce France<\/a>|<em>["«]Douce France[»"]<\/em>|[«"]\s*Douce France\s*[»"]/g, douceFrance)
+      .replace(/<em(?: class="song-title")?><a href="\/chansons\/la-mer">La [Mm]er<\/a><\/em>|[«"]\s*La [Mm]er\s*[»"]/g, song("La mer", "la-mer"))
+      .replace(/["«]Maréchal, nous voilà\s*![»"]/, song("Maréchal, nous voilà !"))
+      .replace(/["«]La Marseillaise[»"]/, song("La Marseillaise"))
+      .replace("l'autre camps", "l’autre camp")
+      .replace("mâtinée de swing", "mâtiné de swing");
   }
   if (id === 100) {
     const panneau = '<img src="/media/panneau-gabarret.webp" width="430" height="430" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async" class="article-photo">';

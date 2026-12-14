@@ -126,6 +126,7 @@ const TITLE_OVERRIDES: Record<number, string> = {
   149: "« Voyage au bout de la nuit » de Céline…",
   48: "Trenet à la Rose Rouge",
   84: "Je n’irai pas à Notre-Dame… L’album posthume !",
+  93: "Carla Bruni chante Douce France",
   115: "1938, les débuts à l’A.B.C.",
   118: "Charles Trenet triomphe au Théâtre de l’Étoile à Paris",
   121: "1961, récital à l’Étoile — Le secret de Trenet : il est fou sans être dément",

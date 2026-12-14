@@ -139,12 +139,13 @@ export function renderArticle(a: Article): string {
   if (a.series) crumbs.push([a.series, `/series/${seriesSlug(a.series)}`]);
   else if (theme) crumbs.push([theme.name, `/themes/${theme.slug}`]);
 
+  const headingWithSong = a.id === 93 ? /^(.* )(Douce France)$/.exec(a.title) : null;
   const body = html`
 <article class="article" data-article="${a.id}">
   <header class="article-head">
     ${breadcrumbs(crumbs)}
     <p class="kicker">${a.series ? html`<a href="/series/${seriesSlug(a.series)}">${a.series}${a.series_part ? ` · épisode ${a.series_part}` : ""}</a>` : theme ? html`<a href="/themes/${theme.slug}">${theme.name}</a>` : a.category ?? "Article"}</p>
-    <h1>${a.title}</h1>
+    <h1>${headingWithSong ? html`${headingWithSong[1]}<em class="song-title">${headingWithSong[2]}</em>` : a.title}</h1>
     <p class="byline">
       ${a.author ? html`<span class="by">par <a href="/auteurs/${authorSlug(a.author)}">${a.author}</a></span>` : ""}
       <span>${a.reading_minutes}&nbsp;min de lecture</span>
