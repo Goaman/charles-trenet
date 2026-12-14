@@ -2420,12 +2420,56 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       + '<p>Depuis, Frémeaux &amp; Associés a notamment publié un <a href="/articles/163-l-integrale-volume-16-poesie">seizième volume de son intégrale</a>, consacré aux raretés, aux inédits et aux enregistrements publics.</p>';
   }
   if (id === 86) {
-    body = largerImage(body, "la-vie-sans-lui.jpg", "sevran-la-vie-sans-lui.png", 123, 200)
-      .replace(/(<img\b[^>]*src="\/media\/sevran-la-vie-sans-lui\.png"[^>]*?)alt=""/,
-        '$1alt="Couverture de La Vie sans lui, de Pascal Sevran"');
-    body = largerImage(body, "des-lendemains-de-fetes.jpg", "sevran-des-lendemains-de-fetes.png", 126, 200)
-      .replace(/(<img\b[^>]*src="\/media\/sevran-des-lendemains-de-fetes\.png"[^>]*?)alt=""/,
-        '$1alt="Couverture de Des lendemains de fêtes, de Pascal Sevran"');
+    const first = "sevran-la-vie-sans-lui.png";
+    const second = "sevran-des-lendemains-de-fetes.png";
+    const third = "sevran-on-dirait-qu-il-va-neiger-poche.webp";
+    const song = (title: string, slug?: string) =>
+      '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + "</em>";
+    const photo = (name: string, width: number, height: number, title: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="Couverture de ' + title
+        + ', de Pascal Sevran" loading="lazy" decoding="async"></p>';
+    const firstPhoto = photo(first, 400, 650, "La Vie sans lui");
+    const secondPhoto = photo(second, 764, 1216, "Des lendemains de fêtes");
+    const thirdPhoto = photo(third, 280, 456, "On dirait qu’il va neiger");
+    const bookHeading = (title: string, figure: string, date: string) =>
+      "<h2><cite>" + title + "</cite></h2>\n" + figure + "\n<h3>" + date + "</h3>";
+    const amours = song("Que reste-t-il de nos amours ?", "que-reste-t-il-de-nos-amours");
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/pascal-sevran\.jpg"[^>]*>\s*/i, "")
+      .replace(/"\s*La Chance aux Chansons\s*"/i, "<cite>La Chance aux chansons</cite>")
+      .replace(/qui offrit à Dalida l[’']une de ses plus belles chansons\s*\(<\/em>\s*Il venait d[’']avoir dix-huit ans\)\./i,
+        "qui a cosigné pour Dalida </em>" + song("Il venait d’avoir dix-huit ans") + ".")
+      .replace("A fil des pages", "Au fil des pages")
+      .replace("François Mitterand", "François Mitterrand")
+      .replace("il parle aussi son ami", "il parle aussi de son ami");
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/(?:la-vie-sans-lui\.jpg|sevran-la-vie-sans-lui\.png|des-lendemains-de-fetes\.jpg|sevran-des-lendemains-de-fetes\.png|on-dirait-qu-il-va-neiger\.jpg)"[^>]*>\s*/gi, "")
+      .replace(/<p>\s*<strong>\s*Paris, 17 mai 1999\.\s*<\/strong>\s*<\/p>/i,
+        bookHeading("La Vie sans lui", firstPhoto, "Paris, 17 mai 1999"))
+      .replace(/<p>\s*<strong>\s*Morterolles, 9 juin 2000\.\s*<\/strong>\s*<\/p>/i,
+        bookHeading("Des lendemains de fêtes", secondPhoto, "Morterolles, 9 juin 2000"))
+      .replace(/<p>\s*<strong>\s*Morterolles, 24 février 2001\.\s*<\/strong>\s*<\/p>/i,
+        bookHeading("On dirait qu’il va neiger", thirdPhoto, "Morterolles, 24 février 2001"))
+      .replace(/<p>\s*<strong>\s*((?:Paris, (?:5 juillet|28 septembre) 2000|Morterolles, 25 février 2001))\.\s*<\/strong>\s*<\/p>/gi,
+        "<h3>$1</h3>")
+      .replace(/<p><em>\s*Extraits de [^<]*?Journal I © Editions Albin Michel S\.A\., 2000<\/em><\/p>/i,
+        "<p><small>Extraits de <cite>La Vie sans lui</cite>, journal I © Éditions Albin Michel, 2000.</small></p>")
+      .replace(/<p><em>\s*Extraits de [^<]*?Journal II © Editions Albin Michel S\.A\., 2001<\/em><\/p>/i,
+        "<p><small>Extraits de <cite>Des lendemains de fêtes</cite>, journal II © Éditions Albin Michel, 2001. Le vers cité dans l’entrée du 9 juin est tiré de " + amours + ".</small></p>")
+      .replace(/<p><em>\s*Extraits de [^<]*?Journal III © Editions Albin Michel S\.A\., 2002<\/em><\/p>/i,
+        "<p><small>Extraits de <cite>On dirait qu’il va neiger</cite>, journal III © Éditions Albin Michel, 2002.</small></p>")
+      .replace(/<em>\s*(?:<a href="\/chansons\/douce-france">)?Douce France(?:<\/a>)?\s*<\/em>/i, song("Douce France", "douce-france"))
+      .replace(/<em>\s*(?:<a href="\/chansons\/y-a-d-la-joie">)?Y[’']a d[’']la joie(?:<\/a>)?\s*<\/em>/i, song("Y’a d’la joie", "y-a-d-la-joie"));
+    body = presentArticlePhotos(body, {
+      [first]: "Premier tome du journal de Pascal Sevran. Couverture de l’édition de poche.",
+      [second]: "Deuxième tome du journal. Couverture de l’édition de poche.",
+      [third]: "Troisième tome du journal. Couverture de l’édition de poche.",
+    }, {
+      [first]: ["Voir la notice d’Albin Michel", "https://www.albin-michel.fr/la-vie-sans-lui-9782226113801"],
+      [second]: ["Voir la notice d’Albin Michel", "https://www.albin-michel.fr/des-lendemains-de-fetes-9782226121240"],
+      [third]: ["Voir la notice d’Albin Michel", "https://www.albin-michel.fr/on-dirait-quil-va-neiger-9782226130686"],
+    });
   }
   if (id === 88) {
     const house = cover("maison-natale-charles-trenet-narbonne.jpg", "article-photo")

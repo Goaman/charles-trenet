@@ -678,6 +678,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="83"] .article-figure img[src$="/45t-fantome-tour-eiffel-cbs.jpg"] { width: min(100%, 24rem); }
 [data-article="84"] .article-figure img[src$="/notre-dame-album-posthume.png"] { width: min(100%, 28rem); }
 [data-article="84"] .article-figure img[src$="/notre-dame-paris-2005-pouhier.jpg"] { width: min(100%, 22rem); }
+[data-article="86"] .article-figure img.article-photo { height: min(60vw, 21rem); width: auto; }
 [data-article="12"] .article-figure img.article-photo { width: min(100%, 24rem); }
 [data-article="15"] .article-figure img.article-photo { width: min(100%, 29rem); }
 [data-article="18"] .article-figure img.article-photo { width: min(100%, 24rem); }
