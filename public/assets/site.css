@@ -706,6 +706,14 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="95"] .article-archive-photos img.article-photo { max-height: none; }
 [data-article="95"] .article-figure img[src$="/maurice-roget.jpg"] { width: min(100%, 13rem); }
 [data-article="97"] .article-figure img[src$="/raymond-marcillac-1947.png"] { width: min(100%, 13rem); }
+[data-article="98"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  max-width: 39rem;
+  margin-block: 1.5rem;
+  align-items: center;
+}
+[data-article="98"] .article-archive-photos img.article-photo { max-height: 23rem; }
+[data-article="98"] .prose .song-excerpt { font-style: normal; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

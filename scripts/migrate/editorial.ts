@@ -2747,6 +2747,52 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       + '\n<h2>Charles Trenet à Bruxelles</h2>\n<p>Elisabeth Duncker a pris ces deux photos à l’occasion du récital de Charles Trenet à l’Ancienne Belgique, au début de novembre 1960.</p>\n'
       + presentArticlePhotos(belgiumPhotos, {});
   }
+  if (id === 98) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const stage = '<p><img src="/media/pernod-brumieres.jpg" width="238" height="212" alt="Deux hommes se serrent la main devant un véhicule de Pernod" loading="lazy" decoding="async"></p>';
+    const record = '<p><img src="/media/mouloudji-trenet.jpg" width="224" height="225" alt="Pochette du 45 tours Mouloudji chante Charles Trenet" loading="lazy" decoding="async"></p>';
+    const journal = '<p><img src="/media/journal-amis-trenet.jpg" width="200" height="226" alt="Dessin et inscription manuscrite du Journal des Amis de Charles Trenet" loading="lazy" decoding="async"></p>';
+    const tour = '<p><img src="/media/trenet-geminiani.jpg" width="271" height="186" alt="Charles Trenet et Raphaël Géminiani au milieu du public" loading="lazy" decoding="async"> '
+      + '<img src="/media/geminiani-brest-tour-de-france-1952.jpg" width="920" height="1057" alt="Raphaël Géminiani en tenue de coureur au départ du Tour de France 1952 à Brest" loading="lazy" decoding="async"></p>';
+
+    intro = intro
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/cocteaublanc2\.jpg"[^>]*>\s*<\/p>\s*/, "")
+      .replace(/["«]\s*Les Trois Roses\s*["»]/i, song("les-trois-roses", "Les trois roses"));
+    body = body
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/(?:pernod-brumieres|journal-amis-trenet)\.jpg"[^>]*>\s*<\/p>\s*/g, "")
+      .replace(/<img\b[^>]*src="\/media\/(?:mouloudji-trenet|trenet-geminiani)\.jpg"[^>]*>\s*/g, "")
+      .replace(/(Voici Charles Trenet\s*!)\s*"(?=<\/p>)/, "$1 »")
+      .replace("une excellent excuse", "une excellente excuse")
+      .replace("je lui adressai la parole, Il", "je lui adressai la parole. Il")
+      .replace(/<p>J['’]étais, à l['’]époque, responsable[\s\S]*?<\/p>/, (paragraph) =>
+        '<h2>Sur les routes du Tour</h2>\n' + paragraph + "\n"
+        + presentArticlePhotos(stage, { "pernod-brumieres.jpg": "Un véhicule de Pernod, évoqué par Gérard Brumières dans son récit." }))
+      .replace(/<em(?: class="song-title")?>(?:<a href="\/chansons\/du-soir-au-lendemain">)?Du soir au lendemain(?:<\/a>)?<\/em>|["«]\s*Du soir au lendemain\s*[»"]/i,
+        song("du-soir-au-lendemain", "Du soir au lendemain"))
+      .replace(/<em(?: class="song-title")?>(?:<a href="\/chansons\/c-est-le-rhone-qui-ronronne">)?C['’]est le Rhône qui ronronne(?:<\/a>)?<\/em>|["«]\s*C['’]est le Rhône qui ronronne\s*[»"]/i,
+        song("c-est-le-rhone-qui-ronronne", "C’est le Rhône qui ronronne"))
+      .replace(/(<p>Le soir, après le spectacle,[\s\S]*?<\/p>)/, (_, paragraph: string) =>
+        paragraph + "\n" + presentArticlePhotos(record, {
+          "mouloudji-trenet.jpg": "Le 45 tours <cite>Mouloudji chante Charles Trenet</cite>, Philips, 1956.",
+        }, {
+          "mouloudji-trenet.jpg": ["Voir les titres et les crédits du disque", "https://www.encyclopedisque.fr/disque/10666.html"],
+        }))
+      .replace(/(<p><em>\s*Texte paru dans le Numéro Spécial[\s\S]*?<\/p>)/i, (_, paragraph: string) =>
+        paragraph + "\n" + presentArticlePhotos(journal, {}))
+      .replace(/<p>\s*<strong>TOUR DE FRANCE<\/strong>\s*<\/p>/i,
+        () => '<h2>' + song("tour-de-france", "Tour de France") + '</h2>\n' + presentArticlePhotos(tour, {
+          "trenet-geminiani.jpg": "Charles Trenet avec Raphaël Géminiani.",
+          "geminiani-brest-tour-de-france-1952.jpg": "Raphaël Géminiani au départ du Tour de France 1952, à Brest. Photographe anonyme, domaine public.",
+        }, {
+          "geminiani-brest-tour-de-france-1952.jpg": ["But-Club – Le Miroir des sports, 30 juin 1952, sur Gallica", "https://gallica.bnf.fr/ark:/12148/bpt6k5179202g/f2.item"],
+        }))
+      .replace(/De la Mer aux Pyrénées/, "De " + song("la-mer", "la mer") + " aux Pyrénées")
+      .replace(/Pour enfin revoir Paris/, "Pour enfin " + song("revoir-paris", "revoir Paris"))
+      .replace(/<p><em>Une chanson inédite de Charles Trenet<\/em><br>\s*([\s\S]*?)<\/p>/i,
+        '<p><em>Une chanson inédite de Charles Trenet</em></p>\n<blockquote class="song-excerpt"><p>$1</p></blockquote>')
+      .replace(/<p>Juillet 1952\s*<br>\s*Paru dans l['’]Equipe en juillet 1983\.<\/p>/i,
+        '<p><small>Juillet 1952. Paru dans <cite>L’Équipe</cite> en juillet 1983.</small></p>');
+  }
   if (id === 100) {
     const panneau = '<img src="/media/panneau-gabarret.webp" width="430" height="430" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async" class="article-photo">';
     const figure = `<figure class="article-figure" style="clear:both">${panneau}<figcaption>À l’entrée de Gabarret, dans les Landes.</figcaption></figure>`;
