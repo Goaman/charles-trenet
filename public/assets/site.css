@@ -757,6 +757,13 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   align-items: center;
 }
 [data-article="103"] .prose .song-title { font-style: italic; }
+[data-article="104"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  max-width: 41rem;
+  margin-block: 1.5rem;
+  align-items: center;
+}
+[data-article="104"] .article-figure img[src$="/quai-la-varenne.jpg"] { width: min(100%, 27rem); }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

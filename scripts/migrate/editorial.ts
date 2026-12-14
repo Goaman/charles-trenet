@@ -3027,6 +3027,54 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "chansons-sans-epoque.jpg": ["Notice du 33 tours à la BnF", "https://catalogue.bnf.fr/ark:/12148/cb37834806k"],
     });
   }
+  if (id === 104) {
+    const song = '<em class="song-title"><a href="/chansons/la-maison-du-poete">La maison du poète</a></em>';
+    const score = '<p><img src="/media/partition-maison-du-poete.jpg" width="110" height="176" alt="Couverture bleue de la partition La maison du poète, avec un portrait de Charles Trenet" loading="lazy" decoding="async"></p>';
+    const houses = '<p><img src="/media/villa-medicis-2.jpg" width="550" height="371" alt="Façade et balcon visibles derrière le portail du 91 quai Winston-Churchill" loading="lazy" decoding="async"> '
+      + '<img src="/media/villa-medicis-varenne.jpg" width="250" height="223" alt="Vue de la rue et de la façade d’une des maisons de l’ancienne propriété" loading="lazy" decoding="async"></p>';
+    const river = '<p><img src="/media/quai-marne-la-varenne.jpg" width="500" height="436" alt="La Marne et la balustrade rouge qui longe le quai" loading="lazy" decoding="async"> '
+      + '<img src="/media/quai.jpg" width="550" height="382" alt="La balustrade rouge et verte vue de l’autre côté de la chaussée, avec la Marne à l’arrière-plan" loading="lazy" decoding="async"></p>';
+    const oldQuay = '<p><img src="/media/quai-la-varenne.jpg" width="517" height="480" alt="Vue ancienne de la Marne avec le panneau Quai de La Varenne et une balustrade au premier plan" loading="lazy" decoding="async"></p>';
+    const signs = '<p><img src="/media/rue-saint-paulin-2.jpg" width="440" height="480" alt="Plaque Rue Saint-Paulin à côté d’un portail" loading="lazy" decoding="async"> '
+      + '<img src="/media/quai-winston-churchill.jpg" width="550" height="409" alt="Plaque du quai Winston-Churchill devant les arbres et la Marne" loading="lazy" decoding="async"></p>';
+    const envelope = '<p><img src="/media/1957.jpg" width="400" height="213" alt="Dos d’une enveloppe au nom de Charles Trenet, portant l’adresse 91 quai de La Varenne" loading="lazy" decoding="async"></p>';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/partition-maison-du-poete\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/, "")
+      .replace(/<p><em>\s*[»«"]\s*(C['’]est une bien gentille maison,[\s\S]*?)\s*[»"]\s*<\/em><\/p>/i,
+        (_, verse: string) => '<blockquote><p>' + verse.replace(/(?:<a href="\/chansons\/la-maison-du-poete">)?La maison du poète(?:<\/a>)?/i, song) + '</p></blockquote>')
+      .replace("</a> a déposé", "</a> déposé")
+      .replace("Suivons-là", "Suivons-la");
+    body = body
+      .replace(/<p><strong>PEREGRINATIONS A LA VARENNE<\/strong><\/p>/i, "<h2>Pérégrinations à La Varenne</h2>")
+      .replace(/<img\b[^>]*src="\/media\/villa-medicis-varenne\.jpg"[^>]*>\s*/, "")
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/(?:villa-medicis-2|quai-marne-la-varenne|quai|quai-la-varenne|rue-saint-paulin-2|quai-winston-churchill|1957)\.jpg"[^>]*>\s*<\/p>\s*/g, "")
+      .replace(/«\s*Villa Medicis\s*«/i, "villa Médicis")
+      .replace(/«\s*Villa Médicis\s*»/g, "« Villa Médicis »")
+      .replace(/(<p>Il y avait la [\s\S]*?<\/p>)/, (_, paragraph: string) =>
+        paragraph + "\n" + presentArticlePhotos(houses, {
+          "villa-medicis-2.jpg": "La villa Médicis au 91, quai Winston-Churchill.",
+          "villa-medicis-varenne.jpg": "Une autre vue de l’ancienne propriété de Charles Trenet, côté rue.",
+        }, {
+          "villa-medicis-2.jpg": ["Les villas du quai Winston-Churchill", "https://www.tourisme-seine-et-marne.fr/culture-et-patrimoine-du-cote-de-vaires-sur-marne/7819597-quai-winston-churchill-ses-villas-bords-marne/"],
+        }))
+      .replace(/(<p>Sans doute mes photos[\s\S]*?<\/p>)/, (_, paragraph: string) =>
+        "<h2>Le quai au fil des années</h2>\n" + paragraph + "\n" + presentArticlePhotos(river, {
+          "quai-marne-la-varenne.jpg": "La balustrade au bord de la Marne, dans les photographies d’Elisabeth Duncker.",
+          "quai.jpg": "La balustrade rouge et verte, vue depuis la chaussée.",
+        }))
+      .replace(/(<p>Ces photos ont été prises en mars 1966[\s\S]*?<\/p>)/, (_, paragraph: string) =>
+        presentArticlePhotos(oldQuay, { "quai-la-varenne.jpg": "Le panneau de l’ancien quai de La Varenne." }) + "\n" + paragraph + "\n"
+        + presentArticlePhotos(signs, {
+          "rue-saint-paulin-2.jpg": "La plaque de la rue Saint-Paulin.",
+          "quai-winston-churchill.jpg": "Le quai Winston-Churchill, au bord de la Marne.",
+        }))
+      .replace(/<p>Pour conclure, voici un poème[\s\S]*?<\/p>\s*<p><em><strong>PRINTEMPS A LA VARENNE<\/strong><\/em><\/p>\s*<p>([\s\S]*?)<\/p>/i,
+        '<h2><cite>Printemps à La Varenne</cite></h2>\n<p>Charles Trenet récite ce poème dans <cite>Radioscopie</cite>, au micro de Jacques Chancel sur France Inter, le 28 mars 1978.</p>\n'
+        + '<blockquote><p>$1</p></blockquote>\n<p><a href="https://www.qobuz.com/fr-fr/album/radioscopie-charles-trenet-jacques-chancel-sentretient-avec-charles-trenet/3760002141695">Retrouver cette émission dans l’édition INA de <cite>Radioscopie</cite></a>.</p>');
+    body = presentArticlePhotos(score, { "partition-maison-du-poete.jpg": "La couverture de la partition, éditée par Paul Beuscher–Arpège." }) + "\n" + body.trim()
+      + "\n" + presentArticlePhotos(envelope, { "1957.jpg": "Une enveloppe de Charles Trenet portant l’ancienne adresse du quai de La Varenne." });
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }
