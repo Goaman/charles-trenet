@@ -3166,6 +3166,28 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       })
       .replace(/<p>(Nous irons à Toronto[\s\S]*?cheval…)<\/p>/, "<blockquote><p>$1</p></blockquote>");
   }
+  if (id === 107) {
+    const hotel = '<p><img src="/media/grand-hotel-noailles-marseille-2014.jpg" width="1280" height="961" alt="Façade de l’ancien Grand Hôtel sur la Canebière à Marseille" loading="lazy" decoding="async"></p>';
+    const hotelFigure = presentArticlePhotos(hotel, {
+      "grand-hotel-noailles-marseille-2014.jpg": "L’ancien Grand Hôtel sur la Canebière, qui abritait le Mélodie Bar. Photo de 2014.",
+    }, {
+      "grand-hotel-noailles-marseille-2014.jpg": [
+        "Photo de Fred Romero, Wikimedia Commons",
+        "https://commons.wikimedia.org/wiki/File:Marseille_-_Former_H%C3%B4tel_de_Noailles_(16444911982).jpg",
+      ],
+    }).replace("</figcaption>", ' · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>');
+
+    intro = intro
+      .replace(/<p><em>\s*(?:<img\b[^>]*>\s*)?Marseille, 1936<\/em><\/p>/, "<p><em>Marseille, 1937</em></p>")
+      .replace(/Marseille\.\s*Cet article/, "Marseille. Cet article")
+      .replace(/<p>Elisabeth Duncker[\s\S]*?<\/p>/, '<p><em>Texte partagé par Elisabeth Duncker, qui le tenait de Robert Sprengers, à Bruxelles.</em></p>');
+    body = hotelFigure + "\n" + body.replace(
+      /<br\s*\/?>\s*(<img\b[^>]*src="\/media\/charles-piano-1936\.jpg"[^>]*>)\s*<br\s*\/?>/i,
+      (_, photo: string) => "</p>\n" + presentArticlePhotos("<p>" + photo + "</p>", {
+        "charles-piano-1936.jpg": "Charles Trenet au piano.",
+      }) + "\n<p>",
+    );
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }
