@@ -4171,6 +4171,44 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/(?=<p>Du même auteur)/, () => '<p>' + disc + '</p>\n');
     body = presentArticlePhotos(body, captions);
   }
+  if (id === 149) {
+    const captions = {
+      "marie-louise-charles.jpg": "Marie-Louise Caussat et son fils Charles Trenet.",
+      "voyage-au-bout-de-la-nuit-1932.jpg": "Couverture de la première édition du roman, parue chez Denoël et Steele en 1932.",
+      "voyage-original.jpg": "Double page de l’édition de 1932, avec la page de titre à droite.",
+      "cartouche.jpg": "En-tête du Coq catalan, l’hebdomadaire où a paru la critique.",
+    };
+    const portrait = /<p>\s*<img\b[^>]*\ssrc="\/media\/marie-louise-charles\.jpg"[^>]*>\s*<\/p>/i.exec(body)?.[0] ?? "";
+    const titlePage = /<img\b[^>]*\ssrc="\/media\/voyage-original\.jpg"[^>]*>/i.exec(body)?.[0] ?? "";
+    const book = cover("voyage-au-bout-de-la-nuit-1932.jpg");
+
+    intro = intro
+      .replace(/<p>\s*<strong>[^<]*UNE CRITIQUE LITT[ÉE]RAIRE DE MARIE-LOUISE CAUSSAT[^<]*<\/strong>\s*<\/p>/i,
+        '<p><em>Une critique littéraire de Marie-Louise Caussat, la mère de Charles Trenet.</em></p>\n' + portrait)
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/voyage-nuit\.jpg"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/<em>"?(Voyage au bout de la nuit|Les Loups|Coq Catalan)"?\s*<\/em>/gi,
+        (_, title) => '<cite>' + (title === "Coq Catalan" ? "Coq catalan" : title) + '</cite>')
+      + "\n<p>" + book + titlePage + "</p>";
+    intro = presentArticlePhotos(intro, captions, {
+      "voyage-au-bout-de-la-nuit-1932.jpg": ["Librairie Camille Sourget, via Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Journey_to_the_End_of_the_Night_1932.jpg"],
+    });
+
+    body = body
+      .replace(portrait, "")
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/voyage-original\.jpg"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/<p>\s*(?:<em>|<strong>)*Voyage au bout de la nuit\s*(?:<\/em>|<\/strong>)*\s*<\/p>/i,
+        '<h2>La critique de Marie-Louise Caussat</h2>\n<p><cite>Le Coq catalan</cite>, 31 décembre 1932.</p>');
+    const signature = /<p>Marie-Louise CAUSSAT\.?\s*<\/p>/i.exec(body);
+    if (signature) {
+      const review = body.slice(0, signature.index)
+        .replace(/<\/?em>/gi, "")
+        .replace(/"?\b(Voyage au bout de la nuit|Pot-Bouille|Au bonheur des dames)"?/g, "<cite>$1</cite>")
+        .replace(/<br>\s*Lisez\s*:\s*<br>\s*"?(Pudique Alcide|Dans ces moments-là)([\s\S]*?)"\s*(…)?<\/p>/g,
+          (_, opening, quote, ellipsis) => '<br>Lisez&nbsp;:</p>\n<blockquote><p>' + opening + quote.trimEnd() + (ellipsis ? ' ' + ellipsis : '') + '</p></blockquote>');
+      body = review + '<p><em>Marie-Louise Caussat</em></p>' + body.slice(signature.index + signature[0].length);
+    }
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 150) {
     const vignette = /<img\b[^>]*\ssrc="\/media\/adieu2-vignette\.jpg"[^>]*>/i.exec(intro)?.[0];
     const madeleine = /<img\b[^>]*\ssrc="\/media\/adieu1\.jpg"[^>]*>/i.exec(body)?.[0];

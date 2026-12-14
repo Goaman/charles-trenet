@@ -892,6 +892,14 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="147"] .prose .song-title { font-style: italic; }
 [data-article="148"] .chapo .article-figure img { width: min(100%, 22rem); }
 [data-article="148"] .prose .article-figure img[src$="/cd-amoroso.jpg"] { width: min(100%, 19rem); }
+[data-article="149"] .article-archive-photos { align-items: center; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+[data-article="149"] .article-archive-photos img[src$="/voyage-au-bout-de-la-nuit-1932.jpg"] { width: min(100%, 13rem); max-height: none; }
+[data-article="149"] .article-archive-photos img[src$="/voyage-original.jpg"] { width: min(100%, 26rem); max-height: none; }
+[data-article="149"] .prose blockquote { font-style: normal; }
+@media (max-width: 580px) {
+  [data-article="149"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+
 
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
