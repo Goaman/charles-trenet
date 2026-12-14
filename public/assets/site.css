@@ -764,6 +764,15 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   align-items: center;
 }
 [data-article="104"] .article-figure img[src$="/quai-la-varenne.jpg"] { width: min(100%, 27rem); }
+[data-article="105"] .article-figure img[src$="/charles-trenet-bastille-1993-rtl.jpg"] { width: min(100%, 33rem); }
+[data-article="105"] .article-figure img[src$="/globe3.jpg"] { position: relative; left: min(17.55%, 79px); }
+[data-article="105"] .prose .article-figure:has(img[src$="/globe3.jpg"]) {
+  overflow: clip;
+  margin-block-start: max(-6rem, calc(1.5em - 26.92%));
+}
+[data-article="105"] .article-figure img[src$="/globe2.jpg"] + figcaption { margin-top: max(-19.7rem, calc(.5rem - 71.9%)); }
+[data-article="105"] .article-figure img[src$="/globe3.jpg"] + figcaption { margin-top: -.5rem; }
+[data-article="105"] .prose .song-title { font-style: italic; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

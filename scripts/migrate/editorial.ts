@@ -3075,6 +3075,39 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(score, { "partition-maison-du-poete.jpg": "La couverture de la partition, éditée par Paul Beuscher–Arpège." }) + "\n" + body.trim()
       + "\n" + presentArticlePhotos(envelope, { "1957.jpg": "Une enveloppe de Charles Trenet portant l’ancienne adresse du quai de La Varenne." });
   }
+  if (id === 105) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const concert = '<p><img src="/media/charles-trenet-bastille-1993-rtl.jpg" width="2000" height="1777" alt="Charles Trenet sur scène à la Bastille, devant un micro, avec son chapeau et un œillet rouge" loading="lazy" decoding="async"></p>';
+    const globeOpening = '<p><img src="/media/globe3.jpg" width="450" height="612" style="clip-path:inset(19.8% 35.1% 4.8% 0%)" alt="Charles Trenet sourit en tenant une assiette au-dessus de sa tête" loading="lazy" decoding="async"></p>';
+    const globeClose = '<p><img src="/media/globe2.jpg" width="450" height="621" style="clip-path:inset(0 0 52.1% 0)" alt="Charles Trenet tient la main devant un œil dans le reportage de Globe Hebdo" loading="lazy" decoding="async"></p>';
+    const globeWave = '<p><img src="/media/globe1.jpg" width="396" height="522" alt="Charles Trenet en marinière, une main levée en signe de salut" loading="lazy" decoding="async"></p>';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/photo-cover-globe\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/, "")
+      .replace(/le numéro 14 de l['’]éphémère Globe Hebdo/, "le numéro 14 de l’éphémère <cite>Globe Hebdo</cite>");
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/globe[1-4]\.jpg"[^>]*>\s*/g, "")
+      .replace(/(<p>Le 19 mai, il fêtera ses 80 ans[\s\S]*?<\/p>)/, (_, paragraph: string) =>
+        paragraph + "\n" + presentArticlePhotos(concert, {
+          "charles-trenet-bastille-1993-rtl.jpg": "Charles Trenet sur scène à l’Opéra Bastille en 1993.",
+        }, {
+          "charles-trenet-bastille-1993-rtl.jpg": ["Photographie d’archives publiée par RTL", "https://www.rtl.fr/actu/economie-consommation/charles-trenet-en-vacances-sur-la-nationale-7-7779382127"],
+        }) + '\n<p>À retrouver sur le site, <a href="/articles/154-pour-ses-80-berges-trenet-prend-la-bastille">le récit du concert du 19 mai 1993</a>. '
+        + '<a href="https://www.dailymotion.com/video/x1qwkvj">Voir le reportage de l’INA sur cette soirée</a>.</p>')
+      .replace(/(<p><strong>GH\s*:\s*ce statut exceptionnel[\s\S]*?<\/p>)/i, (_, paragraph: string) =>
+        paragraph + "\n" + presentArticlePhotos(globeOpening, { "globe3.jpg": "Charles Trenet, photographié pour Globe Hebdo par Françoise Huguier." }))
+      .replace(/(<p><strong>GH\s*:\s*Parmi toutes les rencontres)/i, '<h2>Artaud, Dalí et Cocteau</h2>\n$1')
+      .replace(/(<p><strong>GH\s*:\s*Mais comment avez-vous rencontré Antonin Artaud[\s\S]*?<\/p>)/i, (_, paragraph: string) =>
+        paragraph + "\n" + presentArticlePhotos(globeClose, { "globe2.jpg": "Portrait de Charles Trenet par Françoise Huguier pour Globe Hebdo." }))
+      .replace(/(<p><strong>GH\s*:\s*Vous avez été la vedette)/i, '<h2>Le cinéma et la chanson</h2>\n$1')
+      .replace(/(<p><strong>GH\s*:\s*Quand vous vous retournez)/i, '<h2>Un regard sur ses 80 ans</h2>\n$1')
+      .replace(/(<p><strong>GH\s*:\s*Quelle place l['’]amour)/i, (_, paragraph: string) =>
+        presentArticlePhotos(globeWave, { "globe1.jpg": "Charles Trenet salue de la main. Photo de Françoise Huguier pour Globe Hebdo." }) + "\n" + paragraph)
+      .replace(/[«"]\s*Mon C[oœ]eur s['’]envole\s*[»"]/i, song("mon-coeur-s-envole-vers-toi", "Mon cœur s’envole"))
+      .replace(/\bJe chante(?=\s*(?:est le compte-rendu|, c’est surtout))/g, song("je-chante", "Je chante"))
+      .replace(/(Maintenant c['’]est fini,\s*)y['’]a d['’]la joie/i, "$1" + song("y-a-d-la-joie", "y’a d’la joie"))
+      .replace(/(Il y a )l['’]âme des poètes(?=,\s*je l['’]ai chantée)/i, "$1" + song("l-ame-des-poetes", "l’âme des poètes"));
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }
