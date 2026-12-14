@@ -2069,6 +2069,53 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       + '<p>Le <a href="https://natorecords.bandcamp.com/album/lextraordinaire-jardin-de-charles-trenet">label nato</a> rapporte que Steve Beresford et Andrew Brenner ont assisté à un concert londonien de Trenet pendant l’enregistrement de leur album hommage. Le label évoque aussi une adaptation anglaise de <em class="song-title"><a href="/chansons/le-jardin-extraordinaire">Le jardin extraordinaire</a></em>. Le récital évoqué au <a href="https://www.barbican.org.uk/s/barbicanat35/">Barbican Centre</a>, inauguré en 1982, reste à confirmer.</p>' + '\n</aside>';
     body = archiveNote + "\n" + body;
   }
+  if (id === 79) {
+    const townHall = "narbonne-hotel-de-ville-descouens.jpg";
+    const roof = "trenet-toit.jpg";
+    const portrait = "narbonne-robinne.jpg";
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const narbonne = song("narbonne-mon-amie", "Narbonne mon amie");
+    const douceFrance = song("douce-france", "Douce France");
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
+    const roofPhoto = photo(roof, 100, 120, "Charles Trenet lève le bras sur le toit de sa maison natale");
+    const townHallPhoto = photo(townHall, 1280, 1293, "Façade de l’hôtel de ville de Narbonne et tour du palais des Archevêques");
+    const portraitPhoto = photo(portrait, 240, 167, "Charles Trenet souriant, à bord d’une voiture");
+    const release = '<a href="https://catalogue.bnf.fr/ark:/12148/cb38091293z">Columbia ESRF 1308</a>';
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/trenet-toit\.jpg"[^>]*>\s*/i, "")
+      .replace(/<em>\s*NARBONNE MON AMIE est une chanson[\s\S]*?<\/em>/i,
+        narbonne + " est une chanson de Charles Trenet parue en 1961 sur un super 45 tours (" + release + ").")
+      .replace(/<em>\s*["«]\s*Toutes mes chansons\s*["»]\s*<\/em>/i, "<cite>Toutes mes chansons</cite>");
+    body = body
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/narbonne-robinne\.jpg"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/<img\b[^>]*src="\/media\/hotel-de-ville-narbonne\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>Ce disque comporte face 1\s*:\s*NARBONNE MON AMIE<br\s*\/?>\s*et en face 2\s*:\s*DOUCE FRANCE<\/p>/i,
+        "<p>Face A&nbsp;: " + narbonne + "<br>Face B&nbsp;: " + douceFrance + "</p>")
+      .replace(/<p>La photo illustrant la pochette[\s\S]*?<\/p>/i, (paragraph) => paragraph + "\n" + roofPhoto)
+      .replace(/<p>PATHE-MARCONI,/i, "<h2>Le 45 tours de 1983</h2>\n<p>Pathé-Marconi,")
+      .replace(/(<p>Je prenais le numéro[\s\S]*?)<br\s*\/?>\s*(Arrivé au bout de la rue du Pont des Marchands)/i,
+        "$1</p>\n" + townHallPhoto + "\n<p>$2")
+      .replace(/<p>Je réalise brusquement[\s\S]*?<\/p>/i, (paragraph) => paragraph + "\n" + portraitPhoto)
+      .replace(/["«]\s*NARBONNE MON AMIE\s*["»]/g, narbonne)
+      .replace(/<p>Annie et Claude GUY<br>\s*<em>Anciens disquaires à Narbonne\.<\/em><\/p>/i,
+        "<p><em>Annie et Claude Guy, anciens disquaires à Narbonne.</em></p>")
+      .replace(/<p><strong>SUR L’ORIGINE DU TITRE<\/strong><\/p>/i, "<h2>Sur l’origine du titre</h2>")
+      .replace(/\(\s*la Mer,\s*Le vieux piano de la plage,\s*etc…\)/i,
+        "(" + song("la-mer", "La mer") + ", " + song("le-piano-de-la-plage", "Le piano de la plage") + "…)")
+      .replace("Me MOULY, Maire de Narbonne", "Hubert Mouly, maire de Narbonne")
+      .replace(/\bTRENET\b/g, "Trenet")
+      .replace("Jean FAGEDET", "Jean Fagedet")
+      .replace(/Fernand DUFOUR, allias Louis CETTE,\s*<br>\s*<em>Journaliste, 1986\.<\/em>/i,
+        "<em>Fernand Dufour, alias Louis Cette, journaliste, 1986.</em>");
+    body = presentArticlePhotos(body, {
+      [roof]: "Charles Trenet sur le toit de sa maison natale. La photographie de Jean Fagedet illustre la pochette du 45 tours de 1983.",
+      [townHall]: "L’hôtel de ville de Narbonne, dans le palais des Archevêques, en 2017. <a href=\"https://commons.wikimedia.org/wiki/File:Palais_des_Archev%C3%AAques_de_Narbonne.jpg\">Didier Descouens, Wikimedia Commons</a> · photo redimensionnée · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>.",
+      [portrait]: "Charles Trenet, à bord d’une voiture.",
+    }, {
+      [roof]: ["Voir la pochette du 45 tours de 1983", "https://lesudmakesmehappy.com/2020/03/charles-trenet-et-narbonne/"],
+    });
+  }
   if (id === 80) {
     const portrait = '<img src="/media/francis-blanche-portrait.png" width="330" height="332" alt="Francis Blanche, une pipe à la bouche" loading="lazy" decoding="async" class="article-photo">';
     const figure = `<figure class="article-figure" style="clear:both">${portrait}<figcaption>Francis Blanche, coauteur de <em>Débit de l’eau, débit de lait</em>.</figcaption></figure>`;
