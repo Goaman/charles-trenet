@@ -2472,12 +2472,45 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 88) {
-    const house = cover("maison-natale-charles-trenet-narbonne.jpg", "article-photo")
-      .replace('alt=""', 'alt="Façade aux fenêtres vertes et entrée de la maison natale de Charles Trenet à Narbonne"');
-    const figure = `<figure class="article-figure">${house}<figcaption>La maison natale de Charles Trenet à Narbonne, en 2014. Photo redimensionnée de <a href="https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg">Jean-Hugues Roy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.</figcaption></figure>`;
-    body = body.replace(/<strong>Maison Charles Trenet<br>[\s\S]*?<\/p>/, (address) =>
-      `${address}\n<p><a href="https://www.audetourisme.com/fr/fiche/narbonne/maison-natale-de-charles-trenet_TFOPCULAR0110000076/">Voir la galerie de la maison natale sur Aude Tourisme</a>.</p>`);
-    body = `${figure}\n${body}`;
+    const house = "maison-natale-charles-trenet-narbonne.jpg";
+    const plaque = "maison-narbonne-plaque.jpg";
+    const shutter = "maison-narbonne-volet.jpg";
+    const song = '<em class="song-title"><a href="/chansons/maman-ne-vends-pas-la-maison">Maman, ne vends pas la maison</a></em>';
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async">';
+    const housePhoto = "<p>" + photo(house, 1080, 1440, "Façade aux volets verts et entrée de la maison natale de Charles Trenet à Narbonne") + "</p>";
+    const details = "<p>" + photo(plaque, 240, 184, "Plaque indiquant la naissance de Charles Trenet dans la maison, le 18 mai 1913")
+      + photo(shutter, 124, 200, "Un volet vert de la maison natale de Charles Trenet") + "</p>";
+    const visit = '<h2>Visiter la maison natale</h2>\n'
+      + '<p>13, avenue Charles-Trenet, 11100 Narbonne.</p>\n'
+      + '<p><a href="https://www.narbonne.fr/maison-natale-charles-trenet">Horaires et renseignements auprès de la Ville de Narbonne</a><br>'
+      + '<a href="https://visites.narbonne.fr/maison-natale-de-charles-trenet/1-site-maison-natale-de-charles-trenet">Réserver une visite</a><br>'
+      + '<a href="https://www.audetourisme.com/fr/fiche/narbonne/maison-natale-de-charles-trenet_TFOPCULAR0110000076/">Galerie d’Aude Tourisme</a></p>';
+    const verse = (lines: string) => "<blockquote><p>" + lines.trim().replace(/^<br\s*\/?>\s*/i, "") + "</p></blockquote>";
+    intro = intro.replace(/<img\b[^>]*src="\/media\/bruno1\.jpg"[^>]*>\s*/i, "")
+      .replace("à leurs tours chansons", "à leur tour chansons");
+
+    body = body
+      .replace(/^<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/maison-natale-charles-trenet-narbonne\.jpg"[^>]*>[\s\S]*?<\/figure>\s*/i, "")
+      .replace(/<img\b[^>]*src="\/media\/maison-narbonne-(?:statue|plaque|volet)\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/gi, "")
+      .replace(/<p>(?=<em>\s*«\s*Je reste fidèle)/i, "<h2>La maison dans la chanson</h2>\n<p>")
+      .replace("22 ans C’est", "22 ans. C’est")
+      .replace(/il lui adresse une chanson\s*:\s*<em>\s*«\s*Maman,?\s+ne vends?\s+pas la maison\s*»\s*<\/em>/i, "il lui adresse une chanson&nbsp;: " + song + ".")
+      .replace(/<p><em>\s*(Maman, ne vends pas notre vieille maison[\s\S]*?)<\/em><\/p>/i,
+        (_markup, lines: string) => verse(lines.replace(/<a\b[^>]*>([^<]+)<\/a>/gi, "$1"))
+          + '\n<p><a href="https://mucem.org/notice/c/209520/">Voir la partition de 1935 conservée au Mucem</a>.</p>')
+      .replace(/<p><em>\s*(<br\s*\/?>\s*Y a des souvenirs[^<]*<br\s*\/?>\s*Des parfums[^<]*)<\/em><br\s*\/?>\s*(Les murs eux-mêmes[^<]*)<br\s*\/?>\s*<em>([\s\S]*?)<\/em><\/p>/i,
+        (_markup, first: string, prose: string, last: string) => verse(first) + "\n<p>" + prose + "</p>\n" + verse(last))
+      .replace(/<p>\s*<strong>Maison Charles Trenet<br(?:(?!<\/p>)[\s\S])*?<\/p>(?:\s*<p><a href="https:\/\/www\.audetourisme\.com\/fr\/fiche\/narbonne\/maison-natale-de-charles-trenet_[^"]+">[^<]*<\/a>\.?<\/p>)?/i,
+        details + "\n" + visit)
+      .replace(/<p><em>\s*(Elle est si jolie avec ses volets verts,[\s\S]*?)<\/em><\/p>/i,
+        (_markup, lines: string) => verse(lines))
+      .replace("Ann Allnatt, qui aujourd’hui nous a quitté", "Ann Allnatt, qui nous a quittés");
+    body = presentArticlePhotos(housePhoto + "\n" + body, {
+      [house]: "La maison natale de Charles Trenet à Narbonne, en 2014. Photo redimensionnée de <a href=\"https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg\">Jean-Hugues Roy</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>.",
+      [plaque]: "La plaque commémorative près de l’entrée.",
+      [shutter]: "L’un des volets verts évoqués dans la chanson.",
+    });
   }
   if (id === 91) {
     body = largerImage(body, "affaire-trenet.gif", "affaire-trenet-couverture-jouanneau.jpg", 240, 377)
