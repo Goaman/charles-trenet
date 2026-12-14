@@ -2592,13 +2592,30 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         (paragraph) => '<h2>Au-delà des échanges en ligne</h2>\n' + paragraph + "\n" + groupFigure);
   }
   if (id === 92) {
-    intro = largerImage(intro, "trenet9.jpg", "integrale-vol-9-en-avril-a-paris.jpg", 280, 243)
-      .replace(/(<img\b[^>]*src="\/media\/integrale-vol-9-en-avril-a-paris\.jpg"[^>]*?)alt=""/,
-        '$1alt="Pochette du volume 9 de l’Intégrale Charles Trenet, En avril à Paris (1952–1953)"');
-    body = body.replace(
-      /(<p>Parcourons le livret rédigé par Daniel Nevers\s*:<\/p>)\s*([\s\S]*?)\s*(<p><em>Note de Dominic Daussaint[\s\S]*?<\/p>)\s*([\s\S]*?)\s*(<p>Daniel NEVERS<\/p>)/i,
-      '$1\n<blockquote class="livret-quote">$2</blockquote>\n$3\n<blockquote class="livret-quote">$4</blockquote>\n$5',
-    );
+    const jacket = '<img src="/media/discographie-integrale-9.jpg" width="815" height="697" alt="Pochette du volume 9 de l’Intégrale Charles Trenet, En avril à Paris (1952–1953)" loading="lazy" decoding="async" class="article-photo">';
+    intro = '<figure class="article-figure">' + jacket + '</figure>\n' + intro
+      .replace(/<img\b[^>]*src="\/media\/(?:trenet9\.jpg|integrale-vol-9-en-avril-a-paris\.jpg|discographie-integrale-9\.jpg)"[^>]*>\s*/, "")
+      .replace(/<p><em>(Le volume[\s\S]*?)<\/em><\/p>/, "<p>$1</p>")
+      .replace(/["«]\s*En avril à Paris\s*["»]/, '<em class="song-title"><a href="/chansons/en-avril-a-paris">En avril à Paris</a></em>');
+
+    const sleeve = "disque-helian-trenet.jpg";
+    const portrait = "helian-trenet-1953.jpg";
+    const archives = '<p><img src="/media/' + sleeve + '" width="200" height="172" alt="Pochette bleue du disque Charles Trenet et Jacques Hélian vous invitent à danser" loading="lazy" decoding="async"> '
+      + '<img src="/media/' + portrait + '" width="160" height="191" alt="Jacques Hélian et Charles Trenet côte à côte" loading="lazy" decoding="async"></p>';
+    body = body
+      .replace(
+        /(<p>Parcourons le livret rédigé par Daniel Nevers\s*:<\/p>)(?!\s*<blockquote)\s*([\s\S]*?)\s*(<p><em>Note de Dominic Daussaint[\s\S]*?<\/p>)\s*([\s\S]*?)\s*(<p>Daniel NEVERS<\/p>)/i,
+        "$1\n<blockquote class=\"livret-quote\">$2</blockquote>\n$3\n<blockquote class=\"livret-quote\">$4</blockquote>\n$5",
+      )
+      .replace(/<img\b[^>]*src="\/media\/disque-helian-trenet\.jpg"[^>]*>\s*/, "")
+      .replace(/<br\s*\/?>\s*<img\b[^>]*src="\/media\/helian-trenet-1953\.jpg"[^>]*>/, "")
+      .replace(/<\/blockquote>\s*(?=<p><em>Note de Dominic Daussaint)/i,
+        "</blockquote>\n" + presentArticlePhotos(archives, {}) + "\n")
+      .replace(/<em>Charles Trenet et Jacques Hélian vous (?:imitent|invitent) à danser<\/em>/i,
+        '<em><a href="https://catalogue.bnf.fr/ark:/12148/cb382634884">Charles Trenet et Jacques Hélian vous invitent à danser</a></em>')
+      .replace(/<p>Parcourons le livret rédigé par Daniel Nevers\s*:<\/p>/,
+        '<h2>Extraits du livret de Daniel Nevers</h2>')
+      .replace(/<p>Daniel NEVERS<\/p>/, '<p><small>Daniel Nevers · <a href="https://www.fremeaux.com/fr/3944-charles-trenet-integrale-vol-9-1952-1953-3448960208925-fa089.html">Livret original chez Frémeaux &amp; Associés</a></small></p>');
   }
   if (id === 93) {
     intro = intro.replace(/<a\b[^>]*href="https?:\/\/www\.midilibre\.com\/articles\/2011\/02\/14\/[^"]+\.php5"[^>]*>([^<]*)<\/a>/, "$1");

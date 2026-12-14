@@ -28,12 +28,95 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   const result = segments.join("") + source.slice(end);
   if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
+  if (id === 92 && field === "body") return integrale9SongTitles(result);
   if (id === 120) return alhambraSongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
   if (id === 126) return theatreDeLaVilleSongTitles(field, result);
   if (id === 129 && field === "body") return olympia1971SongTitles(result);
   if (id === 131 && field === "body") return olympia1975SongTitles(result);
   return result;
+}
+
+function integrale9SongTitles(html: string): string {
+  const song = (title: string, slug?: string) =>
+    '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + '</em>';
+  const list: [RegExp, string, string?][] = [
+    [/^Printemps à Rio$/i, "Printemps à Rio", "printemps-a-rio"],
+    [/^La mer$/i, "La mer", "la-mer"],
+    [/^O Mar$/i, "O mar"],
+    [/^[ÔO] tropeiro$/i, "O tropeiro", "o-tropeiro"],
+    [/^Le bout du monde$/i, "Le bout du monde", "le-bout-du-monde"],
+    [/^Quand on est jeune$/i, "Quand on est jeune", "quand-on-est-jeune"],
+    [/^(?:La )?Chanson des amoureux$/i, "La chanson des amoureux", "la-chanson-des-amoureux"],
+    [/^Amour, amour$/i, "Amour, amour", "amour-amour"],
+    [/^De la fenêtre d['’]en haut$/i, "De la fenêtre d’en haut", "de-la-fenetre-d-en-haut"],
+    [/^La jolie sardane$/i, "La jolie sardane", "la-jolie-sardane"],
+    [/^Y[’']?a d['’]la joie\s*!?$/i, "Y’a d’la joie", "y-a-d-la-joie"],
+    [/^J['’]ai ta main$/i, "J’ai ta main", "j-ai-ta-main"],
+    [/^En ce temps-là$/i, "En ce temps-là", "en-ce-temps-la"],
+    [/^Bouquet de joie$/i, "Bouquet de joie", "bouquet-de-joie"],
+    [/^Quand un bateau blanc$/i, "Quand un bateau blanc", "quand-un-bateau-blanc"],
+    [/^En avril à Paris$/i, "En avril à Paris", "en-avril-a-paris"],
+    [/^Valse de[s]? amours passées$/i, "Valse des amours passées", "la-valse-des-amours-passees"],
+    [/^Font[ -]Romeu$/i, "Font-Romeu", "font-romeu"],
+    [/^En Seine et [O0]ise$/i, "En Seine-et-Oise", "en-seine-et-oise"],
+    [/^Le cœur de Paris$/i, "Le cœur de Paris", "le-coeur-de-paris"],
+    [/^La romance de Paris$/i, "La romance de Paris", "la-romance-de-paris"],
+    [/^Simple et tendre$/i, "Simple et tendre", "simple-et-tendre"],
+    [/^Je marche au bord de l['’]eau$/i, "Je marche au bord de l’eau", "je-marche-au-bord-de-l-eau"],
+    [/^Où vas-tu chaque nuit\s*\?$/i, "Où vas-tu chaque nuit ?", "ou-vas-tu-chaque-nuit"],
+    [/^Madame la pluie$/i, "Madame la pluie", "madame-la-pluie"],
+    [/^Chanson pour Noël$/i, "Chanson pour Noël", "chanson-pour-noel"],
+    [/^Les olivettes$/i, "Les olivettes", "les-olivettes"],
+    [/^Si le bon vent$/i, "Si le bon vent", "si-le-bon-vent"],
+    [/^Adieu mes beaux rivages$/i, "Adieu mes beaux rivages", "adieu-mes-beaux-rivages"],
+    [/^Pavane des patronages$/i, "Pavane des patronages"],
+    [/^(?:La )?Folle complainte$/i, "La folle complainte", "la-folle-complainte"],
+    [/^Mes jeunes années$/i, "Mes jeunes années", "mes-jeunes-annees"],
+  ];
+  const formatTitle = (wording: string) => {
+    const match = list.find(([pattern]) => pattern.test(wording.trim()));
+    return match ? song(match[1], match[2]) : null;
+  };
+  const formattedQuotes = html.replace(/<blockquote class="livret-quote">[\s\S]*?<\/blockquote>/g, (quote) =>
+    quote
+      .replace(/<em>([^<]+)<\/em>/g, (original, wording: string) => {
+        if (wording === "en ce temps-là") return original;
+        if (wording === "O Mar-là") return song("O mar") + "-là";
+        const single = formatTitle(wording);
+        if (single) return single;
+        const titles = wording.split(/,\s*/);
+        if (titles.length === 1) return original;
+        const formatted = titles.map((title) => {
+          const editorialOmission = title.match(/\s+\(\.\.\.\)$/)?.[0] ?? "";
+          const titleHtml = formatTitle(title.slice(0, title.length - editorialOmission.length));
+          return titleHtml && titleHtml + editorialOmission;
+        });
+        return formatted.every(Boolean) ? formatted.join(", ") : original;
+      })
+      .replace("cette Joie de vivre", "cette émission <cite>Joie de vivre</cite>"));
+
+  return formattedQuotes.replace(/<p>1\s*[-–]\s*O mar[\s\S]*?<\/p>\s*<p>1\s*[-–][\s\S]*?<\/p>/i, (tracks) => {
+    const discs = (tracks.match(/<p>[\s\S]*?<\/p>/g) ?? []).map((disc, index) => {
+      const entries = disc.slice(3, -4).split(/<br\s*\/?>/).map((line) => {
+        const track = line.replace(/^\d+\s*[-–]\s*/, "").trim()
+          .replace(/^O mar,\s*la mer\s*Carioca et son orchestre\s*[–-]\s*Safira$/i,
+            song("O mar") + " (" + song("La mer", "la-mer") + ") – Carioca et son orchestre, chant de Safira")
+          .replace(/Charles Trenet Charles\b/, "Charles Trenet")
+          .replace(/Charles trénet imite/i, "Charles Trenet imite")
+          .replace(/La joie de vivre de Charles Trenet - partie (\d+)/i, "<cite>La joie de vivre de Charles Trenet</cite>, partie $1");
+        // Keep the original grouping of the medleys and their performer credits.
+        const titleEdits = track
+          .replace(/<em class="song-title">([^<]+)<\/em>/g, (original, title: string) => formatTitle(title) ?? original)
+          .replace(/^([^<]+?)(?= [-–] |$)/, (title) => formatTitle(title) ?? title)
+          .replace(/\/ (Mes jeunes années|La mer)(?= \/| [-–] )/g, (original, title: string) => "/ " + (formatTitle(title) ?? title))
+          .replace(/Jack Hélian/g, "Jacques Hélian");
+        return "<li>" + titleEdits + "</li>";
+      });
+      return "<section><h3>CD " + (index + 1) + "</h3><ol>" + entries.join("\n") + "</ol></section>";
+    });
+    return '<h2>Les pistes du coffret</h2>\n<div class="fiche-tracks"><div class="fiche-tracklists">' + discs.join("\n") + "</div></div>";
+  });
 }
 
 function integrale6SongTitles(html: string): string {
