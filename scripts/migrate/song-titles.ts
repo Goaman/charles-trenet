@@ -29,6 +29,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
   if (id === 92 && field === "body") return integrale9SongTitles(result);
+  if (id === 111 && field === "body") return cirqueRoyalSongTitles(result);
   if (id === 103 && field === "body") return chansonsSansEpoque(result);
   if (id === 120) return alhambraSongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
@@ -36,6 +37,37 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 129 && field === "body") return olympia1971SongTitles(result);
   if (id === 131 && field === "body") return olympia1975SongTitles(result);
   return result;
+}
+
+function cirqueRoyalSongTitles(html: string): string {
+  const song = (slug: string, label: string) => '<a href="/chansons/' + slug + '">' + label + '</a>';
+  const terms: [RegExp, string, string][] = [
+    [/<em>Boum<\/em>|<a href="\/chansons\/boum">Boum(?:\s*!| !)?<\/a>/g, "boum", "Boum !"],
+    [/<em>La mer<\/em>|La mer(?=…<\/em> On pourrait)/g, "la-mer", "La mer"],
+    [/<em>L’âme des poètes<\/em>|L’âme des poètes(?=, pour ne citer)/g, "l-ame-des-poetes", "L’âme des poètes"],
+    [/<em>Route enchantée<\/em>/, "la-route-enchantee", "Route enchantée"],
+    [/« Un coin de rue »/, "coin-de-rue", "Un coin de rue"],
+    [/<em>Les enfants s’ennuient le dimanche<\/em>/, "les-enfants-s-ennuient-le-dimanche", "Les enfants s’ennuient le dimanche"],
+    [/<em>Vous oubliez votre cheval<\/em>/, "vous-oubliez-votre-cheval", "Vous oubliez votre cheval"],
+    [/<em>Temperamentale\s*<\/em>/, "temperamentale", "Tempéramentale"],
+    [/<em>Mes jeunes année<\/em>s/, "mes-jeunes-annees", "Mes jeunes années"],
+  ];
+  let formatted = html
+    .replace(/<em>Boum ! (?=« Inexpliquée)/, song("boum", "Boum !") + " <em>")
+    .replace(/<em>Y a d’la joie\.(?= \(N\.D\.L)/, song("y-a-d-la-joie", "Y’a d’la joie") + ". <em>")
+    .replace(/<em>(<a href="\/chansons\/j-ai-ta-main">[\s\S]*?La mer…)<\/em>(?= On pourrait)/, "$1")
+    .replace(/La mer…(?= On pourrait)/, song("la-mer", "La mer") + "…")
+    .replace("<figcaption>Partition de Que reste-t-il de nos amours ?", "<figcaption>Partition de "
+      + song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"))
+    .replace("<figcaption>Partition de Mes jeunes années", "<figcaption>Partition de " + song("mes-jeunes-annees", "Mes jeunes années"))
+    .replace(/<em class="song-title">Juste pour rire<\/em>/, "<cite>Juste pour rire</cite>")
+    .replace(/<em>Sous le lit de Lily, Le bonheur ne passe qu’une fois, Ma pauvre chanson, Une noix\.\.\.<\/em>/,
+      '<em class="song-title">Sous le lit de Lily</em>, ' + song("le-bonheur-ne-passe-qu-une-fois", "Le bonheur ne passe qu’une fois")
+      + ", " + song("ma-pauvre-chanson", "Ma pauvre chanson") + ", " + song("une-noix", "Une noix") + "…");
+  for (const [pattern, slug, label] of terms) {
+    formatted = formatted.replace(pattern, song(slug, label));
+  }
+  return emphasizeSongLinks(formatted);
 }
 
 function chansonsSansEpoque(html: string): string {

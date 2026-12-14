@@ -3300,6 +3300,51 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     intro = presentArticlePhotos(intro, captions);
     body = presentArticlePhotos(body, captions, sources);
   }
+  if (id === 111) {
+    const captions = {
+      "affiche-entete.jpg": "Affiche de Charles Trenet.",
+      "livre-cirque-royal.jpg": "Histoire du Cirque Royal (1878–1995), par Laurent Weinstein, avec une préface de Raymond Devos.",
+      "raymond-devos.jpg": "Raymond Devos, auteur de la préface.",
+      "cirque-royal-1943.jpg": "Charles Trenet au Cirque royal en 1943.",
+      "cirque-royal-1956.jpg": "Charles Trenet, chapeau à la main, lors de son retour au Cirque royal en 1956.",
+      "tele-moustique-1987.jpg": "Caricature de Charles Trenet pour ses cinquante ans de chanson, dans Télé Moustique.",
+      "affiche-cirque-royal.jpg": "Affiche du récital du samedi 28 novembre 1987 au Cirque royal.",
+      "cirque-royal-le-soir.jpg": "L’annonce du récital de novembre 1987 dans Le Soir.",
+      "cirque-livre-dor.jpg": "Une page dédicacée du livre d’or du Cirque royal.",
+      "que-reste-t-il.jpg": "Partition de Que reste-t-il de nos amours ?, chanson créée par Lucienne Boyer.",
+      "mes-jeunes-annees-2.jpg": "Partition de Mes jeunes années avec son titre néerlandais, Mijn heerlijke jeugd.",
+      "cirque-royal-1987.jpg": "Programme du gala du 28 novembre 1987 pour les cinquante ans de chanson de Trenet.",
+      "cirque-royal-le-soir-2.jpg": "Charles Trenet dans une coupure du Soir consacrée à sa venue à Bruxelles.",
+      "cirque-royal-1993.jpg": "Une page du Soir consacrée à Charles Trenet, exposée sur un chevalet.",
+      "cirque-royal-botanique.jpg": "Affiche du festival de chanson du Botanique, du 7 au 19 septembre 1993.",
+      "cirque-royal-programme.jpg": "Programme du récital de Charles Trenet au Cirque royal le 7 septembre 1993.",
+      "corque-royal-1993.jpg": "L’entrée du Cirque royal, rue de l’Enseignement à Bruxelles.",
+    };
+    const cropped = {
+      "cirque-royal-1943.jpg": "inset(0 0 7.5% 0)",
+      "cirque-royal-1956.jpg": "inset(0 0 8.5% 0)",
+      "tele-moustique-1987.jpg": "inset(0 0 7% 0)",
+    };
+    const photos = new Map(
+      [...body.matchAll(/<img\b[^>]*src="\/media\/([^"]+)"[^>]*>/g)].map(([tag, name]) => [name, tag]),
+    );
+    const gallery = (...names: (keyof typeof cropped)[]) => "<p>" + names.map((name) =>
+      (photos.get(name) ?? "").replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:' + cropped[name] + '" '),
+    ).join("") + "</p>\n";
+    intro = presentArticlePhotos(intro, captions);
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/(?:cirque-royal-1943|cirque-royal-1956|tele-moustique-1987)\.jpg"[^>]*>/g, "")
+      .replace(/(?=<p>C’est ainsi que naquit)/, '<h2>Les récitals de 1943 et 1956</h2>\n' + gallery("cirque-royal-1943.jpg", "cirque-royal-1956.jpg"))
+      .replace(/(?=<p><strong>Charles Trenet : 50 ans de chansons)/, '<h2>1987, cinquante ans de chansons</h2>\n' + gallery("tele-moustique-1987.jpg"))
+      .replace(/<p>[-]{5,}<br\s*\/?>\s*(<img\b[^>]*src="\/media\/cirque-royal-1993\.jpg"[^>]*>)<\/p>/i, '<h2>1993, le festival du Botanique</h2>\n<p>$1</p>')
+      .replace(/<p>[-]{5,}<br\s*\/?>/gi, "<p>")
+      .replace(/(?=<p><img\b[^>]*src="\/media\/livre-cirque-royal\.jpg")/, "<h2>L’histoire du Cirque royal</h2>\n")
+      .replace(/<p>(<img\b[^>]*src="\/media\/cirque-royal-programme\.jpg"[^>]*>)\s*<strong>COUP D’ŒIL EN COULISSE[^<]*<br\s*\/?>Par Elisabeth Duncker<\/strong><\/p>/i,
+        '<h2>En coulisse avant et après le récital</h2>\n<p><em>Par Elisabeth Duncker</em></p>\n<p>$1</p>');
+    body = presentArticlePhotos(body, captions, {
+      "corque-royal-1993.jpg": ["Le bâtiment à l’Inventaire du patrimoine architectural de Bruxelles", "https://monument.heritage.brussels/fr/buildings/33507"],
+    });
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }

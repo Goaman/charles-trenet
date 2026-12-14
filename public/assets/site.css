@@ -807,6 +807,18 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   align-items: start;
 }
 [data-article="110"] .prose .song-title { font-style: italic; }
+[data-article="111"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  max-width: 34rem;
+  margin-block: 1.5rem;
+  align-items: start;
+}
+[data-article="111"] .article-figure img[src$="/cirque-royal-1943.jpg"] + figcaption,
+[data-article="111"] .article-figure img[src$="/cirque-royal-1956.jpg"] + figcaption,
+[data-article="111"] .article-figure img[src$="/tele-moustique-1987.jpg"] + figcaption { margin-top: -.65rem; }
+[data-article="111"] .article-figure img[src$="/cirque-livre-dor.jpg"] { width: min(100%, 23rem); }
+[data-article="111"] .article-figure img[src$="/corque-royal-1993.jpg"] { width: min(100%, 20rem); }
+[data-article="111"] .prose .song-title { font-style: italic; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;
