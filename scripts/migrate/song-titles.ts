@@ -29,6 +29,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
   if (id === 92 && field === "body") return integrale9SongTitles(result);
+  if (id === 112 && field === "body") return seraphinSongTitles(result);
   if (id === 111 && field === "body") return cirqueRoyalSongTitles(result);
   if (id === 103 && field === "body") return chansonsSansEpoque(result);
   if (id === 120) return alhambraSongTitles(field, result);
@@ -68,6 +69,28 @@ function cirqueRoyalSongTitles(html: string): string {
     formatted = formatted.replace(pattern, song(slug, label));
   }
   return emphasizeSongLinks(formatted);
+}
+
+function seraphinSongTitles(html: string): string {
+  const song = (slug: string, label: string) => '<a href="/chansons/' + slug + '">' + label + '</a>';
+  let linked = html;
+  for (const [slug, title] of [
+    ["les-oiseaux-de-paris", "Les oiseaux de Paris"],
+    ["un-rien-me-fait-chanter", "Un rien me fait chanter"],
+  ] as const) {
+    if (!linked.includes('href="/chansons/' + slug + '"')) linked = linked.replace(title, song(slug, title));
+  }
+  linked = linked
+    .replace(/<a href="\/chansons\/la-mer">La Mer<\/a>|La mer(?=<em> et celui du|\.\.\.<em> et aussi)|La Mer(?=<em> reste un moment)/g, song("la-mer", "La mer"))
+    .replace(/Piano de la plage(?=<em>\. J’étais)/, song("le-piano-de-la-plage", "Piano de la plage"))
+    .replace(/Ce disque des Oiseaux de Paris(?=<em> dont)/, "Ce disque des " + song("les-oiseaux-de-paris", "Oiseaux de Paris"))
+    .replace(/Je chante(?=\. <em><br>Le final)/, song("je-chante", "Je chante"))
+    .replace(/<em class="song-title">Qu’est devenue la Madelon<\/em>/, song("qu-est-devenue-la-madelon", "Qu’est devenue la Madelon ?"))
+    .replace(/<a href="\/chansons\/boum">Boum<\/a>/, song("boum", "Boum !"))
+    .replace(/«\s*Le grand monsieur blond\s*»/i, '<em class="song-title">Le grand monsieur blond</em>')
+    .replace(/<em class="song-title"><a href="\/chansons\/france-dimanche">France dimanche<\/a><\/em>|France-Dimanche/, "<cite>France Dimanche</cite>")
+    .replace(/La romance de Paris(?=<em>\s*; un grand théâtre)/, "<cite>La Romance de Paris</cite>");
+  return emphasizeSongLinks(linked);
 }
 
 function chansonsSansEpoque(html: string): string {

@@ -3345,6 +3345,49 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "corque-royal-1993.jpg": ["Le bâtiment à l’Inventaire du patrimoine architectural de Bruxelles", "https://monument.heritage.brussels/fr/buildings/33507"],
     });
   }
+  if (id === 112) {
+    const captions = {
+      "jean-seraphin-1979.jpg": "Jean Séraphin en 1979.",
+      "programme-olympia-1955.jpg": "Programme de l’Olympia en 1955, avec l’orchestre de Guy Luypaerts en première partie.",
+      "guy-luypaerts.jpg": "Guy Luypaerts, chef de l’Association symphonique de Paris, dans le programme de l’Olympia.",
+      "dedicace-jean-seraphin.jpg": "Pochette Columbia dédicacée par Charles Trenet à Jean Séraphin.",
+      "article-perrot1.jpg": "La chronique de Jacques Parrot sur le récital de l’Étoile, dans La Semaine Radiophonique.",
+      "album-etoile-1961.jpg": "Pochette du disque Récital 1961 au Théâtre de l’Étoile.",
+      "theatre-etoile-1961.jpg": "Charles Trenet dans sa loge du Théâtre de l’Étoile en 1961. Photo de l’agence Dalmas.",
+      "semaine-radiophonique.jpg": "En-tête de La Semaine Radiophonique.",
+      "lettre-charles-1961.jpg": "Lettre manuscrite de Charles Trenet à Jean Séraphin, le 25 avril 1961.",
+      "aix-palais-justice.jpg": "Le palais de justice d’Aix-en-Provence.",
+      "autorisation-club.jpg": "L’autorisation manuscrite donnée par Trenet à Élisabeth Duncker pour fonder le Club, en août 1954.",
+      "journal-no-100.jpg": "La couverture du centième et dernier numéro du bulletin, paru en décembre 1968.",
+      "catherine-sauvage.jpg": "Le disque de Catherine Sauvage où figure Le grand monsieur blond.",
+      "livre-paul-guth.jpg": "Lettre ouverte aux idoles, de Paul Guth, chez Albin Michel.",
+      "paul-guth.jpg": "Charles Trenet entouré lors d’une séance de dédicaces.",
+    };
+    const chapters = [
+      ["concerto", "<cite>Un Parisien à New York</cite>", /UN PARISIEN [AÀ] NEW YORK/i],
+      ["jean-seraphin", "Qui était Jean Séraphin ?", /QUI ÉTAIT JEAN SÉRAPHIN\s*\?/i],
+      ["ancienne-belgique", "Du neuf à l’Ancienne Belgique", /[«\s]*DU NEUF À L’ANCIENNE BELGIQUE[\s»]*/i],
+      ["bulletin", "Le bulletin <cite>Y’a d’la joie !</cite>", /Y’A D’LA JOIE\s*!/i],
+      ["polemique", "Une polémique", /UNE POLÉMIQUE…/i],
+      ["paris", "Retour à Paris", /RETOUR À PARIS/i],
+      ["aix", "Le procès d’Aix-en-Provence", /LE PROCÈS D’AIX-EN-PROVENCE/i],
+      ["dix-ans", "Les dix ans du bulletin", /LES 10 ANNÉES DE « Y’A D’LA JOIE\s*! »/i],
+      ["numero-100", "Le numéro 100", /LE NUMÉRO 100…/i],
+    ] as const;
+    const toc = '<nav class="archive-toc" aria-label="Sommaire"><ul>'
+      + chapters.map(([anchor, title]) => '<li><a href="#' + anchor + '">' + title + '</a></li>').join("")
+      + '</ul></nav>';
+    body = body
+      .replace(/<p>\s*\.{3}\s*dont voici les têtes de chapitres\s*:[\s\S]*?<\/p>/i, toc)
+      .replace(/(<p><img\b[^>]*src="\/media\/programme-olympia-1955\.jpg"[^<]*<img\b[^>]*src="\/media\/guy-luypaerts\.jpg"[^>]*><\/p>)\s*(<p><strong>UN PARISIEN [AÀ] NEW YORK<\/strong><\/p>)/i, "$2\n$1")
+      .replace(/clip-path:inset\(0% 0% 1\.52% 0%\)(?=" src="\/media\/theatre-etoile-1961\.jpg")/, "clip-path:inset(0 0 5.2% 0)")
+      .replace(/clip-path:inset\(0% 0% 4\.67% 0%\)(?=" src="\/media\/aix-palais-justice\.jpg")/, "clip-path:inset(0 0 8% 0)")
+      .replace(/(<p>Il quitta pour quelques jours[\s\S]*?<\/p>)/i, '$1\n<p>Plusieurs enregistrements réalisés par Jean Séraphin et conservés par Élisabeth Duncker figurent dans le volume 14 de l’Intégrale. <a href="https://www.fremeaux.com/fr/7305-charles-trenet-integrale-vol-14-3448960209427-fa094.html">Voir le livret et les extraits chez Frémeaux &amp; Associés</a>.</p>');
+    for (const [anchor, title, pattern] of chapters) {
+      body = body.replace(new RegExp("<p><strong>" + pattern.source + "</strong></p>", "i"), '<h2 id="' + anchor + '">' + title + '</h2>');
+    }
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }

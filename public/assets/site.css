@@ -819,6 +819,20 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="111"] .article-figure img[src$="/cirque-livre-dor.jpg"] { width: min(100%, 23rem); }
 [data-article="111"] .article-figure img[src$="/corque-royal-1993.jpg"] { width: min(100%, 20rem); }
 [data-article="111"] .prose .song-title { font-style: italic; }
+[data-article="112"] .archive-toc ul { columns: 2 14rem; }
+[data-article="112"] .archive-toc li { break-inside: avoid; }
+[data-article="112"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  max-width: 39rem;
+  margin-block: 1.5rem;
+  align-items: start;
+}
+[data-article="112"] .article-figure img[src$="/theatre-etoile-1961.jpg"] + figcaption,
+[data-article="112"] .article-figure img[src$="/aix-palais-justice.jpg"] + figcaption { margin-top: -.5rem; }
+[data-article="112"] .article-figure img[src$="/dedicace-jean-seraphin.jpg"] { width: min(100%, 29rem); }
+[data-article="112"] .article-figure img[src$="/article-perrot1.jpg"],
+[data-article="112"] .article-figure img[src$="/lettre-charles-1961.jpg"] { width: min(100%, 28rem); }
+[data-article="112"] .prose .song-title { font-style: italic; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;
