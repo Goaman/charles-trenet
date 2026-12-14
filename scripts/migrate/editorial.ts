@@ -2382,10 +2382,42 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 85) {
-    const avenue = cover("avenue-charles-trenet-narbonne.jpg", "article-photo")
-      .replace('alt=""', 'alt="Buste de Charles Trenet et plaque de l’avenue Charles-Trenet devant sa maison natale"');
-    const figure = `<figure class="article-figure">${avenue}<figcaption>L’avenue Charles-Trenet, devant la maison natale du chanteur, à Narbonne.</figcaption></figure>`;
-    body = body.replace(/<p>Tout cela est faux\. Trenet durera[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+    const avenue = "avenue-charles-trenet-narbonne.jpg";
+    const aznavour = "aznavour-trenet.jpg";
+    const song = (title: string, slug: string) =>
+      '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const mer = song("La mer", "la-mer");
+    const boum = song("Boum !", "boum");
+    const amours = song("Que reste-t-il de nos amours ?", "que-reste-t-il-de-nos-amours");
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
+    const avenuePhoto = photo(avenue, 885, 500, "Buste de Charles Trenet et plaque de l’avenue devant sa maison natale à Narbonne");
+    const aznavourPhoto = photo(aznavour, 250, 202, "Charles Aznavour et Charles Trenet sourient côte à côte devant un gâteau");
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/trenet-portrait\.jpg"[^>]*>\s*/i, "")
+      .replace("Site de Amis", "site des Amis");
+    body = body
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/avenue-charles-trenet-narbonne\.jpg"[^>]*>[\s\S]*?<\/figure>\s*/i, "")
+      .replace(/<img\b[^>]*src="\/media\/rue-trenet\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/i, "")
+      .replace(/<img\b[^>]*src="\/media\/aznavour-trenet\.jpg"[^>]*>\s*/i, "")
+      .replace("chacun de ses quatre derniers albums (dont le posthume) révèlent", "chacun de ses quatre derniers albums (dont le posthume) révèle")
+      .replace(/<p>Tout cela est faux\. Trenet durera[^<]*<\/p>/i, (paragraph) => paragraph + "\n" + avenuePhoto)
+      .replace(/<p>Alors il faut se tourner/i, "<h2>Les compilations et le reste du répertoire</h2>\n<p>Alors il faut se tourner")
+      .replace(/avec, dessus, la Mer,\s*Boum\s*et\s*(?:<em(?: class="song-title")?>\s*)?(?:<a href="\/chansons\/que-reste-t-il-de-nos-amours">)?Que reste-t-il de nos amours\s*\?(?:<\/a>)?(?:\s*<\/em>)?/i,
+        "avec, dessus, " + mer + ", " + boum + " et " + amours)
+      .replace(/un Frémeau à trente piastres/i, "un Frémeaux à trente piastres")
+      .replace(/<p>Reste Aznavour,[^<]*<\/p>/i, (paragraph) => "<h2>Les éditeurs et les ayants droit</h2>\n" + aznavourPhoto + "\n" + paragraph)
+      .replace("que son auteur lui-même a laissé", "que son auteur lui-même a laissée");
+    body = presentArticlePhotos(body, {
+      [avenue]: "L’avenue Charles-Trenet, devant la maison natale du chanteur, à Narbonne.",
+      [aznavour]: "Charles Aznavour et Charles Trenet.",
+    }, {
+      [aznavour]: ["Voir aussi la photo d’Aznavour dans la loge de Trenet en mai 1971", "https://www.ledauphine.com/actualite/2013/05/17/notre-charles-qui-etes-au-ciel"],
+    });
+    body += "\n<h2>Repères</h2>\n"
+      + '<p>Cette chronique a paru en novembre 2007. La <a href="https://aznavourfoundation.org/fr/charles_aznavour/biography">Fondation Aznavour</a> situe en 1992 la reprise des éditions Raoul Breton par Charles Aznavour et Gérard Davoust.</p>\n'
+      + '<p>Depuis, Frémeaux &amp; Associés a notamment publié un <a href="/articles/163-l-integrale-volume-16-poesie">seizième volume de son intégrale</a>, consacré aux raretés, aux inédits et aux enregistrements publics.</p>';
   }
   if (id === 86) {
     body = largerImage(body, "la-vie-sans-lui.jpg", "sevran-la-vie-sans-lui.png", 123, 200)
