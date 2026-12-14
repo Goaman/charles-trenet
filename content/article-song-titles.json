@@ -180,15 +180,6 @@
     ["out doucement \"Douce France\" avait conquis", "out doucement <em class=\"song-title\"><a href=\"/chansons/douce-france\">Douce France</a></em> avait conquis"],
     ["\"Le Temps des Cerises\"", "<em class=\"song-title\"><a href=\"/chansons/le-temps-des-cerises\">Le temps des cerises</a></em>"]
   ]],
-  [101, "intro", [
-    ["Y A D'LA JOIE", "<em class=\"song-title\"><a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a></em>"]
-  ]],
-  [101, "body", [
-    ["Y A D'LA JOIE", "<em class=\"song-title\"><a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a></em>"],
-    [" j’ai composé Y’a d’la joie.</p>\n<p><img ", " j’ai composé <em class=\"song-title\"><a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a></em>.</p>\n<p><img "],
-    [" j’ai composé La polka du roi, chez lui, à ", " j’ai composé <em class=\"song-title\"><a href=\"/chansons/la-polka-du-roi\">La polka du roi</a></em>, chez lui, à "],
-    ["« source bleue »", "<em class=\"song-title\"><a href=\"/chansons/source-bleue\">Source bleue</a></em>"]
-  ]],
   [102, "body", [
     ["\"Revoir Paris\"", "<em class=\"song-title\"><a href=\"/chansons/revoir-paris\">Revoir Paris</a></em>"]
   ]],

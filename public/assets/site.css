@@ -727,6 +727,15 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [src$="/jean-claude-pascal-dalida-trenet-bobino.jpg"]
 ) + figcaption { margin-top: -.5rem; }
 [data-article="100"] .article-figure img[src$="/trenet-deauville-1966.jpg"] + figcaption { margin-top: -1rem; }
+[data-article="101"] .roman-sommaire ul { columns: 2 14rem; }
+[data-article="101"] .roman-sommaire li { break-inside: avoid; }
+[data-article="101"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: center;
+}
+[data-article="101"] .article-figure img[src$="/max-jacob-van-vechten-1934.jpg"] { width: min(100%, 27rem); }
+[data-article="101"] .article-figure img[src$="/maurice-chevalier-casino-1937.jpg"] + figcaption { margin-top: -.75rem; }
+[data-article="101"] .article-figure img[src$="/scheveningen-02-1961.jpg"] + figcaption { margin-top: 0; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

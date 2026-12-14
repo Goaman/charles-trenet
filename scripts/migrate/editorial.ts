@@ -2872,11 +2872,73 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }) + "\n" + body;
   }
   if (id === 101) {
-    const cabaret = cover("cabaret-la-rose-rouge.jpg", "article-photo")
-      .replace('alt=""', 'alt="Un groupe de personnes devant l’enseigne du cabaret La Rose Rouge"');
-    const figure = `<figure class="article-figure">${cabaret}<figcaption>La façade du cabaret La Rose Rouge, à Paris.</figcaption></figure>`;
-    body = body.replace(/<p>Pour les jeunes, le fou-chantant n[’']existe plus[\s\S]*?<\/p>/,
-      (paragraph) => `${paragraph}\n${figure}`);
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const joie = song("y-a-d-la-joie", "Y’a d’la joie");
+    const polka = song("la-polka-du-roi", "La polka du roi");
+    const sections: [RegExp, string, string][] = [
+      [/SUR LE FOU CHANTANT/i, "Le Fou chantant", "le-fou-chantant"],
+      [/SUR SON 1(?:<sup>)?er(?:<\/sup>)? CONTRAT CHEZ COLUMBIA/i, "Son premier contrat chez Columbia", "columbia"],
+      [/SUIS-JE UN HOMME D['’]AFFAIRES\s*\?/i, "Suis-je un homme d’affaires ?", "homme-d-affaires"],
+      [/SUR\s+(?:["«]\s*)?(?:<em[^>]*><a[^>]*>)?Y[’']?\s*A\s+D['’]LA\s+JOIE(?:<\/a><\/em>)?\s*!?\s*["»]?/i, "Sur " + joie, "y-a-d-la-joie"],
+      [/SUR MAX JACOB/i, "Max Jacob", "max-jacob"],
+      [/LA CHANSON,\s*UN ART MINEUR\s*\?/i, "La chanson, un art mineur ?", "la-chanson"],
+      [/MON PUBLIC ET LA JEUNESSE/i, "Mon public et la jeunesse", "mon-public"],
+      [/CLIN D['’]OEIL EN GUISE DE CONCLUSION/i, "Clin d’œil en guise de conclusion", "conclusion"],
+    ];
+    const columbia = '<p><img src="/media/disques-columbia.jpg" width="178" height="177" alt="Pochette de disque Columbia avec un disque visible au centre" loading="lazy" decoding="async"></p>';
+    const chevalier = '<p><img src="/media/maurice-chevalier-casino-1937.jpg" width="960" height="1285" style="clip-path:inset(2% 3% 8% 10%)" alt="Maurice Chevalier en costume, sur la scène du Casino de Paris en 1937" loading="lazy" decoding="async"> '
+      + '<img src="/media/maurice-chevalier.jpg" width="174" height="270" alt="Partition illustrée de Y’a d’la joie, avec le portrait de Maurice Chevalier" loading="lazy" decoding="async"></p>';
+    const jacob = '<p><img src="/media/max-jacob-van-vechten-1934.jpg" width="640" height="512" style="clip-path:inset(1.6% 1.7% 1.6% 1.6%)" alt="Portrait en noir et blanc de Max Jacob" loading="lazy" decoding="async"></p>';
+    const rose = '<p><img src="/media/cabaret-la-rose-rouge.jpg" width="1920" height="1507" style="clip-path:inset(2.5% 3.6% 3.5% 1.9%)" alt="Un groupe de personnes devant l’enseigne du cabaret La Rose Rouge" loading="lazy" decoding="async"></p>';
+    const trenet = '<p><img src="/media/scheveningen-02-1961.jpg" width="160" height="164" style="clip-path:inset(0 0 7.93% 0)" alt="Charles Trenet debout devant une voiture à Scheveningen en 1961" loading="lazy" decoding="async"></p>';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/scheveningen-1961\.jpg"[^>]*>\s*/, "")
+      .replace("Sur EUROPE N°1", "Sur Europe n°1")
+      .replace(/["«]Journal du Club de Amis de Charles Trenet["»]/, "<cite>Journal du Club des Amis de Charles Trenet</cite>")
+      .replace(/<p>Voici les thèmes évoqués ci-après[\s\S]*?<\/p>/, () =>
+        '<p><a href="https://www.europe1.fr/emissions/70-ans-deurope-1/emission-quand-les-vedettes-semparaient-seules-de-lantenne-deurope-1-300118">Écouter un extrait d’archive présenté par Europe 1</a>. '
+        + 'Le <a href="https://www.fremeaux.com/fr/7737-integrale-charles-trenet-volume-15-3448960209526-fa095.html">volume 15 de l’<cite>Intégrale Charles Trenet</cite></a> comprend également des extraits de l’émission.</p>\n'
+        + '<nav class="roman-sommaire" aria-label="Sommaire de l’article"><ul>'
+        + sections.map(([, title, id]) => '<li><a href="#' + id + '">' + (id === "y-a-d-la-joie" ? "Sur <em>Y’a d’la joie</em>" : title) + '</a></li>').join("\n") + '</ul></nav>');
+    body = body
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/cabaret-la-rose-rouge\.jpg"[^>]*>[\s\S]*?<\/figure>\s*/, "")
+      .replace(/<img\b[^>]*src="\/media\/(?:disques-columbia|maurice-chevalier|max-jacob|scheveningen-02-1961)\.jpg"[^>]*>\s*/g, "");
+    for (const [heading, title, id] of sections) {
+      body = body.replace(/<p><strong>\s*([\s\S]*?)\s*<\/strong>\s*(<br\s*\/?>\s*|<\/p>)/gi,
+        (paragraph, name: string, boundary: string) => heading.test(name)
+          ? '<h2 id="' + id + '">' + title + '</h2>\n' + (boundary.startsWith("<br") ? "<p>" : "")
+          : paragraph);
+    }
+    body = body
+      .replace(/<p>Ce rendez-vous, nous l['’]avons attendu[\s\S]*?<\/p>/, (paragraph) =>
+        paragraph + "\n" + presentArticlePhotos(columbia, { "disques-columbia.jpg": "Pochette d’un disque Columbia." }))
+      .replace(/<p>Il faut vous dire que mon éditeur Raoul Breton[\s\S]*?<\/p>/, (paragraph) =>
+        paragraph + "\n" + presentArticlePhotos(chevalier, {
+          "maurice-chevalier-casino-1937.jpg": "Maurice Chevalier au Casino de Paris en 1937.",
+          "maurice-chevalier.jpg": "Partition publiée aux éditions Raoul Breton.",
+        }, {
+          "maurice-chevalier-casino-1937.jpg": ["Agence Meurisse, BnF · Gallica", "https://gallica.bnf.fr/ark:/12148/btv1b9026677b.item"],
+        }))
+      .replace(/(<h2 id="max-jacob">[^<]*<\/h2>)/, (_, heading: string) =>
+        heading + "\n" + presentArticlePhotos(jacob, { "max-jacob-van-vechten-1934.jpg": "Max Jacob en 1934." }, {
+          "max-jacob-van-vechten-1934.jpg": ["Photo de Carl Van Vechten · Library of Congress", "https://www.loc.gov/pictures/item/2004663085/"],
+        }))
+      .replace(/<p>Pour les jeunes, le fou-chantant n['’]existe plus[\s\S]*?<\/p>/, (paragraph) =>
+        paragraph + "\n" + presentArticlePhotos(rose, { "cabaret-la-rose-rouge.jpg": "La façade du cabaret La Rose Rouge, à Paris." }))
+      .replace(/(<h2 id="conclusion">[^<]*<\/h2>)/, (_, heading: string) =>
+        heading + "\n" + presentArticlePhotos(trenet, { "scheveningen-02-1961.jpg": "Charles Trenet à Scheveningen en 1961. Photo d’Elisabeth Duncker." }))
+      .replace(/(j['’]ai composé |prenez |Avant de créer |je chante toujours )Y[’']?\s*a\s+d['’]la joie/gi, "$1" + joie)
+      .replace(/C['’]est pour lui que j['’]ai composé la Polka du roi/i, "C’est pour lui que j’ai composé " + polka)
+      .replace(/(Sans un accident de taxi, |en quelque sorte, |j['’]ai composé )la Polka du roi/gi, "$1" + polka)
+      .replace(/[«"]\s*Il existe encore des bergères\s*[»"]/i, '<em class="song-title">Il existe encore des bergères</em>')
+      .replace(/[«"]\s*Les feuilles mortes\s*[»"]/i, '<em class="song-title">Les feuilles mortes</em>')
+      .replace(/Ils fredonnent J['’]ai ta main/i, "Ils fredonnent " + song("j-ai-ta-main", "J’ai ta main"))
+      .replace(/soutenait à son père que Mam['’]?zelle Clio/i, "soutenait à son père que " + song("mam-zelle-clio", "Mam’zelle Clio"))
+      .replace("C’est la vie qui va, les souvenirs", "C’est " + song("la-vie-qui-va", "la vie qui va") + ", les souvenirs")
+      .replace("les angoisses à la porte du garage", "les angoisses " + song("a-la-porte-du-garage", "à la porte du garage"))
+      .replace(/(«\s*Les elfes, divinités de la nuit, les elfes couchent dans mon lit\.\s*»)/, "$1 <small>(extrait de " + song("je-chante", "Je chante") + ")</small>")
+      .replace(/[«"]\s*source bleue\s*[»"]/i, song("source-bleue", "Source bleue"));
   }
   if (id === 102) {
     const postcard = cover("ile-d-amour-carte-postale-1911.jpg", "article-photo")
