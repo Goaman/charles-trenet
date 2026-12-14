@@ -722,6 +722,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="100"] .gabarret-repertoire { columns: 2 14rem; }
 [data-article="100"] .gabarret-repertoire li { break-inside: avoid; }
+[data-article="100"] .article-figure img:is(
+  [src$="/gabarret-rue-de-la-poste.jpg"], [src$="/christian-brincourt.jpg"],
+  [src$="/jean-claude-pascal-dalida-trenet-bobino.jpg"]
+) + figcaption { margin-top: -.5rem; }
+[data-article="100"] .article-figure img[src$="/trenet-deauville-1966.jpg"] + figcaption { margin-top: -1rem; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;
