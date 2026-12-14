@@ -573,12 +573,6 @@
     ["\"Juste pour rire\"", "<em class=\"song-title\">Juste pour rire</em>"],
     ["uvelles: </em>L'ami des lendemains<em> c'est une", "uvelles: </em><em class=\"song-title\">L’ami des lendemains</em><em> c'est une"]
   ]],
-  [148, "body", [
-    ["\"Sérénade portugaise\"", "Sérénade portugaise"],
-    ["\"Mam'zelle Clio\"", "<a href=\"/chansons/mam-zelle-clio\">Mam’zelle Clio</a>"],
-    ["\"Y a d'la joie\"", "<a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a>"],
-    ["\"l'âne et le gendarme\"", "<a href=\"/chansons/l-ane-et-le-gendarme\">L’ane et le gendarme</a>"]
-  ]],
   [150, "body", [
     ["ple de la <em>Douce France</em> commence", "ple de la <em><a href=\"/chansons/douce-france\">Douce France</a></em> commence"],
     ["Au revoir, mes amis", "<em class=\"song-title\"><a href=\"/chansons/au-revoir-mes-amis\">Au revoir mes amis</a></em>"],

@@ -4126,6 +4126,51 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
           "toile-7-photo.jpg", "toile-6-photo.jpg", "toile-21-photo.jpg", "toile-16-photo.jpg", "peinture-originale-ct.jpg") + "\n");
     body = gallery("son-violon-ingres-10.jpg") + "\n" + body;
   }
+  if (id === 148) {
+    const captions = {
+      "trenet-bourges-1977.jpg": "Charles Trenet au Printemps de Bourges en 1977.",
+      "livre-amoroso.jpg": "Couverture du Psychiatroscope d’Henri Amoroso.",
+      "henri-amoroso.jpg": "Portrait d’Henri Amoroso.",
+      "cd-amoroso.jpg": "Pochette d’Italia eterna, disque d’Henri Amoroso enregistré sous la direction de Caravelli.",
+    };
+    const portrait = '<p><img src="/media/trenet-bourges-1977.jpg" width="431" height="468" alt="Charles Trenet souriant, vu de profil" loading="lazy" decoding="async"></p>';
+    const book = /<img\b[^>]*\ssrc="\/media\/livre-amoroso\.jpg"[^>]*>/i.exec(intro)?.[0] ?? "";
+    const disc = /<img\b[^>]*\ssrc="\/media\/cd-amoroso\.jpg"[^>]*>/i.exec(body)?.[0] ?? "";
+    const author = /<img\b[^>]*\ssrc="\/media\/henri-amoroso\.jpg"[^>]*>/i.exec(body)?.[0] ?? "";
+
+    intro = presentArticlePhotos(portrait, captions, {
+      "trenet-bourges-1977.jpg": ["Paul kiujcom, recadrage par Gilbertus", "https://commons.wikimedia.org/wiki/File:Charles_Trenet-1977.jpg"],
+    }).replace("Gilbertus</a></figcaption>",
+      'Gilbertus</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a></figcaption>')
+      + "\n" + intro.replace(book, "");
+
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    body = body
+      .replace(/<p>\s*<strong>CHARLES TRENET<\/strong>\s*<\/p>/i,
+        '<h2>Charles Trenet dans <cite>Le Psychiatroscope</cite></h2>\n<p><em>Extrait du portrait publié en 1979 par Henri Amoroso.</em></p>\n<p>' + book + '</p>')
+      .replace(/<p>\s*<strong>\s*(Un complexe d'Oedipe|Le mystère Trenet|La peur de vieillir|Mille choses en peu de mots)\s*<\/strong>\s*<\/p>/gi,
+        (_, title) => '<h3>' + title + '</h3>')
+      .replace(/cette chanson, comme dans la majorité/i, 'cette chanson (' + song("la-mer", "La mer") + '), comme dans la majorité')
+      .replace(/<em>"?Sérénade portugaise"?<\/em>/i, song("serenade-portugaise", "Sérénade portugaise"))
+      .replace(/<em>"Mes jeunes années(?:"<\/em>|<\/em>")/i, song("mes-jeunes-annees", "Mes jeunes années"))
+      .replace(/<em>"Ne vends pas la maison, maman"<\/em>/i, song("maman-ne-vends-pas-la-maison", "Maman, ne vends pas la maison"))
+      .replace(/le (<em>"Douce France cher pays de mon enfance"<\/em>),/i, song("douce-france", "Douce France") + ' ($1),')
+      .replace(/"Je chante"/i, song("je-chante", "Je chante"))
+      .replace(/<em>"\s*Où s?ont-ils donc\s*\?"<\/em>/i,
+        song("ou-sont-ils-donc", "Où sont-ils donc ?"))
+      .replace(/<em>"la route enchantée"\s*<\/em>\s*\?/i, song("la-route-enchantee", "La route enchantée") + ' ?')
+      .replace(/<em>(?:<a href="\/chansons\/mam-zelle-clio">Mam’zelle Clio<\/a>|"Mam'zelle Clio")<\/em>/i,
+        song("mam-zelle-clio", "Mam’zelle Clio"))
+      .replace(/<em>(?:<a href="\/chansons\/y-a-d-la-joie">Y’a d’la joie<\/a>|"Y a d'la joie")<\/em>/i,
+        song("y-a-d-la-joie", "Y’a d’la joie"))
+      .replace(/<em>(?:<a href="\/chansons\/l-ane-et-le-gendarme">L’[aâ]ne et le gendarme<\/a>|"l'âne et le gendarme")<\/em>/i,
+        song("l-ane-et-le-gendarme", "L’âne et le gendarme"))
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/cd-amoroso\.jpg"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/henri-amoroso\.jpg"[^>]*>\s*<strong>HENRI AMOROSO<\/strong>\s*<\/p>/i,
+        '<h2>Henri Amoroso</h2>\n<p>' + author + '</p>')
+      .replace(/(?=<p>Du même auteur)/, () => '<p>' + disc + '</p>\n');
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 150) {
     const vignette = /<img\b[^>]*\ssrc="\/media\/adieu2-vignette\.jpg"[^>]*>/i.exec(intro)?.[0];
     const madeleine = /<img\b[^>]*\ssrc="\/media\/adieu1\.jpg"[^>]*>/i.exec(body)?.[0];
