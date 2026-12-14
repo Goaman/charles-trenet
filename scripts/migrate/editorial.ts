@@ -2941,15 +2941,47 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/[«"]\s*source bleue\s*[»"]/i, song("source-bleue", "Source bleue"));
   }
   if (id === 102) {
-    const postcard = cover("ile-d-amour-carte-postale-1911.jpg", "article-photo")
-      .replace('alt=""', 'alt="Carte postale ancienne montrant une barque sur la Marne près de l’Île d’Amour"');
-    const statue = cover("ile-d-amour-statue-la-varenne.jpg", "article-photo")
-      .replace('alt=""', 'alt="Statue de deux amoureux vus de dos, face à la Marne"');
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const postcard = '<p><img src="/media/ile-d-amour-carte-postale-1911.jpg" width="1645" height="1054" style="clip-path:inset(27.2% 0 0 0)" alt="Carte postale ancienne montrant une barque sur la Marne près de l’Île d’Amour" loading="lazy" decoding="async"></p>';
+    const river = '<p><img src="/media/marne.jpg" width="259" height="195" alt="Fleurs roses sur la berge de la Marne" loading="lazy" decoding="async"></p>';
+    const house = '<p><img src="/media/villa-medicis.jpg" width="550" height="371" alt="Maison de Charles Trenet, visible derrière son portail et des arbres" loading="lazy" decoding="async"></p>';
+    const statues = '<p><img src="/media/ile-d-amour-statue-la-varenne.jpg" width="1100" height="1467" alt="Statue de deux amoureux vus de dos, face à la Marne" loading="lazy" decoding="async"> '
+      + '<img src="/media/statue-varenne1.jpg" width="500" height="333" alt="Statue de l’Île d’Amour avec, à l’arrière-plan, le quai sous la neige" loading="lazy" decoding="async"></p>';
+    const street = '<p><img src="/media/rue-saint-paulin-2.jpg" width="440" height="480" alt="Plaque de la rue Saint-Paulin à côté d’un portail de La Varenne" loading="lazy" decoding="async"></p>';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/trenet-1950\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/, "")
+      .replace("après midi", "après-midi")
+      .replace("les bords de La Marne", "les bords de la Marne");
     body = body
-      .replace(/(Île d['’]Amour que je vois\s*!)\s*<br>/,
-        `$1</p>\n<figure class="article-figure">${postcard}<figcaption>L’Île d’Amour à La Varenne-Chennevières, carte postale de 1911.</figcaption></figure>\n<p>`)
-      .replace(/<img\b[^>]*src="\/media\/statue-varenne1\.jpg"[^>]*>\s*<\/p>/, (end) =>
-        `${end}\n<figure class="article-figure">${statue}<figcaption>La statue de l’Île d’Amour, sur les bords de Marne à La Varenne.</figcaption></figure>`);
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/(?:ile-d-amour-carte-postale-1911|ile-d-amour-statue-la-varenne)\.jpg"[^>]*>[\s\S]*?<\/figure>\s*/g, "")
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/rue-saint-paulin\.jpg"[^>]*>\s*<\/p>\s*/, "")
+      .replace(/<img\b[^>]*src="\/media\/(?:marne|statue2|villa-medicis|statue-varenne1)\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/g, "")
+      .replace(/(<p>Tiens, mais là,[\s\S]*?Île d['’]Amour que je vois\s*!)\s*(<\/p>|<br\s*\/?>\s*)/,
+        (_, paragraph: string, boundary: string) => paragraph + "</p>\n" + presentArticlePhotos(postcard, {
+          "ile-d-amour-carte-postale-1911.jpg": "Les bords de la Marne et l’Île d’Amour à La Varenne-Chennevières. Carte postale de 1911, E. M., nº 579.",
+        }) + "\n" + presentArticlePhotos(river, { "marne.jpg": "La végétation au bord de la Marne." }) + "\n"
+        + (boundary.startsWith("<br") ? "<p>" : ""))
+      .replace(/<p>Et puis voilà une jolie maison de banlieue[\s\S]*?posé[e]? là en l['’]honneur du poète et fou chantant\.\s*(?:<br\s*\/?>\s*)?<\/p>/i,
+        (paragraph) => '<h2>La maison de Charles Trenet</h2>\n'
+        + paragraph.replace("celle ou la maman", "celle où la maman").replace("dit il dans", "dit-il dans")
+          .replace(/["«]\s*Revoir Paris\s*[»"]/i, song("revoir-paris", "Revoir Paris")) + "\n"
+        + presentArticlePhotos(house, { "villa-medicis.jpg": "L’ancienne maison de Charles Trenet, quai Winston-Churchill." }, {
+          "villa-medicis.jpg": ["Les villas du quai Winston-Churchill", "https://www.tourisme-seine-et-marne.fr/culture-et-patrimoine-du-cote-de-vaires-sur-marne/7819597-quai-winston-churchill-ses-villas-bords-marne/"],
+        }))
+      .replace(/(<p>Cette maison, c['’]est Jean Cocteau[\s\S]*?<\/p>)/, (_, paragraph: string) =>
+        paragraph + "\n<h2>La sculpture de l’Île d’Amour</h2>\n" + presentArticlePhotos(statues, {
+          "ile-d-amour-statue-la-varenne.jpg": "La sculpture de l’Île d’Amour, hommage à Charles Trenet.",
+          "statue-varenne1.jpg": "Le quai et la sculpture sous la neige.",
+        }, {
+          "ile-d-amour-statue-la-varenne.jpg": ["Voir la notice de la sculpture", "https://www.tourisme-seine-et-marne.fr/culture-et-patrimoine-du-cote-de-vaires-sur-marne/7817349-l-ile-amour-hommage-charles-trenet/"],
+        }))
+      .replace(/<p>En s['’]éloignant,[\s\S]*?<\/p>/, (paragraph) =>
+        "<h2>Rue Saint-Paulin</h2>\n" + paragraph
+          .replace("rue Saint Paulin", "rue Saint-Paulin")
+          .replace(/Rappelez vous le kangourou qui saute le mur car il s['’]ennuyait\s*\.{3}/,
+            "Rappelez-vous " + song("kangourou", "Kangourou") + " et ce kangourou qui saute le mur parce qu’il s’ennuyait…")
+        + "\n" + presentArticlePhotos(street, { "rue-saint-paulin-2.jpg": "La rue Saint-Paulin, évoquée dans la chanson." }));
   }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);

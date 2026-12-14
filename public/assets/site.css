@@ -736,6 +736,18 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="101"] .article-figure img[src$="/max-jacob-van-vechten-1934.jpg"] { width: min(100%, 27rem); }
 [data-article="101"] .article-figure img[src$="/maurice-chevalier-casino-1937.jpg"] + figcaption { margin-top: -.75rem; }
 [data-article="101"] .article-figure img[src$="/scheveningen-02-1961.jpg"] + figcaption { margin-top: 0; }
+[data-article="102"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  max-width: 39rem;
+  margin-block: 1.5rem;
+  align-items: center;
+}
+[data-article="102"] .article-archive-photos img.article-photo { max-height: 23rem; }
+[data-article="102"] .article-figure img[src$="/ile-d-amour-carte-postale-1911.jpg"] { width: min(100%, 45rem); }
+[data-article="102"] .prose .article-figure:has(img[src$="/ile-d-amour-carte-postale-1911.jpg"]) {
+  margin-block-start: max(-6.35rem, calc(1.5em - 17.43%));
+}
+[data-article="102"] .article-figure img[src$="/rue-saint-paulin-2.jpg"] { width: min(100%, 17rem); }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

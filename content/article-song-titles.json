@@ -180,9 +180,6 @@
     ["out doucement \"Douce France\" avait conquis", "out doucement <em class=\"song-title\"><a href=\"/chansons/douce-france\">Douce France</a></em> avait conquis"],
     ["\"Le Temps des Cerises\"", "<em class=\"song-title\"><a href=\"/chansons/le-temps-des-cerises\">Le temps des cerises</a></em>"]
   ]],
-  [102, "body", [
-    ["\"Revoir Paris\"", "<em class=\"song-title\"><a href=\"/chansons/revoir-paris\">Revoir Paris</a></em>"]
-  ]],
   [103, "body", [
     ["La Mer", "<em class=\"song-title\"><a href=\"/chansons/la-mer\">La Mer</a></em>"],
     ["hestration de Si le cœur vous en dit qui est une m", "hestration de <em class=\"song-title\"><a href=\"/chansons/si-le-coeur-vous-en-dit\">Si le cœur vous en dit</a></em> qui est une m"],
