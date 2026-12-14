@@ -2714,6 +2714,39 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "etoile-trenet-1947-2.jpg": "Le répertoire imprimé dans le programme, avec l’orchestre d’Albert Lasry et les chœurs de René Saint-Paul.",
     }) + "\n" + body;
   }
+  if (id === 97) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const portrait = '<img src="/media/raymond-marcillac-1947.png" width="297" height="416" alt="Portrait en noir et blanc de Raymond Marcillac en 1947" loading="lazy" decoding="async" class="article-photo">';
+    const belgiumPhotos = '<p><img src="/media/ancienne-belgique-1960.jpg" width="228" height="202" alt="Charles Trenet parle avec des spectateurs autour d’une table" loading="lazy" decoding="async"> '
+      + '<img src="/media/bruxelles-1960.jpg" width="215" height="235" alt="Charles Trenet signe des autographes, entouré de spectateurs" loading="lazy" decoding="async"></p>';
+    const songs = [
+      song("cloches-sonnez", "Cloches, sonnez !"),
+      song("menilmontant", "Ménilmontant"),
+      song("rome", "Rome"),
+      song("fleur-bleue", "Fleur bleue"),
+      song("giovanni", "Giovanni"),
+    ];
+    intro = '<p>Le dimanche 13 mars 1960, Charles Trenet participe à <cite>Sports dimanche</cite>, diffusée de 15 h 30 à 17 h 30. '
+      + 'Il y chante ' + songs.join(", ") + ' et une nouvelle composition, ' + song("rien-ne-peut-changer-ma-joie", "Rien ne peut changer ma joie") + '.</p>\n'
+      + '<p>Voici des extraits de son entretien avec Raymond Marcillac, recueillis par Jean Séraphin et publiés dans le <cite>Journal des Amis de Charles Trenet</cite> de mars 1960.</p>\n'
+      + '<p>Le <a href="https://www.fremeaux.com/fr/7305-charles-trenet-integrale-vol-14-3448960209427-fa094.html">volume 14 de l’<cite>Intégrale Charles Trenet</cite></a> '
+      + 'réunit quatre chansons de cette émission enregistrées par Jean Séraphin et conservées dans la collection d’Elisabeth Duncker.</p>';
+    const portraitFigure = '<figure class="article-figure">' + portrait
+      + '<figcaption>Raymond Marcillac en 1947. <a href="https://commons.wikimedia.org/wiki/File:Identite-RaymondMarcillac-1947.png">Photo de carte de presse</a>, domaine public.</figcaption></figure>';
+
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/(?:ancienne-belgique-1960|bruxelles-1960)\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/g, "")
+      .replace(/<\/em>(?:>|&gt;)(?=<\/p>)/g, "</em>")
+      .replace("vous sous souvenez", "vous vous souvenez")
+      .replace("quelques chose de nouveau", "quelque chose de nouveau")
+      .replace(/«\s*La mer,\s*qu['’]on voit danser…\s*»/, "« " + song("la-mer", "La mer") + ", qu’on voit danser… »")
+      .replace(/\s*\*\)(?=<\/em>)/, ' <sup><a href="#note-1960">1</a></sup>')
+      .replace(/<p>\s*\*\)\s*Nous sommes en 1960\s*!\s*<\/p>/, '<p id="note-1960"><small>1. Nous sommes en 1960 !</small></p>')
+      .replace(/<p><em>\s*Nota Bene\s*:\s*<br\s*\/?>\s*Les photos qui illustrent cet article[\s\S]*?<\/p>/i, "");
+    body = portraitFigure + "\n<h2>L’entretien</h2>\n" + body.trim()
+      + '\n<h2>Charles Trenet à Bruxelles</h2>\n<p>Elisabeth Duncker a pris ces deux photos à l’occasion du récital de Charles Trenet à l’Ancienne Belgique, au début de novembre 1960.</p>\n'
+      + presentArticlePhotos(belgiumPhotos, {});
+  }
   if (id === 100) {
     const panneau = '<img src="/media/panneau-gabarret.webp" width="430" height="430" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async" class="article-photo">';
     const figure = `<figure class="article-figure" style="clear:both">${panneau}<figcaption>À l’entrée de Gabarret, dans les Landes.</figcaption></figure>`;
