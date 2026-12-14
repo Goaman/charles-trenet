@@ -3904,6 +3904,64 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "trenet-sur-scene-etoile-1961.jpg": ["Le récit du récital au Théâtre de l’Étoile", "/articles/121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre"],
     });
   }
+  if (id === 140) {
+    const captions = {
+      "tele-magazine-1959.jpg": "Charles Trenet en couverture de Télé Magazine.",
+      "tele-magazine-1.jpg": "Première page du reportage de Michèle Huguet dans Télé Magazine, le 10 juin 1959.",
+      "tele-magazine2.jpg": "Charles Trenet pratique les haltères sur la terrasse de sa maison à La Varenne. Photo de P. F. Jentille pour Télé Magazine.",
+      "tele-magazine3.jpg": "Charles Trenet avec sa mère à La Varenne. Photo de P. F. Jentille pour Télé Magazine.",
+      "tele-magazine4.jpg": "Dans sa bibliothèque, Trenet présente ses souvenirs du Japon et un moulage de la tête de Minou Drouet. Photos de P. F. Jentille pour Télé Magazine.",
+      "ecole-vedettes1.jpg": "Annonce de l’émission du 13 juin 1959 à 21 h 35, avec Charles Trenet et Jacqueline Danno.",
+      "ecode-vedettes-2.jpg": "Coupure de presse sur les trois nouvelles chansons de Trenet présentées à L’École des vedettes.",
+      "journal-club.jpg": "Couverture du Journal des Amis de Charles Trenet de juin 1959.",
+      "aimee-mortimer-cordy.jpg": "Aimée Mortimer, à gauche, avec Annie Cordy.",
+    };
+    const clips: Record<string, string> = {
+      "tele-magazine2.jpg": "inset(0 2.79% 18.5% 0)",
+      "tele-magazine3.jpg": "inset(0 2.18% 26% 0)",
+      "aimee-mortimer-cordy.jpg": "inset(0 2.9% 12.5% 0)",
+    };
+    const programme = /<img\b[^>]*src="\/media\/ecole-vedettes1\.jpg"[^>]*>/i.exec(body)?.[0];
+    intro = intro
+      .replace(/<p><strong>A ["«]L['’]Ecole des Vedettes["»], le 13 juin 1959<\/strong><\/p>/i,
+        '<p>À <cite>L’École des vedettes</cite>, le <time datetime="1959-06-13">13 juin 1959</time>.</p>')
+      .replace(/<em class="song-title">Tour de France<\/em>|"Tour de France"/g, "Tour de France")
+      .replace(/"Cinq Colonnes à la Une"/, "<cite>Cinq colonnes à la une</cite>")
+      .replace(/"L['’]Ecole des Vedettes"/g, "<cite>L’École des vedettes</cite>");
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/([^"]+)"[^>]*>/gi, (tag, filename: string) => {
+        const clip = clips[filename];
+        return clip ? tag.replace(/style="[^"]*"/, 'style="clip-path:' + clip + '"') : tag;
+      })
+      .replace(/\s*<img\b[^>]*src="\/media\/ecole-vedettes1\.jpg"[^>]*>/i, "")
+      .replace(/<p><strong>A 46 ANS, IL EST RESTE LE "FOU CHANTANT"<\/strong><br><em>Extrait de "Télé Magazine" du 10 juin 1959<br><em>Reportage de Michèle HUGUET – Photos : P\.F\. Jentille<\/em><\/em><\/p>/i,
+        '<p><em>Reportage de Michèle Huguet, photos de P. F. Jentille, dans <cite>Télé Magazine</cite> du 10 juin 1959.</em></p>')
+      .replace(/^(<p><img\b[^>]*src="\/media\/tele-magazine-1\.jpg")/i,
+        (opening) => (programme ? "<p>" + programme + "</p>\n" : "") + "<h2>À 46 ans, il est resté le Fou chantant</h2>\n" + opening)
+      .replace(/<br>\s*<strong><em>Sa meilleure amie\s*:\s*sa mère<\/em><\/strong><\/p>/i, "</p>\n<h3>Sa mère, sa meilleure amie</h3>")
+      .replace(/<p><strong><em>Il a fait construire sa maison à distance<\/em><\/strong><\/p>/i,
+        "<h3>Il a fait construire sa maison à distance</h3>")
+      .replace(/<br>\s*<strong>"Tout ce qui est gai, je veux le mettre en musique"<\/strong><\/p>/i,
+        "</p>\n<h3>« Tout ce qui est gai, je veux le mettre en musique »</h3>")
+      .replace(/<br><strong>POUR "L'ECOLE DES VEDETTES", CHARLES TRENET REVIENT DU JAPON<\/strong><em><br>France-Soir du 13 juin 1959<\/em><\/p>/i,
+        '</p>\n<h2>Le retour du Japon dans <cite>France-Soir</cite></h2>\n<p><em>13 juin 1959.</em></p>')
+      .replace(/<p><strong>RENTREE DE CHARLES A LA TV<\/strong><br><em>Nicole Bonnin dans " Le Journal des Amis de Charles Trenet" de juin 1959\.\s*<\/em><\/p>/i,
+        '<h2>La rentrée de Charles à la télévision</h2>\n<p><em>Par Nicole Bonnin, dans <cite>Le Journal des Amis de Charles Trenet</cite> de juin 1959.</em></p>')
+      .replace(/["«]\s*L['’][ÉE]cole des [Vv]edettes\s*["»]/g, "<cite>L’École des vedettes</cite>");
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    body = body.replace(
+      /["«]?\s*(<a href="\/chansons\/(y-a-d-la-joie|je-chante|berceuse|les-relations-mondaines|giovanni|cloches-sonnez)">(?:<em(?: class="song-title")?>)?([^<]+)(?:<\/em>)?(?:\s*!)?<\/a>)[\t ]*["»]?/g,
+      (match: string, _anchor: string, slug: string, title: string) => {
+        const name = title.trim().replace("J'ai", "J’ai").replace("Y'a d'la", "Y’a d’la");
+        const prefix = /^\s/.test(match) ? " " : "";
+        const trailing = /\s$/.test(match) ? " " : "";
+        const label = slug === "cloches-sonnez" ? "Cloches sonnez !" : name;
+        return prefix + song(slug, label) + trailing;
+      },
+    );
+    intro = presentArticlePhotos(intro, captions);
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 141) {
     intro = presentArticlePhotos(intro, chatelet1988Captions);
     body = body
