@@ -2273,6 +2273,69 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [aerial]: ["Voir d’autres photos de la villa dans la galerie d’Architecture de Collection", gallery],
     });
   }
+  if (id === 83) {
+    const poster = "vernet-les-bains-steinlen-1896.jpg";
+    const record = "45t-fantome-tour-eiffel-cbs.jpg";
+    const novel = "oeuvres-pierre-juliette-et-l-automate.jpg";
+    const song = (title: string, slug?: string) => '<em class="song-title">'
+      + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + "</em>";
+    const miss = song("Miss Emily", "miss-emily");
+    const trenetement = song("Trenetement", "trenetement");
+    const chiffon = song("La mort du chiffonnier", "la-mort-du-chiffonnier");
+    const java = song("La java des scaphandriers", "la-java-des-scaphandriers");
+    const hotel = song("L’hôtel borgne", "l-hotel-borgne");
+    const ghost = song("Le fantôme de la Tour Eiffel");
+    const clio = song("Mam’zelle Clio", "mam-zelle-clio");
+    const sing = song("Je chante", "je-chante");
+    const revenant = song("Le revenant", "le-revenant");
+    const dame = song("La dame au piano", "la-dame-au-piano");
+    const novelTitle = "<cite>Pierre, Juliette et l’automate</cite>";
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
+    const posterPhoto = photo(poster, 960, 1345, "Affiche de Steinlen pour la station thermale de Vernet-les-Bains, au pied du Canigou");
+    const recordPhoto = photo(record, 500, 495, "Pochette du 45 tours montrant Trenet qui plane devant la tour Eiffel");
+    const novelPhoto = photo(novel, 313, 500, "Couverture bleue du roman de Charles Trenet Pierre, Juliette et l’automate");
+    const list = [
+      [hotel, 1935], [sing, 1937], [miss, 1938], [clio, 1939], [java, 1939], [revenant, 1970],
+      [chiffon, 1973], [dame, 1975], [ghost, 1982], [trenetement, 1994],
+    ].map(([title, year]) => "<li>" + title + (year ? " (" + year + ")" : "") + "</li>").join("\n");
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/charles-jeune\.jpg"[^>]*>\s*/i, "")
+      .replace(/déguisé en fantôme avec Albert Bausil,/i,
+        'déguisé en fantôme avec Albert Bausil à <a href="/articles/56-le-coq-catalan-2-2">Vernet-les-Bains</a>,');
+    body = body
+      .replace(/Outre l[’']amant de Miss [ÉE]mily, le suicide est présent dans Je chante jusqu[’']à Trenetement, écrit avec Aznavour vers 1994\./i,
+        "Outre le destin de l’amant dans " + miss + ", le suicide est présent dans " + trenetement
+          + ", écrit et chanté par Charles Aznavour sur une musique de Trenet en <a href=\"https://catalogue.bnf.fr/ark:/12148/cb47526260k\">1994</a>.")
+      .replace(/meurent le chiffonnier et les amants en scaphandriers\./i,
+        "meurent le chiffonnier de " + chiffon + " et les amants de " + java + ".")
+      .replace(/comme dans l[’']Hôtel Borgne/i, "comme dans " + hotel)
+      .replace(/dans le film La Route enchantée/i, "dans le film <cite>La Route enchantée</cite>")
+      .replace(/Puissant, le Fantôme de la Tour Eiffel sera,/i, "Puissant, le héros de " + ghost + " sera,")
+      .replace(/<p>Ces fantômes sont parfois(?:(?!<\/p>)[\s\S])*?<\/p>/i,
+        (paragraph) => paragraph + "\n" + recordPhoto)
+      .replace(/dans Mam[’']zelle Clio/gi, "dans " + clio)
+      .replace(/de Je Chante/gi, "de " + sing)
+      .replace(/qu[’']il était le Revenant\./i, "qu’il était lui-même " + revenant + ".")
+      .replace(/à Mam[’']zelle Clio/gi, "dans " + clio)
+      .replace(/<p>Si son enfance est la source/i, "<h2>Les fantômes de la maison natale</h2>\n<p>Si son enfance est la source")
+      .replace("il ne sont pas sous le lit", "ils ne sont pas sous le lit")
+      .replace("il sont bel et bien", "ils sont bel et bien")
+      .replace(/C[’']est le fantôme d[’']une infirmière ou d[’']une dame qui joue là-haut\./i,
+        "C’est le fantôme d’une infirmière ou d’une dame qui joue là-haut, comme dans " + dame + ".")
+      .replace(/<p>Enfin, tour à tour joyeuses[^<]*<\/p>/i,
+        (paragraph) => paragraph.replace(/Pierre, Juliette et l[’']automate/i, novelTitle) + "\n" + novelPhoto)
+      .replace(/<p>\s*<em>Note du webmaster[\s\S]*?<\/p>/i,
+        '<h2>Les chansons évoquées par Nicolas Paquin</h2>\n<ul class="olympia-repertoire">\n' + list + "\n</ul>");
+    body = presentArticlePhotos(posterPhoto + "\n<h2>Dans les chansons et au cinéma</h2>\n" + body, {
+      [poster]: "Affiche de Théophile Alexandre Steinlen pour Vernet-les-Bains, 1896. BnF, Gallica.",
+      [record]: "Pochette du 45 tours " + ghost + ", sorti chez CBS en 1982.",
+      [novel]: novelTitle + ", roman de Charles Trenet publié chez Robert Laffont en 1983.",
+    }, {
+      [poster]: ["Reproduction de l’affiche sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Vernet-Les-Bains._Pyr%C3%A9n%C3%A9es-orientales._Grand_%C3%A9tablissement_thermal_au_Canigou,_Casino,_Chemins_de_fer_du_Midi_affiche,_Steinlen.jpg"],
+      [record]: ["Fiche du 45 tours sur Encyclopédisque", "https://www.encyclopedisque.fr/disque/23532.html"],
+    });
+  }
   if (id === 84) {
     intro = largerImage(intro, "trenet-notre-dame.jpg", "notre-dame-album-posthume.png", 280, 252)
       .replace(/(<img\b[^>]*src="\/media\/notre-dame-album-posthume\.png"[^>]*?)alt=""/,
