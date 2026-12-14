@@ -837,6 +837,16 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="113"] .noel-poem footer { font-size: .9rem; font-style: italic; }
 [data-article="113"] .article-figure img[src$="/radio-50-mme-trenet.jpg"] { width: min(100%, 17rem); }
 [data-article="113"] .article-figure img[src$="/radio-50-mme-trenet.jpg"] + figcaption { margin-top: -.25rem; }
+[data-article="134"] .prose .trenet-letter { font-style: normal; }
+[data-article="134"] .trenet-letter footer { font-size: .9rem; font-style: italic; }
+[data-article="134"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  max-width: 46rem;
+  margin-block: 1.5rem;
+  align-items: start;
+}
+[data-article="134"] .article-archive-photos img.article-photo { width: 100%; max-height: none; }
+[data-article="134"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 20rem); }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

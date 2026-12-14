@@ -3795,6 +3795,39 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "45t-soufflez-les-bougies-rossi.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/20581.html"],
     });
   }
+  if (id === 134) {
+    const captions = {
+      "adieu-leonard-lisita1.jpg": "Document publicitaire d’Adieu Léonard, film de Pierre Prévert sorti en 1943.",
+      "alieu-leonard-lisita2.jpg": "Charles Trenet dans une scène d’Adieu Léonard.",
+      "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
+    };
+    intro = intro
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/trenet-phone\.jpg"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/En l'automne 1943/, "À l’automne 1943")
+      .replace(/<p>"(M\. Trenet est comique[^<]*?)\.\.\."\s*\(\*1\)", ironise l'hebdomadaire <em>Comoedia<\/em>, dans un article publi\u00E9 le 2 octobre"!<\/p>/i,
+        "<p>\u00AB $1\u2026 \u00BB, ironise l\u2019hebdomadaire <cite>Com\u0153dia</cite> le 2 octobre 1943.</p>")
+      .replace(/que le même journal publie deux semaines plus tard\.\s*\(\*2\)"/,
+        "publiée par le même journal le 16 octobre 1943.")
+      .replace(/<em>(La Route enchantée|Je chante|Romance de Paris|Frédérica|Adieu Léonard|La Cavalcade des heures)<\/em>/g, "<cite>$1</cite>");
+    const illustrations = [...body.matchAll(/<img\b[^>]*src="\/media\/(?:adieu-leonard-lisita1|alieu-leonard-lisita2)\.jpg"[^>]*>/gi)].map(([image]) => image);
+    body = body
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/(?:adieu-leonard-lisita1|alieu-leonard-lisita2)\.jpg"[^>]*>\s*<\/p>\s*/gi, "")
+      .replace(/<p><strong>Une lettre de Charles Trenet\s*-\s*Rythme musical et rythme d['’]images\s*<\/strong><\/p>/i,
+        '<h2>Rythme musical et rythme d’images</h2>\n<p><em>Lettre ouverte de Charles Trenet publiée dans <cite>Comœdia</cite> le 16 octobre 1943.</em></p>\n<blockquote class="trenet-letter">')
+      .replace(/<p>Charles Trenet\.<\/p>\s*<hr\s*\/?>[\s\S]*?<hr\s*\/?>/i,
+        '<footer>Charles Trenet.</footer></blockquote>\n'
+        + '<p><a href="https://catalogue.bnf.fr/ark:/12148/cb32745939d.public">Consulter la notice de <cite>Comœdia</cite> à la Bibliothèque nationale de France</a>.</p>\n'
+        + '<h2><cite>Adieu Léonard</cite></h2>\n<p>' + illustrations.join("") + '</p>\n'
+        + '<p>La Cinémathèque française conserve les <a href="https://www.cinematheque.fr/seance/39979">essais d’acteurs du film</a>. '
+        + 'Sur le site, retrouvez la <a href="/articles/61-a-chaque-chanson-son-film">filmographie de Charles Trenet</a>.</p>')
+      .replace(/\bDrôle de drame(?= \()/, "<cite>Drôle de drame</cite>")
+      .replace(/\bLa Règle du jeu(?= et tant d'autres)/, "<cite>La Règle du jeu</cite>")
+      .replace(/<p><em><strong>NOTE\s*:\s*<\/strong>[\s\S]*?(<img\b[^>]*src="\/media\/trenet-couve\.jpg"[^>]*>)\s*<\/p>/i,
+        (_, coverImage: string) => '<h2><cite>Trenet méconnu</cite></h2>\n'
+          + '<p>Vincent Lisita, qui nous a transmis cet article, a publié <cite>Trenet méconnu</cite> aux éditions Les Échappés. L’ouvrage évoque des aspects moins connus de la vie de Trenet et présente plusieurs photographies alors inédites.</p>\n<p>'
+          + coverImage + '</p>');
+    body = presentArticlePhotos(largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 500, 601), captions);
+  }
   if (id === 135) {
     intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
   }
