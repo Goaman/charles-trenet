@@ -2559,13 +2559,37 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 91) {
-    body = largerImage(body, "affaire-trenet.gif", "affaire-trenet-couverture-jouanneau.jpg", 240, 377)
-      .replace(/(<img\b[^>]*src="\/media\/affaire-trenet-couverture-jouanneau\.jpg"[^>]*?)alt=""/,
-        '$1alt="Couverture de L’Affaire Trenet, bataille pour un héritage, de Julien Jouanneau"');
-    const group = cover("trenetophiles-exposition-paris-2013.jpg", "article-photo")
-      .replace('alt=""', 'alt="Cinq trenetophiles devant l’affiche de l’exposition Charles Trenet"');
-    const figure = `<figure class="article-figure">${group}<figcaption>Un groupe de trenetophiles à l'exposition Charles Trenet à Paris, en 2013 : avec Dominic Daussaint et Henri Chenut - Coll. D. Daussaint</figcaption></figure>`;
-    body = body.replace(/<p>Un autre stéréotype concernant les Trenetophiles[\s\S]*?<\/p>/, (paragraph) => `${paragraph}\n${figure}`);
+    const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+    const bookTitle = '<cite>L’Affaire Trenet, bataille pour un héritage</cite>';
+    const book = '<img src="/media/affaire-trenet-couverture-jouanneau.jpg" width="400" height="628" alt="Couverture de L’Affaire Trenet, de Julien Jouanneau" loading="lazy" decoding="async" class="article-photo">';
+    const group = '<img src="/media/trenetophiles-exposition-paris-2013.jpg" width="580" height="773" alt="Cinq trenetophiles devant l’affiche de l’exposition Le Fou chantant" loading="lazy" decoding="async" class="article-photo">';
+    const groupFigure = '<figure class="article-figure">' + group + '<figcaption>Un groupe de trenetophiles à l\'exposition Charles Trenet à Paris, en 2013 : avec Dominic Daussaint et Henri Chenut - Coll. D. Daussaint</figcaption></figure>';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/jouanneau\.jpg"[^>]*>\s*/, "")
+      .replace("Siences Po", "Sciences Po")
+      .replace("A son actif", "À son actif")
+      .replace(/<em>["«]Confessions d['’]un pigiste["»]<\/em>/, "<cite>Confessions d’un pigiste</cite>")
+      .replace(/<em>["«]L['’]Affaire Trenet, Bataille pour un héritage["»]<\/em>/i, bookTitle);
+    body = body
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/trenetophiles-exposition-paris-2013\.jpg"[^>]*>[\s\S]*?<\/figure>\s*/, "")
+      .replace(/<img\b[^>]*src="\/media\/(?:affaire-trenet\.gif|affaire-trenet-couverture-jouanneau\.jpg)"[^>]*>\s*/, "")
+      .replace(/<p><strong>Extraits de [\s\S]*?Julien Jouanneau[\s\S]*?<\/p>/, () =>
+        '<figure class="article-figure">' + book + '</figure>\n<h2>Extraits du livre</h2>\n'
+        + '<p><small>Julien Jouanneau, ' + bookTitle
+        + ', <a href="https://www.editionsdurocher.fr/product/88118/l-affaire-trenet/">Éditions du Rocher</a>, 2009.</small></p>')
+      .replace("la chanson de Charles Aznavour", "la chanson " + song("trenetement", "Trenetement") + " de Charles Aznavour")
+      .replace(/<p><em>"(Souvent il faut souffrir[\s\S]*?)"<\/em><\/p>/, "<blockquote><p>$1</p></blockquote>")
+      .replace("Souvent a nuit,", "Souvent la nuit,")
+      .replace(/<p>(Mais alors, qui sont ces Trenetophiles \?)\s*/, "<h2>Qui sont les Trenetophiles ?</h2>\n<p>$1 ")
+      .replace(/ :\s*<em>"(J['’]ai moi-même 18 ans[\s\S]*?)\s*Un autre, encore plus jeune, a 15 ans\s*:\s*<em>"([\s\S]*?)<\/em>\s*<\/em>\s*(<a\b[^>]*href="\/articles\/42-[^>]+>)/,
+        (_, first: string, second: string, link: string) => {
+          const quote = first.replace(/["«]\s*Ya?['’]?\s+d['’]la joie\s*["»]/i, song("y-a-d-la-joie", "Y’a d’la joie"));
+          return '.</p>\n<blockquote><p>' + quote + '</p></blockquote>\n<p>Un autre, encore plus jeune, a 15 ans.</p>\n'
+            + '<blockquote><p>' + second + '</p></blockquote>\n<p>' + link;
+        })
+      .replace(/<p>Un autre stéréotype concernant les Trenetophiles[\s\S]*?<\/p>/,
+        (paragraph) => '<h2>Au-delà des échanges en ligne</h2>\n' + paragraph + "\n" + groupFigure);
   }
   if (id === 92) {
     intro = largerImage(intro, "trenet9.jpg", "integrale-vol-9-en-avril-a-paris.jpg", 280, 243)
