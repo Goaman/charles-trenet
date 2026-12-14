@@ -2117,10 +2117,57 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 80) {
-    const portrait = '<img src="/media/francis-blanche-portrait.png" width="330" height="332" alt="Francis Blanche, une pipe à la bouche" loading="lazy" decoding="async" class="article-photo">';
-    const figure = `<figure class="article-figure" style="clear:both">${portrait}<figcaption>Francis Blanche, coauteur de <em>Débit de l’eau, débit de lait</em>.</figcaption></figure>`;
-    body = body.replace(/<p>(?:<img\b[^>]*>)?\s*Pour <em>Débit de l[’']eau, débit de lait<\/em>[\s\S]*?<\/p>/,
-      (paragraph) => `${paragraph}\n${figure}`);
+    const coverFile = "recital-la-varenne-ina-2005.jpg";
+    const score = "recital-1954.jpg";
+    const portrait = "francis-blanche-portrait.png";
+    const albumUrl = "https://www.qobuz.com/fr-fr/album/concert-a-la-varenne-saint-hilaire-en-1954-inedit-charles-trenet/3329184686020";
+    const tracks: [string, string?][] = [
+      ["Revoir Paris", "revoir-paris"], ["Boum !", "boum"],
+      ["Débit de l’eau, débit de lait", "debit-de-l-eau-debit-de-lait"], ["L’âme des poètes", "l-ame-des-poetes"],
+      ["Mam’zelle Clio", "mam-zelle-clio"], ["Dans les pharmacies", "dans-les-pharmacies"],
+      ["Les bœufs"], ["En avril à Paris", "en-avril-a-paris"], ["Paule sur mes épaules", "paule-sur-mes-epaules"],
+      ["La jolie sardane", "la-jolie-sardane"], ["Le roi Dagobert", "le-roi-dagobert"],
+      ["Le serpent python", "le-serpent-python"], ["Y’a d’la joie", "y-a-d-la-joie"], ["La mer", "la-mer"],
+    ];
+    const song = (title: string, slug?: string) =>
+      '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + '</em>';
+    const trackByTitle = new Map(tracks.map(([title, slug]) => [title.toLowerCase(), song(title, slug)]));
+    trackByTitle.set("boum", song("Boum !", "boum"));
+    const songForBlanche = song("Débit de l’eau, débit de lait", "debit-de-l-eau-debit-de-lait");
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async">';
+    const coverPhoto = photo(coverFile, 600, 600, "Pochette du récital INA avec Charles Trenet auprès d’une automobile");
+    intro = presentArticlePhotos(intro.replace(/<img\b[^>]*src="\/media\/(?:recital-la-varenne-1954|discographie-la-varenne-1954)\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>/i, "<p>" + coverPhoto + "</p>\n<p>"), {
+      [coverFile]: "Le récital de La Varenne, paru en CD en 2005 chez INA Mémoire vive.",
+    }, {
+      [coverFile]: ["Consulter l’édition INA sur Qobuz", albumUrl],
+    });
+    const pairedPhotos = "<p>" + photo(score, 176, 270, "Couverture de la partition Débit de l’eau, débit de lait, aux éditions Salabert")
+      + photo(portrait, 330, 332, "Francis Blanche, une pipe à la bouche") + "</p>";
+    const trackList = '<h2>Les chansons du récital</h2>\n<ol class="olympia-repertoire">\n'
+      + tracks.map(([title, slug]) => "<li>" + song(title, slug) + "</li>").join("\n") + "\n</ol>";
+    body = body
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/francis-blanche-portrait\.png"[^>]*>[\s\S]*?<\/figure>\s*/i, "")
+      .replace(/<img\b[^>]*src="\/media\/recital-1954\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>Pour (?:(?!<\/p>)[\s\S])*?la petite chanson périlleuse[^<]*<\/p>/i, (paragraph) => paragraph + "\n" + pairedPhotos)
+      .replace(/<p>(?:<em[^>]*>(?:<a[^>]*>)?)?Revoir Paris(?:<\/a>)?(?:<\/em>)?\s+[-–]\s+(?:(?!<\/p>)[\s\S])*?La mer(?:<\/a>)?(?:<\/em>)?\.?\s*<\/p>/i, trackList)
+      .replace(/<em(?: class="song-title")?>(?:<a href="\/chansons\/[^"]*">)?([^<]+)(?:<\/a>)?<\/em>/gi,
+        (markup, title: string) => trackByTitle.get(title.trim().toLowerCase().replace(/'/g, "’")) ?? markup)
+      .replace(/l’interprétation de Boum /i, "L’interprétation de " + song("Boum !", "boum") + " ")
+      .replace(/(?<=succès, de )Padam, Padam/i, song("Padam, padam"))
+      .replace(/(?<=auteur du )Chant des ouvriers/i, song("Chant des ouvriers"))
+      .replace(/l[’']\s*[“«"]\s*Air de la Calomnie\s*[”»"]/i, "l’" + song("Air de la calomnie"))
+      .replace(/<em(?: class="song-title")?>(?:<a href="\/chansons\/le-roi-dagobert">)?Le bon roi Dagobert(?:<\/a>)?\s+\(Dada Gogo Bébert\)<\/em>/i,
+        song("Le bon roi Dagobert", "le-roi-dagobert") + " (" + song("Dada-gogo-bébert", "le-roi-dagobert") + ")")
+      .replace(/<p><em>Label\s*:[^<]*<br\s*\/?>\s*Charles Trenet\s*-\s*Concert à la Varennes? en 1954<\/em><\/p>\s*/i, "")
+      .replace(/<p>Référence\s*:\s*IMV060[\s\S]*?<\/p>\s*<p>Paraîtra chez Abeille Musique le 27 mai 2005\.<\/p>/i,
+        '<p>CD INA Mémoire vive (IMV060, 58 min 06 s), paru le 27 mai 2005. Récital enregistré au cinéma Le Dôme de La Varenne-Saint-Hilaire et diffusé sur Paris Inter le 19 mai 1954.</p>\n'
+        + '<p>Les sources divergent sur la date du récital. <a href="https://www.fremeaux.com/fr/3858-charles-trenet-integrale-vol-10-1949-1955-3448960209021-fa090.html">Le livret de l’intégrale Frémeaux</a> indique le 29 avril 1954. <a href="https://www.diggersfactory.com/fr/vinyl/226802/charles-trenet-concert-a-la-varenne">La réédition en vinyle</a> donne le 16 mai 1954, comme le texte d’origine de cet article.</p>');
+    body = presentArticlePhotos(body, {
+      [score]: "La partition de " + songForBlanche + ", publiée aux éditions Salabert.",
+      [portrait]: "Francis Blanche, coauteur de " + songForBlanche + ".",
+    });
   }
   if (id === 81) {
     const book = cover("brialy-le-ruisseau-des-singes.jpg", "article-photo")

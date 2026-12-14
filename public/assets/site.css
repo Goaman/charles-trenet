@@ -669,6 +669,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .prose .article-archive-note p:last-child { margin-bottom: 0; }
 [data-article="78"] .article-figure img[src$="/sothebys-new-bond-street-2006.jpg"] { width: min(100%, 24rem); }
 [data-article="79"] .article-figure img[src$="/narbonne-hotel-de-ville-descouens.jpg"] { width: min(100%, 28rem); }
+[data-article="80"] .article-figure img[src$="/recital-la-varenne-ina-2005.jpg"] { width: min(100%, 24rem); }
+[data-article="80"] .article-archive-photos img.article-photo { max-height: 15rem; width: auto; }
 [data-article="12"] .article-figure img.article-photo { width: min(100%, 24rem); }
 [data-article="15"] .article-figure img.article-photo { width: min(100%, 29rem); }
 [data-article="18"] .article-figure img.article-photo { width: min(100%, 24rem); }
