@@ -2512,6 +2512,52 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [shutter]: "L’un des volets verts évoqués dans la chanson.",
     });
   }
+  if (id === 89) {
+    const institute = "coupole-institut-de-france-zeusupsistos.jpg";
+    const singers = "trenet-et-brassens-1961.jpg";
+    const song = (title: string, href: string) =>
+      '<em class="song-title"><a href="' + href + '">' + title + '</a></em>';
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
+    const openingPhoto = photo(institute, 960, 1440, "Intérieur de la Coupole de l’Institut de France, avec les sièges au pied du dôme");
+    const singersPhoto = photo(singers, 1921, 1898, "Portrait en noir et blanc de Charles Trenet et Georges Brassens côte à côte");
+    const archive = '<p><a href="https://www.bridgemanimages.com/en/noartistknown/charles-trenet-receives-a-golden-hat-with-marcel-pagnol-and-jean-cocteau-1955-b-w-photo/photograph/asset/1643834">Voir la photo de Trenet avec Marcel Pagnol et Jean Cocteau lors de la remise de son chapeau d’or en 1955</a>.</p>';
+    const dabadie = "https://www.academie-francaise.fr/les-immortels/jean-loup-dabadie?election=10-04-2008&amp;fauteuil=19";
+    const baisers = song("Les baisers", "https://pierreperret.fr/discographie/paroles/baisers/");
+    const trompettes = song("Les trompettes de la renommée", "https://www.paroles.net/georges-brassens/paroles-les-trompettes-de-la-renommee");
+    const poets = song("L’âme des poètes", "/chansons/l-ame-des-poetes");
+    intro = intro.replace(/<img\b[^>]*src="\/media\/jld\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>\s*<em>\s*<br\s*\/?>/i, "<p><em>");
+
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/trenet-brassens\.jpg"[^>]*>\s*/i, "")
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/trenet-pagnol-cocteau\.jpg"[^>]*>\s*<\/p>/i, archive)
+      .replace(/l[’']élection de Valéry Giscard d[’']Estaing à l[’']Académie française/i,
+        'l’<a href="https://www.academie-francaise.fr/actualites/election-de-m-valery-giscard-destaing-f16">élection de Valéry Giscard d’Estaing</a> à l’Académie française')
+      .replace("à l'égard cet", "à l’égard de cet")
+      .replace(/<p>La preuve\s*\?(?:(?!<\/p>)[\s\S])*?<\/p>/i, (paragraph) => paragraph + "\n" + singersPhoto)
+      .replace(/<br\s*\/?>\s*<em>\s*["«]\s*(Au XXe siècle,[\s\S]*?)["»]\s*<\/em><\/p>/i,
+        (_markup, passage: string) => "</p>\n<blockquote><p>"
+          + passage.trim().replace(/<br\s*\/?>\s*/gi, "</p><p>").replace("Jean-Loup Dabadie", '<a href="' + dabadie + '">Jean-Loup Dabadie</a>')
+          + "</p></blockquote>")
+      .replace(/<p>Ci-gît Piron/i, "<h2>La postérité du Fou chantant</h2>\n<p>Ci-gît Piron")
+      .replace(/que l[’']âme des poètes est immortelle/i, "que " + poets + " est immortelle")
+      .replace(/<p>Lucien J\. Heldé<br\s*\/?>\s*Juillet 2008\.<\/p>/i, "<p><em>Lucien J. Heldé</em><br>Juillet 2008.</p>")
+      .replace(/<p>Notes\s*:\s*<\/p>\s*((?:<p>[1-6]\s*-\s*(?:(?!<\/p>)[\s\S])*?<\/p>\s*){6})/i,
+        (_markup, notes: string) => {
+          const content = notes
+            .replace(/<a\b[^>]*>Bio de Georgius<\/a>/i, '<a href="https://catalogue.bnf.fr/ark:/12148/cb379552956">Un enregistrement de Georgius à la BnF</a>')
+            .replace(/<a\b[^>]*>\(Les trompettes de la renommée\)<\/a>/i, "(" + trompettes + ").")
+            .replace(/<a\b[^>]*>Les baisers<\/a>/i, baisers + ".")
+            .replace(/Le Passage, Éditions/i, "<cite>Le Passage</cite>, Éditions")
+            .replace(/<p>([1-6])\s*-\s*((?:(?!<\/p>)[\s\S])*?)<\/p>/gi, '<li id="note$1">$2</li>');
+          return '<h2>Notes</h2>\n<ol>\n' + content.trim() + "\n</ol>";
+        });
+    body = presentArticlePhotos(openingPhoto + "\n" + body, {
+      [institute]: "Sous la Coupole de l’Institut de France, à Paris, en 2023. <a href=\"https://commons.wikimedia.org/wiki/File:Institut_de_France_Int%C3%A9rieur_Coupole.jpg\">Photo de ZeusUpsistos, redimensionnée</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>.",
+      [singers]: "Charles Trenet et Georges Brassens en 1961.",
+    });
+  }
   if (id === 91) {
     body = largerImage(body, "affaire-trenet.gif", "affaire-trenet-couverture-jouanneau.jpg", 240, 377)
       .replace(/(<img\b[^>]*src="\/media\/affaire-trenet-couverture-jouanneau\.jpg"[^>]*?)alt=""/,
