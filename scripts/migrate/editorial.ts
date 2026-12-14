@@ -2794,10 +2794,75 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         '<p><small>Juillet 1952. Paru dans <cite>L’Équipe</cite> en juillet 1983.</small></p>');
   }
   if (id === 100) {
-    const panneau = '<img src="/media/panneau-gabarret.webp" width="430" height="430" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async" class="article-photo">';
-    const figure = `<figure class="article-figure" style="clear:both">${panneau}<figcaption>À l’entrée de Gabarret, dans les Landes.</figcaption></figure>`;
-    body = body.replace(/<p>- Certainement\. Il y a un grand charme dans les Landes\.[\s\S]*?<\/p>/,
-      (paragraph) => `${paragraph}\n${figure}`);
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const headings = [
+      ["Nous nous trouvons à Gabarret", "Les Landes et la tournée"],
+      ["Parlons du travail", "Le métier et le public"],
+      ["Parlons de vos chansons", "Écrire des chansons"],
+      ["Parlons maintenant de la jeune génération", "Les yé-yé et la chanson"],
+    ];
+    const repertoire: [string, string][] = [
+      ["rachel-dans-ta-maison", "Rachel dans ta maison"],
+      ["ma-philosophie", "Ma philosophie"],
+      ["chante-le-vent", "Chante le vent"],
+      ["la-cigale-et-la-fourmi", "La cigale et la fourmi"],
+      ["ou-sont-ils-donc", "Où sont-ils donc ?"],
+      ["kangourou", "Kangourou"],
+      ["demain-c-est-la-fin-du-monde", "Demain c’est la fin du monde"],
+      ["l-ame-des-poetes", "L’âme des poètes"],
+      ["la-tarentelle-de-caruso", "La tarentelle de Caruso"],
+      ["a-la-porte-du-garage", "À la porte du garage"],
+      ["boum", "Boum !"],
+      ["la-mer", "La mer"],
+      ["y-a-d-la-joie", "Y’a d’la joie"],
+      ["douce-france", "Douce France"],
+      ["la-jolie-sardane", "La jolie sardane"],
+      ["je-chante", "Je chante"],
+    ];
+    const postcard = '<p><img src="/media/gabarret-rue-de-la-poste.jpg" width="1602" height="1046" alt="Carte postale sépia représentant la rue de la Poste à Gabarret, avec des habitants devant leurs maisons" loading="lazy" decoding="async"></p>';
+    const sign = '<p><img src="/media/panneau-gabarret.webp" width="1024" height="1024" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async"></p>';
+    const presenter = '<p><img src="/media/christian-brincourt.jpg" width="147" height="168" alt="Portrait de Christian Brincourt, journaliste à Radio-Luxembourg lors de l’entretien" loading="lazy" decoding="async"></p>';
+    const deauville = '<p><img src="/media/trenet-deauville-1966.jpg" width="196" height="258" alt="Charles Trenet devant une voiture à Deauville en 1966, photo d’Elisabeth Duncker" loading="lazy" decoding="async"></p>';
+    const portraits = '<p><img src="/media/salut-les-copains.jpg" width="276" height="183" alt="Photo de groupe des chanteurs de Salut les copains" loading="lazy" decoding="async"> '
+      + '<img src="/media/jean-claude-pascal-dalida-trenet-bobino.jpg" width="270" height="187" alt="Jean-Claude Pascal, Dalida et Charles Trenet à Bobino" loading="lazy" decoding="async"></p>';
+
+    const dialogueStart = intro.search(/<p><em>\s*-\s*Bonjour Charles Trenet/);
+    if (dialogueStart >= 0) {
+      body = intro.slice(dialogueStart).trim() + "\n" + body;
+      intro = intro.slice(0, dialogueStart).trim();
+    }
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/trenet-radio-luxembourg\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/, "")
+      .replace(/["«]\s*Le Tour de France de la Chanson\s*["»]/i, "<cite>Le Tour de France de la chanson</cite>");
+    body = body
+      .replace(/<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/panneau-gabarret\.webp"[^>]*>[\s\S]*?<\/figure>\s*/, "")
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/radio-1960\.jpg"[^>]*>\s*<\/p>\s*/, "")
+      .replace(/<img\b[^>]*src="\/media\/(?:christian-brincourt|gabarret-1960|trenet-deauville-1966|salut-les-copains)\.jpg"[^>]*>\s*/g, "")
+      .replace(/<br\s*\/?>\s*<img\b[^>]*src="\/media\/jean-claude-pascal-dalida-trenet-bobino\.jpg"[^>]*>\s*/, "")
+      .replace(/<p>- Certainement\. Il y a un grand charme dans les Landes\.[\s\S]*?<\/p>/, (paragraph) =>
+        paragraph + "\n" + presentArticlePhotos(sign, { "panneau-gabarret.webp": "À l’entrée de Gabarret, dans les Landes." }))
+      .replace(/<p>- L['’]été maintenant,[\s\S]*?<\/p>/, (paragraph) =>
+        paragraph + "\n" + presentArticlePhotos(deauville, {}))
+      .replace(/<p>- Voilà\. Dans la chanson je suis très sévère[\s\S]*?<\/p>/, (paragraph) =>
+        paragraph + "\n" + presentArticlePhotos(portraits, {}))
+      .replace(/[«"]\s*Narbonne mon amie\s*[»"]/g, song("narbonne-mon-amie", "Narbonne mon amie"))
+      .replace(/[«"]\s*La mer\s*[»"]/g, song("la-mer", "La mer"))
+      .replace(/[«"]\s*Mes jeunes années\s*[»"]/g, song("mes-jeunes-annees", "Mes jeunes années"))
+      .replace(/[«"]\s*L['’]âme des poètes\s*[»"]/g, song("l-ame-des-poetes", "L’âme des poètes"))
+      .replace(/Vous qui avez toujours chanté la joie, Mes jeunes années,[\s\S]*?, etc\.<\/em>/, () =>
+        'Vous qui avez toujours chanté la joie, </em>' + song("mes-jeunes-annees", "Mes jeunes années") + ", "
+        + song("y-a-d-la-joie", "Y’a d’la joie") + ", " + song("boum", "Boum !") + "<em>, etc.</em>")
+      .replace(/<p><em>\s*Chansons interprétées\s*:[\s\S]*?<\/p>/i, () =>
+        '<h2>Les chansons du récital</h2>\n<ul class="gabarret-repertoire">\n'
+        + repertoire.map(([slug, title]) => "<li>" + song(slug, title) + "</li>").join("\n") + "\n</ul>");
+    for (const [question, heading] of headings) {
+      body = body.replace("<p><em>- " + question, "<h2>" + heading + "</h2>\n<p><em>- " + question);
+    }
+    body = presentArticlePhotos(postcard, {
+      "gabarret-rue-de-la-poste.jpg": "Carte postale du début du XXe siècle, cliché Flautiaux.",
+    }, {
+      "gabarret-rue-de-la-poste.jpg": ["Wikimedia Commons · domaine public", "https://commons.wikimedia.org/wiki/File:Gabarret_(Landes)_-_rue_de_la_Poste.jpg"],
+    }) + "\n<h2>L’entretien avec Christian Brincourt</h2>\n" + presentArticlePhotos(presenter, {}) + "\n" + body;
   }
   if (id === 101) {
     const cabaret = cover("cabaret-la-rose-rouge.jpg", "article-photo")

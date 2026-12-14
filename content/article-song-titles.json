@@ -180,12 +180,6 @@
     ["out doucement \"Douce France\" avait conquis", "out doucement <em class=\"song-title\"><a href=\"/chansons/douce-france\">Douce France</a></em> avait conquis"],
     ["\"Le Temps des Cerises\"", "<em class=\"song-title\"><a href=\"/chansons/le-temps-des-cerises\">Le temps des cerises</a></em>"]
   ]],
-  [100, "body", [
-    ["nes années », « L’âme des poètes », ce sont des ", "nes années », <em class=\"song-title\"><a href=\"/chansons/l-ame-des-poetes\">L’âme des poètes</a></em>, ce sont des "],
-    ["Y a d’la joie, Boum", "<a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a>, <a href=\"/chansons/boum\">Boum</a>"],
-    ["chanson gaie, « L’âme des poètes » n’est pas une", "chanson gaie, <em class=\"song-title\"><a href=\"/chansons/l-ame-des-poetes\">L’âme des poètes</a></em> n’est pas une"],
-    ["Rachel dans ta maison, Ma philosophie, Chante le vent, La cigale et la fourmi, Où sont-ils donc, Kangourou, Demain c’est la fin du monde, L’âme des poètes, La tarentelle de Caruso, A la porte du garage, Boum, La mer, Y’a d’la joie, Douce France, La jolie sardane", "<a href=\"/chansons/rachel-dans-ta-maison\">Rachel dans ta maison</a>, <a href=\"/chansons/ma-philosophie\">Ma philosophie</a>, <a href=\"/chansons/chante-le-vent\">Chante le vent</a>, La cigale et la fourmi, <a href=\"/chansons/ou-sont-ils-donc\">Où sont-ils donc</a>, <a href=\"/chansons/kangourou\">Kangourou</a>, <a href=\"/chansons/demain-c-est-la-fin-du-monde\">Demain c’est la fin du monde</a>, <a href=\"/chansons/l-ame-des-poetes\">L’âme des poètes</a>, <a href=\"/chansons/la-tarentelle-de-caruso\">La tarentelle de Caruso</a>, <a href=\"/chansons/a-la-porte-du-garage\">À la porte du garage</a>, <a href=\"/chansons/boum\">Boum</a>, La mer, <a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a>, <a href=\"/chansons/douce-france\">Douce France</a>, <a href=\"/chansons/la-jolie-sardane\">La jolie sardane</a>"]
-  ]],
   [101, "intro", [
     ["Y A D'LA JOIE", "<em class=\"song-title\"><a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a></em>"]
   ]],
