@@ -3269,6 +3269,37 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
           + "\n<p>" + scans + "</p>");
     body = presentArticlePhotos(body, captions);
   }
+  if (id === 110) {
+    const captions = {
+      "dans-la-loge.jpg": "Portrait dédicacé de Charles Trenet.",
+      "affiche-cocteau-03.jpg": "Dessin de Jean Cocteau pour Charles Trenet, portant l’inscription « Je te l’avais dit ».",
+      "trenet-1938.jpg": "Charles Trenet sur scène, dans le dossier consacré à ses débuts à l’A.B.C.",
+      "affiche-vdor.jpg": "Affiche Columbia de Charles Trenet, avec un décor champêtre.",
+      "affiche-cocteau-02.jpg": "Projet d’affiche de Jean Cocteau représentant Trenet en ange.",
+      "coq-catalan.jpg": "L’en-tête du Coq catalan, hebdomadaire fondé par Albert Bausil.",
+    };
+    const sources: Record<string, [string, string]> = {
+      "trenet-1938.jpg": ["1938, les débuts à l’A.B.C.", "/articles/115-1938-les-debuts-a-l-a-b-c"],
+      "coq-catalan.jpg": ["Notice du journal à la Bibliothèque nationale de France", "https://presselocaleancienne.bnf.fr/ark:/12148/cb327483295"],
+    };
+    const stage = '<p><img src="/media/trenet-1938.jpg" width="237" height="250" alt="Charles Trenet sur scène devant un piano, vu depuis la salle" loading="lazy" decoding="async"></p>';
+    intro = intro.replace(/<p>(<img\b[^>]*src="\/media\/dans-la-loge\.jpg"[^>]*>)\s*<em>Article extrait[\s\S]*?<\/em><\/p>/i,
+      (_, photo: string) => '<p><em>Extrait du <cite>Coq catalan</cite> du <time datetime="1938-06-04">4 juin 1938</time>.</em></p>\n<p>'
+        + photo.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 6% 6% 0)" ') + "</p>");
+    const posters = /<p>((?:<img\b[^>]*src="\/media\/affiche-(?:vdor|cocteau-02)\.jpg"[^>]*>\s*){2})/i;
+    const comparison = posters.exec(body)?.[1];
+    body = body
+      .replace(/<p>(<img\b[^>]*src="\/media\/affiche-cocteau-03\.jpg"[^>]*>)\s*/i, '<h2>Le dessin de Jean Cocteau</h2>\n<p>$1</p>\n<p>')
+      .replace(/<p><em>(Les paroles de [\s\S]*?)<\/em><\/p>/i, (_, quote: string) =>
+        "<blockquote><p>" + quote.replace(/(?:«\s*Y’a d’la joie\s*»|<a href="\/chansons\/y-a-d-la-joie">Y’a d’la joie<\/a>)\s*(?=,)/,
+          '<em class="song-title"><a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a></em>') + "</p></blockquote>")
+      .replace(/(?=<p>Charles Trenet vient de faire ses débuts)/, "<h2>Les débuts à l’A.B.C.</h2>\n" + stage + "\n")
+      .replace(posters, "<p>")
+      .replace(/(?=<p>Tout en l’écoutant, j’examine la loge)/, "<h2>Les deux affiches</h2>\n")
+      .replace(/(?=<p>- Adieu, mon vieux Charles)/, () => comparison ? "<p>" + comparison + "</p>\n" : "");
+    intro = presentArticlePhotos(intro, captions);
+    body = presentArticlePhotos(body, captions, sources);
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }

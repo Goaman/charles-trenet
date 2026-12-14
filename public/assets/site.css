@@ -797,6 +797,16 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="109"] .article-archive-photos img[src*="/forest-repertoire-"] { width: min(100%, 17rem); max-height: none; }
 [data-article="109"] .prose .song-title { font-style: italic; }
+[data-article="110"] .chapo .article-figure img[src$="/dans-la-loge.jpg"] { width: min(100%, 9rem); }
+[data-article="110"] .chapo .article-figure figcaption { margin-top: -.25rem; }
+[data-article="110"] .article-figure img[src$="/affiche-cocteau-03.jpg"] { width: min(100%, 18rem); }
+[data-article="110"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  max-width: 34rem;
+  margin-block: 1.5rem;
+  align-items: start;
+}
+[data-article="110"] .prose .song-title { font-style: italic; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;
