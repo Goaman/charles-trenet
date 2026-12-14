@@ -2653,6 +2653,32 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("l'autre camps", "l’autre camp")
       .replace("mâtinée de swing", "mâtiné de swing");
   }
+  if (id === 94) {
+    const nagui = '<img src="/media/nagui-cannes-2019-joan-hernandez-mir.jpg" width="383" height="522" alt="Nagui au Festival de Cannes en 2019" loading="lazy" decoding="async" class="article-photo">';
+    const noel = '<img src="/media/matthieu-noel.jpg" width="99" height="151" alt="Matthieu Noël devant un micro d’Europe 1" loading="lazy" decoding="async" class="article-photo">';
+    const naguiFigure = '<figure class="article-figure">' + nagui + '<figcaption>Nagui à Cannes en 2019. '
+      + '<a href="https://commons.wikimedia.org/wiki/File:Nagui_Cannes_2019.jpg">Photo de Joan Hernandez Mir</a> · '
+      + '<a href="https://creativecommons.org/licenses/by/2.0/deed.fr">CC BY 2.0</a>.</figcaption></figure>';
+    const noelFigure = '<figure class="article-figure">' + noel + '<figcaption>Matthieu Noël au micro d’Europe 1.</figcaption></figure>';
+
+    intro = '<p><small>Billet d’opinion publié en février 2012.</small></p>\n' + intro
+      .replace(/<img\b[^>]*src="\/media\/bruno1\.jpg"[^>]*>\s*/, "")
+      .replace(/dire <em>«\s*on peut aimer ses chansons mais l[’']homme est discutable\s*["»]\s*\(je cite de mémoire\)\./i,
+        'dire « on peut aimer ses chansons mais l’homme est discutable » (je cite de mémoire). <em>');
+    body = body
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/nagui\.jpg"[^>]*>\s*<\/p>/, () => naguiFigure)
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/matthieu-noel\.jpg"[^>]*>\s*/, () => '<h2>Matthieu Noël</h2>\n' + noelFigure + "\n<p>")
+      .replace(/["«]\s*tout le monde veut prendre sa place\s*["»]/i, "<cite>Tout le monde veut prendre sa place</cite>")
+      .replace(/une émission de France 5\s*[«"]\s*Un Soir avec Charles Trenet\s*[»"]/i,
+        'une émission de France 5, <cite>Un soir avec… Charles Trenet</cite>')
+      .replace(/(<p>Lequel triste sire[\s\S]*?<\/p>)/, "$1\n"
+        + '<p><small>France 5 a diffusé cet hommage le 17 février 2011. '
+        + '<a href="https://www.fichier-pdf.fr/2011/02/17/ouestfrance-2011-02-17-147-1/">Voir la grille télévisée publiée dans Ouest-France</a>.</small></p>')
+      .replace(/(Préparez vos zygomatiques, parce que là c['’]est du lourd\s*!)<br>\s*Matthieu Noël\s*:\s*<em>\s*<br>\s*«\s*([\s\S]*?)\s*»\s*\.?\s*<\/em><\/p>/,
+        "$1</p>\n<blockquote><p>$2</p><footer>Matthieu Noël, cité par Bruno Jamin</footer></blockquote>")
+      .replace(/<blockquote><p>A quoi/, "<blockquote><p>À quoi")
+      .replace("son jardin extraordinaire", 'son <em class="song-title"><a href="/chansons/le-jardin-extraordinaire">jardin extraordinaire</a></em>');
+  }
   if (id === 100) {
     const panneau = '<img src="/media/panneau-gabarret.webp" width="430" height="430" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async" class="article-photo">';
     const figure = `<figure class="article-figure" style="clear:both">${panneau}<figcaption>À l’entrée de Gabarret, dans les Landes.</figcaption></figure>`;
