@@ -29,6 +29,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
   if (id === 92 && field === "body") return integrale9SongTitles(result);
+  if (id === 139 && field === "body") return retablirUneVeriteSongTitles(result);
   if (id === 112 && field === "body") return seraphinSongTitles(result);
   if (id === 111 && field === "body") return cirqueRoyalSongTitles(result);
   if (id === 103 && field === "body") return chansonsSansEpoque(result);
@@ -91,6 +92,34 @@ function seraphinSongTitles(html: string): string {
     .replace(/<em class="song-title"><a href="\/chansons\/france-dimanche">France dimanche<\/a><\/em>|France-Dimanche/, "<cite>France Dimanche</cite>")
     .replace(/La romance de Paris(?=<em>\s*; un grand théâtre)/, "<cite>La Romance de Paris</cite>");
   return emphasizeSongLinks(linked);
+}
+
+function retablirUneVeriteSongTitles(html: string): string {
+  const song = (title: string, slug?: string) =>
+    '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + '</em>';
+  const catalogue: Record<string, string> = {
+    "Sacré farceur": "sacre-farceur",
+    "La bonne planète": "la-bonne-planete",
+    "Qu’est devenue la Madelon ?": "qu-est-devenue-la-madelon",
+    "Les soldats": "les-soldats",
+    "Si loin de ton amour": "si-loin-de-ton-amour",
+    "Ma pauvre chanson": "ma-pauvre-chanson",
+    "Merci Paris": "merci-paris",
+  };
+  const tracks = (list: string) => '<ul class="archive-song-list">' + list.split(/,\s*/).map((item) => {
+    const linked = /<a href="\/chansons\/([^"]+)">([^<]+)<\/a>/.exec(item);
+    const title = (linked?.[2] ?? item).trim().replace(/^["«]\s*|\s*["»]$/g, "").replace("L’epicière", "L’épicière");
+    return "<li>" + song(title, linked?.[1] ?? catalogue[title]) + "</li>";
+  }).join("") + "</ul>";
+  return html
+    .replace(/["«]?\s*(?:<a href="\/chansons\/la-mer">)?(?:<em class="song-title">)?La [Mm]er(?:<\/em>)?(?:<\/a>)?\s*(?:''|["»])?\s+(?=obtint)/,
+      " " + song("La mer", "la-mer") + " ")
+    .replace(/["«]\s*(Les feuilles mortes|Milord)\s*["»]/g, (_, title: string) => song(title))
+    .replace(/<p>En plus, il enregistrerait pas mal de chansons, pour Pathé Marconi\s*:\s*<em>([\s\S]*?)\.{3}\s*et les chansons du feuilleton télévisé[^<]*<\/em><\/p>/i,
+      (_, list: string) => "<h2>Les enregistrements des années 1960</h2>\n<h3>Pathé Marconi</h3>\n" + tracks(list)
+        + "\n<p>S’y ajoutent les chansons du feuilleton télévisé <cite>Les vacances de Poly</cite>.</p>")
+    .replace(/<p>Pour Barclay\s*:\s*<em>\s*([\s\S]*?)\s*\.{3}\s*<\/em>j'en passe et des meilleurs\.<\/p>/i,
+      (_, list: string) => "<h3>Barclay</h3>\n" + tracks(list) + "\n<p>J’en passe et des meilleurs.</p>");
 }
 
 function chansonsSansEpoque(html: string): string {

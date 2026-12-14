@@ -3873,6 +3873,37 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "the-guardian.jpg": ["Lire l’article du Guardian", "https://www.theguardian.com/world/2001/feb/20/jonhenley"],
     });
   }
+  if (id === 139) {
+    const captions = {
+      "trenet-sur-scene-etoile-1961.jpg": "Charles Trenet sur la scène du Théâtre de l’Étoile, à Paris, en 1961.",
+      "lettre-roget.jpg": "Lettre de l’impresario Maurice Roget au Club des Amis de Charles Trenet.",
+      "lette-hebey-1966.jpg": "Courrier du Club à Émile Hebey, annoté de sa réponse en septembre 1966.",
+      "tahiti-1961.jpg": "Coupure de presse sur le séjour de Charles Trenet à Tahiti en 1961.",
+      "urss-1962.jpg": "Coupure de presse sur la tournée de Charles Trenet en U.R.S.S. en 1962.",
+      "nice-1962.jpg": "Coupure annonçant un récital au Palais de la Méditerranée à Nice en 1962.",
+      "programme-strasbourg-1968.jpg": "Programme du Théâtre national de Strasbourg, du 11 au 17 décembre 1968.",
+      "palais-beaux-arts-1969.jpg": "Programme du récital au Palais des Beaux-Arts de Bruxelles, le 7 mars 1969.",
+    };
+    const stage = '<p><img src="/media/trenet-sur-scene-etoile-1961.jpg" width="751" height="960" alt="Charles Trenet au micro avec son orchestre, au Théâtre de l’Étoile" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/trenet-1960-etoile\.jpg"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/<p><em><strong>Par Elisabeth Duncker<\/strong><\/em><\/p>/i, "<p><em>Par Elisabeth Duncker</em></p>")
+      .replace("http://fr.wikipedia.org/wiki/Hall_de_la_chanson", "https://lehalldelachanson.com/lequipe-du-hall-de-la-chanson")
+      .replace(/<p>\s*\.{3}\s*<\/p>\s*$/i, "");
+    body = body
+      .replace(/^(<p><img\b[^>]*src="\/media\/lettre-roget\.jpg"[\s\S]*?<\/p>)\s*(<p>Voici quelques extraits[\s\S]*?<\/p>)/i,
+        "<h2>Les dates communiquées par ses impresarios</h2>\n$2\n$1")
+      .replace(/(<p>En 1961, après la série[\s\S]*?<\/p>)/i, (paragraph) => paragraph + "\n" + stage)
+      .replace(/"Toutes mes Chansons"/i, "<cite>Toutes mes chansons</cite>")
+      .replace(/\(Voir notre article\s*:\s*"(<a href="\/articles\/103-chansons-sans-epoque">Chansons sans \u00E9poque<\/a>)''\s*\)\s*\./,
+        "(voir notre article $1).")
+      .replace(/(<p>Dois-je continuer \? Citons encore quelques récitals[\s\S]*?<\/p>)\s*<p>(<img\b[^>]*src="\/media\/programme-strasbourg-1968\.jpg"[^>]*>)<\/p>\s*(<p>Et tous les étés[\s\S]*?<\/p>)\s*<p>(<img\b[^>]*src="\/media\/palais-beaux-arts-1969\.jpg"[^>]*>)<\/p>/i,
+        "$1\n<p>$2$4</p>\n$3")
+      .replace(/<p><em><strong>(Pour la chanson, bien sûr,[\s\S]*?)<\/strong><\/em><\/p>/i, "<blockquote><p>$1</p><footer>Robert Rocca</footer></blockquote>");
+    body = presentArticlePhotos(body, captions, {
+      "trenet-sur-scene-etoile-1961.jpg": ["Le récit du récital au Théâtre de l’Étoile", "/articles/121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre"],
+    });
+  }
   if (id === 141) {
     intro = presentArticlePhotos(intro, chatelet1988Captions);
     body = body
