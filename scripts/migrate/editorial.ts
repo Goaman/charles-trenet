@@ -2224,6 +2224,55 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [sequel]: ["Fiche de l’éditeur", publisher],
     });
   }
+  if (id === 82) {
+    const pool = "trenet-antibes.jpg";
+    const aerial = "trenet-antibes2.jpg";
+    const gallery = "https://www.architecturedecollection.fr/produit/villa-architecture-paquebot-avec-piscine-la-carriere-charles-trenet-juan-les-pins/";
+    const song = '<em class="song-title"><a href="/chansons/la-mer">La mer</a></em>';
+    const book = "<cite>Trenet, l’âme d’un poète</cite>";
+    const quote = (passage: string) => "<blockquote><p>" + passage.trim() + "</p></blockquote>";
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
+    const poolPhoto = photo(pool, 260, 385, "Façade blanche de la villa La Carrière, avec ses terrasses et sa piscine");
+    const aerialPhoto = photo(aerial, 637, 413, "Vue aérienne de la villa La Carrière, de son jardin et de l’allée rouge");
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/antibes\.jpg"[^>]*>\s*/i, "")
+      .replace(/Le site\s*<a\b[^>]*>[\s\S]*?<\/a>\s*l[’']annonce sur le net\s*:\s*la propriété de Charles Trenet, sur la Côte d[’']Azur et le long de ces «\s*golfes clairs\s*» qu[’']il chérissait tant, est aujourd[’']hui à vendre\./i,
+        "En 2005, <cite>Résidences Immobilier</cite> annonçait la mise en vente de la propriété de Charles Trenet, sur la Côte d’Azur, le long de ces « golfes clairs » qu’évoque " + song + ".")
+      .replace("car il faudra tout de même débourser près de 4.000.000 euros", "car le prix annoncé était de près de 4 millions d’euros")
+      .replace("pour devenir l’heureux propriétaire de ce bien", "")
+      .replace(/\s+:\s*<em>\s*Surface totale/i, ".<em> Surface totale")
+      .replace(/Cette actualité immobilière/i, "Cette annonce")
+      .replace(/«\s*La Belle et la Bête\s*»/i, "<cite>La Belle et la Bête</cite>");
+
+    body = body
+      .replace(/<img\b[^>]*src="\/media\/trenet-antibes2?\.jpg"[^>]*>\s*/gi, "")
+      .replace(/«\s*L[’']Âme d[’']un poète\s*»/i, book)
+      .replace(/<br\s*\/?>\s*<em>(Pas question de manquer,[\s\S]*?)<\/em><\/p>/i,
+        (_markup, passage: string) => "</p>\n" + quote(passage))
+      .replace("presque tout à été vendu,.", "presque tout a été vendu.")
+      .replace("aujourd’hui proposée à la vente", "proposée à la vente en 2005")
+      .replace(/<p>Il restait «\s*La Carrière/i, "<h2>Une maison en forme de paquebot</h2>\n<p>Il restait « La Carrière")
+      .replace(/<p>A ses débuts,[\s\S]*?<\/p>/i, (paragraph) => paragraph.replace("<p>A", "<p>À") + "\n" + poolPhoto)
+      .replace(/<br\s*\/?>\s*<em>\s*(Cela donne un immense paquebot[\s\S]*?)<\/em><\/p>/i,
+        (_markup, passage: string) => "</p>\n" + quote(passage) + "\n" + aerialPhoto)
+      .replace(/<p>Charles disait/i, "<h2>Les souvenirs de Trenet</h2>\n<p>Charles disait")
+      .replace(/<em>\s*(En juillet 1940,[\s\S]*?)<\/em><\/p>/i, (_markup, passage: string) => "</p>\n" + quote(passage))
+      .replace(/<em>\s*(Si Charles Trenet s[’']est éteint[\s\S]*?)<\/em><\/p>/i,
+        (_markup, passage: string) => "</p>\n" + quote(passage))
+      .replace(/<a\b[^>]*href="https?:\/\/www\.residences-immobilier\.com[^"]*"[^>]*>[\s\S]*?<\/a>\s*,/i,
+        "<cite>Résidences Immobilier</cite>,")
+      .replace("ces magnifiques clichés ensoleillés réalisés par Edith Andreotta", "les clichés ensoleillés réalisés par Édith Andreotta")
+      .replace(/<p>Sources\s*:\s*«\s*L[’']Âme d[’']un Poète\s*» de Jacques Pessis\s*–\s*Librairie Plon\s*-\s*Paris\s*-\s*1993<\/p>/i,
+        "<p>" + book + ", Jacques Pessis, Plon, 1993.</p>");
+    body = presentArticlePhotos(body, {
+      [pool]: "La façade et la piscine de La Carrière à Juan-les-Pins. Photo Édith Andreotta.",
+      [aerial]: "La villa et son jardin vus du ciel. Photo Abaca, publiée par Purepeople.",
+    }, {
+      [aerial]: ["Voir d’autres photos de la villa dans la galerie d’Architecture de Collection", gallery],
+    });
+  }
   if (id === 84) {
     intro = largerImage(intro, "trenet-notre-dame.jpg", "notre-dame-album-posthume.png", 280, 252)
       .replace(/(<img\b[^>]*src="\/media\/notre-dame-album-posthume\.png"[^>]*?)alt=""/,
