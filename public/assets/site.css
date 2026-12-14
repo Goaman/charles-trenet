@@ -833,6 +833,10 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="112"] .article-figure img[src$="/article-perrot1.jpg"],
 [data-article="112"] .article-figure img[src$="/lettre-charles-1961.jpg"] { width: min(100%, 28rem); }
 [data-article="112"] .prose .song-title { font-style: italic; }
+[data-article="113"] .prose .noel-poem { font-style: normal; margin-block: 1.75rem; }
+[data-article="113"] .noel-poem footer { font-size: .9rem; font-style: italic; }
+[data-article="113"] .article-figure img[src$="/radio-50-mme-trenet.jpg"] { width: min(100%, 17rem); }
+[data-article="113"] .article-figure img[src$="/radio-50-mme-trenet.jpg"] + figcaption { margin-top: -.25rem; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;

@@ -3388,6 +3388,22 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }
     body = presentArticlePhotos(body, captions);
   }
+  if (id === 113) {
+    const published = '<p>Poème écrit par Charles Trenet à l’âge de 16 ans et publié dans <cite>Radio 50</cite> en décembre 1950.</p>';
+    const lead = '<p><img src="/media/radio-50-mme-trenet.jpg" width="265" height="365" alt="Charles Trenet et sa mère côte à côte en couverture de Radio 50" loading="lazy" decoding="async"></p>';
+    const archive = presentArticlePhotos(lead, {
+      "radio-50-mme-trenet.jpg": "Charles Trenet et sa mère en couverture d’un numéro de Radio 50 de décembre 1950.",
+    });
+    intro = published;
+    body = body.replace(
+      /^(?:<table\b[^>]*>\s*)?(?:<tbody>\s*)?<tr>\s*<td>\s*([\s\S]*?)<\/td>\s*<td>\s*<img\b[^>]*>\s*<\/td>\s*<\/tr>(?:\s*<\/tbody>)?(?:\s*<\/table>)?\s*$/i,
+      (_, poem: string) => {
+        const firstStanza = poem.replace(/^([^<]+[\s\S]*?)(?=\s*<p>)/i, "<p>$1</p>");
+        const verses = firstStanza.replace(/<p>\s*Charles Trenet\s*<\/p>\s*$/i, "").trim();
+        return '<blockquote class="noel-poem">' + verses + '<footer>Charles Trenet</footer></blockquote>\n' + archive;
+      },
+    );
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }
