@@ -2679,6 +2679,41 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<blockquote><p>A quoi/, "<blockquote><p>À quoi")
       .replace("son jardin extraordinaire", 'son <em class="song-title"><a href="/chansons/le-jardin-extraordinaire">jardin extraordinaire</a></em>');
   }
+  if (id === 95) {
+    const song = (title: string, slug?: string) =>
+      '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + '</em>';
+    const programme = '<p><img src="/media/etoile-trenet-1947-1.jpg" width="322" height="429" alt="Couverture manuscrite du programme Chansons et confidences, daté du 28 novembre au 28 décembre 1947" loading="lazy" decoding="async"> '
+      + '<img src="/media/etoile-trenet-1947-2.jpg" width="385" height="265" alt="Page intérieure du programme de 1947 avec les titres du récital en deux colonnes" loading="lazy" decoding="async"></p>';
+    const roget = '<p><img src="/media/maurice-roget.jpg" width="240" height="310" alt="Portrait de Maurice Roget" loading="lazy" decoding="async"></p>';
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/trenet-cine-revue\.jpg"[^>]*>\s*(?:<br\s*\/?>\s*)?/, "")
+      .replace("Elisabeth Duncker, nous", "Elisabeth Duncker nous")
+      .replace(/Théâtre de l['’]Etoile/g, "Théâtre de l’Étoile")
+      .replace(/["«]\s*Confidentiel\s*[»"]/, "<cite>Confidentiel</cite>")
+      .replace(/<p>Le récital au Théâtre de l’Étoile de 1947[\s\S]*?<\/p>/,
+        '<p>On retrouve l’enregistrement du Théâtre de l’Étoile dans le '
+        + '<a href="https://www.fremeaux.com/fr/537-charles-trenet-integrale-vol-7-1947-1951-3700368474129-fa087.html">volume 7 de l’<cite>Intégrale Charles Trenet</cite></a>'
+        + ' chez Frémeaux &amp; Associés, et des extraits dans <cite>La vie en mauve</cite>, paru en 2005.</p>');
+    body = body
+      .replace(/<p>\s*(?:<img\b[^>]*src="\/media\/maurice-roget\.jpg"[^>]*>\s*)?<strong>A PROPOS DE CHARLES TRENET,?\s*(?:<br\s*\/?>)?\s*<\/strong>\s*<\/p>/i,
+        () => '<h2>À propos de Charles Trenet</h2>\n<p><em>Par Maurice Roget</em></p>\n' + presentArticlePhotos(roget, {}))
+      .replace(/<p>\s*(?:<img\b[^>]*src="\/media\/etoile-trenet-1947-1\.jpg"[^>]*>\s*)?<strong>CONFIDENTIEL\s*<br\s*\/?>\s*par Charles Trenet\s*<\/strong>\s*<\/p>/i,
+        '<h2>Confidentiel</h2>\n<p><em>Par Charles Trenet</em></p>')
+      .replace(/<p>\s*<img\b[^>]*src="\/media\/etoile-trenet-1947-2\.jpg"[^>]*>\s*<\/p>\s*/, "")
+      .replace(/<em>(?:<a href="\/chansons\/y-a-d-la-joie">)?["«]?\s*Y[’']?a d['’]la joie\s*[»"]?(?:<\/a>)?<\/em>/i, song("Y’a d’la joie", "y-a-d-la-joie"))
+      .replace(/<em>Ménilmontant,\s*(?:<a href="\/chansons\/fleur-bleue">)?Fleur bleue(?:<\/a>)?,\s*l['’]inoubliable Polka du roi,\s*Je chante<\/em>/i,
+        [song("Ménilmontant", "menilmontant"), song("Fleur bleue", "fleur-bleue"),
+          "l’inoubliable " + song("Polka du roi", "la-polka-du-roi"), song("Je chante", "je-chante")].join(", "))
+      .replace(/<em>(?:<a href="\/chansons\/la-mer">)?["«]?\s*La [Mm]er\s*[»"]?(?:<\/a>)?<\/em>/, song("La mer", "la-mer"))
+      .replace(/<p><strong>NOTA BENE\s*:<\/strong><br>\s*<em>Charles Trenet a dédicacé ce texte à Maurice Roget\s*:<\/em><\/p>\s*<p><strong>LES DOUZE MARCHANDES<\/strong><br>\s*<em>Paroles et musique\s*:\s*Charles Trenet<br>Dédié ["«]A Maurice Roget, amico meo["»]<\/em><\/p>/i,
+        '<h2>' + song("Les douze marchandes") + '</h2>\n<p><em>Paroles et musique de Charles Trenet. Dédié « À Maurice Roget, amico meo ».</em></p>');
+
+    body = presentArticlePhotos(programme, {
+      "etoile-trenet-1947-1.jpg": "Couverture du programme du Théâtre de l’Étoile.",
+      "etoile-trenet-1947-2.jpg": "Le répertoire imprimé dans le programme, avec l’orchestre d’Albert Lasry et les chœurs de René Saint-Paul.",
+    }) + "\n" + body;
+  }
   if (id === 100) {
     const panneau = '<img src="/media/panneau-gabarret.webp" width="430" height="430" alt="Panneau d’entrée de Gabarret entouré de suspensions fleuries" loading="lazy" decoding="async" class="article-photo">';
     const figure = `<figure class="article-figure" style="clear:both">${panneau}<figcaption>À l’entrée de Gabarret, dans les Landes.</figcaption></figure>`;

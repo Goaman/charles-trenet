@@ -180,11 +180,6 @@
     ["out doucement \"Douce France\" avait conquis", "out doucement <em class=\"song-title\"><a href=\"/chansons/douce-france\">Douce France</a></em> avait conquis"],
     ["\"Le Temps des Cerises\"", "<em class=\"song-title\"><a href=\"/chansons/le-temps-des-cerises\">Le temps des cerises</a></em>"]
   ]],
-  [95, "body", [
-    ["Y’a d’la joie", "<a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a>"],
-    ["Fleur bleue", "<a href=\"/chansons/fleur-bleue\">Fleur bleue</a>"],
-    ["La mer", "<a href=\"/chansons/la-mer\">La Mer</a>"]
-  ]],
   [97, "intro", [
     ["Cloches sonnez, Ménilmontant, Rome, Fleur bleue, Giovanni", "<em class=\"song-title\"><a href=\"/chansons/cloches-sonnez\">Cloches sonnez</a></em>, <em class=\"song-title\"><a href=\"/chansons/menilmontant\">Ménilmontant</a></em>, <em class=\"song-title\"><a href=\"/chansons/rome\">Rome</a></em>, <em class=\"song-title\"><a href=\"/chansons/fleur-bleue\">Fleur bleue</a></em>, <em class=\"song-title\"><a href=\"/chansons/giovanni\">Giovanni</a></em>"],
     ["Rien ne peut changer ma joie", "<em class=\"song-title\"><a href=\"/chansons/rien-ne-peut-changer-ma-joie\">Rien ne peut changer ma joie</a></em>"]
