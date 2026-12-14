@@ -2337,9 +2337,49 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 84) {
-    intro = largerImage(intro, "trenet-notre-dame.jpg", "notre-dame-album-posthume.png", 280, 252)
-      .replace(/(<img\b[^>]*src="\/media\/notre-dame-album-posthume\.png"[^>]*?)alt=""/,
-        '$1alt="Pochette de Je n’irai pas à Notre-Dame, l’album posthume de Charles Trenet"');
+    const coverFile = "notre-dame-album-posthume.png";
+    const cathedral = "notre-dame-paris-2005-pouhier.jpg";
+    const album = "https://music.apple.com/fr/album/je-nirai-pas-%C3%A0-notre-dame/1295879577";
+    const song = (title: string, slug?: string) =>
+      '<em class="song-title">' + (slug ? '<a href="/chansons/' + slug + '">' + title + '</a>' : title) + "</em>";
+    const titleTrack = song("Je n’irai pas à Notre-Dame");
+    const just = song("Juste pour rire");
+    const fais = song("Fais ta vie", "fais-ta-vie");
+    const tracks = [
+      titleTrack, song("Ce soir je viens chez toi"), song("Pardon", "pardon"), song("La tramontane"), song("Les indiens"),
+      just + " (version inédite)", song("L’amour, ça s’en vient"), song("Soleil d’octobre", "soleil-d-octobre"),
+      fais + " (version parlée)", song("Le visage de l’amour", "le-visage-de-l-amour"), song("Pars si tu veux", "pars-si-tu-veux"),
+    ];
+    const photo = (name: string, width: number, height: number, alt: string) =>
+      '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
+    const coverPhoto = photo(coverFile, 712, 642, "Pochette de l’album posthume, avec Charles Trenet souriant en noir et blanc");
+    const cathedralPhoto = photo(cathedral, 594, 795, "Façade ouest de Notre-Dame de Paris photographiée à travers les branches d’un arbre");
+    const trackList = '<h2>Les onze titres de l’album</h2>\n<ol class="olympia-repertoire">\n'
+      + tracks.map((track) => "<li>" + track + "</li>").join("\n") + "\n</ol>";
+
+    intro = intro
+      .replace(/<img\b[^>]*src="\/media\/(?:trenet-notre-dame\.jpg|notre-dame-album-posthume\.png)"[^>]*>\s*/i, "")
+      .replace("Nous l’ avons", "Nous l’avons")
+      .replace("vontonté", "volonté")
+      .replace(/lundi 12 février/i, "lundi 13 février 2006");
+    body = body
+      .replace("presqu’hilare", "presque hilare")
+      .replace("à 89 ans, se permet", "se permet")
+      .replace(/Dans <em>\s*Je n[’']irai pas à [ND]otre-Dame\s*<\/em>/i, "Dans " + titleTrack)
+      .replace(/(?<=chanter )(?:(?:<a href="\/chansons\/la-mer">)La mer<\/a>|La mer)\s*,/i, song("La mer", "la-mer") + ",")
+      .replace(/<p>\s*<em>\s*(«\s*L[’']Eglise n[’']est pas un théâtre[\s\S]*?)<\/em>\s*<\/p>/i,
+        (_markup, passage: string) => '<blockquote><p>' + passage.trim() + "</p></blockquote>\n" + cathedralPhoto)
+      .replace(/Il s[’']agit de <em>\s*Juste pour rire\s*<\/em>/i, "Il s’agit de " + just)
+      .replace(/Avec <em>\s*Fais ta vie\s*<\/em>, Trenet nous livre une version parlée de sa chanson de 1999\./i,
+        "Avec " + fais + ', Trenet nous livre une version parlée de la chanson parue sur son <a href="https://music.apple.com/fr/album/fais-ta-vie/1295877689">album de 1995</a>.')
+      .replace(/C[’']est dernier voyage/i, "C’est un dernier voyage")
+      .replace(/<p>(?:<em(?: class="song-title")?>)?Je n[’']irai pas à [ND]otre-Dame(?:<\/em>)?\s*<br\s*\/?>\s*(?:(?!<\/p>)[\s\S])*?Pars,?\s+si tu veux(?:<\/a>)?(?:<\/em>)?\s*<\/p>/i, trackList);
+    body = presentArticlePhotos(coverPhoto + "\n" + body, {
+      [coverFile]: "Pochette du disque posthume, paru chez Warner le 13 février 2006.",
+      [cathedral]: "La façade de Notre-Dame de Paris en novembre 2005. <a href=\"https://commons.wikimedia.org/wiki/File:Facade_Notre_Dame_de_Paris.jpg\">Photo d’Eric Pouhier, recadrée sur Wikimedia Commons</a> · <a href=\"https://creativecommons.org/licenses/by/2.5/\">CC BY 2.5</a>.",
+    }, {
+      [coverFile]: ["Consulter l’édition Warner de l’album", album],
+    });
   }
   if (id === 85) {
     const avenue = cover("avenue-charles-trenet-narbonne.jpg", "article-photo")
