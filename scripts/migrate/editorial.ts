@@ -3225,6 +3225,50 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Photo 1\s*:[\s\S]*?<\/p>/i, '<p><a href="https://lesbrasseriesdelavesnois.fr/c_m_mau_kbm_prog.html">Consulter le programme de la kermesse de 1964</a> dans les archives des Brasseries de l’Avesnois.</p>');
     body = opening + body;
   }
+  if (id === 109) {
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const captions = {
+      "trenet-1980.jpg": "Le gala des Classes moyennes à Forest National en 1976.",
+      "trenet-recital.jpg": "Charles Trenet sur scène à Forest National, le 24 septembre 1976.",
+      "forest-national-3.jpg": "Charles Trenet devant son micro, sur la scène de Forest National.",
+      "forest-national-6.jpg": "Charles Trenet de profil pendant le récital.",
+      "forest-repertoire-1.jpg": "Répertoire manuscrit de Charles Trenet, premier feuillet.",
+      "forest-repertoire-2.jpg": "Répertoire manuscrit de Charles Trenet, deuxième feuillet.",
+      "forest-repertoire-3.jpg": "Répertoire manuscrit de Charles Trenet, troisième feuillet.",
+      "alhambra-bruxelles-1904.png": "La façade du théâtre de l’Alhambra à Bruxelles, sur une carte postale de 1904.",
+    };
+    const alhambra = '<p><img src="/media/alhambra-bruxelles-1904.png" width="517" height="732" style="clip-path:inset(0 0 5.2% 0)" alt="Façade monumentale du théâtre de l’Alhambra, vue depuis le boulevard Émile Jacqmain" loading="lazy" decoding="async"></p>';
+    const verses = (html: string) => html.replace(
+      /<em>«\s*((?:Je chante|Fidèle, fidèle)[^<]+<br\s*\/?>[^<]+?)\s*»<\/em>(?:<\/p>)?/gi,
+      (_, excerpt: string) => {
+        const first = excerpt.startsWith("Je chante, je chante");
+        const last = excerpt.startsWith("Fidèle");
+        const attribution = first ? song("je-chante", "Je chante") : last ? song("fidele", "Fidèle") : "";
+        return '<blockquote><p>« ' + excerpt + ' »</p>' + (attribution ? '<footer>' + attribution + '</footer>' : '') + '</blockquote>';
+      },
+    );
+    intro = verses(intro
+      .replace(/<p>(<img\b[^>]*src="\/media\/trenet-1980\.jpg"[^>]*>)\s*(<em>[\s\S]*?<\/em>)<\/p>/i,
+        (_, image: string, date: string) => '<p>' + date.replace(/"Forest National"/g, "Forest National") + '</p>\n'
+          + presentArticlePhotos('<p>' + image.replace(/clip-path:inset\([^)]*\)/, "clip-path:inset(0 6% 8.5% 0)") + '</p>', captions))
+      .replace(/(<p>Et soudain, depuis les coulisses …)\s*<br\s*\/?>/i, "$1</p>\n"));
+    body = verses(body.replace(/<p>(?=<em>«\s*(?:Je chante|Fidèle, fidèle))/gi, ""))
+      .replace(/(<p>Ce soir-là,[\s\S]*?aux rythmes de )[^\n]*?<\/p>/i, (_paragraph, lead: string) => lead
+        + song("il-pleut-dans-ma-chambre", "Il pleut dans ma chambre") + ", "
+        + song("la-vie-qui-va", "C’est la vie qui va") + ", "
+        + song("papa-pique-et-maman-coud", "Papa pique et maman coud") + " et "
+        + song("la-polka-du-roi", "La polka du roi") + " !</p>")
+      .replace(/<p>Entracte\.<\/p>/i, "<h2>À l’entracte</h2>")
+      .replace(/(<p>Ce théâtre, à présent disparu,[\s\S]*?<\/p>)/i, (_, paragraph: string) => paragraph + "\n"
+        + presentArticlePhotos(alhambra, captions, {
+          "alhambra-bruxelles-1904.png": ["Carte postale reproduite sur Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Alhambra_(Brussel,_1904).PNG"],
+        }))
+      .replace(/<p>(<img\b[^>]*src="\/media\/forest-repertoire-1\.jpg"[\s\S]*?)<\/p>\s*<p><em>\s*Crédit Photos\s*:\s*Elisabeth Duncker\s*<\/em><\/p>\s*(<p>Les photos qui illustrent ce texte[\s\S]*?<\/p>)/i,
+        (_, scans: string, note: string) => "<h2>Le répertoire manuscrit</h2>\n"
+          + note.replace("En fin d'article, les titres des chansons du répertoire de ce soir-là, documents pour lesquels Elisabeth précise d'ailleurs", "À propos des feuillets du répertoire de ce soir-là, Elisabeth précise")
+          + "\n<p>" + scans + "</p>");
+    body = presentArticlePhotos(body, captions);
+  }
   if (id === 114) {
     body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
   }

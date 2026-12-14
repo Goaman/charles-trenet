@@ -784,6 +784,19 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="107"] .article-figure img[src$="/grand-hotel-noailles-marseille-2014.jpg"] { width: min(100%, 35rem); }
 [data-article="108"] .article-figure img[src$="/maubeuge-trenet-hebey.jpg"] { width: min(100%, 25rem); }
 [data-article="108"] .article-figure img[src$="/maubeuge-freddy.jpg"] { width: min(100%, 12rem); }
+[data-article="109"] .chapo .article-figure img[src$="/trenet-1980.jpg"] { width: min(100%, 10rem); }
+[data-article="109"] .chapo .article-figure figcaption { margin-top: -.5rem; }
+[data-article="109"] .article-figure img[src$="/trenet-recital.jpg"] { width: min(100%, 17rem); }
+[data-article="109"] .article-figure img[src$="/alhambra-bruxelles-1904.png"] { width: min(100%, 20rem); }
+[data-article="109"] .article-figure img[src$="/alhambra-bruxelles-1904.png"] + figcaption { margin-top: -.8rem; }
+[data-article="109"] .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  max-width: 46rem;
+  margin-block: 1.5rem;
+  align-items: start;
+}
+[data-article="109"] .article-archive-photos img[src*="/forest-repertoire-"] { width: min(100%, 17rem); max-height: none; }
+[data-article="109"] .prose .song-title { font-style: italic; }
 [data-article="97"] .article-archive-photos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   max-width: 29rem;
