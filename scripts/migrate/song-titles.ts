@@ -19,6 +19,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
     .replace("PRINTEMPS A PARIS (1957)", "<cite>Printemps à Paris</cite> (1957)")
     .replace("le titre éponyme", 'la chanson <a href="/chansons/printemps-a-paris">Printemps à Paris</a>'));
   if (id === 145) return legrandSongTitles(field, source);
+  if (id === 146) return palaisCongresSongTitles(field, source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -373,6 +374,78 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+const palaisCongresTracks: Record<string, [string, string]> = {
+  "Revoir Paris": ["revoir-paris", "Revoir Paris"],
+  "L’Ami des lendemains": ["l-ami-des-lendemains", "L’ami des lendemains"],
+  "Au bal de la nuit": ["au-bal-de-la-nuit", "Au bal de la nuit"],
+  "Les Chiens loups": ["les-chiens-loups", "Les chiens-loups"],
+  "Le Revenant": ["le-revenant", "Le revenant"],
+  "Kangourou": ["kangourou", "Kangourou"],
+  "J’ai ta main": ["j-ai-ta-main", "J’ai ta main"],
+  "La Famille musicienne": ["la-famille-musicienne", "La famille musicienne"],
+  "Douce France": ["douce-france", "Douce France"],
+  "Il y avait des arbres": ["il-y-avait-des-arbres", "Il y avait des arbres"],
+  "Que reste-t-il de nos amours ?": ["que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"],
+  "Mam’zelle Clio": ["mam-zelle-clio", "Mam’zelle Clio"],
+  "Il pleut dans ma chambre": ["il-pleut-dans-ma-chambre", "Il pleut dans ma chambre"],
+  "Fidèle": ["fidele", "Fidèle"],
+  "Boum !": ["boum", "Boum !"],
+  "Ne cherchez pas dans les pianos": ["ne-cherchez-pas-dans-les-pianos", "Ne cherchez pas dans les pianos"],
+  "Cinq ans de marine": ["cinq-ans-de-marine", "Cinq ans de marine"],
+  "De la fenêtre d’en haut": ["de-la-fenetre-d-en-haut", "De la fenêtre d’en haut"],
+  "La Java du diable": ["la-java-du-diable", "La java du diable"],
+  "Où sont-ils donc ?": ["ou-sont-ils-donc", "Où sont-ils donc ?"],
+  "La Folle Complainte": ["la-folle-complainte", "La folle complainte"],
+  "Le Jardin extraordinaire": ["le-jardin-extraordinaire", "Le jardin extraordinaire"],
+  "Le Serpent python": ["le-serpent-python", "Le serpent python"],
+  "Vous oubliez votre cheval": ["vous-oubliez-votre-cheval", "Vous oubliez votre cheval"],
+  "Le Soleil et la Lune": ["le-soleil-et-la-lune", "Le soleil et la lune"],
+  "L’Âme des poètes": ["l-ame-des-poetes", "L’âme des poètes"],
+  "La Mer": ["la-mer", "La mer"],
+  "La Polka du roi": ["la-polka-du-roi", "La polka du roi"],
+  "Je chante": ["je-chante", "Je chante"],
+  "À la porte du garage": ["a-la-porte-du-garage", "À la porte du garage"],
+  "Y’a d’la joie !": ["y-a-d-la-joie", "Y’a d’la joie"],
+};
+
+function palaisCongresSongTitles(field: Field, html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  const friend = song("l-ami-des-lendemains", "L’ami des lendemains");
+  if (field === "intro") return emphasizeSongLinks(html.replace(/<em>L['’]ami des lendemains<\/em>/i, friend));
+
+  const quotedTitles = new Map(
+    Object.values(palaisCongresTracks).map(([slug, title]) => [title.toLowerCase(), song(slug, title)]),
+  );
+  for (const [label, slug, title] of [
+    ["nationale 7", "route-nationale-7", "Nationale 7"],
+    ["boum", "boum", "Boum !"],
+    ["y a d’la joie !", "y-a-d-la-joie", "Y’a d’la joie"],
+    ["mes jeunes années", "mes-jeunes-annees", "Mes jeunes années"],
+  ] as const) quotedTitles.set(label, song(slug, title));
+
+  return emphasizeSongLinks(html
+    .replace(/(document d'Antoine de Caunes )<em>"Y a d'la joie !",/i, "$1<cite>Y a d’la joie !</cite><em>,")
+    .replace(/<div class="recital-programme">[^]*?<\/details>/, (programme) =>
+      programme.replace(/<li>([^<]+)<\/li>/g, (original, title: string) => {
+        const track = palaisCongresTracks[title];
+        return track ? "<li>" + song(...track) + "</li>" : original;
+      }))
+    .replace(/(premier festival )(?:"Juste pour rire"|<em class="song-title">Juste pour rire<\/em>)/i, "$1<cite>Juste pour rire</cite>")
+    .replace(/"(L['’]ami des lendemains)"|<em(?: class="song-title")?>L['’]ami des lendemains([.,]?)<\/em>|(?<=chanson nouvelle : |s'appelle )L['’]ami des lendemains/gi,
+      (_match, _quoted, punctuation) => friend + (punctuation ?? ""))
+    .replace(/"([^"<>]+)"/g, (original, title: string) =>
+      quotedTitles.get(title.replace(/'/g, "’").toLowerCase()) ?? original)
+    .replace(/<em>Mes jeunes années<\/em>/g, song("mes-jeunes-annees", "Mes jeunes années"))
+    .replace(/<em>Fidèle<\/em>/g, song("fidele", "Fidèle"))
+    .replace(/<em>Rachel\s*<\/em>/, '<em class="song-title">Rachel</em> ')
+    .replace(/<em>Y a d'la joie<\/em>/, song("y-a-d-la-joie", "Y’a d’la joie"))
+    .replace(/<em>L'oiseau des vacances<\/em>/, song("l-oiseau-des-vacances", "L’oiseau des vacances"))
+    .replace(/<em>Débit de l'eau, débit de lait\s*<\/em>/, song("debit-de-l-eau-debit-de-lait", "Débit de l’eau, débit de lait") + " ")
+    .replace(/<em>Il pleut dans ma chambre<\/em>/, song("il-pleut-dans-ma-chambre", "Il pleut dans ma chambre"))
+    .replace(/>Les chiens loups<\/a>/g, ">Les chiens-loups</a>")
+    .replace(/>Boum<\/a>/g, ">Boum !</a>"));
 }
 
 function legrandSongTitles(field: Field, html: string): string {

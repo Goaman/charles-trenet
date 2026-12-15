@@ -1192,6 +1192,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .prose .live-paris-tracks li { break-inside: avoid; }
 [data-article="120"] .article-figure img[src$="/alhambra-facade-1925.jpg"] { width: min(100%, 22rem); }
 [data-article="123"] .prose .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: min(100%, 22rem); }
+[data-article="146"] .prose .palais-congres-programme { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
 .recital-programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem 1.5rem; }
@@ -1206,6 +1207,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="138"] .article-archive-photos,
   [data-article="141"] .article-archive-photos,
   [data-article="144"] .article-archive-photos,
+  [data-article="146"] .prose .palais-congres-programme,
   [data-article="146"] .article-archive-photos,
   [data-article="150"] .article-archive-photos,
   [data-article="152"] .article-archive-photos,

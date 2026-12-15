@@ -4547,6 +4547,7 @@ ${montherlant}
       `$1\n${palaisCongres1989Programme}`)
       .replace(/<p><strong>LE CENTENAIRE DU MOULIN ROUGE<\/strong><br>/i, "<h2>Le centenaire du Moulin Rouge</h2>\n<p>")
       .replace(/<p><strong>SACRÉE SOIRÉE<\/strong><\/p>/i, "<h2>Sacrée Soirée</h2>");
+    body = presentPalaisCongresArchives(body);
   }
   if (id === 147) {
     const captions = {
@@ -5680,6 +5681,16 @@ const legrandCaptions: Record<string, string> = {
   "legrand-trenet-grapelli.jpg": "Michel Legrand, Charles Trenet et Stéphane Grappelli au 30ᵉ anniversaire du Midem, à Cannes en 1996.",
   "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
 };
+
+export function presentPalaisCongresArchives(body: string): string {
+  const programmeImages = /(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/programme-palais-congres\.jpg"[^>]*>[^]*?<\/figure>)\s*(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/programme-palais-int\.jpg"[^>]*>[^]*?<\/figure>)/i;
+  return body
+    .replace(programmeImages, '<div class="article-book-covers article-archive-photos palais-congres-programme">$1\n$2</div>')
+    .replace(/(<p>A la générale du 19 octobre,[^]*?Mme Breton\.<\/p>)/i,
+      '$1\n<p><a href="https://www.gettyimages.com.mx/detail/fotograf%C3%ADa-de-noticias/julien-clerc-et-francis-lalanne-avec-charles-fotograf%C3%ADa-de-noticias/967874832?slot=22">Voir la photo de Charles Trenet avec Julien Clerc et Francis Lalanne dans sa loge le 19 octobre 1989</a> (Getty Images).</p>')
+    .replace(/(Vous prenez cet engagement ce soir \?<\/strong>) <em><br>/, "$1<br><em>")
+    .replace(/(ou uniquement celles que tout le monde connaît \?\s*<\/strong>)\s*(<em>)/, "$1<br>$2");
+}
 
 const palaisCongres1989Captions: Record<string, string> = {
   "palais-congres-1989-2.jpg": "Un chapeau et des partitions sur le piano, à l’occasion du récital de Charles Trenet.",
