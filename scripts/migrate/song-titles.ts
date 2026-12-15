@@ -390,6 +390,10 @@ function chatelet1988SongTitles(field: Field, html: string): string {
   let formatted = html;
   if (field === "body") {
     formatted = formatted
+      .replace(/<p><strong>((?:(?!<br>)[^])*?Que reste-t-il de nos amours(?:(?!<br>)[^])*?)<br>\s*(Michel Boué dans "L’Humanité"\s*:)<\/strong><\/p>/i,
+        (_paragraph, _title, attribution) =>
+          "<p>" + song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?")
+          + "<br><strong>" + attribution + "</strong></p>")
       .replace(/<br>\s*(1\.[\s\S]*?)<br>(?=\s*Plus tard, il terminerait)/i, (original, run: string) => {
         const parts = run.split(/(?:^|[\s–-]+)(\d{1,2})\.\s*/);
         if (parts.length !== 61) return original;

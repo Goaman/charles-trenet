@@ -4462,6 +4462,7 @@ ${montherlant}
         "<h2>Le commentaire de Pierre Bouteiller sur France Inter</h2>")
       .replace(/<p><strong>\s*LIRE PROCHAINEMENT\s*:<\/strong>[\s\S]*?<\/p>/i,
         '<p><a href="/articles/146-1989-un-punch-d-enfer-au-palais-des-congres">Lire la suite sur le récital au Palais des Congrès en 1989</a>.</p>');
+    body = formatChateletInterviews(body);
   }
   if (id === 142) {
     body = [presentDvdEditions(intro).trim(), body].filter(Boolean).join("\n");
@@ -5561,6 +5562,39 @@ ${description}
         });
       return `<h2>${kind.toUpperCase() === "DVD" ? "DVD" : "Compilations"}</h2>\n<div class="fiches">\n${cards.trim()}\n</div>\n`;
     });
+}
+
+export function formatChateletInterviews(html: string): string {
+  const turn = (speaker: string, text: string, role: string) =>
+    `<p class="chatelet-interview-${role}"><strong>${speaker}</strong> — ${text.trim()}</p>`;
+  const pair = (questioner: string, question: string, respondent: string, answer: string) =>
+    '<div class="chatelet-interview-exchange">'
+    + turn(questioner, question, "question") + turn(respondent, answer, "answer") + "</div>";
+
+  return html
+    .replace(/<p>(?:Jours de France|J\.D\.F\.?)\s*:\s*\.?\s*[-–]\s*([^]*?)(?:<br>\s*)?(?:Charles Trenet|C\.T\.)\s*:?\s*[-–]\s*([^]*?)<\/p>/gi,
+      (_paragraph, question, answer) => pair("Jours de France", question, "Charles Trenet", answer))
+    .replace(/<p>L’indépendant\s*:\s*[-–]\s*([^]*?)<br>\s*Charles Trenet\s*:\s*[-–]\s*([^]*?)<\/p>([^]*?)(?=<p>\(Propos recueillis par Henri Fabre\.\)<\/p>)/i,
+      (_section, question, answer, remaining: string) =>
+        pair("L’Indépendant", question, "Charles Trenet", answer)
+        + remaining
+          .replace(/<p><em>\s*(?:<br>\s*)?([-–][^<]+)<\/em>\s*<br>/g, "<p>$1<br>")
+          .replace(/<p>\s*[-–]\s*((?:(?!<\/p>)[^])*?)<br>\s*[-–]\s*([^]*?)<\/p>/g,
+            (_paragraph, nextQuestion: string, nextAnswer: string) =>
+              pair("L’Indépendant", nextQuestion.replace(/\s*(?:>|&gt;)\s*$/, ""), "Charles Trenet", nextAnswer)))
+    .replace(/(<h2>La première sur Europe 1<\/h2>)([^]*?)(?=<h2>Le commentaire de Pierre Bouteiller sur France Inter<\/h2>)/,
+      (_section, heading, content: string) => heading + content
+        .replace(/<p>[-–]\s*(M\. Trenet,[^]*?|En tous les cas ce fut[^]*?|Vous avez raconté[^]*?)<br>\s*(?:Charles\s*:\s*|[-–]\s*|(\(Charles, l’interrompant\))\s*[-–]\s*)([^]*?)<\/p>/g,
+          (_paragraph, question: string, interruption: string | undefined, answer: string) =>
+            pair("Christian Barbier", question, "Charles Trenet", interruption ? `<em>${interruption}</em> ${answer}` : answer))
+        .replace(/<p>[-–]\s*(C’est gentil\.[^]*?)<\/p>/,
+          (_paragraph, remark: string) => turn("Christian Barbier", remark, "question"))
+        .replace(/<p>Christian\s*:\s*[-–]\s*(Bonsoir Monsieur le Ministre[^]*?)<br>\s*Jack Lang\s*:\s*([^]*?)<\/p>\s*<p>[-–]\s*(En tous les cas, merci[^]*?)<br>\s*[-–]\s*([^]*?)<\/p>/,
+          (_paragraphs, question: string, answer: string, nextQuestion: string, nextAnswer: string) =>
+            pair("Christian Barbier", question, "Jack Lang", answer) + "\n"
+            + pair("Christian Barbier", nextQuestion, "Jack Lang", nextAnswer)))
+    .replace(/<p><em>\s*[-–]\s*((?:Charles Trenet, vous semblez|Ce soir, c’est la fin)[^]*?)<\/em>\s*<br>\s*[-–]\s*([^]*?)<\/p>/g,
+      (_paragraph, question: string, answer: string) => pair("Antenne 2", question, "Charles Trenet", answer));
 }
 
 const sevranCaptions: Record<string, string> = {

@@ -1130,6 +1130,13 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="141"] .article-figure img[src$="/theatre-chatelet-facade-2022.jpg"] { width: min(100%, 37rem); }
 .chatelet-repertoire { columns: 2 15rem; column-gap: 2rem; }
 .chatelet-repertoire li { break-inside: avoid; }
+[data-article="141"] .chatelet-interview-exchange {
+  margin-block: 1.25rem;
+  padding-inline-start: .9rem;
+  border-inline-start: 2px solid currentColor;
+}
+[data-article="141"] .prose .chatelet-interview-question { margin-block: 0 .45rem; font-weight: 600; }
+[data-article="141"] .prose .chatelet-interview-answer { margin-block: 0; }
 [data-article="141"] .article-archive-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
 [data-article="143"] .prose .article-figure img[src$="-albin-michel.jpg"] { max-height: 23rem; width: auto; }
 [data-article="143"] .prose .article-archive-photos img.article-photo {
