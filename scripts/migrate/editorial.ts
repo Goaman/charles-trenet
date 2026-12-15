@@ -4212,6 +4212,37 @@ ${montherlant}
     });
     body = body.replace("Ralf.treinen, Wikimedia Commons</a></figcaption>",
       'Ralf.treinen, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>');
+
+    const opening = /<figure\b[^>]*>\s*<img\b[^>]*\/rond-point-1981-vignette\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const ensemble = /<figure\b[^>]*>\s*<img\b[^>]*\/rond-point6\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const thumbnail = intro.match(opening)?.[0];
+    const stage = body.match(ensemble)?.[0];
+    if (thumbnail && stage) {
+      intro = intro.replace(opening, () => stage);
+      body = body.replace(ensemble, () => thumbnail);
+    }
+    const hosts = "barrault-renaud-van-vechten-1952.jpg";
+    const portrait = '<figure class="article-figure">'
+      + cover(hosts, "article-photo").replace('alt=""', 'alt="Jean-Louis Barrault et Madeleine Renaud devant une affiche de leur compagnie"')
+      + '<figcaption>Jean-Louis Barrault et Madeleine Renaud en 1952, près de trente ans avant l’hommage à Trenet.<br>'
+      + '<a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Jean-Louis_Barrault,_and_Madeleine_Renaud_LCCN2004662573.tif">Carl Van Vechten, Library of Congress</a></figcaption></figure>';
+    body = body
+      .replace(/(?=<p>Jean-Louis Barrault prononça ce petit compliment)/i, () => portrait + "\n")
+      .replace(/<p><strong>\s*UNE PETITE FÊTE DE FAMILLE\s*<\/strong><\/p>/i, "<h2>Une petite fête de famille</h2>")
+      .replace(/<p><strong>\s*UNE BOUFFÉE D['’]AIR PUR AVEC JOSÉ ARTUR\s*<\/strong><\/p>/i, "<h2>José Artur et le Pop-Club</h2>")
+      .replace(/<p><em><strong>LA NOSTALGIE DE MON ENFANCE\s*<\/strong><br>par Wasaburo Fukuda\.<\/em><\/p>/i,
+        "<h2>La nostalgie de mon enfance</h2>\n<p><small><em>Par Wasaburo Fukuda</em></small></p>")
+      .replace(/<p><strong>UN DÉLIRE DE LIBERTÉ<\/strong><\/p>/i, "<h2>Les échos dans la presse</h2>")
+      .replace(/Claude Fléouter dans\s*["«]\s*Le Monde\s*["»]/i,
+        'Claude Fléouter dans <a href="https://www.lemonde.fr/archives/article/1981/07/01/au-theatre-du-rond-point-soiree-hommage-a-charles-trenet_3041871_1819218.html"><cite>Le Monde</cite> du 1<sup>er</sup> juillet 1981</a>')
+      .replace(/<p><strong>\s*LIRE PROCHAINEMENT\s*:[\s\S]*?<\/p>/i,
+        '<p><a href="/articles/137-1987-un-jubile-en-chansons-gentleman-trenet">Lire la suite sur le jubilé de 1987</a>.</p>')
+      .replace(/http:\/\/www\.dailymotion\.com\/video\/(\w+)[^"]*/g, "https://www.dailymotion.com/video/$1");
+    body = body
+      .replace(/<figcaption>Déroulé de la soirée, avec le pot-pourri d’ouverture de Michel Legrand\.<\/figcaption>/i,
+        "<figcaption>Déroulé de la soirée. Michel Legrand ouvre avec un pot-pourri et interprète ensuite La famille musicienne.</figcaption>")
+      .replace(/<figcaption>Autre page du déroulé, avec le début de la seconde partie\.<\/figcaption>/i,
+        "<figcaption>Le déroulé annonce Revoir Paris par Jean-Jacques Debout et Le voyage au Canada par Robert Charlebois.</figcaption>");
   }
   if (id === 137) {
     intro = presentArticlePhotos(

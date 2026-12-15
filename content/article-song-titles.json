@@ -371,23 +371,6 @@
     ["ai vu chanter « Je chante » et toutes tes", "ai vu chanter <a href=\"/chansons/je-chante\">Je chante</a> et toutes tes"],
     ["« Les bœufs »", "<em class=\"song-title\">Les bœufs</em>"]
   ]],
-  [136, "body", [
-    ["Revoir Paris", "<a href=\"/chansons/revoir-paris\">Revoir Paris</a>"],
-    ["La tarentelle de Caruso</em>, Yves Duteil avec <em>Le serpent python", "<a href=\"/chansons/la-tarentelle-de-caruso\">La tarentelle de Caruso</a></em>, Yves Duteil avec <em><a href=\"/chansons/le-serpent-python\">Le serpent python</a>"],
-    ["Une noix", "<a href=\"/chansons/une-noix\">Une noix</a>"],
-    ["Duperey : <em>Coin de rue </em>et <em>Vous oubliez votre cheval,</em> personn", "Duperey : <em><a href=\"/chansons/coin-de-rue\">Coin de rue</a> </em>et <em><a href=\"/chansons/vous-oubliez-votre-cheval\">Vous oubliez votre cheval</a>,</em> personn"],
-    ["La java du diable</em> et <em>Miss Emily", "<a href=\"/chansons/la-java-du-diable\">La java du diable</a></em> et <em><a href=\"/chansons/miss-emily\">Miss Emily</a>"],
-    ["nnaît La mer, Que reste-t-il de nos amours et tout ça. M", "nnaît La mer, <a href=\"/chansons/que-reste-t-il-de-nos-amours\">Que reste-t-il de nos amours</a> et tout ça. M"],
-    ["'attaquer <em>Que reste-t-il de nos amours</em>, semblai", "'attaquer <em><a href=\"/chansons/que-reste-t-il-de-nos-amours\">Que reste-t-il de nos amours</a></em>, semblai"],
-    ["Papa pique et maman coud", "<a href=\"/chansons/papa-pique-et-maman-coud\">Papa pique et maman coud</a>"],
-    ["Débit de l'eau débit de lait, Le soleil et la lune", "<a href=\"/chansons/debit-de-l-eau-debit-de-lait\">Débit de l’eau, débit de lait</a>, <a href=\"/chansons/le-soleil-et-la-lune\">Le soleil et la lune</a>"],
-    [">\n<p>Avec<em> La mer, </em>il y eu", ">\n<p>Avec<em> <a href=\"/chansons/la-mer\">La Mer</a>, </em>il y eu"],
-    ["un extra: <em>Y a d'la joie, </em>puis, e", "un extra: <em><a href=\"/chansons/y-a-d-la-joie\">Y’a d’la joie</a>, </em>puis, e"],
-    ["me dans \"</em>La polka du roi<em> », où il ", "me dans \"</em><em class=\"song-title\"><a href=\"/chansons/la-polka-du-roi\">La polka du roi</a></em><em> », où il "],
-    ["Moi, j'aime le music-hall", "<a href=\"/chansons/moi-j-aime-le-music-hall\">Moi j’aime le music-hall</a>"],
-    ["t étonné par\" La mer » interprétée", "t étonné par\" <em class=\"song-title\"><a href=\"/chansons/la-mer\">La Mer</a></em> » interprétée"],
-    ["\" L'âme des poètes\", « Boum\", « Le voyage au Canada\", « Coin de rue »", "<em class=\"song-title\"><a href=\"/chansons/l-ame-des-poetes\">L’âme des poètes</a></em>, « <em class=\"song-title\"><a href=\"/chansons/boum\">Boum</a></em>\", « Le voyage au Canada\", <em class=\"song-title\"><a href=\"/chansons/coin-de-rue\">Coin de rue</a></em>"]
-  ]],
   [137, "body", [
     ["nterpréta <em>La mer</em>, avec le", "nterpréta <em><a href=\"/chansons/la-mer\">La Mer</a></em>, avec le"],
     [" à Dalida <em>Le visage de l'amour. (</em>3*) A ", " à Dalida <em><a href=\"/chansons/le-visage-de-l-amour\">Le visage de l’amour</a>. (</em>3*) A "],

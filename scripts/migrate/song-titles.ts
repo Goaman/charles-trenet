@@ -10,6 +10,7 @@ const byArticle = new Map(
 /** Apply the title edits in their editorial context, without matching prose globally. */
 export function applyArticleSongTitles(id: number, field: Field, source: string): string {
   if (id === 133 && field === "body") return album1981SongTitles(source);
+  if (id === 136 && field === "body") return rondPointSongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -364,6 +365,62 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function rondPointSongTitles(html: string): string {
+  const song = (slug: string, title: string) => '<a href="/chansons/' + slug + '">' + title + '</a>';
+  const quoted = (title: string) => '["«“]\\s*:?\\s*' + title + '\\s*:?\\s*["»”]';
+  const insert = (label: string) => (_match: string, index: number, text: string) =>
+    (index && /[\p{L}\p{N}]/u.test(text[index - 1] ?? "") ? " " : "") + label;
+  const titles: [RegExp, string, string][] = [
+    [/La romance de Paris/gi, "la-romance-de-paris", "La romance de Paris"],
+    [/Revoir Paris/gi, "revoir-paris", "Revoir Paris"],
+    [/En avril à Paris/gi, "en-avril-a-paris", "En avril à Paris"],
+    [/La tarentelle de Caruso/gi, "la-tarentelle-de-caruso", "La tarentelle de Caruso"],
+    [/Le serpent python/gi, "le-serpent-python", "Le serpent python"],
+    [/Une noix/gi, "une-noix", "Une noix"],
+    [/La vieille(?=\s*$|,)/gi, "la-vieille", "La vieille"],
+    [/Coin de rue/gi, "coin-de-rue", "Coin de rue"],
+    [/Vous oubliez votre cheval/gi, "vous-oubliez-votre-cheval", "Vous oubliez votre cheval"],
+    [/(?:Le )?Voyage au Canada/gi, "voyage-au-canada", "Voyage au Canada"],
+    [/La java du diable/gi, "la-java-du-diable", "La java du diable"],
+    [/Miss Emily/gi, "miss-emily", "Miss Emily"],
+    [/Que reste-t-il de nos amours(?:[ \u202f\u00a0]*\?)?/gi, "que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"],
+    [/Papa pique et maman coud/gi, "papa-pique-et-maman-coud", "Papa pique et maman coud"],
+    [/Débit de l[’']eau,? débit de lait/gi, "debit-de-l-eau-debit-de-lait", "Débit de l’eau, débit de lait"],
+    [/Le soleil et la lune/gi, "le-soleil-et-la-lune", "Le soleil et la lune"],
+    [/Mam['’]?zelle Clio/gi, "mam-zelle-clio", "Mam’zelle Clio"],
+    [/La polka du roi/gi, "la-polka-du-roi", "La polka du roi"],
+    [/Y[’']?\s*a d[’']la joie/gi, "y-a-d-la-joie", "Y’a d’la joie"],
+    [/Douce France/gi, "douce-france", "Douce France"],
+    [/L[’']âme des poètes/gi, "l-ame-des-poetes", "L’âme des poètes"],
+    [/Moi,? j[’']aime le music-hall/gi, "moi-j-aime-le-music-hall", "Moi, j’aime le music-hall"],
+    [/Boum/gi, "boum", "Boum"],
+    [/À la porte du garage/gi, "a-la-porte-du-garage", "À la porte du garage"],
+    [/La famille musicienne/gi, "la-famille-musicienne", "La famille musicienne"],
+  ];
+  const prepared = html
+    .replace(/<a href="\/chansons\/[^"]+">([^<]+)<\/a>/g, "$1")
+    .replace(/<em class="song-title">([^<]+)<\/em>/g, "$1")
+    .replace(/["«]\s*<\/em>(La polka du roi)<em>\s*["»]/gi, "$1")
+    .replace(/Avec\s*<em>\s*La mer,\s*<\/em>/gi, "Avec " + song("la-mer", "La mer") + ", ")
+    .replace(/(connaît )La mer(?=,)/gi, "$1" + song("la-mer", "La mer"))
+    .replace(/<em>\s*(La mer)\s*<\/em>/gi, song("la-mer", "La mer"));
+  const linked = prepared.replace(/<(p|blockquote|figcaption)\b[^>]*>[\s\S]*?<\/\1>/g, (paragraph) =>
+    paragraph.split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/g).map((part, index) => {
+      if (index % 2 !== 0) return part;
+      part = part
+        .replace(new RegExp(quoted("La mer"), "gi"), insert(song("la-mer", "La mer")))
+        .replace(new RegExp(quoted("Verlaine"), "gi"), insert(song("verlaine", "Verlaine")))
+        .replace(new RegExp(quoted("Débit de l[’']eau"), "gi"), insert(song("debit-de-l-eau-debit-de-lait", "Débit de l’eau")));
+      for (const [pattern, slug, title] of titles) {
+        const match = new RegExp(quoted(pattern.source) + "|" + pattern.source, pattern.flags);
+        part = part.split(/(<a\b[^>]*>[\s\S]*?<\/a>)/g)
+          .map((segment, position) => position % 2 === 0 ? segment.replace(match, insert(song(slug, title))) : segment).join("");
+      }
+      return part;
+    }).join(""));
+  return emphasizeSongLinks(linked).replace(/(<\/em>)[ \t]+([,.])/g, "$1$2");
 }
 
 function album1981SongTitles(html: string): string {
