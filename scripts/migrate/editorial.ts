@@ -4868,6 +4868,7 @@ ${montherlant}
     body = presentArticlePhotos(body, palais1993Captions, {
       "vignette-affiche-congres.jpg": ["Voir l’annonce du récital dans Le Monde", "https://www.lemonde.fr/archives/article/1993/09/09/les-rendez-vous-culturels-de-la-rentree-chanson-jeunesse_3942077_1819218.html"],
     });
+    body = presentPalais1993Archives(body);
   }
   if (id === 157) {
     const portrait = /<p>(<img\b[^>]*\ssrc="\/media\/jean-seraphin-vignette\.jpg"[^>]*>)<\/p>/i.exec(intro);
@@ -5874,6 +5875,16 @@ const bastille1993Captions: Record<string, string> = {
   "bastille-1993-match.jpg": "Charles Trenet dans Paris Match du 27 mai 1993.",
   "bastille-1993-globe.jpg": "« Trenet a 80 ans », en couverture de Globe Hebdo.",
 };
+
+export function presentPalais1993Archives(body: string): string {
+  const posters = /(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/vignette-affiche-congres\.jpg"[^>]*>[^]*?<\/figure>)\s*(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/affichage-palais-congres\.jpg"[^>]*>[^]*?<\/figure>)/i;
+  return body
+    .replace(posters, '<h2>Affiche et enregistrements</h2>\n<div class="article-book-covers article-archive-photos palais-1993-affiches">$1\n$2</div>')
+    .replace(/(du Palais des Congrès proprement dit, le reste étant un mélange de l’Opéra Bastille, du Canada, de Nyon en Suisse\.)(?=<\/p>)/,
+      '$1 <a href="https://catalogue.bnf.fr/ark:/12148/cb382976450">Consulter la notice de la vidéocassette de 1994 à la BnF</a>.')
+    .replace(/(?=<p><strong><em>IL COURT, IL COURT LE TRENET)/i,
+      '<p><a href="https://www.youtube.com/watch?v=K13LDfOBgQ4">Voir le reportage de l’INA du 29 octobre 1993, avec des extraits du récital et des témoignages</a>.</p>\n');
+}
 
 const palais1993Captions: Record<string, string> = {
   "palais-4-1993.jpg": "Charles Trenet sur la scène du Palais des Congrès en 1993.",

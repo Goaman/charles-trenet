@@ -24,6 +24,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 152 && field === "body") return narbonneMonAmieSongTitles(source);
   if (id === 153) return revuePresse1964SongTitles(field, source);
   if (id === 154) return bastille1993SongTitles(field, source);
+  if (id === 156 && field === "body") return palais1993SongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -378,6 +379,68 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function palais1993SongTitles(html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  const programmeSlugs = [
+    "le-visage-de-l-amour", "tiens-il-pleut", "revoir-paris", "temperamentale", "kangourou", "le-revenant",
+    "au-bal-de-la-nuit", "j-ai-ta-main", "la-famille-musicienne", "douce-france", "il-y-avait-des-arbres",
+    "que-reste-t-il-de-nos-amours", "mam-zelle-clio", "debit-de-l-eau-debit-de-lait", "le-cor", "la-vie-qui-va",
+    "nagib", "les-intellectuels", "de-la-fenetre-d-en-haut", "la-java-du-diable", "ou-sont-ils-donc",
+    "la-folle-complainte", "le-jardin-extraordinaire", "le-serpent-python", "vous-oubliez-votre-cheval",
+    "le-soleil-et-la-lune", "l-ame-des-poetes", "mes-jeunes-annees", "la-romance-de-paris", "la-polka-du-roi",
+    "la-mer", "a-la-porte-du-garage", "y-a-d-la-joie",
+  ];
+  const quotedTitles = new Map([
+    ["revoir paris", song("revoir-paris", "Revoir Paris")],
+    ["la mer", song("la-mer", "La mer")],
+    ["l’âme des poètes", song("l-ame-des-poetes", "L’âme des poètes")],
+    ["que reste-t-il de nos amours ?", song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?")],
+    ["douce france", song("douce-france", "Douce France")],
+    ["mlle clio", song("mam-zelle-clio", "Mlle Clio")],
+    ["j’aime le son du cor", song("le-cor", "J’aime le son du cor")],
+    ["c’est la vie qui va", song("la-vie-qui-va", "C’est la vie qui va")],
+    ["la romance de paris", song("la-romance-de-paris", "La romance de Paris")],
+    ["tiens, il pleut", song("tiens-il-pleut", "Tiens, il pleut")],
+    ["le visage de l’amour", song("le-visage-de-l-amour", "Le visage de l’amour")],
+    ["le cor", song("le-cor", "Le cor")],
+    ["au bal de la nuit", song("au-bal-de-la-nuit", "Au bal de la nuit")],
+    ["j’ai ta main", song("j-ai-ta-main", "J’ai ta main")],
+    ["mes jeunes années", song("mes-jeunes-annees", "Mes jeunes années")],
+    ["boum !", song("boum", "Boum !")],
+    ["y a d’la joie", song("y-a-d-la-joie", "Y’a d’la joie")],
+    ["le serpent python", song("le-serpent-python", "Le serpent python")],
+    ["kangourou", song("kangourou", "Kangourou")],
+    ["la polka du roi", song("la-polka-du-roi", "La polka du roi")],
+    ["débit de l’eau, débit de lait", song("debit-de-l-eau-debit-de-lait", "Débit de l’eau, débit de lait")],
+  ]);
+  return emphasizeSongLinks(html
+    .replace(/<p>Son répertoire de scène comportait 33 chansons\s*:<br><em>([^]*?)<\/em><\/p>/i,
+      (original, listing: string) => {
+        const parts = listing.replace(/<br>\s*\(entracte\)\s*<br>/i, " – ").split(/(?:^|\s*–\s*)(\d+)\.\s*/);
+        if (parts.length !== 67) return original;
+        const items = programmeSlugs.map((slug, index) => {
+          const label = parts[index * 2 + 2]!.replace(/<[^>]+>/g, "").trim().replace(/\.$/, "");
+          return "<li>" + song(slug, label) + "</li>";
+        });
+        return '<h2>Les 33 chansons du récital</h2>\n<div class="recital-programme">'
+          + '<div><h3>Première partie</h3><ol>' + items.slice(0, 16).join("\n") + '</ol></div>'
+          + '<div><h3>Deuxième partie</h3><ol start="17">' + items.slice(16).join("\n") + '</ol></div></div>';
+      })
+    .replace(/«\s*([^<>»]+?)\s*»/g, (original, title: string) => quotedTitles.get(title.toLowerCase()) ?? original)
+    .replace(/<em class="song-title">Tiens, il pleut<\/em>/g, song("tiens-il-pleut", "Tiens, il pleut"))
+    .replace(/<em>L’âme des poètes, /, " " + song("l-ame-des-poetes", "L’âme des poètes") + ", <em>")
+    .replace(/<em>A la porte du garage\s*<\/em>/i, song("a-la-porte-du-garage", "À la porte du garage") + " ")
+    .replace(/<em>Que reste-t-il de nos amours\s*\?<\/em>/, song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"))
+    .replace(/<em>Je ne suis pas bien portant\.\s*<\/em>/, '<em class="song-title">Je ne suis pas bien portant</em>.')
+    .replace(/chef-d’œuvre, « La chambre »/, 'chef-d’œuvre, <em class="song-title">La chambre</em>')
+    .replace(/<em>Drôles d’idées, Nous on rêvait, /, song("droles-d-idees", "Drôles d’idées")
+      + ", " + song("nous-on-revait", "Nous on rêvait") + ", <em>")
+    .replace(/<em>Le visage de l’amour<\/em>/, song("le-visage-de-l-amour", "Le visage de l’amour"))
+    .replace(/« Mon cœur s’envole »|<em>Mon cœur s’envole\s*<\/em>/g, "<cite>Mon cœur s’envole</cite>")
+    .replace(/« <em>Trenet le Récital »,<\/em>/, "<cite>Trenet le Récital</cite>,")
+    .replace(/<em>Je n’irai pas à Notre[- ]Dame\s*<\/em>/, "<cite>Je n’irai pas à Notre-Dame</cite>"));
 }
 
 function bastille1993SongTitles(field: Field, html: string): string {
