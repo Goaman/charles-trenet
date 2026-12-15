@@ -4523,6 +4523,7 @@ ${montherlant}
       legrandCaptions,
       { "biblio-trenet-meconnu.jpg": ["Voir la notice de l’éditeur", "https://lesechappes.com/ouvrages/trenet-meconnu/"] },
     );
+    body = presentLegrandArchives(body);
   }
   if (id === 146) {
     const programme = /<p>(<img\b[^>]*\ssrc="\/media\/programme-palais-congres\.jpg"[^>]*>)<\/p>/i.exec(intro);
@@ -5659,6 +5660,20 @@ const printempsParisCaptions: Record<string, string> = {
   "printemps-a-paris-affiche-cinema.jpg": "Affiche de Printemps à Paris, le film de Jean-Claude Roy sorti en 1957.",
   "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
 };
+
+export function presentLegrandArchives(body: string): string {
+  return body
+    .replace(/puis accompagne Claude Nougaro\.<\/p>(?=\s*<p>Le 29 décembre 1983)/i,
+      'puis accompagne Claude Nougaro. <a href="/articles/136-charles-trenet-au-theatre-du-rond-point-29-juin-1981">Lire le récit de la soirée au Théâtre du Rond-Point</a>.</p>\n'
+      + '<figure class="article-figure"><img class="article-photo" src="/media/rond-point-script1.jpg" width="572" height="400" '
+      + 'alt="Déroulé de la soirée du 29 juin 1981 au Théâtre du Rond-Point, avec le pot-pourri d’ouverture de Michel Legrand" loading="lazy" decoding="async">'
+      + '<figcaption>Le déroulé de la soirée du 29 juin 1981 annonce le pot-pourri d’ouverture de Michel Legrand.</figcaption></figure>')
+    .replace(' (Note du webmaster : voir la  ci-dessous)', ' <a href="#_ftn2">Voir la note sur les enregistrements de 1954</a>.')
+    .replace(/(?=<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/legrand-trenet-grapelli\.jpg")/,
+      "<h2>Les retrouvailles au Midem</h2>\n")
+    .replace("Dans le tome 10 de l'intégrale Frémeaux",
+      'Dans le <a href="https://www.fremeaux.com/fr/3858-charles-trenet-integrale-vol-10-1949-1955-3448960209021-fa090.html">volume 10 de l’Intégrale Frémeaux &amp; Associés</a>');
+}
 
 const legrandCaptions: Record<string, string> = {
   "michel-legrand-harcourt-1953.jpg": "Michel Legrand en 1953, photographié par le Studio Harcourt.",

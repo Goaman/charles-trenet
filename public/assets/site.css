@@ -1161,6 +1161,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   width: auto;
   max-height: 26rem;
 }
+[data-article="145"] .prose .article-figure img[src$="/legrand-trenet-grapelli.jpg"] { width: min(100%, 31.875rem); }
 [data-article="145"] .prose .article-figure img:is([src$="/michel-legrand-harcourt-1953.jpg"], [src$="/biblio-trenet-meconnu.jpg"]) {
   width: auto;
   max-height: 24rem;

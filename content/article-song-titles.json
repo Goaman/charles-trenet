@@ -391,12 +391,6 @@
     [" la chanson - Mes jeunes années<br>Francis Le", " la chanson - <em class=\"song-title\"><a href=\"/chansons/mes-jeunes-annees\">Mes jeunes années</a></em><br>Francis Le"],
     ["rles Trenet - Le jardin extraordinaire<br>Barbara - ", "rles Trenet - <em class=\"song-title\"><a href=\"/chansons/le-jardin-extraordinaire\">Le jardin extraordinaire</a></em><br>Barbara - "]
   ]],
-  [145, "body", [
-    ["piano sur <em>Coin de rue</em> : <em>« ", "piano sur <em><a href=\"/chansons/coin-de-rue\">Coin de rue</a></em> : <em>« "],
-    ["isque de </em>Coin de rue<em> à l'orche", "isque de </em><em class=\"song-title\"><a href=\"/chansons/coin-de-rue\">Coin de rue</a></em><em> à l'orche"],
-    ["Coin de rue </em> et <em>Paule sur mes épaules", "<a href=\"/chansons/coin-de-rue\">Coin de rue</a> </em> et <em><a href=\"/chansons/paule-sur-mes-epaules\">Paule sur mes épaules</a>"],
-    ["Coin de rue</em> et <em>Paule sur mes épaules", "<a href=\"/chansons/coin-de-rue\">Coin de rue</a></em> et <em><a href=\"/chansons/paule-sur-mes-epaules\">Paule sur mes épaules</a>"]
-  ]],
   [146, "intro", [
     ["L'ami des lendemains", "L’ami des lendemains"]
   ]],

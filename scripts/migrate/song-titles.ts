@@ -18,6 +18,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 144 && field === "intro") return emphasizeSongLinks(source
     .replace("PRINTEMPS A PARIS (1957)", "<cite>Printemps à Paris</cite> (1957)")
     .replace("le titre éponyme", 'la chanson <a href="/chansons/printemps-a-paris">Printemps à Paris</a>'));
+  if (id === 145) return legrandSongTitles(field, source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -372,6 +373,21 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function legrandSongTitles(field: Field, html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  if (field === "intro") {
+    return emphasizeSongLinks(html
+      .replace(/Un Coin de rue(?=,)/, song("coin-de-rue", "Un coin de rue"))
+      .replace(/Paule, tu veux sauter sur mon épaule(?=<a href="#_ftn1")/,
+        song("paule-sur-mes-epaules", "Paule, tu veux sauter sur mon épaule")));
+  }
+  return emphasizeSongLinks(html
+    .replace(/<em>Verlaine<\/em>/, song("verlaine", "Verlaine"))
+    .replace(/<em>Coin de rue<\/em>|Coin de rue(?=<em> à l'orche)/g, song("coin-de-rue", "Coin de rue"))
+    .replace(/<em>\s*Paule sur mes épaules\s*<\/em>/g, song("paule-sur-mes-epaules", "Paule sur mes épaules"))
+    .replace(/de l['’]<em>Âme des poètes<\/em>/, "de " + song("l-ame-des-poetes", "L’âme des poètes")));
 }
 
 function sevranSongTitles(field: Field, html: string): string {
