@@ -3908,6 +3908,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<em>Propos recueillis par Vincent Lisita, auteur de <\/em>\s*Trenet méconnu<em>\s*, aux <\/em>Échappés\./,
         "Propos recueillis par Vincent Lisita, auteur de <em>Trenet méconnu</em>, aux éditions Les Échappés.");
     body = presentArticlePhotos(body, captions);
+    [intro, body] = presentElAssidiInterview(intro, body);
   }
   if (id === 128) {
     const liberation = cover("liberation-paris-hotel-de-ville-1944.jpg", "article-photo");
@@ -6031,6 +6032,50 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentElAssidiInterview(intro: string, body: string): [string, string] {
+  const opening = /<p><strong>CHARLIE HEBDO : QUE FAISIEZ-VOUS[\s\S]*$/i.exec(intro);
+  if (opening) {
+    intro = intro.slice(0, opening.index).trimEnd();
+    body = opening[0] + "\n" + body;
+  }
+  const questions: Record<string, string> = {
+    "CHARLIE HEBDO : QUE FAISIEZ-VOUS AVANT DE RENCONTRER CHARLES TRENET ?": "Que faisiez-vous avant de rencontrer Charles Trenet ?",
+    "RACONTEZ NOUS VOTRE RENCONTRE": "Racontez-nous votre rencontre",
+    "COMMENT ETES-VOUS ENTRE A SON SERVICE ?": "Comment êtes-vous entré à son service ?",
+    "ON VOUS A PRIS POUR SON AMANT": "On vous a pris pour son amant",
+    "QUEL A ETE VOTRE RÔLE AUPRES DE LUI ?": "Quel a été votre rôle auprès de lui ?",
+    'PASCAL SEVRAN DISAIT QUE VOUS ETIEZ SON "FILS INVENTE" (*1)': "Pascal Sevran disait que vous étiez son « fils inventé »",
+    "QUELLE ETAIT UNE JOURNEE TYPE AVEC CHARLES TRENET ?": "Quelle était une journée type avec Charles Trenet ?",
+    "ON PARLE SOUVENT DES « ZONES D’OMBRE » DE TRENET": "On parle souvent des « zones d’ombre » de Trenet",
+    "ET CES RUMEURS DE PEDOPHILIE ?": "Et ces rumeurs de pédophilie ?",
+    "IL AVAIT LA REPUTATION D'ÊTRE RADIN...": "Il avait la réputation d’être radin…",
+    "... ET DE MALMENER LES JOURNALISTES !": "… et de malmener les journalistes !",
+    "QUE PENSEZ-VOUS DES HOMMAGES POUR SON CENTENAIRE ?": "Que pensez-vous des hommages pour son centenaire ?",
+    "QU'EST-CE QUI VOUS FAIT TENIR BON ?": "Qu’est-ce qui vous fait tenir bon ?",
+    "COMMENT VOYEZ-VOUS L'AVENIR ?": "Comment voyez-vous l’avenir ?",
+  };
+  body = body.replace(/<p><strong>([^<]+)<\/strong><\/p>([\s\S]*?)(?=<p><strong>|<p>Propos recueillis|$)/g,
+    (original, question: string, answer: string) => {
+      const knownQuestion = question.trim().replace(/&quot;/g, '"');
+      const heading = questions[knownQuestion];
+      if (!heading) return original;
+      const note = knownQuestion.endsWith("(*1)") ? '<sup><a href="#note-sevran" aria-label="Note 1">1</a></sup>' : "";
+      const paragraphs = answer.replace(/<p>([\s\S]*?)<\/p>/g,
+        (_paragraph, text: string) => "<p>" + text.replace(/<\/?em>/g, "") + "</p>");
+      return "<h2>" + heading + note + "</h2>" + paragraphs;
+    })
+    .replace("Georges El Assidi : J’étais", "<strong>Georges El Assidi</strong> — J’étais")
+    .replace("à l’exposition (*2)", 'à l’exposition<sup><a href="#note-exposition" aria-label="Note 2">2</a></sup>')
+    .replace(/<hr\s*\/?>\s*<p>1\. Sevran Pascal, <em>Des lendemains de fêtes<\/em>, Paris, Albin Michel, 2000\.\s*<br>\s*2\. <em>Trenet, le Fou chantant, de Narbonne à Paris<\/em>, du 12 avril au 30 juin 2013, Galerie des bibliothèques, 22, rue Malher, Paris IVe\.<\/p>/,
+      '<h2>Notes</h2>\n<ol><li id="note-sevran">Pascal Sevran, <cite>Des lendemains de fêtes</cite>, Paris, Albin Michel, 2000.</li>\n' +
+      '<li id="note-exposition"><cite>Trenet, le Fou chantant, de Narbonne à Paris</cite>, du 12 avril au 30 juin 2013 à la Galerie des bibliothèques, 22, rue Malher, Paris IVe. <a href="https://www.europe1.fr/emissions/C-est-arrive-demain/C-est-arrive-demain-28-04-13-118648">Écouter Jacques Pessis, commissaire de l’exposition, sur Europe 1</a>.</li></ol>')
+    .replace(/(<figcaption>Trenet méconnu, de Vincent Lisita, aux éditions Les Échappés\.)<\/figcaption>/,
+      '$1<br><a href="https://lesechappes.com/ouvrages/trenet-meconnu/">Voir la présentation du livre chez l’éditeur</a></figcaption>');
+  body = largerImage(body, "trenetophiles-exposition-paris-2013.jpg", "trenetophiles-exposition-paris-2013.jpg", 580, 773);
+  body = largerImage(body, "biblio-trenet-meconnu.jpg", "biblio-trenet-meconnu.jpg", 500, 601);
+  return [intro, body];
+}
 
 export function presentCanettiArchives(body: string): string {
   const vocation = /<div class="article-book-covers article-archive-photos">\s*<figure[^>]*><img [^>]+src="\/media\/radio-vocation1\.jpg"[^]*?<\/div>/;

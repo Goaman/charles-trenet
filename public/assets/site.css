@@ -1167,6 +1167,10 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   max-height: 24rem;
 }
 [data-article="150"] .prose .article-archive-photos img.article-photo { max-height: none; }
+[data-article="127"] .prose .article-figure img:is([src$="/trenetophiles-exposition-paris-2013.jpg"], [src$="/biblio-trenet-meconnu.jpg"]) {
+  width: min(100%, 25rem);
+  height: auto;
+}
 [data-article="150"] .prose .adieu-madeleine-photos { max-width: 34rem; margin-inline: auto; align-items: center; }
 [data-article="150"] .prose img[src$="/obseques-charles-trenet-narbonne-2001.jpg"] { width: min(100%, 39rem); }
 [data-article="152"] .prose .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: auto; max-height: 28rem; }
