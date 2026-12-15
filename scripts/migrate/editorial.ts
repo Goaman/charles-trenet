@@ -4313,6 +4313,39 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "charles-trenet-bastille-1993-ina.jpg": ["Voir le reportage de l’INA", "https://www.dailymotion.com/video/x1qwkvj"],
     });
   }
+  if (id === 155) {
+    const captions = {
+      "mme-trenet-benno-13.jpg": "Benno Vigny et Marie-Louise Caussat, mère de Charles Trenet.",
+      "vigny-panthere.jpg": "Bois gravé de Benno Vigny pour La Panthère, paru dans Septimanie en 1925.",
+      "biblio-trenet-meconnu.jpg": "Trenet méconnu, par Vincent Lisita, aux éditions Les Échappés.",
+    };
+    intro = largerImage(intro, "bennovigny.jpg", "mme-trenet-benno-13.jpg", 245, 365)
+      .replace(/\sclass="float-right"(?=>)/i, "");
+    intro = presentArticlePhotos(intro, captions);
+
+    const engravedPlate = /<img\b[^>]*\ssrc="\/media\/vigny-panthere\.jpg"[^>]*>/i.exec(body)?.[0]
+      ?.replace(/\sclass="float-left"/i, "") ?? "";
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/vigny-panthere\.jpg"[^>]*>/i, "")
+      .replace(/<p>\s*<strong>La Panthère<\/strong><br\s*\/?>(?:<strong>|<em>)*par Benno Vigny(?:<\/strong>|<\/em>)*\s*<\/p>/i,
+        '<h2>La Panthère</h2>\n<p><em>Par Benno Vigny</em></p>\n<p><cite>Septimanie</cite>, nº 26, décembre 1925.</p>\n<p>' + engravedPlate + '</p>')
+      .replace("</em>d'une bravoure", "</em> d'une bravoure")
+      .replace("<p>II dit.", "<p>Il dit.")
+      .replace(/<a href="#_ftn([1-3])">\[\1\]<\/a>/g, '<a id="panthere-appel-$1" href="#panthere-note-$1">[$1]</a>')
+      .replace(/<p>(<a href="#_ftnref1">[\s\S]*?)<\/p>/i, (_, notes: string) => {
+        const items = [...notes.matchAll(/<a href="#_ftnref([1-3])">\[\1\]<\/a>\s*-\s*([\s\S]+?)(?=<br\s*\/?>|$)/gi)];
+        return items.length === 3 ? '<h2>Notes</h2>\n<ol>'
+          + items.map(([, number, note]) => '<li id="panthere-note-' + number + '">' + note
+            + ' <a href="#panthere-appel-' + number + '" aria-label="Retour à l’appel de la note ' + number + '">↩</a></li>').join("\n")
+          + '</ol>' : '<p>' + notes + '</p>';
+      })
+      .replace(/<p><strong>NOTE\s*:\s*<\/strong>[\s\S]*?(<img\b[^>]*\ssrc="\/media\/trenet-couve\.jpg"[^>]*>)[\s\S]*?<\/p>/i,
+        (_, image: string) => '<h2>À propos de la transcription</h2>\n'
+          + '<p>Vincent Lisita, qui nous a fait parvenir cette nouvelle, est aussi l’auteur de <a href="/bibliographie"><cite>Trenet méconnu</cite></a>, paru aux éditions Les Échappés. L’ouvrage présente des aspects moins connus de la vie de Charles Trenet et plusieurs photographies jusque-là inédites.</p>\n<p>' + image + '</p>');
+    body = presentArticlePhotos(largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 500, 601), captions, {
+      "biblio-trenet-meconnu.jpg": ["Voir la notice de l’éditeur", "https://lesechappes.com/ouvrages/trenet-meconnu/"],
+    });
+  }
   if (id === 156) {
     const poster = /<img\b[^>]*\ssrc="\/media\/vignette-affiche-congres\.jpg"[^>]*>/i.exec(intro)?.[0];
     const stage = /<img\b[^>]*\ssrc="\/media\/palais-4-1993\.jpg"[^>]*>/i.exec(body)?.[0];

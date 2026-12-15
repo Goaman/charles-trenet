@@ -896,6 +896,8 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="149"] .article-archive-photos img[src$="/voyage-au-bout-de-la-nuit-1932.jpg"] { width: min(100%, 13rem); max-height: none; }
 [data-article="149"] .article-archive-photos img[src$="/voyage-original.jpg"] { width: min(100%, 26rem); max-height: none; }
 [data-article="149"] .prose blockquote { font-style: normal; }
+[data-article="155"] .article-figure img[src$="/vigny-panthere.jpg"] { width: min(100%, 22rem); }
+[data-article="155"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 16rem); }
 @media (max-width: 580px) {
   [data-article="149"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
