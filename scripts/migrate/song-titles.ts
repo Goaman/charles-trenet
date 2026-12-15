@@ -12,6 +12,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 133 && field === "body") return album1981SongTitles(source);
   if (id === 136 && field === "body") return rondPointSongTitles(source);
   if (id === 137 && field === "body") return jubilee1987SongTitles(source);
+  if (id === 138 && field === "body") return hommage2001SongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -366,6 +367,26 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function hommage2001SongTitles(html: string): string {
+  const song = (slug: string, title: string) => '<a href="/chansons/' + slug + '">' + title + '</a>';
+  const citedSong = (title: string) => '<em class="song-title">' + title + '</em>';
+  return emphasizeSongLinks(html
+    .replace(/<em>Jardin extraordinaire<\/em>(?=, le plus tendre de mes)/, "<cite>Jardin extraordinaire</cite>")
+    .replace(/["«]\s*<em>L['’]âme du poète["»]\s*<\/em>/i, "<cite>L’âme du poète</cite>")
+    .replace(/<figcaption>Visuel de L’âme du poète,/, "<figcaption>Visuel de <cite>L’âme du poète</cite>,")
+    .replace(/["«]\s*Deux enfants au soleil\s*["»]/i, citedSong("Deux enfants au soleil"))
+    .replace(/La [«"]\s*Douce France\s*["»](?= est triste)/i, "La " + song("douce-france", "Douce France"))
+    .replace(/quand son cœur faisait boum(?=\.)/i, "quand son cœur faisait " + song("boum", "boum"))
+    .replace(/La Mer(?=<em>\s*[,.;])/gi, song("la-mer", "La mer"))
+    .replace(/<a href="\/chansons\/la-mer">La Mer<\/a>/gi, song("la-mer", "La mer"))
+    .replace(/Revoir Paris(?=<em>, puis|\.<\/p>)/g, song("revoir-paris", "Revoir Paris"))
+    .replace(/Charles avait composé d'ailleurs le générique de son émission <em>["«]\s*La chance aux chansons\s*["»]\s*<\/em>/i,
+      "le générique de son émission <cite>La Chance aux chansons</cite> reprenait la chanson homonyme de Charles Trenet, "
+        + song("la-chance-aux-chansons", "La Chance aux chansons"))
+    .replace(/Douce France(?=(?:<em>)?\s+avait élu domicile)/i, song("douce-france", "Douce France"))
+    .replace(/nous n['’]irons plus au bois(?=, les lauriers)/i, citedSong("nous n’irons plus au bois")));
 }
 
 function jubilee1987SongTitles(html: string): string {

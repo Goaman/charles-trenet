@@ -4291,7 +4291,7 @@ ${montherlant}
       intro.replace(/<em>\s*<strong>\s*<em>\s*(<img\b[^>]*src="\/media\/paris-match-2001\.jpg"[^>]*>)\s*<\/em>\s*<\/strong>\s*<\/em>/i, "$1"),
       hommage2001Captions,
     );
-    body = body
+    body = body.includes('class="article-figure"') ? body : body
       .replace(/<p>\s*>\s*(<img\b[^>]*src="\/media\/deces-le-monde\.jpg"[^>]*>)\s*&lt;\s*<\/p>/i, "<p>$1</p>")
       .replace(/\s*(<img\b[^>]*src="\/media\/westdeutsche-allgemeine\.jpg"[^>]*>)/i, "<br>$1");
     body = largerImage(body, "livre-jacques-chancel.jpg", "chancel-nouveau-siecle.jpg", 220, 350);
@@ -4302,6 +4302,39 @@ ${montherlant}
       "die-welt.jpg": ["Lire l’article de Die Welt", "https://www.welt.de/print-welt/article434768/Unsterblicher-des-franzoesischen-Chansons.html"],
       "the-guardian.jpg": ["Lire l’article du Guardian", "https://www.theguardian.com/world/2001/feb/20/jonhenley"],
     });
+
+    const matchCover = /<figure\b[^>]*>\s*<img\b[^>]*\/paris-match-2001\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const mondeCover = /<figure\b[^>]*>\s*<img\b[^>]*\/deces-le-monde\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const magazine = intro.match(matchCover)?.[0];
+    const frontPage = body.match(mondeCover)?.[0];
+    const weeklyPress = /(?=<p><strong>Paris Match<\/strong>\s*:)/i;
+    if (magazine && frontPage && weeklyPress.test(body)) {
+      intro = intro.replace(matchCover, () => frontPage);
+      body = body.replace(mondeCover, "").replace(weeklyPress, () => magazine + "\n");
+    }
+    const house = '<figure class="article-figure">'
+      + cover("maison-natale-charles-trenet-narbonne.jpg", "article-photo")
+        .replace('alt=""', 'alt="Maison natale de Charles Trenet et statue devant son entrée à Narbonne"')
+      + '<figcaption>La maison natale de Charles Trenet, à Narbonne, en 2014.<br>'
+      + '<a href="https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Charles-Trenet.jpg">Jean-Hugues Roy</a> · '
+      + '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Image redimensionnée.</figcaption></figure>';
+
+    body = body
+      .replace(/<p><strong>LUNDI 19 FEVRIER,\s*8h30[^<]*<\/strong><\/p>/i, "<h2>Lundi 19 février 2001, 8 h 30</h2>")
+      .replace(/<p>Tout au long de la journée, les réactions se sont multipliées\s*:<\/p>/i,
+        '<h2>Les réactions du 19 février</h2>\n<p><a href="https://www.youtube.com/watch?v=bUnxGJ4w3q4">Voir le reportage de France 2 sur les réactions politiques, archivé par l’INA</a>.</p>')
+      .replace(/<p><strong>LE POP CLUB DE JOSE ARTUR<\/strong><br>/i, "<h2>Le Pop Club de José Artur</h2>\n<p>")
+      .replace(/<p><strong>NARBONNE PLEURE L['’]ENFANT DU PAYS<\/strong><br>/i, "<h2>Narbonne pleure l’enfant du pays</h2>\n<p>")
+      .replace(/(?=<p>Gérard, 68 ans, est lui aussi en larmes)/i, () => house + "\n")
+      .replace(/<p><strong>LA PRESSE<\/strong><br>/i, "<h2>Les hommages de la presse</h2>\n<p>")
+      .replace("<strong>The Gardian</strong>", "<strong>The Guardian</strong>")
+      .replace("<strong>Westdeutsche Allgmeine</strong>", "<strong>Westdeutsche Allgemeine Zeitung</strong>")
+      .replace(/(?=<p>Il n['’]y a pas seulement la presse francophone)/i, "<h3>La presse internationale</h3>\n")
+      .replace(/<p><strong>ON DIRAIT QU['’]IL VA NEIGER<\/strong><\/p>/i, "<h2>On dirait qu’il va neiger</h2>")
+      .replace(/Pochette de L’Âme du poète, l’hommage d’Isabelle Aubret à Charles Trenet\./g,
+        "Visuel de L’âme du poète, l’émission hommage diffusée sur France 2.")
+      .replace(/(?=<p>\(N\.D\.L\.A\s*:\s*Elle ignorait)/i,
+        '<p><small>Isabelle Aubret a remporté l’Eurovision 1962 avec <em class="song-title">Un premier amour</em>. <a href="https://www.eurovision.com/eurovision-song-contest/luxembourg-1962/participants/isabelle-aubret/">Palmarès officiel</a>.</small></p>\n');
   }
   if (id === 139) {
     const captions = {
