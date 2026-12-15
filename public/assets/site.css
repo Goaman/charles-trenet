@@ -1119,6 +1119,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="136"] .chapo .article-figure img { width: min(100%, 23.125rem); }
 [data-article="136"] .article-figure img[src$="/barrault-renaud-van-vechten-1952.jpg"] { width: min(100%, 22rem); }
+[data-article="137"] .chapo .article-figure img { width: min(100%, 38.75rem); }
+[data-article="137"] .article-figure img[src$="/theatre-champs-elysees-facade-2013.jpg"] { width: min(100%, 36rem); }
+@media (max-width: 560px) {
+  [data-article="137"] .article-archive-photos:has(img[src$="/mumm-8.jpg"]) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
 [data-article="141"] .article-archive-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
 [data-article="143"] .prose .article-figure img[src$="-albin-michel.jpg"] { max-height: 23rem; width: auto; }
 [data-article="143"] .prose .article-archive-photos img.article-photo {

@@ -4249,7 +4249,7 @@ ${montherlant}
       intro.replace(/<strong>\s*<em>\s*(<img\b[^>]*src="\/media\/mumm3\.jpg"[^>]*>)\s*<\/em>\s*<\/strong>/i, "$1"),
       mumm1987Captions,
     );
-    body = body.replace(/\s*(<img\b[^>]*src="\/media\/(?:chance-aux-chansons|45t-moi-je-vends|nogent-rue-hoche)\.jpg"[^>]*>)/gi, "<br>$1");
+    body = body.includes('class="article-figure"') ? body : body.replace(/\s*(<img\b[^>]*src="\/media\/(?:chance-aux-chansons|45t-moi-je-vends|nogent-rue-hoche)\.jpg"[^>]*>)/gi, "<br>$1");
     body = largerImage(body, "45t-fantome-tour-eiffel.jpg", "45t-fantome-tour-eiffel-cbs.jpg", 275, 272);
     body = largerImage(body, "45t-moi-je-vends.jpg", "45t-moi-je-vends-du-blues-cbs.jpg", 275, 275);
     body = largerImage(body, "45t-les-accordeons.jpg", "45t-les-accordeons-cbs.jpg", 275, 275);
@@ -4258,6 +4258,33 @@ ${montherlant}
       "45t-moi-je-vends-du-blues-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/14292.html"],
       "45t-les-accordeons-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/42426.html"],
     });
+    const thumbnail = /<figure\b[^>]*>\s*<img\b[^>]*\/mumm3\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const hall = /<figure\b[^>]*>\s*<img\b[^>]*\/mumm-6\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const smallPortrait = intro.match(thumbnail)?.[0];
+    const opening = body.match(hall)?.[0];
+    if (smallPortrait && opening) {
+      intro = intro.replace(thumbnail, () => opening);
+      body = body.replace(hall, () => smallPortrait);
+    }
+    const facade = /<figure\b[^>]*>\s*<img\b[^>]*\/theatre-champs-elysees\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const building = '<figure class="article-figure">'
+      + cover("theatre-champs-elysees-facade-2013.jpg", "article-photo").replace('alt=""', 'alt="Façade Art déco du Théâtre des Champs-Élysées, avenue Montaigne à Paris"')
+      + '<figcaption>Le Théâtre des Champs-Élysées, avenue Montaigne, photographié en 2013.<br>'
+      + '<a href="https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_des_Champs-%C3%89lys%C3%A9es_DSC09330.jpg">Coldcreation, Wikimedia Commons</a> · '
+      + '<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Image redimensionnée.</figcaption></figure>';
+    if (facade.test(body) && /<p>Devant le théâtre, stationnaient/i.test(body)) {
+      body = body.replace(facade, "").replace(/(?=<p>Devant le théâtre, stationnaient)/i, () => building + "\n");
+    }
+    body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/mumm-4\.jpg"[^>]*>/i, (tag) =>
+        tag.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 1.75% 9.67% 0)" '))
+      .replace(/<p><strong>\s*UN BAPTÊME QUI FAIT MUMM\s*!\s*<\/strong><\/p>/i, "<h2>Un baptême qui fait Mumm !</h2>")
+      .replace(/<p><strong>\s*TRENET 50 ANS DE Y'A D'LA JOIE\s*<\/strong><br>/i,
+        "<h2>Trenet, cinquante ans de Y’a d’la joie</h2>\n<p>")
+      .replace(/(?=<p>Auparavant, le 9 juin, il chanterait)/i,
+        '<p><a href="https://www.lemonde.fr/archives/article/1987/04/25/le-onzieme-printemps-de-bourges-rendez-vous-avec-trenet_4054947_1819218.html">Lire le compte rendu du Printemps de Bourges 1987</a>.</p>\n')
+      .replace(/<p><strong>LIRE PROCHAINEMENT\s*:<\/strong>[\s\S]*?<\/p>/i,
+        '<p><a href="/articles/141-1988-chatelet-tout-neuf-trenet-tout-flamme">Lire la suite sur le récital au Châtelet en 1988</a>.</p>');
   }
   if (id === 138) {
     intro = presentArticlePhotos(

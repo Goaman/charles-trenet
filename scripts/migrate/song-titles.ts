@@ -11,6 +11,7 @@ const byArticle = new Map(
 export function applyArticleSongTitles(id: number, field: Field, source: string): string {
   if (id === 133 && field === "body") return album1981SongTitles(source);
   if (id === 136 && field === "body") return rondPointSongTitles(source);
+  if (id === 137 && field === "body") return jubilee1987SongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -365,6 +366,71 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function jubilee1987SongTitles(html: string): string {
+  const song = (slug: string, title: string) => '<a href="/chansons/' + slug + '">' + title + '</a>';
+  const slugs = [
+    "revoir-paris", "au-bal-de-la-nuit", "l-oiseau-des-vacances", "les-chiens-loups", "le-revenant",
+    "kangourou", "j-ai-ta-main", "la-famille-musicienne", "douce-france", "il-y-avait-des-arbres",
+    "rachel-dans-ta-maison", "que-reste-t-il-de-nos-amours", "mam-zelle-clio", "fidele", "boum",
+    "ne-cherchez-pas-dans-les-pianos", "cinq-ans-de-marine", "de-la-fenetre-d-en-haut", "la-java-du-diable", "ou-sont-ils-donc",
+    "la-folle-complainte", "le-jardin-extraordinaire", "le-serpent-python", "vous-oubliez-votre-cheval", "le-soleil-et-la-lune",
+    "l-ame-des-poetes", "la-mer", "la-polka-du-roi", "je-chante", "y-a-d-la-joie",
+  ];
+  const canonical: Record<number, string> = {
+    4: "Les chiens-loups", 12: "Que reste-t-il de nos amours ?", 15: "Boum !",
+    18: "De la fenêtre d’en haut", 20: "Où sont-ils donc ?", 27: "La mer", 30: "Y’a d’la joie",
+  };
+  const formatted = html
+    .replace(/<br>Voici dans l['’]ordre exact, les titres des chansons interprétées\s*:\s*<br>([\s\S]*?)<\/p>/i,
+      (original, run: string) => {
+        const plain = run.replace(/<[^>]+>/g, "").trim();
+        const tracks = [...plain.matchAll(/(\d+)\.\s*([\s\S]*?)(?=\s+(?:[–-]\s*)?(?:\(\s*entracte\s*\)\s*[–-]\s*)?\d+\.\s|$)/gi)];
+        if (tracks.length !== slugs.length || !tracks.every((entry, i) => Number(entry[1]) === i + 1)) return original;
+        const entries = tracks.map((entry, i) => {
+          const label = canonical[i + 1] ?? entry[2]!.trim().replace(/\.$/, "").replace(/'/g, "’");
+          return "<li>" + song(slugs[i]!, label) + "</li>";
+        });
+        return '</p>\n<h3>Les trente chansons du jubilé</h3>\n<div class="recital-programme">'
+          + "<div><h4>Première partie</h4><ol>" + entries.slice(0, 15).join("") + "</ol></div>"
+          + '<div><h4>Seconde partie</h4><ol start="16">' + entries.slice(15).join("") + "</ol></div></div>";
+      })
+    .replace(/(<em>)Le visage de l[’']amour(?=[.<])/i, "$1" + song("le-visage-de-l-amour", "Le visage de l’amour"))
+    .replace(/(<em>)Douce France(?=, <\/em>)/i, "$1" + song("douce-france", "Douce France"))
+    .replace(/(<em>)Allons idées(?=, <\/em>)/i, "$1" + song("allons-idees", "Allons idées"))
+    .replace(/(<em>)Coin de rue(?=\. <\/em>)/i, "$1" + song("coin-de-rue", "Coin de rue"))
+    .replace(/(<em>)Y[’']?\s*a d[’']la joie(?=\. <\/em>)/i, "$1" + song("y-a-d-la-joie", "Y’a d’la joie"))
+    .replace(/<a href="(\/chansons\/[^"]+)"><em class="song-title">([^<]+)<\/em><\/a>/g, '<a href="$1">$2</a>')
+    .replace(/<a href="\/chansons\/la-mer">La Mer<\/a>/gi, song("la-mer", "La mer"))
+    .replace(/«\s*La mer\s*»\s*,/gi, song("la-mer", "La mer") + ",")
+    .replace(/<em>La mer, Je chante\s*<\/em>/i, song("la-mer", "La mer") + ", " + song("je-chante", "Je chante"))
+    .replace(/<em>La mer<\/em>/gi, song("la-mer", "La mer"))
+    .replace(/Revoir Paris, Douce France(?=\.\s*\.\s*\.)/, song("revoir-paris", "Revoir Paris") + ", " + song("douce-france", "Douce France"))
+    .replace(/<em>La polka du roi, e<\/em>t/, song("la-polka-du-roi", "La polka du roi") + ", et")
+    .replace(/son Jardin extraordinaire(?= peuplé)/, "son " + song("le-jardin-extraordinaire", "Jardin extraordinaire"))
+    .replace(/les Oiseaux de Paris, sa Fleur bleue, ou ses enfants qui s'ennuient le dimanche/,
+      "les " + song("les-oiseaux-de-paris", "Oiseaux de Paris") + ", sa " + song("fleur-bleue", "Fleur bleue")
+        + ", ou ses " + song("les-enfants-s-ennuient-le-dimanche", "enfants qui s’ennuient le dimanche"))
+    .replace(/Y['’]a d['’]la joie(?=<\/h2>| et Je chante\.)/gi, song("y-a-d-la-joie", "Y’a d’la joie"))
+    .replace(/Je chante(?=\.<\/p>)/, song("je-chante", "Je chante"))
+    .replace(/(?:["«]\s*)?At last, at last(?:\s*["»])?/gi, song("l-ame-des-poetes", "At Last, at Last"))
+    .replace(/(?:["«]|<em class="song-title">)Beyond the sea(?:["»]|<\/em>)/gi, song("la-mer", "Beyond the Sea"))
+    .replace(/(?:["«]|<em class="song-title">)I wish you love(?:["»]|<\/em>)/gi, song("que-reste-t-il-de-nos-amours", "I Wish You Love"))
+    .replace(/>Les chiens loups<\/a>/gi, ">Les chiens-loups</a>")
+    .replace(/(humour mélancolique\s*:\s*)Ne cherchez pas dans les pianos(?=;)/i, "$1" + song("ne-cherchez-pas-dans-les-pianos", "Ne cherchez pas dans les pianos"))
+    .replace(/(humour tendre\s*:\s*)Les Chiens-loups(?=;)/i, "$1" + song("les-chiens-loups", "Les chiens-loups"))
+    .replace(/(surréaliste\s*:\s*)Vous oubliez votre cheval(?=[.,;])/i, "$1" + song("vous-oubliez-votre-cheval", "Vous oubliez votre cheval"))
+    .replace(/(<figcaption>45-tours )(Le Fantôme de la tour Eiffel|Moi, je vends du blues|Les Accordéons)(?=, CBS)/gi,
+      (_, prefix: string, title: string) => {
+        const credits: Record<string, [string, string]> = {
+          "le fantôme de la tour eiffel": ["le-fantome-de-la-tour-eiffel", "Le fantôme de la tour Eiffel"],
+          "moi, je vends du blues": ["moi-je-vends-du-blues", "Moi, je vends du blues"],
+          "les accordéons": ["les-accordeons", "Les accordéons"],
+        };
+        return prefix + song(...credits[title.toLowerCase()]!);
+      });
+  return emphasizeSongLinks(formatted);
 }
 
 function rondPointSongTitles(html: string): string {
