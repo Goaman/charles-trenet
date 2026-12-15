@@ -25,6 +25,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 153) return revuePresse1964SongTitles(field, source);
   if (id === 154) return bastille1993SongTitles(field, source);
   if (id === 156 && field === "body") return palais1993SongTitles(source);
+  if (id === 157 && field === "body") return nuitDuJouetSongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -1009,6 +1010,32 @@ function theatreDeLaVilleSongTitles(field: Field, html: string): string {
     .replace("réclamant </em>La mer<em>", "réclamant </em>" + mer + "<em>")
     .replace("créateur de </em>La Mer<em>", "créateur de </em>" + mer + "<em>");
   return emphasizeSongLinks(withLinks);
+}
+
+function nuitDuJouetSongTitles(html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  return emphasizeSongLinks(html
+    .replace("« Jupon vole »", '<em class="song-title">Jupon vole</em>')
+    .replace("Elle chante le Jardin Extraordinaire !", "Elle chante " + song("le-jardin-extraordinaire", "Le jardin extraordinaire") + " !")
+    .replace("ils jouent maintenant Kangourou !", "ils jouent maintenant " + song("kangourou", "Kangourou") + " !")
+    .replace("<em>La Madelon.</em>", '<em class="song-title">La Madelon</em>.')
+    .replace(/<em>(<a href="\/chansons\/fleur-bleue">Fleur bleue<\/a>), <\/em>/, "$1, ")
+    .replace(/<em>La Mer ?<\/em>/g, (original) =>
+      song("la-mer", "La mer") + (original.includes("Mer ") ? " " : ""))
+    .replace("« débit de lait »", song("debit-de-l-eau-debit-de-lait", "débit de lait"))
+    .replace("<em>L’âme des poètes</em>", song("l-ame-des-poetes", "L’âme des poètes"))
+    .replace("« Une étoile m’a dit »</em>(sic)<em>", '</em><em class="song-title">Une étoile m’a dit</em> (sic)<em>')
+    .replace(/(Voici la composition de son tour de chant :)<br><em>\s*(.*?)\.<\/em><\/p>/,
+      (original, lead: string, repertoire: string) => {
+        const titles = repertoire.trim().split(/\s+–\s*/);
+        if (titles.length !== 10) return original;
+        const items = titles.map((title) => {
+          if (title === "Les coupeurs de bois") return song("les-coupeurs-de-bois", title);
+          if (title === "La cigale et la fourmi") return song("la-cigale-et-la-fourmi", title);
+          return title.replace(">Boum</a>", ">Boum !</a>");
+        });
+        return lead + "</p>\n<ol>\n" + items.map((title) => `<li>${title}</li>`).join("\n") + "\n</ol>";
+      }));
 }
 
 function emphasizeSongLinks(html: string): string {

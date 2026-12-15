@@ -4889,6 +4889,7 @@ ${montherlant}
     body = presentArticlePhotos(body, nuitDuJouetCaptions, {
       "sylvie-vartan.jpg": ["Voir la notice de la retransmission du 22 février sur son site officiel", "https://www.sylvie-vartan.com/tv-graphie/"],
     });
+    body = presentNuitDuJouetArchives(body);
   }
   if (id === 158) {
     const medal = /<p><img\b[^>]*\ssrc="\/media\/distinctions-legion-honneur\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
@@ -5913,6 +5914,16 @@ const palais1993Captions: Record<string, string> = {
   "recital.jpg": "Pochette de Trenet le Récital.",
   "cd-label-recital.jpg": "Le CD de Trenet le Récital.",
 };
+
+export function presentNuitDuJouetArchives(body: string): string {
+  return body
+    .replace(/(<figure class="article-figure"><img [^>]+src="\/media\/45t-landru\.jpg"[^>]*>[^]*?<\/figure>)\s*(<p>Dans le hall,[^]*?<\/p>)/,
+      "$2\n$1")
+    .replace("<figcaption>Jean Séraphin, auteur du récit.</figcaption>",
+      '<figcaption>Jean Séraphin, auteur du récit.<br><a href="/articles/112-mon-ami-jean-seraphin">Lire l’article consacré à Jean Séraphin</a></figcaption>')
+    .replace("<p><strong><em>Le Gala du Jouet et la Presse :</em></strong><br>",
+      "<h2>Le Gala du jouet dans la presse</h2>\n<p>");
+}
 
 const nuitDuJouetCaptions: Record<string, string> = {
   "nuit-du-jouet-1.jpg": "La Nuit du jouet à Lyon, le 20 février 1963.",
