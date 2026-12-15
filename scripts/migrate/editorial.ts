@@ -4728,6 +4728,7 @@ ${montherlant}
     body = presentArticlePhotos(body, adieuPoeteCaptions, {
       "obseques-charles-trenet-narbonne-2001.jpg": ["Lire le reportage dans La Dépêche", "https://www.ladepeche.fr/2021/02/19/mort-de-charles-trenet-lhommage-des-anonymes-lors-des-obseques-a-narbonne-9382350.php"],
     });
+    [intro, body] = presentAdieuPoeteArchives(intro, body);
   }
   if (id === 152) {
     const brochure = /<p><img\b[^>]*\ssrc="\/media\/maison-trenet-narbonne\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
@@ -5759,6 +5760,15 @@ const palaisCongres1989Programme = `<details class="article-transcription">
 </div>
 </div>
 </details>`;
+
+export function presentAdieuPoeteArchives(intro: string, body: string): [string, string] {
+  return [
+    intro.replace(/(Lire le reportage du Monde sur la cérémonie parisienne<\/a>)(?=<\/figcaption>)/,
+      '$1<br><a href="https://www.purepeople.com/media/obseques-de-charles-trenet-paris-le_m562488">Voir une autre photographie des obsèques à Paris, agence Angeli</a>'),
+    body.replace(/<div class="article-book-covers article-archive-photos">(?=<figure\b[^>]*><img\b[^>]*\ssrc="\/media\/adieu2-vignette\.jpg")/,
+      '<div class="article-book-covers article-archive-photos adieu-madeleine-photos">'),
+  ];
+}
 
 const adieuPoeteCaptions: Record<string, string> = {
   "adieu1.jpg": "La foule devant l’église de la Madeleine, à Paris, le 23 février 2001.",

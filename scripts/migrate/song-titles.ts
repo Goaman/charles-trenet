@@ -20,6 +20,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
     .replace("le titre éponyme", 'la chanson <a href="/chansons/printemps-a-paris">Printemps à Paris</a>'));
   if (id === 145) return legrandSongTitles(field, source);
   if (id === 146) return palaisCongresSongTitles(field, source);
+  if (id === 150 && field === "body") return adieuPoeteSongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -374,6 +375,26 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function adieuPoeteSongTitles(html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  return emphasizeSongLinks(html
+    .replace(/du peuple de la <em>Douce France<\/em>/, "du peuple de la " + song("douce-france", "Douce France"))
+    .replace(/(?<=version de )<em>La Mer<\/em>/i, song("la-mer", "La mer"))
+    .replace(/<em>Le manège du temps<\/em>/i, song("le-manege-du-temps", "Le manège du temps"))
+    .replace(/<em>Mes jeunes années\s*<\/em>/i, song("mes-jeunes-annees", "Mes jeunes années") + " ")
+    .replace(/<em>Soleil d['’]octobre<\/em>/i, song("soleil-d-octobre", "Soleil d’octobre"))
+    .replace(/<em>Le visage de l['’]amour<\/em>/i, song("le-visage-de-l-amour", "Le visage de l’amour"))
+    .replace(/<em>Fais ta vie<\/em>/i, song("fais-ta-vie", "Fais ta vie"))
+    .replace(/<em>Requiem<\/em> de Gabriel Fauré/, "<cite>Requiem</cite> de Gabriel Fauré")
+    .replace(/(<br>)(?:<em>)?Au revoir,? mes amis(?:<\/em>)?(?=, ces lignes)/i,
+      "$1" + song("au-revoir-mes-amis", "Au revoir mes amis"))
+    .replace(/<a href="\/chansons\/que-veux-tu-que-je-te-dise-maman">[^<]+<\/a>|Que veux-tu que je te dise, maman(?=\))/i,
+      song("que-veux-tu-que-je-te-dise-maman", "Que veux-tu que je te dise, Maman ?"))
+    .replace(/de La Mer à L['’]âme des poètes, en passant par Y a d['’]la joie/i,
+      "de " + song("la-mer", "La mer") + " à " + song("l-ame-des-poetes", "L’âme des poètes")
+      + ", en passant par " + song("y-a-d-la-joie", "Y’a d’la joie")));
 }
 
 const palaisCongresTracks: Record<string, [string, string]> = {
