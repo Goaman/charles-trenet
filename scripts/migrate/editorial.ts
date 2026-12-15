@@ -4508,6 +4508,7 @@ ${montherlant}
       .replace(/<p><strong>DISTRIBUTION<\/strong>\s*:<\/p>/i, "<h2>Distribution</h2>")
       .replace(/<p><strong>CHARLES TRENET : \(BREVES\) VACANCES A DOMICILE<\/strong><br>/i,
         "<h2>Charles Trenet et ses (brèves) vacances à domicile</h2>\n<p>");
+    [intro, body] = presentPrintempsParis(intro, body);
   }
   if (id === 145) {
     intro = presentArticlePhotos(
@@ -5623,6 +5624,32 @@ const sevranCaptions: Record<string, string> = {
   "livre-dictionnaire.jpg": "Quatrième de couverture du Dictionnaire de la chanson française de Pascal Sevran.",
   "sevran-trenet-elysees-1988.jpg": "Pascal Sevran et Charles Trenet sur une photographie d’archives.",
 };
+
+export function presentPrintempsParis(intro: string, body: string): [string, string] {
+  intro = intro.replace(/<p><em>Pascal Halbeher,[^]*?<\/em><\/p>/i,
+    '<p><em>Pascal Halbeher a numérisé la séquence chantée, dont les couleurs avaient viré et dont l’image était étirée par le format Cinémascope.</em> '
+    + 'La bande-son de cette séquence figure dans le <a href="https://www.fremeaux.com/fr/7039-integrale-charles-trenet-vol-13-3448960209328-fa093.html">volume 13 de l’Intégrale chez Frémeaux &amp; Associés</a>.</p>');
+
+  const cinemaPoster = /<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/printemps-a-paris-affiche-cinema\.jpg"[^>]*>[^]*?<\/figure>/i;
+  const poster = body.match(cinemaPoster)?.[0];
+  if (poster && !body.includes('src="/media/film-printemps-a-paris-2.jpg"')) {
+    const belgianPoster = '<figure class="article-figure">'
+      + '<img class="article-photo" src="/media/film-printemps-a-paris-2.jpg" width="526" height="313"'
+      + ' alt="Christine Carère et Philippe Nicaud sur un document publicitaire belge de Printemps à Paris" loading="lazy" decoding="async">'
+      + '<figcaption>Document publicitaire belge portant le titre <cite>Lente te Parijs</cite>.<br>'
+      + '<a href="https://www.parismuseescollections.paris.fr/en/node/953052">Consulter la notice d’une affiche belge au musée Carnavalet</a></figcaption></figure>';
+    body = body.replace(cinemaPoster, "").replace(/(?=<h2>Charles Trenet et ses \(brèves\) vacances à domicile<\/h2>)/,
+      '<h2>Les affiches du film</h2>\n<div class="article-book-covers article-archive-photos printemps-affiches">'
+      + poster + "\n" + belgianPoster + "</div>\n");
+  }
+
+  return [intro, body
+    .replace(/<figcaption>Gisèle et Pierre dans le roman-photo d’Amor Films\.[^]*?<\/figcaption>/i,
+      "<figcaption>Gisèle et Pierre dans le roman-photo d’<cite>Amor Films</cite>.</figcaption>")
+    .replace(/<em>d'après <\/em>Amor Films<em> n°144 du 1er avril 1957<\/em>/i,
+      "D’après <cite>Amor Films</cite>, n° 144 du 1er avril 1957.")
+    .replace(/son film « Printemps à Paris »/i, "son film <cite>Printemps à Paris</cite>")];
+}
 
 const printempsParisCaptions: Record<string, string> = {
   "affiche-printemps-a-paris.jpg": "Charles Trenet dans Printemps à Paris, sur un document promotionnel en couleurs.",

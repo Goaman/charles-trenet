@@ -15,6 +15,9 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 138 && field === "body") return hommage2001SongTitles(source);
   if (id === 141) return chatelet1988SongTitles(field, source);
   if (id === 143) return sevranSongTitles(field, source);
+  if (id === 144 && field === "intro") return emphasizeSongLinks(source
+    .replace("PRINTEMPS A PARIS (1957)", "<cite>Printemps à Paris</cite> (1957)")
+    .replace("le titre éponyme", 'la chanson <a href="/chansons/printemps-a-paris">Printemps à Paris</a>'));
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
