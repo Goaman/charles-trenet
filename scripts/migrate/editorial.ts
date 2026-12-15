@@ -4046,7 +4046,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       intro.replace(/(<img\b[^>]*>)\s*(<strong><em>Par Elisabeth Duncker\.<\/em><\/strong>)/i, "$2$1"),
       album1981Captions,
     );
-    body = body
+    body = body.includes('class="article-figure"') ? body : body
       .replace(/\s*(<img\b[^>]*src="\/media\/(?:grand-echiquier-rossi|sans-famille-02)\.jpg"[^>]*>)/gi, "<br>$1")
       .replace(/<br\s*\/?>\s*(<img\b[^>]*src="\/media\/y-a-ma-kamabah\.jpg"[^>]*>)\s*<\/em>/i, "</em><br>$1")
       .replace(/&lt;\s*(?=\(\*1\) Pierre Bouteiller)/, "");
@@ -4058,6 +4058,28 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "45t-sans-famille-cbs.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/13930.html"],
       "45t-soufflez-les-bougies-rossi.jpg": ["Encyclopédisque", "https://www.encyclopedisque.fr/disque/20581.html"],
     });
+    const thumbnail = /<figure\b[^>]*>\s*<img\b[^>]*\/vignette-vrai\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const album = /<figure\b[^>]*>\s*<img\b[^>]*\/album-vrai-1981-cbs\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const coverFigure = body.match(album)?.[0];
+    if (coverFigure && thumbnail.test(intro)) {
+      intro = intro.replace(thumbnail, () => coverFigure.replace("<figcaption>Pochette du 33-tours Vrai ! Vrai ! Vrai !",
+        "<figcaption>Pochette du 33-tours <cite>Vrai ! Vrai ! Vrai !</cite>"));
+      body = body.replace(album, "");
+    }
+
+    const broadcast = /(<figcaption>Charles Trenet avec Tino et Laurent Rossi au Grand Échiquier\.)(<\/figcaption>)/i;
+    body = body
+      .replace(broadcast,
+        '$1<br><a href="https://catalogue.ina.fr/doc/TV-RADIO/DA_CPB88000166/tino-rossi">Notice de l’émission du 29 janvier 1981 à l’INA</a>$2')
+      .replace(/<p><strong>\s*MARS 1981 : STUDIO DAVOUT,[^<]+<\/strong><\/p>/i,
+        "<h2>Mars 1981, les séances au studio Davout</h2>\n<p>73 bis, boulevard Davout, Paris 20<sup>e</sup></p>")
+      .replace(/<p><strong>LE MAGAZINE DE PIERRE BOUTEILLER<\/strong><\/p>/i,
+        "<h2>Le Magazine de Pierre Bouteiller</h2>")
+      .replace(/(?=<hr\s*\/?>\s*<figure\b[^>]*>\s*<img\b[^>]*\/pierre-bouteiller-portrait\.jpg)/i,
+        '<h2>Sur scène en juin 1981</h2>\n<figure class="article-figure">'
+        + '<img class="article-photo" style="clip-path:inset(0 2.7% 2.25% 0)" src="/media/rond-point6.jpg" width="370" height="400" alt="Charles Trenet salue, debout parmi les artistes du Théâtre du Rond-Point" loading="lazy" decoding="async">'
+        + '<figcaption>Charles Trenet salue les autres artistes lors de la soirée du 29 juin 1981 au Théâtre du Rond-Point.</figcaption></figure>\n'
+        + '<p><a href="/articles/136-charles-trenet-au-theatre-du-rond-point-29-juin-1981">Lire le récit de la soirée au Théâtre du Rond-Point</a>.</p>\n');
   }
   if (id === 134) {
     const captions = {

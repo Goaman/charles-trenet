@@ -1112,6 +1112,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (max-width: 500px) {
   [data-article="119"] .article-book-covers { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
+[data-article="133"] .chapo .article-figure img { width: min(100%, 28rem); }
+[data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]) { max-width: 44rem; }
+@media (max-width: 540px) {
+  [data-article="133"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
 [data-article="141"] .article-archive-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
 [data-article="143"] .prose .article-figure img[src$="-albin-michel.jpg"] { max-height: 23rem; width: auto; }
 [data-article="143"] .prose .article-archive-photos img.article-photo {

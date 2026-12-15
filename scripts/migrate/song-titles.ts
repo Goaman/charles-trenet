@@ -9,6 +9,7 @@ const byArticle = new Map(
 
 /** Apply the title edits in their editorial context, without matching prose globally. */
 export function applyArticleSongTitles(id: number, field: Field, source: string): string {
+  if (id === 133 && field === "body") return album1981SongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -363,6 +364,44 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function album1981SongTitles(html: string): string {
+  const song = (slug: string, title: string) => '<a href="/chansons/' + slug + '">' + title + '</a>';
+  const titles: [RegExp, string, string][] = [
+    [/«\s*Je chante\s*»/g, "je-chante", "Je chante"],
+    [/(?:«\s*)?soufflez,\s*soufflez les bougies(?:\s*»)?/gi, "soufflez-soufflez-les-bougies", "Soufflez, soufflez les bougies"],
+    [/(?:«\s*)?gilles, je t[’'`]achète une automobile(?:\s*»)?/gi, "gilles-je-t-achete-une-automobile", "Gilles, je t’achète une automobile"],
+    [/(?:«\s*)?vrai\s*[!,]\s*vrai\s*[!,]\s*vrai(?:\s*!)?(?:\s*»)?/gi, "vrai-vrai-vrai", "Vrai ! Vrai ! Vrai !"],
+    [/(?:«\s*)?marie,? tu dors(?:\s*»)?/gi, "marie-tu-dors", "Marie tu dors"],
+    [/(?:«\s*)?la mort du chiffonnier(?:\s*»)?/gi, "la-mort-du-chiffonnier", "La mort du chiffonnier"],
+    [/(?:«\s*)?y[’']?\s*a ma kamabah(?:\s*»)?/gi, "y-a-ma-kamabah", "Y’a ma Kamabah"],
+    [/Cœur absent/gi, "coeur-absent", "Cœur absent"],
+    [/Gruissan,? mes amours/gi, "gruissan-mes-amours", "Gruissan mes amours"],
+    [/(?:«\s*)?la flûte du maire(?:\s*»)?/gi, "la-flute-du-maire", "La flûte du maire"],
+    [/(?:«\s*)?que veux-tu que je te dise, maman(?:\s*\?)?(?:\s*»)?/gi, "que-veux-tu-que-je-te-dise-maman", "Que veux-tu que je te dise, maman"],
+    [/dîner avec un ami/gi, "diner-avec-un-ami", "Dîner avec un ami"],
+    [/Le temps qui passe nous a volés/gi, "le-temps-qui-passe-nous-a-voles", "Le temps qui passe nous a volés"],
+    [/«\s*Le temps qui passe\s*»/gi, "le-temps-qui-passe-nous-a-voles", "Le temps qui passe"],
+    [/Ding,? dong/gi, "ding-dong", "Ding, dong"],
+  ];
+  const mainText = html
+    .replace(/<a href="\/chansons\/[^"]+">([^<]+)<\/a>/g, "$1")
+    .replace(/<em class="song-title">([^<]+)<\/em>/g, "$1")
+    .replace(/«\s*(Lettre d’un père à son fils|Dans mon garage|L’Automobile)\s*»/gi,
+      '<em class="song-title">$1</em>')
+    .replace("<figcaption>45-tours du générique de Sans famille, interprété", "<figcaption>45-tours du générique de " + song("sans-famille", "Sans famille") + ", interprété")
+    .replace("cette Ballade à Narbonne", 'cette <em class="song-title">Ballade à Narbonne</em>')
+    .replace(/(avec )le temps qui passe(?= où le génie)/i, "$1" + song("le-temps-qui-passe-nous-a-voles", "Le temps qui passe"))
+    .replace(/«\s*(Sans famille|Je vends des téléviseurs aux paysans)\s*»/g, "<cite>$1</cite>");
+  const linked = mainText.replace(/<(p|h2|figcaption)\b[^>]*>[\s\S]*?<\/\1>/g, (paragraph) => {
+    return paragraph.split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/g).map((part, index) => {
+      if (index % 2 !== 0) return part;
+      for (const [pattern, slug, title] of titles) part = part.replace(pattern, song(slug, title));
+      return part.replace(/(?:«\s*)?(?:L[’'][éÉeE]|l[’'][ÉE])cologiste(?:\s*»)?/g, song("l-ecologiste", "L’Écologiste"));
+    }).join("");
+  });
+  return emphasizeSongLinks(linked);
 }
 
 function etoile1961SongTitles(field: Field, html: string): string {
