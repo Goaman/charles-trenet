@@ -5031,6 +5031,7 @@ ${montherlant}
       .replace(/(<a href="\/articles\/)119-charles-trenet-un-cru-de-grande-qualite-a-l-olympia("> LES GRANDS MOMENTS – 5)/,
         (_link, opening, label) => `${opening}121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre${label}`);
     body = presentArticlePhotos(body, liveInParisCaptions);
+    [intro, body] = presentLiveInParisArchives(intro, body);
   }
   if (id === 13) {
     if (!body.includes('<div class="filmography">')) {
@@ -6059,6 +6060,30 @@ const canettiCaptions: Record<string, string> = {
   "charles-abc.jpg": "Charles Trenet dans un décor de scène.",
   "livre-grand-echiquier.jpg": "Le Grand Échiquier de Jacques Chancel, publié aux Éditions du Chêne en 1983.",
 };
+
+export function presentLiveInParisArchives(intro: string, body: string): [string, string] {
+  intro = largerImage(intro, "discographie-live-in-paris.jpg", "discographie-live-in-paris.jpg", 797, 697);
+  const archives = /<div class="article-book-covers article-archive-photos">\s*<figure[^>]*><img [^>]+src="\/media\/affiche-etoile-1961\.jpg"[^]*?<\/div>/;
+  const etoile = archives.exec(body)?.[0];
+  if (etoile) {
+    body = body.replace(etoile, "").replace("<h2>Pour ceux qui veulent en savoir un peu plus</h2>",
+      "<h2>Les récitals au Théâtre de l’Étoile en 1961</h2>\n" + etoile);
+  }
+  const cover = /<figure class="article-figure"><img [^>]+src="\/media\/programme-olympia-1956\.jpg"[^]*?<\/figure>/;
+  const programme = cover.exec(body)?.[0];
+  if (programme) {
+    const record = '<figure class="article-figure"><img class="article-photo" src="/media/album-olympia-1956-01.jpg" width="275" height="265" alt="Pochette du microsillon Le Tour de chant de Charles Trenet." loading="lazy" decoding="async">' +
+      '<figcaption>Pochette du microsillon <cite>Le Tour de chant de Charles Trenet</cite>, enregistré à l’Olympia en 1956.</figcaption></figure>';
+    body = body.replace(programme, "").replace(/(<p>Quant à l’Olympia [^]*?<\/p>)/,
+      (_paragraph, context: string) => context + '\n<div class="article-book-covers article-archive-photos">' + programme + "\n" + record + "</div>");
+  }
+  body = body
+    .replace(/<p>Grâce à Jean Séraphin,,qui a enregistré l’émission , nous avons une trace de la présentation:<\/p>/,
+      '<p>Grâce à <a href="/articles/112-mon-ami-jean-seraphin">Jean Séraphin</a>, qui a enregistré l’émission, nous avons une trace de la présentation.</p>')
+    .replace(/<p>Suivent évidemment les mêmes chansons que celles sur le CD de Frémeaux\. Sauf (.*?) qui n’y figure pas\.<\/p>/,
+      "<p>Suit le tour de chant qu’on retrouve sur le CD de Frémeaux. Le disque comprend aussi $1 en piste 3.</p>");
+  return [intro, body];
+}
 
 const liveInParisCaptions: Record<string, string> = {
   "discographie-live-in-paris.jpg": "Pochette du CD Charles Trenet, Live in Paris 1956–1961.",

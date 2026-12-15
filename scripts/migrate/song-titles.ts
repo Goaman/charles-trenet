@@ -32,7 +32,11 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
     .replace(/(<figcaption>Premier feuillet du manuscrit )« Écoutez Radio Vocation », qui reprend le refrain de Y’a d’la joie\./,
       '$1<em class="song-title">Écoutez Radio Vocation</em>, qui reprend le refrain de <a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a>.'));
   const edits = byArticle.get(`${id}:${field}`);
-  if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
+  if (!edits) {
+    if (id === 120) return alhambraSongTitles(field, source);
+    if (id === 162) return liveInParisSongTitles(source);
+    return source;
+  }
 
   const located = edits.flatMap(([before, after]) => {
     const start = source.indexOf(before);
@@ -48,6 +52,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
     end = edit.end;
   }
   const result = segments.join("") + source.slice(end);
+  if (id === 162) return liveInParisSongTitles(result);
   if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
   if (id === 92 && field === "body") return integrale9SongTitles(result);
@@ -1059,6 +1064,67 @@ function distinctionsSongTitles(html: string): string {
       /Vous qui passez sans me voir|Boum !|Voyage au Canada|L’âme des poètes|Où sont-ils donc \?|\bRome\b|Printemps à Rio|Kangourou|L’horrible tango|La Mer|Mon cœur s’envole/g,
       (title) => title === "Mon cœur s’envole" ? `<cite>${title}</cite>` :
         `<em class="song-title">${title.replace("La Mer", "La mer").replace(/ ([!?])$/, " $1")}</em>`)));
+}
+
+function liveInParisSongTitles(html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  const extraSongs: Record<string, string> = {
+    "En attendant ma belle": "en-attendant-ma-belle",
+    "La cigale et la fourmi": "la-cigale-et-la-fourmi",
+    "Les coupeurs de bois": "les-coupeurs-de-bois",
+    "Le pauvre Antoine": "le-pauvre-antoine",
+    "Sacré farceur": "sacre-farceur",
+    "Les bœufs": "les-boeufs",
+    "Qu’est devenue la Madelon": "qu-est-devenue-la-madelon",
+    "L’âme des poètes": "l-ame-des-poetes",
+    "Y d’la joie": "y-a-d-la-joie",
+  };
+  const formatted = emphasizeSongLinks(html
+    .replace(/<a href="[^"]+">[^<]*<\/a>|En attendant ma belle|La cigale et la fourmi|Les coupeurs de bois|Le pauvre Antoine|Sacré farceur|Les bœufs|Qu’est devenue la Madelon(?:[  ]*\?)?|L’[Ââ]me des poètes|Y d’la joie/g,
+      (match) => {
+        if (match.startsWith("<a ")) return match;
+        const title = match.replace(/\s*\?$/, "").replace("L’Âme", "L’âme");
+        const slug = extraSongs[title];
+        if (!slug) return match;
+        if (slug === "qu-est-devenue-la-madelon") return song(slug, "Qu’est devenue la Madelon ?");
+        return song(slug, title === "Y d’la joie" ? "Y’a d’la joie" : title);
+      })
+    .replace(/(<a href="\/chansons\/la-mer">)La Mer(<\/a>)/g, "$1La mer$2")
+    .replace(/(<a href="\/chansons\/(?:dis-moi-quel-est-ton-nom|que-reste-t-il-de-nos-amours|ou-sont-ils-donc)">[^<]*?)(?:[  ]*\?)?(<\/a>)/g, "$1 ?$2")
+    .replace(/(<a href="\/chansons\/boum">)Boum(<\/a>)/g, "$1Boum !$2")
+    .replace("<em>Orphée</em>", song("orphee", "Orphée"))
+    .replace("<strong>Orphée surprend</strong>", "<strong>" + song("orphee", "Orphée") + " surprend</strong>")
+    .replace(/<em(?: class="song-title")?>(<a href="\/chansons\/[^"]+">[^<]+<\/a>)([.])\s*<\/em>/g, "$1$2")
+    .replace(/<em>« Anthologie - Y a d’la joie- »<\/em>/, "<cite>Anthologie – Y’a d’la joie</cite>")
+    .replace(/<em>« Charles Trenet sur scène – Récital Etoile 1961 »(,[^<]*)/, "<cite>Charles Trenet sur scène – Récital à l’Étoile 1961</cite>$1")
+    .replace(/(<a href="\/chansons\/y-a-d-la-joie">[^<]+<\/a>)\.w<\/em>/, "$1.")
+    .replace(/<em> « Live in Paris »<\/em>/, " <cite>Live in Paris</cite>")
+    .replace(/<em>« (<a href="\/chansons\/la-mer">[^<]+<\/a>)<\/em> et<em> ([^]*?abordées lors des concerts\.) <\/em>»/, "« $1 et $2 »"));
+  return formatted
+    .replace(/<br>Ce CD comporte les titres suivants\s*:/, "")
+    .replace(/<ol class="live-paris-tracks">([\s\S]*?)<\/ol>/,
+      (original, items: string) => {
+        const tracks = items.match(/<li>[^]*?<\/li>/g);
+        if (!tracks || tracks.length !== 23) return original;
+        tracks[3] = tracks[3]!.replace("<li>", "<li>Présentation de ");
+        const parts = [
+          [0, 12, "Musicorama du 27 décembre 1961"],
+          [12, 17, "Olympia, décembre 1956"],
+          [17, 23, "Théâtre de l’Étoile, 3 mars 1961"],
+        ] as const;
+        return '<h2>Les 23 pistes du CD</h2>\n' + parts.map(([start, end, title]) =>
+          `<h3>${title}</h3>\n<ol class="live-paris-tracks" start="${start + 1}">${tracks.slice(start, end).join("\n")}</ol>`).join("\n");
+      })
+    .replace(/<p>Voici les titres des chansons interprétées au Théâtre de l’[EÉ]toile en 1961\s*:<br>-?\s*1ère série de récitals du 3 mars au 9 avril<\/p>/i,
+      "<h3>Du 3 mars au 9 avril 1961</h3>")
+    .replace(/<p>2ème série de récitals du 4 octobre au 10 décembre<\/p>/i,
+      "<h3>Du 4 octobre au 10 décembre 1961</h3>")
+    .replace(/<p>(?:<em>)?(Première|Deuxième) partie : (.*?)\.(?:<\/em>)?<\/p>/g,
+      (_paragraph, part: string, titles: string) => {
+        const tracks = titles.split(/\s+[–-]\s+/);
+        const items = tracks.map((title) => `<li>${title}</li>`).join("\n");
+        return `<h4>${part} partie</h4>\n<ol class="live-paris-tracks">${items}</ol>`;
+      });
 }
 
 function emphasizeSongLinks(html: string): string {
