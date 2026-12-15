@@ -290,14 +290,12 @@
     ["Cœur de Palmier", "<a href=\"/chansons/coeur-de-palmier\">Cœur de palmier</a>"]
   ]],
   [121, "intro", [
-    ["Dis-moi quel est ton nom", "<a href=\"/chansons/dis-moi-quel-est-ton-nom\">Dis-moi quel est ton nom</a>"],
     ["Bonsoir jolie madame", "<a href=\"/chansons/bonsoir-jolie-madame\">Bonsoir, jolie madame</a>"]
   ]],
   [121, "body", [
     ["Orphée, Les voix du ciel, Narbonne mon amie", "<a href=\"/chansons/orphee\">Orphée</a>, <a href=\"/chansons/les-voix-du-ciel\">Les voix du ciel</a>, <a href=\"/chansons/narbonne-mon-amie\">Narbonne mon amie</a>"],
     ["Le jongleur, Le piano de la plage, Les relations mondaines, Nuit d’hiver, Le jardin extraordinaire", "<a href=\"/chansons/le-jongleur\">Le jongleur</a>, <a href=\"/chansons/le-piano-de-la-plage\">Le piano de la plage</a>, <a href=\"/chansons/les-relations-mondaines\">Les relations mondaines</a>, <a href=\"/chansons/nuit-d-hiver\">Nuit d’hiver</a>, <a href=\"/chansons/le-jardin-extraordinaire\">Le jardin extraordinaire</a>"],
     ["La route enchantée, Boum, Une noix, La folle complainte, La mer, Revoir Paris, Je chante, L’âme des poètes, Le soleil et la lune", "<a href=\"/chansons/la-route-enchantee\">La route enchantée</a>, <a href=\"/chansons/boum\">Boum</a>, <a href=\"/chansons/une-noix\">Une noix</a>, <a href=\"/chansons/la-folle-complainte\">La folle complainte</a>, <a href=\"/chansons/la-mer\">La Mer</a>, <a href=\"/chansons/revoir-paris\">Revoir Paris</a>, <a href=\"/chansons/je-chante\">Je chante</a>, <a href=\"/chansons/l-ame-des-poetes\">L’âme des poètes</a>, <a href=\"/chansons/le-soleil-et-la-lune\">Le soleil et la lune</a>"],
-    ["La légende de Sainte-Catherine", "<a href=\"/chansons/sainte-catherine\">La légende de Sainte-Catherine</a>"],
     ["Qu’est devenue la Madelon ?", "Qu’est devenue la Madelon ?"],
     ["« Revoir Paris »", "<em class=\"song-title\"><a href=\"/chansons/revoir-paris\">Revoir Paris</a></em>"],
     ["« Orphée » , il y a un « Noël » : « La plus belle nuit »", "<em class=\"song-title\"><a href=\"/chansons/orphee\">Orphée</a></em> , il y a un « Noël » : <em class=\"song-title\"><a href=\"/chansons/la-plus-belle-nuit\">La plus belle nuit</a></em>"],

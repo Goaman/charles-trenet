@@ -35,6 +35,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 103 && field === "body") return chansonsSansEpoque(result);
   if (id === 119 && field === "body") return olympiaEarlySongTitles(result);
   if (id === 120) return alhambraSongTitles(field, result);
+  if (id === 121) return etoile1961SongTitles(field, result);
   if (id === 125 && field === "body") return bobinoSongTitles(result);
   if (id === 126) return theatreDeLaVilleSongTitles(field, result);
   if (id === 129 && field === "body") return olympia1971SongTitles(result);
@@ -362,6 +363,41 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function etoile1961SongTitles(field: Field, html: string): string {
+  const song = (slug: string, title: string) => '<a href="/chansons/' + slug + '">' + title + '</a>';
+  if (field === "intro") {
+    return emphasizeSongLinks(html.replace(/au lieu de (?:<em>)?Dis-moi quel est ton nom(?:<\/em>)?,/i,
+      "au lieu de " + song("dis-moi-quel-est-ton-nom", "Dis-moi quel est ton nom") + ","));
+  }
+
+  const madelon = song("qu-est-devenue-la-madelon", "Madelon");
+  return emphasizeSongLinks(html
+    .replace(/<p>Charles faisait deux fois soixante minutes de scène[\s\S]*?<\/p>/, (repertoire) =>
+      repertoire.replace(/<\/?em>/g, "")
+        .replace("Sacré farceur", song("sacre-farceur", "Sacré farceur"))
+        .replace("Les bœufs", song("les-boeufs", "Les bœufs"))
+        .replace(/, La légende de Sainte-Catherine(?=,)/, ", " + song("sainte-catherine", "La légende de Sainte-Catherine"))
+        .replace("La cigale et la fourmi", song("la-cigale-et-la-fourmi", "La cigale et la fourmi")))
+    .replace(/<em>[“«]\s*Qu’est devenue la Madelon\s*\?\s*[“”»]\s*<br>/i,
+      song("qu-est-devenue-la-madelon", "Qu’est devenue la Madelon ?") + "<br><em>")
+    .replace(/«\s*La Madelon\s*»(?= interprété en ouverture)/i, '<em class="song-title">La Madelon</em>')
+    .replace(/«\s*Madelon\s*»/gi, madelon)
+    .replace(/«\s*Orphée\s*»/g, song("orphee", "Orphée"))
+    .replace(/«\s*Route enchantée\s*»\s*,/, song("la-route-enchantee", "Route enchantée") + ",")
+    .replace(/«\s*Verlaine\s*»/, song("verlaine", "Verlaine"))
+    .replace(/«\s*Java du diable\s*»\s*,/, song("la-java-du-diable", "Java du diable") + ",")
+    .replace(/«\s*Voix du ciel\s*»|Voix du ciel(?=\)<br>)/g, song("les-voix-du-ciel", "Voix du ciel"))
+    .replace(/«\s*Nar+rbonne mon amie\s*»/i, song("narbonne-mon-amie", "Narbonne mon amie"))
+    .replace(/La Route enchantée(?=, <em>de)/, song("la-route-enchantee", "La Route enchantée"))
+    .replace(/Voix du ciel(?=, <em>de)/, song("les-voix-du-ciel", "Voix du ciel"))
+    .replace(/Relations mondaines(?=, <em>de)/, song("les-relations-mondaines", "Relations mondaines"))
+    .replace(/Ma philosophie(?=<em> et)/, song("ma-philosophie", "Ma philosophie"))
+    .replace(/Obéis au bey(?=\. <em>)/, song("obeis-au-bey", "Obéis au bey"))
+    .replace(/J’aime le music-hall(?=, <em>ne seraient)/, song("moi-j-aime-le-music-hall", "J’aime le music-hall"))
+    .replace(/«\s*Chanson d’automne\s*»/, '<em>Chanson d’automne</em>')
+    .replace(/>La Mer<\/a>/g, ">La mer</a>"));
 }
 
 function alhambraSongTitles(field: Field, html: string): string {

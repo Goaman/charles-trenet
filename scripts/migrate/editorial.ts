@@ -3720,15 +3720,42 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 121) {
     intro = presentArticlePhotos(
-      intro.replace(/<img\b[^>]*src="\/media\/trenet-1961\.jpg"[^>]*>/i,
+      intro.includes("trenet-sur-scene-etoile-1961.jpg") ? intro : intro.replace(/<img\b[^>]*src="\/media\/trenet-1961\.jpg"[^>]*>/i,
         (portrait) => portrait + cover("trenet-sur-scene-etoile-1961.jpg", "article-photo")),
       etoile1961Captions,
     );
-    body = body
+    body = body.includes("trenet-et-brassens-1961.jpg") ? body : body
       .replace(/<img\b[^>]*src="\/media\/trenet-brassens-etoile\.jpg"[^>]*>/i,
         (portrait) => portrait + cover("trenet-et-brassens-1961.jpg", "article-photo"))
       .replace(/\s*(<img\b[^>]*src="\/media\/programme-etoile-4\.jpg"[^>]*>)/i, "<br>$1");
-    body = presentArticlePhotos(body, etoile1961Captions);
+    body = presentArticlePhotos(body, etoile1961Captions)
+      .replace(/<p><strong>FSX 139… OU LA LEÇON D’UN RÉCITAL – par Jean Séraphin<\/strong>\s*<br>([^<]+)<\/p>/i,
+        "<h2>FSX 139… ou la leçon d’un récital</h2>\n<p><small><em>Par Jean Séraphin<br>$1</em></small></p>")
+      .replace(/<p><strong>LA RENTRÉE D’UN POÈTE – par Claude Fachard\.<\/strong><\/p>/i,
+        "<h2>La rentrée d’un poète</h2>\n<p><small><em>Par Claude Fachard</em></small></p>")
+      .replace(/<p><strong>CHARLES TRENET SANS LÉGENDE<br>([^<]+)<\/strong><\/p>/i,
+        "<h2>Charles Trenet sans légende</h2>\n<p><small><em>$1</em></small></p>")
+      .replace(/(<figure\b[^>]*>\s*<img\b[^>]*\/pochette-etoile\.jpg"[^>]*>[\s\S]*?<\/figure>)/i,
+        '$1\n<p>Le disque du récital figure dans le <a href="https://www.fremeaux.com/fr/7737-integrale-charles-trenet-volume-15-3448960209526-fa095.html">volume 15 de l’Intégrale Frémeaux &amp; Associés</a>.</p>');
+    const opening = /<div class="article-book-covers article-archive-photos">\s*(<figure\b[^>]*>\s*<img\b[^>]*\/trenet-1961\.jpg"[^>]*>[\s\S]*?<\/figure>)\s*(<figure\b[^>]*>\s*<img\b[^>]*\/trenet-sur-scene-etoile-1961\.jpg"[^>]*>[\s\S]*?<\/figure>)\s*<\/div>/i;
+    const portraits = opening.exec(intro);
+    if (portraits) {
+      intro = intro.replace(opening, "$2");
+      const pianist = '<figure class="article-figure"><img class="article-photo" src="/media/freddy-lienhart-1961.jpg" width="282" height="250" alt="Freddy Lienhart, en extérieur en 1961" loading="lazy" decoding="async">'
+        + "<figcaption>Freddy Lienhart, le pianiste du récital, en 1961.</figcaption></figure>";
+      body = body.replace(/(?=<p>Les critiques de presse ne se sont pas trompés)/i,
+        () => '<div class="article-book-covers article-archive-photos">' + portraits[1] + pianist + "</div>\n");
+    }
+    const crops: Record<string, string> = {
+      "etoile-autographe.jpg": "0 1.64% 11% 0",
+      "loge-etoile-2.jpg": "0 4.5% 16.3% 0",
+      "loge-etoile-3.jpg": "0 3.85% 13.5% 0",
+    };
+    body = body.replace(/<img\b[^>]*\ssrc="\/media\/([^"]+)"[^>]*>/gi, (tag, filename: string) => {
+      const crop = crops[filename];
+      return crop ? tag.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(' + crop + ')" ') : tag;
+    });
+    intro += '\n<p>Le récital de 1961 a été photographié par Roger Pic. <a href="https://commons.wikimedia.org/wiki/Category:R%C3%A9cital_de_Charles_Trenet._Th%C3%A9%C3%A2tre_de_l%27Etoile,_1961_-_btv1b10602761k">Voir les planches-contact du fonds de la BnF</a>.</p>';
   }
   if (id === 122) {
     const portrait = cover("pierre-delanoe-1982.jpg", "article-photo")

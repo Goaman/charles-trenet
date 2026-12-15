@@ -1182,12 +1182,13 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
     grid-template-columns: minmax(0, 1fr);
   }
 }
-[data-article="121"] .chapo .article-archive-photos {
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
-  align-items: center;
-  max-width: 32rem;
-}
+[data-article="121"] .chapo .article-figure img { width: min(100%, 25rem); }
 [data-article="121"] .article-figure figcaption { hyphens: none; }
+[data-article="121"] .prose .article-figure img[src$="/programme-etoile-4.jpg"] { width: min(100%, 27.8125rem); }
+[data-article="121"] .article-archive-photos:has(img[src$="/programme-etoile-4.jpg"]) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 500px) {
+  [data-article="121"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
 .article-photo-gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); gap: .5rem; align-items: start; }
 .article-photo-gallery img { width: 100%; height: auto; }
 .article-photo-gallery img:first-child { grid-row: span 2; }
