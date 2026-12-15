@@ -4067,6 +4067,8 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       body = body.replace(album, "");
     }
 
+    body = body.replaceAll("Manuscrit de L’Écologiste, première page.", "Manuscrit de L’Écologiste, feuillet numéroté 1.")
+      .replaceAll("Manuscrit de L’Écologiste, deuxième page.", "Manuscrit de L’Écologiste, feuillet numéroté 4.");
     const broadcast = /(<figcaption>Charles Trenet avec Tino et Laurent Rossi au Grand Échiquier\.)(<\/figcaption>)/i;
     body = body
       .replace(broadcast,
@@ -5266,8 +5268,8 @@ const album1981Captions: Record<string, string> = {
   "album-vrai-1981-cbs.jpg": "Pochette du 33-tours Vrai ! Vrai ! Vrai !, CBS 85038.",
   "pierre-bouteiller-1971.jpg": "Pierre Bouteiller, photographié en 1971.",
   "cd-ecologiste.jpg": "Pochette du disque L’Écologiste.",
-  "ecologiste-1.jpg": "Manuscrit de L’Écologiste, première page.",
-  "ecologiste-2.jpg": "Manuscrit de L’Écologiste, deuxième page.",
+  "ecologiste-1.jpg": "Manuscrit de L’Écologiste, feuillet numéroté 1.",
+  "ecologiste-2.jpg": "Manuscrit de L’Écologiste, feuillet numéroté 4.",
   "y-a-ma-kamabah.jpg": "Texte dactylographié de Y’a ma Kamabah, annoté à la main.",
   "pierre-bouteiller-portrait.jpg": "Portrait de Pierre Bouteiller.",
 };
