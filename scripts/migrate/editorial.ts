@@ -3467,18 +3467,64 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = placePhotos(body);
   }
   if (id === 115) {
-    body = body.replace(
-      /<p>\s*(<img\b[^>]*src="\/media\/petit-format-je-chante\.jpg"[^>]*>)\s*(<img\b[^>]*src="\/media\/petit-format-polka-roi\.jpg"[^>]*>)\s*([^<]+)<\/p>/i,
-      (_paragraph, first: string, second: string, text: string) => {
-        const jeChante = first.replace(/\sclass="float-left"/, "").replace('alt=""', 'alt="Couverture de la partition Je chante"');
-        const polka = second.replace(/\sclass="float-right"/, "").replace('alt=""', 'alt="Couverture de la partition La polka du roi"');
-        return `<p>${text.trim()}</p>
-<div class="article-book-covers" style="clear:both">
-<figure class="article-figure">${jeChante}</figure>
-<figure class="article-figure">${polka}</figure>
-</div>`;
-      },
-    );
+    const captions = {
+      "trenet-1938.jpg": "Charles Trenet sur scène, vu depuis la salle.",
+      "petit-format-je-chante.jpg": "Partition de Je chante, aux éditions Raoul Breton.",
+      "petit-format-polka-roi.jpg": "Partition de La polka du roi, aux éditions Raoul Breton.",
+      "maurice-chevalier-casino-1937.jpg": "Maurice Chevalier sur la scène du Casino de Paris en 1937.",
+      "figaro-1938.jpg": "Coupure du Figaro consacrée au succès de Charles Trenet à l’A.B.C., en octobre 1938.",
+    };
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    const stage = /<img\b[^>]*\ssrc="\/media\/trenet-1938\.jpg"[^>]*>/i.exec(body)?.[0] ?? "";
+    intro = intro
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/centenaire-1\.jpg"[^>]*>\s*<\/p>\s*/i, "")
+      .replace(/^<p>A l’occasion/i, "<p>À l’occasion")
+      .replace(/<p>MARS 1938[\s\S]*?<\/p>/i, "");
+    if (stage) intro += "\n<p>" + stage + "</p>";
+    intro = presentArticlePhotos(intro, captions);
+
+    if (stage) body = body.replace(stage, "");
+    body = body
+      .replace(/<p><img\b[^>]*\ssrc="\/media\/petit-format-je-chante\.jpg"[^>]*>([\s\S]*?)<\/p>/i,
+        (paragraph) => {
+          const imageTags = [...paragraph.matchAll(/<img\b[^>]*>/gi)].map(([image]) => image);
+          const text = paragraph.replace(/<img\b[^>]*>/gi, "").trim();
+          return text + "\n<p>" + imageTags.join("") + "</p>";
+        })
+      .replace(/<div class="article-book-covers" style="clear:both">\s*(<figure[\s\S]*?)<\/div>\s*/i, (_, figures: string) =>
+        "<p>" + (figures.match(/<img\b[^>]*>/gi) ?? []).join("") + "</p>\n")
+      .replace(/<p><strong>MARS 1938\s*[–-]\s*UNE EXPLOSION À L’A\.B\.C\.<\/strong><\/p>/i, "<h2>Mars 1938, les débuts à l’A.B.C.</h2>")
+      .replace(/<p><strong>\s*«\s*CE N’EST PAS UNE SCÈNE QU’IL LUI FAUT, MAIS UN ASILE D’ALIÉNÉS\s*!\s*»\s*<\/strong><\/p>/i,
+        '<h2>Le témoignage de Mme Breton</h2>\n<p>« Ce n’est pas une scène qu’il lui faut, mais un asile d’aliénés ! »</p>')
+      .replace(/<p><strong>TRENET : UN SOUFFLE NOUVEAU<\/strong><\/p>/i, "<h2>Les réactions de la presse</h2>")
+      .replace(/<p><strong>UNE GRANDE VEDETTE<\/strong><\/p>/i, "<h2>Une grande vedette</h2>")
+      .replace(/(ses premiers disques\s*:\s*<\/em>)\s*[\s\S]*?(?=<\/p>)/i, (_, opening: string) => opening
+        + " " + song("je-chante", "Je chante") + ", " + song("pigeon-vole", "Pigeon vole")
+        + ", " + song("j-ai-ta-main", "J’ai ta main") + ", " + song("la-polka-du-roi", "La polka du roi")
+        + " et " + song("biguine-a-bango", "Biguine à Bango") + ".")
+      .replace(/<em>\s*(?:<a href="\/chansons\/y-a-d-la-joie">)?[«"]?\s*Y(?:[’']|\s+)a d[’']la joie\s*[»"]?(?:<\/a>)?\s*<\/em>/gi,
+        song("y-a-d-la-joie", "Y’a d’la joie"))
+      .replace(/(<p><em>Le programme actuel[\s\S]*?)<a href="\/chansons\/y-a-d-la-joie">[^<]+<\/a>/i,
+        '$1</em>' + song("y-a-d-la-joie", "Y’a d’la joie") + '<em>')
+      .replace(/(<p><em>Le programme actuel[\s\S]*?)«\s*Y(?:[’']|\s+)a d[’']la joie\s*»/i,
+        '$1</em>' + song("y-a-d-la-joie", "Y’a d’la joie") + '<em>')
+      .replace(/<em>Route enchantée<\/em>/i, song("la-route-enchantee", "Route enchantée"))
+      .replace(/(<p>Il faut dire que son nom était déjà un peu connu[\s\S]*?<\/p>)/i,
+        '$1\n<p><img src="/media/maurice-chevalier-casino-1937.jpg" width="960" height="1285" style="clip-path:inset(2% 3% 8% 10%)" alt="" loading="lazy" decoding="async"></p>')
+      .replace(/<p><strong><em>\*\*Lire prochainement[\s\S]*?<\/p>/i,
+        '<p><a href="/articles/118-charles-trenet-triomphe-au-theatre-de-l-etoile-a-paris">Lire « Charles Trenet triomphe au Théâtre de l’Étoile »</a>.</p>');
+    const scores = /<p>\s*<img\b[^>]*\ssrc="\/media\/petit-format-je-chante\.jpg"[^>]*>\s*<img\b[^>]*\ssrc="\/media\/petit-format-polka-roi\.jpg"[^>]*>\s*<\/p>/i.exec(body)?.[0];
+    const applause = /<p><em>Et quand il a fini de chanter/i;
+    if (scores && applause.test(body)) {
+      body = body.replace(scores, "").replace(applause, (paragraph) => scores + "\n" + paragraph);
+    }
+    body = body.replace(/<p><em>((?:Il s’est passé|Le programme actuel|… D’abord|… Je veux|Tout concourt)[\s\S]*?)<\/em><\/p>/gi,
+      (_, quote: string) => '<blockquote class="abc-press"><p>'
+        + quote.replace(/(<em class="song-title">[\s\S]*?<\/em>)|<\/?em>/gi, (_, title?: string) => title ?? "")
+        + '</p></blockquote>');
+    body = presentArticlePhotos(body, captions, {
+      "maurice-chevalier-casino-1937.jpg": ["Agence Meurisse, BnF, via Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Maurice_Chevalier_dans_la_nouvelle_revue_du_Casino_de_Paris_-_btv1b9026677b.jpg"],
+    });
   }
   if (id === 116) {
     const people = [

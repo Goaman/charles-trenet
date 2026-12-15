@@ -1060,6 +1060,12 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="114"] .prose .article-figure:has(img[src$="/belles-annees-7.jpg"]) { width: min(100%, 29rem); }
 [data-article="114"] .article-figure img[src$="/belles-annees-6.jpg"] + figcaption { margin-top: calc(.5rem - 4.31%); }
 [data-article="114"] .article-figure img[src$="/belles-annees-7.jpg"] + figcaption { margin-top: calc(.5rem - 2.84%); }
+[data-article="115"] .prose .abc-press { font-style: normal; }
+[data-article="115"] .chapo .article-figure img { width: min(100%, 14.8125rem); }
+[data-article="115"] .article-archive-photos { max-width: 34rem; margin-inline: auto; }
+[data-article="115"] .article-archive-photos img.article-photo { width: auto; max-height: 22rem; }
+[data-article="115"] .article-figure img[src$="/maurice-chevalier-casino-1937.jpg"] { width: min(100%, 20rem); }
+[data-article="115"] .article-figure img[src$="/figaro-1938.jpg"] { width: min(100%, 29.125rem); }
 [data-article="116"] .accompanist-index { columns: 2; column-gap: 2rem; }
 [data-article="116"] .accompanist-index li { break-inside: avoid; }
 [data-article="116"] .chapo .article-figure img { width: min(100%, 28rem); }
