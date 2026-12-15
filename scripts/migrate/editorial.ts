@@ -3592,10 +3592,30 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(body, portraits);
   }
   if (id === 118) {
+    const captions = {
+      "trenet-1947.jpg": "Charles Trenet au micro.",
+      "revoir-paris-manuscrit.jpg": "Manuscrit de Revoir Paris, signé et daté du 1er janvier 1947.",
+      "etoile-trenet-1947-1.jpg": "Couverture du programme du récital Chansons et confidences, en 1947.",
+      "programme-chansons-confidences.jpg": "Programme du récital de 1947, avec l’orchestre d’Albert Lasry et les chœurs Saint-Paul.",
+      "opera-1951.jpg": "Opéra, le 19 septembre 1951. Jean Barreyre y rend compte du retour de Trenet à l’Étoile.",
+      "l-etoile-1951.jpg": "Charles Trenet et son chapeau au Théâtre de l’Étoile, en 1951.",
+      "cahiers-du-disque.jpg": "Couverture des Cahiers du disque, qui rendent compte de l’enregistrement du récital de 1952.",
+    };
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    intro = intro
+      .replace(/\(\s*Holding hands(?:<\/em>)?\s*(?:<em>)?\s*et(?:\s*<\/em>)?\s*(?:<em>)?\s*Boom\s*!(?:\s*<\/em>)?\s*(?:<em>)?\s*,\s*notamment\)(?:<\/em>)?/i,
+        '(<em class="song-title">Holding Hands</em>, version anglaise de ' + song("j-ai-ta-main", "J’ai ta main")
+        + ', et <em class="song-title">Boom !</em>, version anglaise de ' + song("boum", "Boum !") + ', notamment)')
+      .replace(/(il composa )(?:(?:<em>)Revoir Paris<\/em>|Revoir Paris)/i, '$1' + song("revoir-paris", "Revoir Paris"));
+    intro = presentArticlePhotos(intro, captions);
+
     const first = cover("etoile-1952-columbia-1.jpg", "article-photo")
       .replace('alt=""', 'alt="Pochette rouge de la première partie du récital de Charles Trenet à l’Étoile"');
     const second = cover("etoile-1952-columbia-2.jpg", "article-photo")
       .replace('alt=""', 'alt="Pochette bleue de la deuxième partie du récital de Charles Trenet à l’Étoile"');
+    const programme = /<img\b[^>]*\ssrc="\/media\/programme-chansons-confidences\.jpg"[^>]*>/i.exec(body)?.[0] ?? "";
+    const programmeCover = '<img src="/media/etoile-trenet-1947-1.jpg" width="322" height="429" alt="" loading="lazy" decoding="async">';
+
     body = body.replace(
       /<p>\s*<img\b[^>]*src="\/media\/etoile-1952\.jpg"[^>]*>\s*<br\s*\/?>\s*/i,
       () => `<div class="article-book-covers" style="clear:both">
@@ -3603,7 +3623,39 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
 <figure class="article-figure">${second}<figcaption>2<sup>e</sup> partie · Columbia FS 1005<br><a href="https://www.encyclopedisque.fr/disque/59626.html">Encyclopédisque</a></figcaption></figure>
 </div>
 <p>`,
-    );
+    )
+      .replace(/<p>\s*\(\*\*\) Lire aussi notre article[\s\S]*?<\/p>/i, "")
+      .replace(/<p>\s*\(\*\) De ce concert[\s\S]*?<\/p>/i, "")
+      .replace(/(<p>Le 28 novembre 1947,[\s\S]*?au Théâtre de l’Étoile\.)\s*\(\*\)\s*<\/p>/i,
+        '$1</p>\n<p>' + programmeCover + programme + '</p>\n'
+        + '<p>Lire aussi <a href="/articles/95-chansons-et-confidences">Chansons et confidences</a>. '
+        + 'L’enregistrement du récital de 1947 figure dans le <a href="https://www.fremeaux.com/fr/537-charles-trenet-integrale-vol-7-1947-1951-3700368474129-fa087.html">volume 7 de l’Intégrale Frémeaux &amp; Associés</a>.</p>')
+      .replace(/<p><strong>LE PREMIER ONE-MAN SHOW<\/strong><\/p>/i, "<h2>1947, le premier one-man-show de Trenet à l’Étoile</h2>")
+      .replace(/<p><strong>DEUX MOIS À GUICHETS FERMÉS<\/strong><\/p>/i, "<h2>1951, deux mois à guichets fermés</h2>")
+      .replace(/<p><strong>UNE EXPÉRIENCE SENSATIONNELLE<\/strong><\/p>/i, "<h2>1952, le récital enregistré sur deux microsillons</h2>")
+      .replace(/<\/em>Les b[œo]e?ufs\s*<em>/i, "</em>" + song("les-boeufs", "Les bœufs") + "<em>")
+      .replace(/<\/em>Fleur bleue\b/gi, "</em>" + song("fleur-bleue", "Fleur bleue"))
+      .replace(/<\/em>La mer\s*<em>/gi, "</em>" + song("la-mer", "La mer") + "<em>")
+      .replace(/<\/em>L[’']âme des poètes\s*(\.?)\s*<em>\s*/gi,
+        (_, stop: string) => "</em>" + song("l-ame-des-poetes", "L’âme des poètes") + stop + " <em>")
+      .replace(/<img\b[^>]*\ssrc="\/media\/l-etoile-1951\.jpg"[^>]*>/i, (image) =>
+        image.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 2.02% 20.25% 0)" '))
+      .replace(/(?=<p>Dans <em>ÉCHOS<\/em>)/i,
+        '<p>Le récital enregistré en 1952 est repris dans le <a href="https://www.fremeaux.com/fr/3910-charles-trenet-integrale-vol-8-1951-1952-3448960208826-fa088.html">volume 8 de l’Intégrale Frémeaux &amp; Associés</a>.</p>\n')
+      .replace(/<hr\s*\/?>\s*<hr\s*\/?>/gi, "<hr/>")
+      .replace(/<p><strong>\*\*\s*Lire prochainement\s*:[\s\S]*?<\/p>/i,
+        '<p><a href="/articles/119-charles-trenet-un-cru-de-grande-qualite-a-l-olympia">Lire « Charles Trenet, un cru de grande qualité à l’Olympia »</a>.</p>');
+    for (const [pattern, slug, title] of [
+      [/La légende de sainte Catherine/i, "sainte-catherine", "La légende de Sainte-Catherine"],
+      [/Le serpent python/i, "le-serpent-python", "Le serpent python"],
+      [/Dans les pharmacies/i, "dans-les-pharmacies", "Dans les pharmacies"],
+      [/Au revoir,? mes amis\s*!/i, "au-revoir-mes-amis", "Au revoir mes amis !"],
+    ] as const) {
+      if (!body.includes(`href="/chansons/${slug}"`)) body = body.replace(pattern, song(slug, title));
+    }
+    body = presentArticlePhotos(body, captions, {
+      "l-etoile-1951.jpg": ["Lire le compte rendu du récital dans Le Monde, 17 septembre 1951", "https://www.lemonde.fr/archives/article/1951/09/17/charles-trenet-a-l-etoile_2060899_1819218.html"],
+    });
   }
   if (id === 119) {
     intro = presentArticlePhotos(intro, olympiaCaptions);

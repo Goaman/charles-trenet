@@ -275,15 +275,6 @@
     ["Madame la Pluie", "<em class=\"song-title\"><a href=\"/chansons/madame-la-pluie\">Madame la pluie</a></em>"],
     ["Boum !", "<em class=\"song-title\"><a href=\"/chansons/boum\">Boum !</a></em>"]
   ]],
-  [118, "intro", [
-    ["Revoir Paris", "<em class=\"song-title\"><a href=\"/chansons/revoir-paris\">Revoir Paris</a></em>"]
-  ]],
-  [118, "body", [
-    ["La légende de sainte Catherine", "<em class=\"song-title\"><a href=\"/chansons/sainte-catherine\">La légende de Sainte-Catherine</a></em>"],
-    ["Le serpent python", "<em class=\"song-title\"><a href=\"/chansons/le-serpent-python\">Le serpent python</a></em>"],
-    ["Dans les pharmacies", "<em class=\"song-title\"><a href=\"/chansons/dans-les-pharmacies\">Dans les pharmacies</a></em>"],
-    ["Au revoir, mes amis !", "<em class=\"song-title\"><a href=\"/chansons/au-revoir-mes-amis\">Au revoir mes amis !</a></em>"]
-  ]],
   [119, "body", [
     ["Où sont-ils donc, Liberté de Paris, Du soir au lendemain", "<a href=\"/chansons/ou-sont-ils-donc\">Où sont-ils donc</a>, <a href=\"/chansons/liberte-de-paris\">Liberté de Paris</a>, <a href=\"/chansons/du-soir-au-lendemain\">Du soir au lendemain</a>"],
     ["Route Nationale 7, L’âne et le gendarme, Les coupeurs de bois, Les chansons de la nuit, La java du diable, À la porte du garage, Moi j’aime le music-hall", "<em class=\"song-title\"><a href=\"/chansons/route-nationale-7\">Route Nationale 7</a></em>, <em class=\"song-title\"><a href=\"/chansons/l-ane-et-le-gendarme\">L’ane et le gendarme</a></em>, <em class=\"song-title\">Les coupeurs de bois</em>, <em class=\"song-title\"><a href=\"/chansons/les-chansons-de-la-nuit\">Les chansons de la nuit</a></em>, <em class=\"song-title\"><a href=\"/chansons/la-java-du-diable\">La java du diable</a></em>, <em class=\"song-title\"><a href=\"/chansons/a-la-porte-du-garage\">À la porte du garage</a></em>, <em class=\"song-title\"><a href=\"/chansons/moi-j-aime-le-music-hall\">Moi j’aime le music-hall</a></em>"],
