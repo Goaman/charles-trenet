@@ -3405,7 +3405,66 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     );
   }
   if (id === 114) {
-    body = body.replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW);
+    const captions = {
+      "belles-annees-1.jpg": "De gauche à droite, Charles Trenet, Jean-Claude Menessier, Henri Segers et Helmut Zacharias.",
+      "belles-annees-3.jpg": "Annonce de l’émission dans la presse. Charles Trenet et Jean-Claude Menessier sont à gauche.",
+      "belles-annees-8.jpg": "Charles Trenet sur le plateau de la RTB, entre le palmier du décor et une caméra.",
+      "belles-annees-11.jpg": "Charles Trenet derrière le petit bar du studio 6.",
+      "belles-annees-6.jpg": "Charles Trenet au bar, avec Christian Rémy de dos.",
+      "belles-annees-10.jpg": "Charles Trenet chante sur le plateau, à côté du grand écran.",
+      "belles-annees-7.jpg": "Charles Trenet entre Georges Bastogne, à gauche, et Jules Verbeeck, à droite.",
+      "affiche-printemps-a-paris.jpg": "Charles Trenet sur un document publicitaire de Printemps à Paris, dont un extrait a été projeté au studio.",
+      "hotel-amigo.jpg": "L’hôtel Amigo, près de la Grand-Place de Bruxelles.",
+    };
+    const clips: Record<string, string> = {
+      "belles-annees-1.jpg": "inset(7.85% 0 0 0)",
+      "belles-annees-6.jpg": "inset(0 0 5.2% 0)",
+      "belles-annees-7.jpg": "inset(0 0 4.5% 0)",
+    };
+    const portrait = /<img\b[^>]*\ssrc="\/media\/belles-annees-4\.jpg"[^>]*>/i.exec(intro)?.[0] ?? "";
+    const group = /<img\b[^>]*\ssrc="\/media\/belles-annees-1\.jpg"[^>]*>/i.exec(body)?.[0] ?? "";
+
+    intro = intro.replace(portrait, "")
+      .replace(/<strong><em>Par Elisabeth DUNCKER<\/em><\/strong>/i, "<small><em>Par Elisabeth Duncker</em></small>");
+    if (group) intro += "\n<p>" + group + "</p>";
+
+    const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
+    body = body
+      .replace(group, "")
+      .replace(/<p>\s*En bonus\s*:\s*<br\s*\/?>\s*<img\b[^>]*src="\/media\/interview\.jpg"[^>]*>\s*<\/p>/i, SPA_INTERVIEW)
+      .replace(/<p>Pour voir un extrait[^<]*<a\b[^>]*sonuma\.be[^>]*>[\s\S]*?<\/a>\s*<\/p>/i, "")
+      .replace(/<em>\s*(?:<a href="\/chansons\/que-reste-t-il-de-nos-amours">)?Que reste-t-il de nos amours(?:<\/a>)?\s*,\s*La route enchantée\s*<\/em>/i,
+        song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?")
+          + ", " + song("la-route-enchantee", "La route enchantée"))
+      .replace(/<em>\s*(?:<a href="\/chansons\/l-ame-des-poetes">)?L[’']âme des poètes(?:<\/a>)?\.\s*(?=<br\s*\/?>)/i,
+        song("l-ame-des-poetes", "L’âme des poètes") + ". <em>")
+      .replace(/chanson (?:<a href="\/chansons\/la-mer">La Mer<\/a>|«\s*La mer\s*»)/i,
+        'chanson </em>' + song("la-mer", "La mer") + '<em>')
+      .replace(/<em>(?:<a href="\/chansons\/(?:la-mer|il-y-avait-des-arbres|il-vend-des-televiseurs-aux-paysans|joue-moi-de-l-electrophone|pigeon-vole|chante-le-vent)">)?(La Mer|Il y avait des arbres|Il vend des téléviseurs aux paysans|Joue-moi de l’électrophone|Pigeon vole|Chante le vent)(?:<\/a>)?(\.?)<\/em>/gi,
+        (_, title: string, stop: string) => {
+          const slug: Record<string, string> = {
+            "la mer": "la-mer",
+            "il y avait des arbres": "il-y-avait-des-arbres",
+            "il vend des téléviseurs aux paysans": "il-vend-des-televiseurs-aux-paysans",
+            "joue-moi de l’électrophone": "joue-moi-de-l-electrophone",
+            "pigeon vole": "pigeon-vole",
+            "chante le vent": "chante-le-vent",
+          };
+          return song(slug[title.toLowerCase()]!, /^La mer$/i.test(title) ? "La mer" : title) + stop;
+        })
+      .replace(/<em>Fidèle<\/em>/i, song("fidele", "Fidèle"))
+      .replace(/la chanson du même titre, que Charles y créa/i,
+        'la chanson ' + song("printemps-a-paris", "Printemps à Paris") + ', que Charles y créa')
+      .replace(/(?=<p>Dans sa loge en bas)/i,
+        '<p><small>Depuis ce témoignage, un enregistrement de cette chanson a été publié dans le <a href="https://www.fremeaux.com/fr/7039-integrale-charles-trenet-vol-13-3448960209328-fa093.html">volume 13 de l’Intégrale Frémeaux &amp; Associés</a>.</small></p>\n'
+        + '<p><img src="/media/affiche-printemps-a-paris.jpg" width="234" height="350" alt="" loading="lazy" decoding="async"></p>\n')
+      .replace(/(?=<p>Petit à petit le studio s’anime)/, "<h2>L’enregistrement au studio 6</h2>\n");
+
+    const placePhotos = (html: string) => presentArticlePhotos(html.replace(/<img\b[^>]*\ssrc="\/media\/([^"]+)"[^>]*>/gi,
+      (image, name: string) => clips[name] ? image.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:' + clips[name] + '" ') : image),
+    captions);
+    intro = placePhotos(intro);
+    body = placePhotos(body);
   }
   if (id === 115) {
     body = body.replace(
