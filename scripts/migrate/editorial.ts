@@ -4811,6 +4811,7 @@ ${montherlant}
       "bastille-1993-programme.jpg": ["Voir la notice du programme à la BnF", "https://catalogue.bnf.fr/ark:/12148/cb370688837"],
       "charles-trenet-bastille-1993-ina.jpg": ["Voir le reportage de l’INA", "https://www.dailymotion.com/video/x1qwkvj"],
     });
+    body = presentBastille1993Archives(body);
   }
   if (id === 155) {
     const captions = {
@@ -5840,6 +5841,17 @@ const revuePresse1964Captions: Record<string, string> = {
   "vignette-lyon-charbonieres.jpg": "Portrait de Charles Trenet.",
   "casino-boulogne-1960.jpg": "Le casino de Boulogne-sur-Mer inauguré en 1960. Carte postale, collection David Liaudet – Archipostcard.",
 };
+
+export function presentBastille1993Archives(body: string): string {
+  const television = /(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/charles-trenet-bastille-1993-ina\.jpg"[^>]*>[^]*?<\/figure>)\s*(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/bastille-1993-france2\.jpg"[^>]*>[^]*?<\/figure>)/i;
+  return body
+    .replace(television, '<h3>Les images de la soirée</h3>\n<div class="article-book-covers article-archive-photos bastille-television">$1\n$2</div>\n'
+      + '<p><a href="https://catalogue.bnf.fr/ark:/12148/cb38249940j">Consulter la notice de l’enregistrement de la soirée à la BnF</a>.</p>')
+    .replace(/(<h2>Dans la presse avant le concert<\/h2>)(?=\s*<p>Le 18 mai il faisait la une)/,
+      '$1\n<p><a href="https://www.youtube.com/watch?v=Qk58W-5W28o">Voir le journal de France 2 du 18 mai 1993</a>, qui évoque les 80 ans de Trenet (archives INA).</p>')
+    .replace(/retour sur<\/em><\/p>\s*<p>scène du "Fou chantant"/,
+      'retour sur scène du « Fou chantant »</em>');
+}
 
 const bastille1993Captions: Record<string, string> = {
   "charles-trenet-bastille-1993-rtl.jpg": "Charles Trenet sur scène à l’Opéra Bastille en 1993.",

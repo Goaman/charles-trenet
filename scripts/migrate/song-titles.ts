@@ -23,6 +23,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 150 && field === "body") return adieuPoeteSongTitles(source);
   if (id === 152 && field === "body") return narbonneMonAmieSongTitles(source);
   if (id === 153) return revuePresse1964SongTitles(field, source);
+  if (id === 154) return bastille1993SongTitles(field, source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -377,6 +378,48 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function bastille1993SongTitles(field: Field, html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  if (field === "intro") return emphasizeSongLinks(html
+    .replace(/<p>(?:<em class="song-title">)?Vous qui me quittez(?:<\/em>)?<\/p>/i,
+      "<p>" + song("vous-qui-me-quittez", "Vous qui me quittez") + "</p>"));
+
+  const quotedTitles = new Map([
+    ["je chante", song("je-chante", "Je chante")],
+    ["la biguine à bango", song("biguine-a-bango", "Biguine à Bango")],
+    ["j’ai ta main", song("j-ai-ta-main", "J’ai ta main")],
+    ["la polka du roi", song("la-polka-du-roi", "La polka du roi")],
+    ["pigeon vole", song("pigeon-vole", "Pigeon vole")],
+    ["fleur bleue", song("fleur-bleue", "Fleur bleue")],
+    ["swing troubadour", song("swing-troubadour", "Swing troubadour")],
+    ["mes jeunes années", song("mes-jeunes-annees", "Mes jeunes années")],
+    ["la mer", song("la-mer", "La mer")],
+    ["ménilmontant", song("menilmontant", "Ménilmontant")],
+    ["mamzelle clio", song("mam-zelle-clio", "Mam’zelle Clio")],
+    ["revoir paris", song("revoir-paris", "Revoir Paris")],
+    ["douce france", song("douce-france", "Douce France")],
+    ["la route enchantée", song("la-route-enchantee", "La route enchantée")],
+    ["que reste-t-il de nos amours", song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?")],
+    ["happy birthday", '<em class="song-title">Happy Birthday</em>'],
+  ]);
+  return emphasizeSongLinks(html
+    .replace(/et bien sûr "<\/em>(<em class="song-title"><a href="\/chansons\/y-a-d-la-joie">[^<]+<\/a><\/em>)"/,
+      "et bien sûr </em>$1")
+    .replace(/"(Y a d’la joie|Y’a d’la joie)"(?=<em> pour se donner|<em> en pleine|<em>, ultime)/gi, song("y-a-d-la-joie", "Y’a d’la joie"))
+    .replace(/"([^"<>]+)"/g, (original, title: string) => quotedTitles.get(title.toLowerCase()) ?? original)
+    .replace(/(?:<em class="song-title"><a href="\/chansons\/quand-j-etais-petit">)?Quand j’étais petit(?:<\/a><\/em>)?(?=, rétorque Charles)/,
+      "Quand j’étais petit")
+    .replace(/<em class="song-title"><a href="\/chansons\/je-ne-sais-pas-pourquoi">Je ne sais pas pourquoi<\/a><\/em>(?=, je n’ai aucun compte)/,
+      "Je ne sais pas pourquoi")
+    .replace(/<a href="\/chansons\/la-mer">La Mer<\/a>/g, song("la-mer", "La mer"))
+    .replace(/<a href="\/chansons\/que-reste-t-il-de-nos-amours">Que reste-t-il de nos amours<\/a>/g,
+      song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"))
+    .replace(/(?<=frénétique pot-pourri\. )C’est un serpent python/, song("le-serpent-python", "C’est un serpent python"))
+    .replace(/(?<=serpent python, )Jardin du mois de mai/, song("jardin-du-mois-de-mai", "Jardin du mois de mai"))
+    .replace(/<em>"La Chance aux Chansons"<\/em>/, "<cite>La Chance aux chansons</cite>")
+    .replace(/"Mon cœur s’envole"<em>\(WEA\)\.<\/em>/, "<cite>Mon cœur s’envole</cite> (WEA)."));
 }
 
 function revuePresse1964SongTitles(field: Field, html: string): string {

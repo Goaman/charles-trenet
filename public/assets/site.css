@@ -1174,6 +1174,10 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="153"] .prose .article-photo[src$="/theatre-jeu-de-paume-aix-2026.jpg"] { width: min(100%, 33rem); }
 [data-article="153"] .prose .article-archive-photos img.article-photo { max-height: none; }
 [data-article="154"] .prose .article-archive-photos img.article-photo { max-height: none; }
+[data-article="154"] .prose .bastille-television { align-items: start; }
+@media (max-width: 560px) {
+  [data-article="154"] .prose .bastille-television { grid-template-columns: minmax(0, 1fr); }
+}
 [data-article="157"] .prose .article-archive-photos { max-width: 32rem; }
 [data-article="157"] .prose .article-archive-photos img.article-photo {
   width: auto;
