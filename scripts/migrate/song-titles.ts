@@ -26,6 +26,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 154) return bastille1993SongTitles(field, source);
   if (id === 156 && field === "body") return palais1993SongTitles(source);
   if (id === 157 && field === "body") return nuitDuJouetSongTitles(source);
+  if (id === 158 && field === "body") return distinctionsSongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -1036,6 +1037,24 @@ function nuitDuJouetSongTitles(html: string): string {
         });
         return lead + "</p>\n<ol>\n" + items.map((title) => `<li>${title}</li>`).join("\n") + "\n</ol>";
       }));
+}
+
+function distinctionsSongTitles(html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  return emphasizeSongLinks(html
+    .replace("<em>Boum !</em>", song("boum", "Boum !"))
+    .replace("<em>Voyage au Canada</em>", song("voyage-au-canada", "Voyage au Canada"))
+    .replace(/<em>(Rien qu’une chanson, <a href="\/chansons\/ou-sont-ils-donc">[^<]+<\/a>, <a href="\/chansons\/du-soir-au-lendemain">[^<]+<\/a>)<\/em> et <em>Rome<\/em>/,
+      (_list, titles: string) => titles.replace("Rien qu’une chanson", song("rien-qu-une-chanson", "Rien qu’une chanson")) + " et " + song("rome", "Rome"))
+    .replaceAll("<em>La mer</em>", song("la-mer", "La mer"))
+    .replace('href="/chansons/la-mer">La Mer</a>', 'href="/chansons/la-mer">La mer</a>')
+    .replace(/<em><a href="\/chansons\/dis-moi-quel-est-ton-nom">Dis-moi quel est ton nom<\/a>\s*\?<\/em>/,
+      song("dis-moi-quel-est-ton-nom", "Dis-moi quel est ton nom ?"))
+    .replace("l'album<em>Mon coeur s'envole</em>", "l’album <cite>Mon cœur s’envole</cite>")
+    .replace(/<figcaption>[^<]+/g, (caption) => caption.replace(
+      /Vous qui passez sans me voir|Boum !|Voyage au Canada|L’âme des poètes|Où sont-ils donc \?|\bRome\b|Printemps à Rio|Kangourou|L’horrible tango|La Mer|Mon cœur s’envole/g,
+      (title) => title === "Mon cœur s’envole" ? `<cite>${title}</cite>` :
+        `<em class="song-title">${title.replace("La Mer", "La mer").replace(/ ([!?])$/, " $1")}</em>`)));
 }
 
 function emphasizeSongLinks(html: string): string {

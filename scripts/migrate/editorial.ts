@@ -4913,6 +4913,7 @@ ${montherlant}
       "distinctions-victoires-musique-2.jpg": ["Voir la notice de la cérémonie de 1985 dans le catalogue de l’INA", "https://catalogue.ina.fr/doc/TV-RADIO/DA_CPB85104955/les-victoires-de-la-musique-1985"],
       "distinctions-beaux-arts.jpg": ["Voir sa notice à l’Académie des beaux-arts", "https://www.academiedesbeauxarts.fr/charles-trenet"],
     });
+    body = presentDistinctionsArchives(body);
   }
   if (id === 159) {
     const poster = /<img\b[^>]*\ssrc="\/media\/pleyel-vignette-2017\.jpg"[^>]*>/i.exec(intro)?.[0];
@@ -5934,6 +5935,31 @@ const nuitDuJouetCaptions: Record<string, string> = {
   "nuit-du-jouet-1963.jpg": "Charles Trenet sur scène à la Nuit du jouet.",
   "jean-seraphin-02.jpg": "Jean Séraphin, auteur du récit.",
 };
+
+export function presentDistinctionsArchives(body: string): string {
+  const pairs = [
+    ["distinctions-sept-dor-75.jpg", "distinctions-7-or-1975.jpg"],
+    ["distinctions-victoires-musique-2.jpg", "distinctions-victoires-musique.jpg"],
+    ["distinctions-canet.jpg", "distinctions-canet2.jpg"],
+    ["distinctions-palmes-academiques.jpg", "distinctions-palmes-academiques-2.jpg"],
+  ] as const;
+  const figure = (name: string) =>
+    `(<figure class="article-figure"><img [^>]+src="/media/${name.replace(".", "[.]")}"[^>]*>[^]*?</figure>)`;
+  const grouped = pairs.reduce((html, [first, second]) =>
+    html.replace(new RegExp('(?<!<div class="article-book-covers article-archive-photos">)' + figure(first) + String.raw`\s*` + figure(second)),
+      '<div class="article-book-covers article-archive-photos">$1\n$2</div>'), body);
+  return grouped
+    .replace(/(Pochette du 45 tours Columbia réunissant notamment Où sont-ils donc \? et Rome\.)<\/figcaption>/,
+      '$1<br><a href="https://catalogue.bnf.fr/ark:/12148/cb37829130h">Consulter la notice du 45 tours à la BnF</a></figcaption>')
+    .replace("l’Académie des Beaux-Arts,</em> où il occupera le 55<sup>e</sup> fauteuil dans la section de composition musicale",
+      "l’Académie des Beaux-Arts,</em> où il occupera le 8<sup>e</sup> fauteuil de la section de composition musicale")
+    .replace(/(<p><strong>4 novembre 1982<\/strong>(?:(?!<\/p>)[^])*<\/p>)(?!\s*<p><a href="https:\/\/www.youtube.com\/watch\?v=cg6YfAlSkhY")/,
+      '$1\n<p><a href="https://www.youtube.com/watch?v=cg6YfAlSkhY">Voir la remise des insignes par Jack Lang dans les archives de l’INA</a>.</p>')
+    .replace("<strong>20 mai 1995</strong> : il est promu au grade de <em>Commandeur</em>.",
+      '<strong>10 mai 1995</strong> : un <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000719518">décret</a> le promeut au grade de commandeur de l’ordre national du Mérite.')
+    .replace("<strong>3 mars 1998</strong> : Jacques Chirac, en sa qualité de Chef de l’Etat, l’élève au grade de <em>Commandeur.</em>",
+      '<strong>3 mars 1998</strong> : Jacques Chirac lui remet les insignes de commandeur de la Légion d’honneur à l’Élysée, à la suite du <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000387229">décret du 31 décembre 1997</a>.');
+}
 
 const distinctionsCaptions: Record<string, string> = {
   "distinctions-commandeur.jpg": "Jacques Chirac remet à Charles Trenet les insignes de commandeur de la Légion d’honneur à l’Élysée, le 3 mars 1998.",
