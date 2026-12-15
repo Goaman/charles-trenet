@@ -4457,10 +4457,45 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 161) {
-    intro = intro.replace(
-      /édition établie par Vincent Lisita, sous la direction de Jean-Paul Liégeois<br>Editions Robert Laffont/,
-      "<small><em>$&</em></small>",
+    const captions = {
+      "vignette-cabu-trenet-livre.jpg": "Couverture du recueil illustrée par Cabu.",
+      "biblio-la-vie-qui-va-hd.jpg": "Couverture du recueil illustrée par Cabu.",
+      "trenet-ecrit.jpg": "Charles Trenet, un crayon à la main au-dessus d’un carnet.",
+      "trenet-gand.jpg": "Portrait de Charles Trenet en veste à carreaux.",
+      "trenet-fou-gp.jpg": "Le Fou chantant, avec son chapeau et son nœud papillon.",
+      "trenet-stylo.jpg": "Charles Trenet, un stylo à la main.",
+      "dodo-coq-1941.jpg": "Page manuscrite où Charles Trenet revient sur l’écriture de Dodo manières.",
+      "cabu-salon-livre-2008.jpg": "Cabu au Salon du livre de Paris, en 2008.",
+    };
+    intro = presentArticlePhotos(intro.replace(
+      /(?:<small><em>)?édition établie par Vincent Lisita, sous la direction de Jean-Paul Liégeois<br>[ÉE]ditions Robert Laffont(?:<\/em><\/small>)?/i,
+      "<small><em>Édition établie par Vincent Lisita, sous la direction de Jean-Paul Liégeois<br>Éditions Robert Laffont</em></small>",
+    ), captions);
+
+    const archivePhotos = new Map(
+      [...body.matchAll(/<img\b[^>]*\ssrc="\/media\/(trenet-ecrit\.jpg|trenet-gand\.jpg|trenet-fou-gp\.jpg|trenet-stylo\.jpg|dodo-coq-1941\.jpg)"[^>]*>/gi)]
+        .map(([tag, name]) => [name, tag]),
     );
+    const display = (...names: string[]) => "<p>" + names.map((name) => archivePhotos.get(name) ?? "").join("") + "</p>\n";
+    const cabu = '<p><img src="/media/cabu-salon-livre-2008.jpg" width="1320" height="878" alt="" loading="lazy" decoding="async"></p>';
+    body = body
+      .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/(?:trenet-ecrit|trenet-gand|trenet-fou-gp|trenet-stylo|dodo-coq-1941|couverture-grande-trenet-cabu)\.jpg"[^>]*>\s*<\/p>\s*/gi, "")
+      .replace(/(?=<p>Dès son arrivée à Paris)/, () => display("trenet-ecrit.jpg", "trenet-stylo.jpg") + "<h2>De Paris à l’Amérique</h2>\n")
+      .replace(/(?=<p>Dès 1946)/, () => display("trenet-gand.jpg", "trenet-fou-gp.jpg"))
+      .replace(/(?=<p>Après la guerre)/, "<h2>À la radio et à la télévision</h2>\n")
+      .replace(/(<p>C'est le cas de )[\s\S]*?(?=\s*:<\/p>)/i,
+        '$1<em class="song-title"><a href="/chansons/colin-maillard">Colin-Maillard</a></em>, '
+        + '<em class="song-title"><a href="/chansons/enfant-ta-tante-t-attend">Enfant, ta tante t’attend</a></em> ou '
+        + '<em class="song-title"><a href="/chansons/bonsoir-la-nuit">Bonsoir la nuit</a></em>')
+      .replace(/(?=<p>Le dialogue de ces textes)/, () => display("dodo-coq-1941.jpg") + "<h2>Trenet sous le crayon de Cabu</h2>\n")
+      .replace(/(?=<hr\s*\/?>)/i, () => cabu + '\n<p><a href="/articles/41-les-hommages-de-cabu">Lire aussi Les hommages de Cabu</a>.</p>\n')
+      .replace(/<blockquote>(?!\s*<p>)([\s\S]*?)(?=<p>|<\/blockquote>)/gi, "<blockquote><p>$1</p>")
+      .replace(/<br>\s*\(((?:Le Coq catalan|Ric et Rac|Joie|Samedi-Soir|Bonjour\.\.\. Bonsoir la nuit), [^<]+)\)(?:<\/p>)?<\/blockquote>/gi,
+        "</p><footer>$1</footer></blockquote>");
+    body = presentArticlePhotos(body, captions, {
+      "cabu-salon-livre-2008.jpg": ["Georges Seguin (Okki), correction colorimétrique de Gilles Mairet, image redimensionnée", "https://commons.wikimedia.org/wiki/File:Cabu_20080318_Salon_du_livre_3.jpg"],
+    }).replace("image redimensionnée</a>",
+      'image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
   }
   if (id === 162) {
     intro = intro

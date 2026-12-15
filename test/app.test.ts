@@ -281,7 +281,7 @@ describe("SEO", () => {
     expect(article.cover_url).toBe("/media/biblio-la-vie-qui-va-hd.jpg");
     expect(article.cover_width).toBe(1451);
     const body = await (await get(articleUrl(article))).text();
-    expect(body).toMatch(/class="chapo"[\s\S]*?<img src="\/media\/biblio-la-vie-qui-va-hd\.jpg"/);
+    expect(body).toMatch(/class="chapo">\s*<figure\b[^>]*>\s*<img\b[^>]*\ssrc="\/media\/biblio-la-vie-qui-va-hd\.jpg"/);
     expect(body).not.toContain('src="/media/vignette-cabu-trenet-livre.jpg"');
     const collection = queries.articleById.get(142)!;
     expect(collection.cover_width).toBe(800);

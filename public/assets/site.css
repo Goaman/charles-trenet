@@ -930,6 +930,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (min-width: 720px) {
   .prose .olympia-repertoire { columns: 2; column-gap: 2rem; }
 }
+[data-article="161"] .chapo .article-figure img { width: min(100%, 19rem); }
+[data-article="161"] .article-archive-photos img.article-photo { width: auto; height: clamp(11rem, 54vw, 18rem); object-fit: contain; }
+[data-article="161"] .article-figure img[src$="/cabu-salon-livre-2008.jpg"] { width: min(100%, 28rem); }
+[data-article="161"] .prose blockquote { font-style: normal; }
+[data-article="161"] .prose blockquote footer { color: var(--muted); font-size: .9rem; }
 .article-book-covers.accompanist-pair { max-width: 32rem; margin-inline: auto; }
 .prose .accompanist-pair .article-figure img.article-photo {
   width: 100%;
