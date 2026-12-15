@@ -3717,6 +3717,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(body, alhambraCaptions, {
       "alhambra-facade-1925.jpg": ["Agence Meurisse, BnF/Gallica", "https://gallica.bnf.fr/ark:/12148/btv1b9023179h"],
     });
+    body = presentAlhambraArchives(body);
   }
   if (id === 121) {
     intro = presentArticlePhotos(
@@ -6032,6 +6033,20 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentAlhambraArchives(body: string): string {
+  const theater = /(<figure class="article-figure"><img [^>]+src="\/media\/alhambra-facade-1925\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]+src="\/media\/alhambra-1958-02-1\.jpg"[^]*?<\/figure>)/;
+  return largerImage(body, "alhambra-facade-1925.jpg", "alhambra-facade-1925.jpg", 474, 689)
+    .replace(/(<img class="article-photo")\s*(?:style="[^"]*"\s*)?(src="\/media\/alhambra-1958-02-1\.jpg")/,
+      '$1 style="clip-path:inset(0 3.25% 10.5% 0)" $2')
+    .replace(theater, '<div class="article-book-covers article-archive-photos">$1\n$2</div>')
+    .replace(/(<p>Au programme, une quinzaine de chansons,[^]*?<\/p>)/,
+      '$1\n<p>On retrouve <a href="/chansons/le-jardin-extraordinaire">Le jardin extraordinaire</a>, enregistré à l’Alhambra, en piste 2 du premier disque du <a href="https://www.fremeaux.com/fr/7305-charles-trenet-integrale-vol-14-3448960209427-fa094.html">volume 14 de l’Intégrale Frémeaux &amp; Associés</a>.</p>')
+    .replace(/<p><strong>CHARLES TRENET : Bombe au music-hall : main dans la main, le Poète et ma Pomme\.<br>Extrait de « Paris Match »<\/strong>\s*<br>/,
+      "<h2>Bombe au music-hall, main dans la main, le Poète et ma Pomme</h2>\n<p><cite>Paris Match</cite></p>\n<p>")
+    .replace(/<p><strong>\*\*\* LIRE PROCHAINEMENT : LE SECRET DE TRENET - IL EST FOU SANS ÊTRE DÉMENT <br>1961 - RÉCITAL À L’ÉTOILE\*\*\*<\/strong><\/p>/,
+      '<p><a href="/articles/121-1961-recital-a-l-etoile-le-secret-de-trenet-il-est-fou-sans-etre">Lire aussi le récit du récital au Théâtre de l’Étoile en 1961</a>.</p>');
+}
 
 export function presentElAssidiInterview(intro: string, body: string): [string, string] {
   const opening = /<p><strong>CHARLIE HEBDO : QUE FAISIEZ-VOUS[\s\S]*$/i.exec(intro);

@@ -954,11 +954,11 @@ function etoile1961SongTitles(field: Field, html: string): string {
 }
 
 function alhambraSongTitles(field: Field, html: string): string {
-  if (field === "intro") return html.replace(/[“«]\s*Ma pomme\s*[”»]/, "<em>Ma pomme</em>");
+  if (field === "intro") return html.replace(/<em>Ma pomme<\/em>|[“«]\s*Ma pomme\s*[”»]/, '<em class="song-title">Ma pomme</em>');
 
   const mer = '<a href="/chansons/la-mer">La mer</a>';
   const clio = '<a href="/chansons/mam-zelle-clio">Mam’zelle Clio</a>';
-  return html
+  const formatted = emphasizeSongLinks(html
     .replace("<em>La mer</em>", `<em>${mer}</em>`)
     .replace(/<em>(Les coupeurs de bois, .*?), et une nouveauté:\s*(<a href="\/chansons\/tu-n-as-plus-de-coeur">.*?<\/a>),<\/em>/,
       (_list, songs: string, last: string) => {
@@ -973,7 +973,25 @@ function alhambraSongTitles(field: Field, html: string): string {
     .replace(/«\s*Boum\s*»/, '<a href="/chansons/boum">Boum !</a>')
     .replace(/(<a href="\/chansons\/boum">)Boum(<\/a>)/g, "$1Boum !$2")
     .replace(/«\s*La mer\s*»/g, `<em>${mer}</em>`)
-    .replace(/«\s*La Mère Michel\s*» ou «\s*À la claire fontaine\s*»/, "La Mère Michel ou À la claire fontaine");
+    .replace(/(<a href="\/chansons\/boum">)Boum !(<\/a>)/g, "$1Boum !$2")
+    .replace(/(?<!>)Le bon roi Dagobert(?=,)/, '<a href="/chansons/le-roi-dagobert">Le bon roi Dagobert</a>')
+    .replace(/(?:«\s*)?La Mère Michel(?:\s*»)? ou (?:«\s*)?À la claire fontaine(?:\s*»)?/,
+      '<em class="song-title">La Mère Michel</em> ou <em class="song-title">À la claire fontaine</em>'));
+  return formatted.replace(
+    /<p>Au programme, une quinzaine de chansons, parmi lesquelles (.*?)\.<\/p>/,
+    (original, paragraph: string) => {
+      const songs = paragraph.match(/<em class="song-title">[^]*?<\/em>/g);
+      if (!songs || songs.length !== 12) return original;
+      const items = songs.map((title, index) => {
+        if (index === 0) return `<li>${title} (chanson d’entrée)</li>`;
+        if (index === songs.length - 1) return `<li>${title} (nouveauté)</li>`;
+        return `<li>${title}</li>`;
+      });
+      const closing = paragraph.slice(paragraph.lastIndexOf("</em>") + "</em>".length);
+      return "<h2>Les chansons du récital</h2>\n<p>Au programme, une quinzaine de chansons.</p>\n" +
+        '<ul class="live-paris-tracks">\n' + items.join("\n") + "</ul>\n<p>" +
+        songs[songs.length - 1] + closing + ".</p>";
+    });
 }
 
 function bobinoSongTitles(html: string): string {
