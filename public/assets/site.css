@@ -654,7 +654,18 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .prose .film h3 { margin: 0 0 .9rem; font-size: 1.35em; }
 .prose .film-credits { font-size: .875rem; line-height: 1.55; }
 .prose .film-gallery { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; margin: 1.25rem 0; }
-.prose .filmography .film .film-gallery img { height: auto; margin: 0; max-height: 13rem; max-width: min(100%, 18rem); object-fit: contain; }
+.prose .filmography .film .film-gallery img { height: auto; margin: 0; max-height: 17rem; max-width: min(100%, 24rem); object-fit: contain; }
+.prose .film-index ul { columns: 2; column-gap: 2.5rem; }
+.prose .film-index li { break-inside: avoid; }
+.prose .filmography h4 { margin: 1.4rem 0 .4rem; }
+.prose .filmography .film-gallery .article-figure { margin: 0; width: min(100%, 12rem); }
+.prose .filmography .film-gallery .film-captioned-scene { width: min(100%, 21rem); }
+.film-captioned-scene img { transform: translateX(-11.75%); }
+[data-article="13"] .chapo .article-figure img { width: min(100%, 34rem); }
+@media (max-width: 580px) {
+  .prose .film-index ul { columns: 1; }
+}
+
 .prose .article-figure { margin: 1.5em 0; text-align: center; }
 .prose .cover-credit { clear: both; margin-top: 2rem; color: var(--muted); font: .85rem/1.5 var(--ui); }
 .prose .article-figure img.article-photo:not(.inline-img) { margin: 0 auto; }

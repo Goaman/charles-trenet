@@ -4529,13 +4529,22 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(body, liveInParisCaptions);
   }
   if (id === 13) {
-    if (intro.includes("<p>FILMOGRAPHIE</p>")) {
-      const [lead, films] = filmography(intro);
-      [intro, body] = [lead, `${films}\n${body}`];
-    } else {
-      const [lead, films] = filmography(body);
-      [intro, body] = [intro.replace(/<\/?u>/g, ""), `${lead}\n${films}`];
+    if (!body.includes('<div class="filmography">')) {
+      if (intro.includes("<p>FILMOGRAPHIE</p>")) {
+        const [lead, films] = filmography(intro);
+        [intro, body] = [lead, `${films}\n${body}`];
+      } else {
+        const [lead, films] = filmography(body);
+        [intro, body] = [intro.replace(/<\/?u>/g, ""), `${lead}\n${films}`];
+      }
     }
+    intro = presentArticlePhotos(
+      largerImage(intro, "film-je-chante-2.jpg", "film-je-chante-2.jpg", 640, 423)
+        .replace(/\sclass="float-right"(?=>)/i, ""),
+      { "film-je-chante-2.jpg": "Charles Trenet dans une scène de Je chante (1938)." },
+    ).replace(/<a href="\/articles\/61-a-chaque-chanson-son-film">\s*<strong>\s*l'article ici\s*<\/strong>\s*<\/a>/i,
+      '<a href="/articles/61-a-chaque-chanson-son-film">À chaque chanson, son film</a>.');
+    body = reviewFilmography(body);
   }
   return [intro.trim(), body.trim()];
 }
@@ -5556,6 +5565,101 @@ function largerImage(html: string, from: string, to: string, width: number, heig
       .replace(/width="\d+"/, `width="${width}"`)
       .replace(/height="\d+"/, `height="${height}"`);
   });
+}
+
+function reviewFilmography(body: string): string {
+  const filmNames = new Map([
+    ["LA ROUTE ENCHANTEE - 1938", "La Route enchantée (1938)"],
+    ["JE CHANTE - 1938", "Je chante (1938)"],
+    ["LA ROMANCE DE PARIS - 1941", "La Romance de Paris (1941)"],
+    ["FREDERICA - 1942", "Frédérica (1942)"],
+    ["ADIEU LEONARD - 1943", "Adieu Léonard (1943)"],
+    ["LA CAVALCADE DES HEURES - 1943", "La Cavalcade des heures (1943)"],
+    ["BOUM SUR PARIS - 1954", "Boum sur Paris (1954)"],
+    ["PRINTEMPS A PARIS - 1956", "Printemps à Paris (tourné en 1956)"],
+    ["BOUQUET DE JOIE - 1952", "Bouquet de joie (1952)"],
+    ["C'EST ARRIVE A 36 CHANDELLES - 1957", "C’est arrivé à 36 chandelles (1957)"],
+  ]);
+  const songTitles = new Map<string, [string, string]>([
+    ["vous-etes-jolie.jpg", ["vous-etes-jolie", "Vous êtes jolie"]],
+    ["chanson-boum.jpg", ["boum", "Boum !"]],
+    ["chanson-route-enchantee.jpg", ["la-route-enchantee", "La route enchantée"]],
+    ["quand-j-etais-petit.jpg", ["quand-j-etais-petit", "Quand j’étais petit"]],
+    ["ah-dis-ah.jpg", ["ah-dis-ah-dis-ah-bonjour", "Ah, dis, ah, dis, ah, bonjour !"]],
+    ["chanson-lormel.jpg", ["la-chanson-de-lormel", "La chanson de Lormel"]],
+    ["bonheur-ne-passe.jpg", ["le-bonheur-ne-passe-qu-une-fois", "Le bonheur ne passe qu’une fois"]],
+    ["je-n-y-suis-pour-personne.jpg", ["je-n-y-suis-pour-personne", "Je n’y suis pour personne"]],
+    ["chanson-du-vitrier.jpg", ["la-chanson-du-vitrier", "La chanson du vitrier"]],
+    ["quand-un-facteur.jpg", ["quand-un-facteur-s-envole", "Quand un facteur s’envole"]],
+    ["debit-eau.jpg", ["debit-de-l-eau-debit-de-lait", "Débit de l’eau, débit de lait"]],
+    ["au-revoir-les-amis.jpg", ["au-revoir-mes-amis", "Au revoir mes amis !"]],
+  ]);
+  const otherDocuments = new Set([
+    "la-route-enchantee-affiche-banquet.png", "film-route-presse-2017.jpg", "film-je-chante.jpg", "film-je-chante-5.jpg",
+    "romance-de-paris-2.jpg", "film-romance-de-paris-2.jpg", "film-romance-de-paris.jpg",
+    "film-romance-paris-affiche-2017.jpg", "film-romance-paris-affiche2-2017.jpg",
+    "frederica2.jpg", "film-frederica-1.jpg", "adieu-leonard1.jpg", "dvd-cavalcade.jpg",
+    "dvd-la-cavalcade-des-heures-gaumont.jpg", "film-boum-sur-paris-5.jpg", "film-printemps-a-paris-2.jpg",
+    "printemps-a-paris-affiche-cinema.jpg", "dvd-36.jpg",
+  ]);
+  const catalogue = new Map([
+    ["LA ROUTE ENCHANTEE - 1938", "https://www.cinematheque.fr/film/47338.html"],
+    ["LA ROMANCE DE PARIS - 1941", "https://www.cinematheque.fr/film/47083.html"],
+  ]);
+  const filmLinks: string[] = [];
+  const updated = body
+    .replace("</em> <em>Charles Trenet et Léo Chauliac</em>", "</em>, <em>Charles Trenet et Léo Chauliac</em>")
+    .replace(/<em>Charles Trenet et Francis Blanche\s*<br>([\s\S]*?)<\/em>/i, "<em>Charles Trenet et Francis Blanche</em><br>$1")
+    .replace(/<section class="film">\s*<h3>([^<]+)<\/h3>([\s\S]*?)<\/section>/g, (_section, heading: string, text: string) => {
+      const title = filmNames.get(heading) ?? heading;
+      const id = "film-" + (filmLinks.length + 1);
+      filmLinks.push(`<li><a href="#${id}">${title}</a></li>`);
+      let content = largerImage(text, "film-route-affiche-2017.jpg", "la-route-enchantee-affiche-banquet.png", 1132, 774);
+      content = largerImage(content, "dvd-cavalcade.jpg", "dvd-la-cavalcade-des-heures-gaumont.jpg", 850, 1190);
+      if (heading === "PRINTEMPS A PARIS - 1956") {
+        content = content.replace(/(<div class="film-gallery">)/,
+          '$1<img src="/media/printemps-a-paris-affiche-cinema.jpg" width="483" height="650" alt="" loading="lazy" decoding="async">');
+      }
+      const documents: string[] = [];
+      const scenes: string[] = [];
+      const partitions: string[] = [];
+      const filenames = new Set<string>();
+      content = content.replace(/<div class="film-gallery">([\s\S]*?)<\/div>/g, (_, gallery: string) => {
+        for (const [image, filename] of gallery.matchAll(/<img\b[^>]*\ssrc="\/media\/([^"]+)"[^>]*>/gi)) {
+          if (!filename || filenames.has(filename) || filename === "film-je-chante-2.jpg") continue;
+          const isFirst = filenames.size === 0;
+          filenames.add(filename);
+          const partition = songTitles.get(filename);
+          if (partition) {
+            const [slug, name] = partition;
+            partitions.push(`<figure class="article-figure">${image.replace('alt=""', `alt="Couverture de la partition ${name}"`)}<figcaption><em class="song-title"><a href="/chansons/${slug}">${name}</a></em></figcaption></figure>`);
+          } else if (isFirst || otherDocuments.has(filename)) {
+            documents.push(image.replace('alt=""', `alt="Document illustré de ${title}"`));
+          } else if (filename === "cavalcade-des-heures-1.jpg") {
+            const caption = "Charles Trenet et Pierrette Caillol dans La Cavalcade des heures.";
+            const photo = image.replace('alt=""', `alt="${caption}"`)
+              .replace("<img ", '<img class="article-photo" style="clip-path:inset(0 0 0 23.5%)" ');
+            scenes.push(`<figure class="article-figure film-captioned-scene">${photo}<figcaption>${caption}</figcaption></figure>`);
+          } else {
+            scenes.push(image.replace('alt=""', `alt="Photographie de ${title}"`));
+          }
+        }
+        return "";
+      });
+      const gallery = (label: string, images: string[]) => images.length
+        ? `<h4>${label}</h4>\n<div class="film-gallery">${images.join("")}</div>\n` : "";
+      const source = catalogue.get(heading);
+      return `<section class="film" aria-labelledby="${id}">
+<h3 id="${id}">${title}</h3>
+${gallery("Affiches et documents", documents)}
+${content.trim()}
+${gallery("Photographies", scenes)}
+${gallery("Partitions", partitions)}
+${source ? `<p><a href="${source}">Voir la fiche de la Cinémathèque française</a>.</p>` : ""}
+</section>`;
+    });
+  return updated.replace("<h2>Filmographie</h2>", () =>
+    '<h2>Filmographie</h2>\n<nav class="film-index" aria-label="Accès aux fiches des films"><ul>' + filmLinks.join("") + '</ul></nav>');
 }
 
 function filmography(html: string): [string, string] {
