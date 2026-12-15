@@ -540,7 +540,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   clip-path: polygon(7.7% 3.2%, 93% 4.2%, 93% 95.6%, 6.7% 95.5%);
   scale: 1.05;
 }
-[data-article="17"] .prose .fiche-cover:is([src$="/un-noir-eblouissant.jpg"], [src$="/mes-jeunes-annees.jpg"]) {
+[data-article="17"] .prose .fiche-cover[src$="/un-noir-eblouissant.jpg"] {
   filter: contrast(1.1);
 }
 [data-article="17"] .prose img:is([src$="/autographe.jpg"], [src$="/dedicace-noir.jpg"], [src$="/noir-eblouissant-manuscrit.jpg"]) {
@@ -548,9 +548,12 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   mix-blend-mode: normal;
   filter: contrast(1.1);
 }
-[data-article="17"] .prose img[src$="/autographe.jpg"] { width: min(100%, 16rem); }
+[data-article="17"] .prose img[src$="/autographe.jpg"] { width: min(100%, 10rem); }
 [data-article="17"] .prose img[src$="/dedicace-noir.jpg"] { width: min(100%, 20rem); }
-[data-article="17"] .prose img[src$="/noir-eblouissant-manuscrit.jpg"] { width: min(100%, 30rem); }
+[data-article="17"] .prose .works-manuscript { width: min(100%, 25.75rem); margin-inline: auto; }
+[data-article="17"] .prose .works-manuscript img { width: 100%; }
+[data-article="17"] .prose .works-manuscript figcaption { margin-top: calc(.5rem - 21.07%); }
+[data-article="17"] .prose img[src$="/dodo-coq-1941.jpg"] { width: min(100%, 28rem); }
 [data-article="40"] .prose img[src$="/biblio.jpg"] { width: min(35%, 6rem); height: auto; }
 @media (max-width: 560px) {
   [data-article="17"] .prose .fiche {

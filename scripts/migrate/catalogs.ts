@@ -322,6 +322,7 @@ const WORK_COVERS: Readonly<Record<string, string>> = {
   "dodo-manieres.jpg": "oeuvres-dodo-manieres.jpg",
   "bonne-planete.jpg": "oeuvres-la-bonne-planete.jpg",
   "un-noir-ed-1989.jpg": "oeuvres-un-noir-eblouissant-1989.jpg",
+  "mes-jeunes-annees.jpg": "mes-jeunes-annees-laffont-1978.webp",
   "pierre-juliette.jpg": "oeuvres-pierre-juliette-et-l-automate.jpg",
   "eternelle-jeunesse.jpg": "oeuvres-d-eternelle-jeunesse.jpg",
   "rois-faineants.jpg": "oeuvres-les-rois-faineants.jpg",
@@ -336,6 +337,53 @@ const WORK_DOCUMENT_ALTS: Readonly<Record<string, string>> = {
   "dedicace-noir.jpg": "Dédicace manuscrite de Charles Trenet",
   "noir-eblouissant-manuscrit.jpg": "Une page du manuscrit d’Un noir éblouissant",
 };
+
+/** Format the citations and put the original documents with their book. */
+export function reviseWorksPresentation(html: string): string {
+  const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
+  const anthologies = [
+    ["la-mer", "La mer"], ["je-chante", "Je chante"], ["boum", "Boum !"],
+    ["y-a-d-la-joie", "Y’a d’la joie"], ["revoir-paris", "Revoir Paris"], ["douce-france", "Douce France"],
+    ["la-folle-complainte", "La folle complainte"], ["le-piano-de-la-plage", "Le piano de la plage"],
+    ["l-ame-des-poetes", "L’âme des poètes"], ["que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"],
+    ["debit-de-l-eau-debit-de-lait", "Débit de l’eau, débit de lait"], ["mes-jeunes-annees", "Mes jeunes années"],
+    ["la-romance-de-paris", "La romance de Paris"], ["le-soleil-et-la-lune", "Le soleil et la lune"],
+    ["mam-zelle-clio", "Mam’zelle Clio"], ["une-noix", "Une noix"],
+    ["vous-qui-passez-sans-me-voir", "Vous qui passez sans me voir"], ["quand-un-facteur-s-envole", "Quand un facteur s’envole"],
+  ] as const;
+  const figure = (image: string, caption: string, extraClass = "") =>
+    `<figure class="article-figure${extraClass}">${image.replace("<img ", '<img class="article-photo" ')}<figcaption>${caption}</figcaption></figure>`;
+  const manuscriptTag = /<img\b[^>]*\ssrc="\/media\/noir-eblouissant-manuscrit\.jpg"[^>]*>/i.exec(html)?.[0];
+  const manuscript = manuscriptTag
+    ? figure(manuscriptTag.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 2.18% 12.4% .73%)" '),
+      "Première page du manuscrit d’<cite>Un noir éblouissant</cite>.", " works-manuscript")
+    : "";
+  const dodo = figure(
+    '<img src="/media/dodo-coq-1941.jpg" width="596" height="762" alt="Manuscrit de Charles Trenet sur la genèse de Dodo Manières" loading="lazy" decoding="async">',
+    "Note manuscrite de Charles Trenet sur la genèse de <cite>Dodo Manières</cite>.",
+  );
+
+  return html
+    .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/noir-eblouissant-manuscrit\.jpg"[^>]*>\s*<\/p>/i, "")
+    .replace(/<p>\s*(<img\b[^>]*\ssrc="\/media\/autographe\.jpg"[^>]*>)\s*<\/p>/i,
+      (_, image: string) => figure(image, "Charles Trenet à une table de dédicaces."))
+    .replace(/(<h3 class="fiche-title">Dodo Manières<\/h3>[\s\S]*?)(<\/div>\s*<\/section>)/i,
+      "$1" + dodo + "\n$2")
+    .replace(/<br>\s*(<img\b[^>]*\ssrc="\/media\/dedicace-noir\.jpg"[^>]*>)\s*<\/p>/i,
+      (_, image: string) => '</p>\n' + figure(image, "Dédicace manuscrite de Charles Trenet sur un exemplaire d’<cite>Un noir éblouissant</cite>.")
+        + "\n" + manuscript)
+    .replace(/<\/em>\s*La Mer,\s*<em>devient Marseillaise/i,
+      "</em>" + song("la-mer", "La mer") + ", <em>devient Marseillaise")
+    .replace(/une [«“"]\s*Java du diable[\s\u00a0]*[»”"]/i,
+      "une </em>" + song("la-java-du-diable", "Java du diable") + "<em>")
+    .replace(/[«“"]\s*La Mer\s*[»”"],\s*[«“"]\s*Douce France\s*[»”"]\s*et\s*[«“"]\s*Le Jardin extraordinaire\s*[»”"]/i,
+      "</em>" + song("la-mer", "La mer") + ", " + song("douce-france", "Douce France")
+        + " et " + song("le-jardin-extraordinaire", "Le jardin extraordinaire") + "<em>")
+    .replace(/(les succès de Charles Trenet[\s\u00a0]*:)\s*La mer, Je chante,[\s\S]*?Quand un facteur s'envole(?=, etc\.)/i,
+      "$1 </em>" + anthologies.map(([slug, title]) => song(slug, title)).join(", ") + "<em>")
+    .replace(/[«“"]\s*Coucher de soleil à Cannes\s*[»”"]/i, song("coucher-de-soleil-a-cannes", "Coucher de soleil à Cannes"))
+    .replace(/dans [«“"]\s*Tombé du ciel\s*[»”"]/i, "dans <cite>Tombé du ciel</cite>");
+}
 
 /** Reuse the same image updates on the imported and published versions of article 17. */
 export function reviseWorksImages(html: string): string {
@@ -455,7 +503,7 @@ ${renderBibliographyCatalog(html)}`;
     // The manuscript page at the very end belongs to no entry
     const last = collections.at(-1)!;
     const tail = /^<p><img\b[^>]*><\/p>$/.test(last) ? (collections = collections.slice(0, -1), last) : "";
-    return reviseWorksImages(nbsp(`${intro.trimEnd()}
+    return reviseWorksPresentation(reviseWorksImages(nbsp(`${intro.trimEnd()}
 <h2>Ses romans et récits</h2>
 <div class="fiches">
 ${render(readWorks(works))}
@@ -464,7 +512,7 @@ ${render(readWorks(works))}
 <div class="fiches">
 ${render(readWorks(collections))}
 </div>
-${tail}`));
+${tail}`)));
   }
   return html;
 }
