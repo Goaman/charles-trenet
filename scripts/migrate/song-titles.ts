@@ -13,6 +13,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 136 && field === "body") return rondPointSongTitles(source);
   if (id === 137 && field === "body") return jubilee1987SongTitles(source);
   if (id === 138 && field === "body") return hommage2001SongTitles(source);
+  if (id === 141) return chatelet1988SongTitles(field, source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -367,6 +368,71 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function chatelet1988SongTitles(field: Field, html: string): string {
+  const song = (slug: string, title: string) => '<a href="/chansons/' + slug + '">' + title + '</a>';
+  const labels: Record<string, string> = {
+    "j-ai-ta-main": "J’ai ta main",
+    "les-chiens-loups": "Les chiens-loups",
+    "que-reste-t-il-de-nos-amours": "Que reste-t-il de nos amours ?",
+    "a-la-porte-du-garage": "À la porte du garage",
+    boum: "Boum !",
+    "de-la-fenetre-d-en-haut": "De la fenêtre d’en haut",
+    "ou-sont-ils-donc": "Où sont-ils donc ?",
+    "la-mer": "La mer",
+    "la-polka-du-roi": "La polka du roi",
+    "y-a-d-la-joie": "Y’a d’la joie",
+    "la-cite-de-carcassonne": "La cité de Carcassonne",
+    "moi-j-aime-le-music-hall": "Moi, j’aime le music-hall",
+  };
+
+  let formatted = html;
+  if (field === "body") {
+    formatted = formatted
+      .replace(/<br>\s*(1\.[\s\S]*?)<br>(?=\s*Plus tard, il terminerait)/i, (original, run: string) => {
+        const parts = run.split(/(?:^|[\s–-]+)(\d{1,2})\.\s*/);
+        if (parts.length !== 61) return original;
+        const unlinked: Record<number, string> = { 8: "la-famille-musicienne", 23: "le-serpent-python", 25: "le-soleil-et-la-lune" };
+        const items: string[] = [];
+        for (let i = 1; i < parts.length; i += 2) {
+          const number = Number(parts[i]);
+          const text = parts[i + 1]!;
+          const slug = /href="\/chansons\/([^"]+)"/.exec(text)?.[1] ?? unlinked[number];
+          if (number !== items.length + 1 || !slug) return original;
+          const label = labels[slug] ?? text.replace(/<[^>]+>/g, "").trim().replace(/\.$/, "");
+          items.push("<li>" + song(slug, label) + "</li>");
+        }
+        return '</p>\n<h2>Les trente chansons du récital</h2>\n<ol class="chatelet-repertoire">'
+          + items.join("\n") + '</ol>\n<p>';
+      })
+      .replace(/(?:<em class="song-title">)?La romance de Paris\s*<\/em>(?=, accompagnée)/i,
+        song("la-romance-de-paris", "La romance de Paris"))
+      .replace(/<em(?: class="song-title")?>Cadaquès<\/em>|(?<=, )Cadaquès(?=,)/i, song("cadaques", "Cadaquès"))
+      .replace(/<em(?: class="song-title")?>Les feux de la Saint[ -]Jean<\/em>|(?<=, )Les feux de la Saint[ -]Jean(?=,)/i,
+        song("les-feux-de-la-saint-jean", "Les feux de la Saint-Jean"))
+      .replace(/<em(?: class="song-title")?>Gruissan mes amours<\/em>|(?<=, )Gruissan mes amours(?=,)/i,
+        song("gruissan-mes-amours", "Gruissan mes amours"))
+      .replace(/«\s*Boum\s*»|"Boum"(?= en 1938)/g, song("boum", "Boum !"))
+      .replace(/LA SALLE AUSSI A FAIT ["«]BOUM\s*!["»]\s*<\/strong><\/p>/i,
+        "La salle aussi a fait " + song("boum", "Boum !") + "</strong></p>")
+      .replace(/"La vie qui va"(?= comme elle va)/i, song("la-vie-qui-va", "La vie qui va"))
+      .replace(/Jeunes années(?=<em> nous rendent)/i, song("mes-jeunes-annees", "Jeunes années"))
+      .replace(/<em>Mes jeunes années<\/em>/gi, song("mes-jeunes-annees", "Mes jeunes années"))
+      .replace(/(?:‘’|["«])\s*(?:<em class="song-title">)?(À|A) la porte du garage(?:<\/em>)?\s*(?:’’|["»])/gi,
+        song("a-la-porte-du-garage", "À la porte du garage"))
+      .replace(/‘’(<em class="song-title"><a href="\/chansons\/a-la-porte-du-garage">[^<]+<\/a><\/em>)’’/g, "$1")
+      .replace(/chanté (?:<em class="song-title">)?Verlaine(?:<\/em>)?(?=\s+\?)/i,
+        "chanté " + song("verlaine", "Verlaine"))
+      .replace(/"route enchantée"(?=, dans un)/i, song("la-route-enchantee", "route enchantée"))
+      .replace(/"jardin extraordinaire"(?=\.<\/p>)/i, song("le-jardin-extraordinaire", "jardin extraordinaire"))
+      .replace(/Normalement Y[’']a d[’']la joie(?= est la dernière chanson)/i, "Normalement " + song("y-a-d-la-joie", "Y’a d’la joie"));
+  } else {
+    formatted = formatted.replace(/du film "Goldfinger"/i, "du film <cite>Goldfinger</cite>");
+  }
+  formatted = formatted.replace(/<a href="\/chansons\/([^"]+)">([\s\S]*?)<\/a>/g, (_anchor, slug: string, inner: string) =>
+    song(slug, labels[slug] ?? inner.replace(/<\/?em\b[^>]*>/g, "").trim()));
+  return emphasizeSongLinks(formatted);
 }
 
 function hommage2001SongTitles(html: string): string {

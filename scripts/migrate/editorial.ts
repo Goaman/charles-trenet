@@ -4434,6 +4434,34 @@ ${montherlant}
       "chatelet.jpg": ["Lire l\u2019article du Monde sur la r\u00E9novation", "https://www.lemonde.fr/archives/article/1988/12/08/salle-reconstituee-acoustique-meilleure-le-chatelet-renove_4116207_1819218.html"],
       "telerama-chatelet.jpg": ["Lire l\u2019article du 14 d\u00E9cembre 1988", "https://www.telerama.fr/musique/en-1988-quand-trenet-faisait-boum-dans-telerama-6815342.php"],
     });
+
+    const thumbnail = /<figure\b[^>]*>\s*<img\b[^>]*\/chatelet-vignette\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const concert = /<figure\b[^>]*>\s*<img\b[^>]*\/chatelet-1988-1\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const portrait = intro.match(thumbnail)?.[0];
+    const scene = body.match(concert)?.[0];
+    if (portrait && scene) {
+      intro = intro.replace(thumbnail, () => scene);
+      body = body.replace(concert, () => portrait);
+    }
+
+    const facade = /<figure\b[^>]*>\s*<img\b[^>]*\/chatelet\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const theatre = '<figure class="article-figure">'
+      + cover("theatre-chatelet-facade-2022.jpg", "article-photo").replace('alt=""', 'alt="Façade du Théâtre du Châtelet sur la place du Châtelet à Paris"')
+      + '<figcaption>Le Théâtre du Châtelet, photographié en 2022.<br>'
+      + '<a href="https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_du_Ch%C3%A2telet_Fa%C3%A7ade_(cropped).jpg">Arthur Weidmann, Wikimedia Commons</a> · '
+      + '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Image redimensionnée.</figcaption></figure>';
+    body = body.replace(facade, () => theatre)
+      .replace(/<p><strong>\s*LE CHÂTELET NOUVEAU EST ARRIVÉ\s*<\/strong>\s*<br>/i,
+        '<h2>La réouverture du Châtelet</h2>\n<p>')
+      .replace(/(?=<p><strong>\s*TRENET : UN MARCHÉ NOIR ÉBLOUISSANT)/i,
+        '<p><a href="https://www.lemonde.fr/archives/article/1988/12/08/salle-reconstituee-acoustique-meilleure-le-chatelet-renove_4116207_1819218.html">Lire l’article du Monde sur la rénovation</a>.</p>\n')
+      .replace(/(?=<p>75 ANS ET TOUTES SES FOLIES)/i,
+        '<h2>Les échos dans la presse</h2>\n<p><a href="https://www.lemonde.fr/archives/article/1988/12/20/charles-trenet-au-chatelet-le-premier-chanteur-metis-francais_4121562_1819218.html">Lire le compte rendu du Monde sur les récitals</a>.</p>\n')
+      .replace(/<p><strong>\s*LA PREMIERE SUR EUROPE 1\s*<\/strong><br>/i, "<h2>La première sur Europe 1</h2>\n<p>")
+      .replace(/<p><strong>\s*LE COMMENTAIRE DE PIERRE BOUTEILLER SUR FRANCE INTER\s*<\/strong><\/p>/i,
+        "<h2>Le commentaire de Pierre Bouteiller sur France Inter</h2>")
+      .replace(/<p><strong>\s*LIRE PROCHAINEMENT\s*:<\/strong>[\s\S]*?<\/p>/i,
+        '<p><a href="/articles/146-1989-un-punch-d-enfer-au-palais-des-congres">Lire la suite sur le récital au Palais des Congrès en 1989</a>.</p>');
   }
   if (id === 142) {
     body = [presentDvdEditions(intro).trim(), body].filter(Boolean).join("\n");
