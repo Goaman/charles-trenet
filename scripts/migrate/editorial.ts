@@ -3888,7 +3888,91 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 500, 601), captions);
   }
   if (id === 135) {
-    intro = intro.replace(/<p>ENTENDRE la voix de l'auteur réciter [^\n]*?<\/p>/, "");
+    const captions = {
+      "charles-poete.jpg": "Charles Trenet à sa table, devant un vase de fleurs.",
+      "lettre-bonheur.jpg": "Dédicace à Charles Trenet en témoignage d’amitié.",
+      "dedidace-max-jacob.jpg": "Dédicace manuscrite de Max Jacob à Charles Trenet.",
+      "poeme-femme-soucis.jpg": "Fragment d’un texte de Charles Trenet reproduit dans Paris, des rues et des chansons.",
+      "lettre-fouchet.jpg": "Lettre manuscrite de Max-Pol Fouchet sur la poésie de Charles Trenet.",
+      "lettre-soupault.jpg": "Lettre manuscrite de Philippe Soupault à propos de Charles Trenet.",
+      "lettre-montherlant2.jpg": "Lettre d’Henry de Montherlant à Charles Trenet, Alger, 3 mars 1933.",
+      "la-priere-des-prisonniers2.jpg": "Manuscrit de La prière des prisonniers.",
+      "texte-crepuscule.jpg": "Manuscrit de Crépuscule, sur papier à en-tête de Nogent-sur-Marne.",
+      "quel-est-mon-destin2.jpg": "Quel est mon destin ? Manuscrit de l’examen d’entrée de Trenet à la Sacem, le 24 janvier 1933.",
+      "recueil-poesie.jpg": "Avant-propos d’un recueil de poésie manuscrit de Charles Trenet, dédié à sa mère.",
+      "lettre-paul-fort.jpg": "Hommage manuscrit signé Paul Fort.",
+    };
+    const documents = new Map(
+      [...(intro + body).matchAll(/<img\b[^>]*\ssrc="\/media\/([^"]+)"[^>]*>/gi)].map(([image, file]) => [file, image]),
+    );
+    const browse = (files: (keyof typeof captions)[], links: Record<string, [string, string]> = {}) => {
+      const images = files.map((name) => {
+        const image = (documents.get(name) ?? "").replace(/\sclass="[^"]*"/, "");
+        return name === "lettre-montherlant2.jpg"
+          ? image.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(11.6% 51% 2.4% 0)" ')
+          : image;
+      });
+      return presentArticlePhotos("<p>" + images.join("") + "</p>", captions, links);
+    };
+
+    const songNames: Record<string, [string, string?]> = {
+      "/chansons/sans-famille": ["Sans famille", "Scène de famille"],
+      "/chansons/la-famille-musicienne": ["La famille musicienne", "Famille"],
+      "/chansons/les-corbeaux": ["Les corbeaux"],
+    };
+    const poems: string[] = [];
+    const songs: string[] = [];
+    for (const [, href, label] of body.matchAll(/<a href="(\/(?:textes|chansons)\/[^"]+|\/articles\/113-noel-un-poeme-inedit)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      if (!href || !label) continue;
+      const title = label.replace(/<[^>]+>/g, "").trim();
+      if (!title) continue;
+      const song = songNames[href];
+      if (song) {
+        const [name, oldTitle] = song;
+        const alternate = oldTitle ? " <small>(" + oldTitle + ")</small>" : "";
+        songs.push(`<li><em class="song-title"><a href="${href}">${name}</a></em>${alternate}</li>`);
+      } else {
+        const poem = href === "/textes/ma-poesie" ? "Ma poésie" : title.replace(/\s+\?/g, " ?");
+        poems.push(`<li><a href="${href}">${poem}</a></li>`);
+      }
+    }
+
+    intro = '<p>Parmi les textes de Charles Trenet, certains ont été écrits comme des poèmes. '
+      + '<a href="/textes/quel-est-mon-destin"><cite>Quel est mon destin ?</cite></a> date de son examen d’entrée à la Sacem, en janvier 1933. '
+      + 'La même année, il dédie <a href="/textes/jeunesse"><cite>Jeunesse</cite></a> à Henry de Montherlant. '
+      + 'Le poème paraît dans le <cite>Mercure de France</cite>.</p>\n'
+      + browse(["charles-poete.jpg"]);
+    const letters = browse(["lettre-fouchet.jpg", "lettre-soupault.jpg"], {
+      "lettre-fouchet.jpg": ["Lire la lettre de Max-Pol Fouchet", "/textes/lettre-de-max-pol-fouchet"],
+      "lettre-soupault.jpg": ["Lire la lettre de Philippe Soupault", "/textes/lettre-de-philippe-soupault"],
+    });
+    const montherlant = browse(["lettre-montherlant2.jpg"]).replace('class="article-figure"', 'class="article-figure montherlant-letter"');
+    body = `<h2>Poèmes et autres textes</h2>
+<ul class="poem-index">${poems.join("\n")}</ul>
+<h2>Chansons</h2>
+<ul>${songs.join("\n")}</ul>
+<h2>Manuscrits et recueil</h2>
+${browse(["quel-est-mon-destin2.jpg"], {
+  "quel-est-mon-destin2.jpg": ["Voir le dossier du musée de la Sacem", "https://musee.sacem.fr/index.php/ExhibitionCMS/Chroniques/SimpleExhibitions?id=160"],
+})}
+${browse(["la-priere-des-prisonniers2.jpg", "texte-crepuscule.jpg"], {
+  "la-priere-des-prisonniers2.jpg": ["Lire La prière des prisonniers", "/textes/la-priere-des-prisonniers"],
+  "texte-crepuscule.jpg": ["Lire Crépuscule", "/textes/crepuscule"],
+})}
+${browse(["recueil-poesie.jpg", "poeme-femme-soucis.jpg"])}
+<h2>Lettres et dédicaces</h2>
+${letters}
+${browse(["dedidace-max-jacob.jpg", "lettre-bonheur.jpg", "lettre-paul-fort.jpg"])}
+${montherlant}
+<details class="poem-letter-transcription">
+<summary>Lire la lettre d’Henry de Montherlant</summary>
+<blockquote>
+<p>Mon cher camarade,</p>
+<p>Une croisière en Méditerranée en m’empêchant d’être joint plus tôt par votre lettre et celle de M. Frantz Jourdain a retardé aussi ma réponse et ma joie de vous lire.</p>
+<p>Votre poème est certainement d’un beau poète. J’en ai aimé le sentiment et le mouvement, surtout dans sa seconde partie. Il est charmant que vous ayez pensé à me le dédier.</p>
+<p>Je vous remercie encore, et en bel espoir d’un bel avenir, je me dis votre dévoué,<br>Henry de Montherlant<br>Alger, 3 mars 1933</p>
+</blockquote>
+</details>`;
   }
   if (id === 136) {
     intro = presentArticlePhotos(intro, rondPoint1981Captions);
