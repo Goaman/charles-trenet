@@ -3481,7 +3481,50 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     );
   }
   if (id === 116) {
-    body = presentAccompanistPhotos(body);
+    const people = [
+      ["Guy Luypaerts", "guy-luypaerts"],
+      ["Léo Chauliac", "leo-chauliac"],
+      ["Henri Leca", "henri-leca"],
+      ["Albert Lasry", "albert-lasry"],
+      ["Norbert Glanzberg", "norbert-glanzberg"],
+      ["Freddy Lienhart", "freddy-lienhart"],
+      ["Christian Rémy", "christian-remy"],
+      ["Roger Pouly", "roger-pouly"],
+      ["Jacques Lalue", "jacques-lalue"],
+      ["Pierre Nicolas", "pierre-nicolas"],
+      ["Alphonse Masselier", "alphonse-masselier"],
+      ["Pierre Spiers", "pierre-spiers"],
+    ] as const;
+    const sections = new Map(people.map(([name, anchor]) => [name.toUpperCase(), `<h2 id="${anchor}">${name}</h2>`]));
+    const portrait = '<p><img src="/media/charles-piano-1936.jpg" width="503" height="312" alt="" loading="lazy" decoding="async"></p>';
+    intro = intro
+      .replace(/<img\b[^>]*\ssrc="\/media\/piano-vignette\.jpg"[^>]*>/i, "")
+      .replace(/<em>\s*<strong>par Elisabeth Duncker, avec la collaboration de Jean Séraphin<\/strong>\s*<\/em>/i,
+        "<small><em>Par Elisabeth Duncker, avec la collaboration de Jean Séraphin</em></small>")
+      .replace(/<blockquote>\s*Guy Luypaerts,[\s\S]*?<\/blockquote>\s*(?:<p>\s*\.\.\.\s*<\/p>)?/i, () =>
+        '<nav aria-label="Les accompagnateurs"><ul class="accompanist-index">'
+        + people.map(([name, anchor]) => `<li><a href="#${anchor}">${name}</a></li>`).join("\n") + '</ul></nav>');
+    intro = presentArticlePhotos(portrait + "\n" + intro, {
+      "charles-piano-1936.jpg": "Charles Trenet au piano.",
+    });
+    if (!body.includes('<figure class="article-figure">')) body = presentAccompanistPhotos(body);
+    body = body
+      .replace(/<p>\s*<strong>([^<]+)<\/strong>/gi, (original, name: string) => {
+        const heading = sections.get(name);
+        return heading ? heading + '\n<p>' + people.find(([label]) => label.toUpperCase() === name)![0] : original;
+      })
+      .replace(/(?=<p>Son successeur fut <strong>ALPHONSE MASSELIER)/i, sections.get("ALPHONSE MASSELIER") + "\n")
+      .replace(/(?=<p>Il convient de mentionner ici aussi <strong>PIERRE SPIERS)/i, sections.get("PIERRE SPIERS") + "\n")
+      .replace(/<strong>ALPHONSE MASSELIER<\/strong>/gi, "Alphonse Masselier")
+      .replace(/<strong>PIERRE SPIERS<\/strong>/gi, "Pierre Spiers")
+      .replace(/<blockquote>\.\s*<br\s*\/?>\s*/i, "<blockquote>")
+      .replace(/<\/blockquote>\.\s*<br\s*\/?>\s*(Depuis,[\s\S]*?)(?=\s*<p>)/i, "</blockquote>\n<p>$1</p>")
+      .replace(/<img\b[^>]*\ssrc="\/media\/luypaerts-remy\.jpg"[^>]*>/i,
+        (image) => image.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 0 11.5% 0)" '))
+      .replaceAll("Affiche d’un récital de Charles Trenet.", "Affiche d’un récital de Charles Trenet à Londres, avec Norbert Glanzberg annoncé au piano.");
+    body = largerImage(body, "leo-chauliac-charles-trenet.png", "chauliac-trenet.jpg", 255, 410)
+      .replace(/\s*<p><\/p>/g, "");
+    body = formatAccompanistSongs(body);
   }
   if (id === 117) {
     const portraits = {
@@ -4736,6 +4779,52 @@ const accompanistCaptions: Record<string, string> = {
   "album-spiers.jpg": "Pochette de Nos jeunes années, par Pierre Spiers et son orchestre.",
   "alhambra-03.jpg": "Pierre Spiers à l’Alhambra, en 1958.",
 };
+
+function formatAccompanistSongs(body: string): string {
+  const songs = [
+    ["Près de toi mon amour", "pres-de-toi-mon-amour"],
+    ["Deux mots à l’oreille", "deux-mots-a-l-oreille"],
+    ["La folle complainte", "la-folle-complainte"],
+    ["La chanson de l’ours", "la-chanson-de-l-ours"],
+    ["Liberté", "liberte"],
+    ["Marie Marie", "marie-marie", "Marie-Marie"],
+    ["Bonsoir, jolie madame", "bonsoir-jolie-madame", "Bonsoir jolie madame"],
+    ["Que reste-t-il de nos amours ?", "que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours"],
+    ["La mer", "la-mer"],
+    ["La cigale et la fourmi", "la-cigale-et-la-fourmi"],
+    ["Douce France", "douce-france"],
+    ["Ding, dong", "ding-dong", "Ding-Dong"],
+    ["France dimanche", "france-dimanche"],
+    ["Revoir Paris", "revoir-paris"],
+    ["Une noix", "une-noix"],
+    ["N’y pensez pas trop", "n-y-pensez-pas-trop"],
+    ["Ma maison", "ma-maison"],
+    ["Mon vieux ciné", "mon-vieux-cine"],
+    ["Boum !", "boum", "Boum !"],
+    ["Une dame qui joue là-haut", "une-dame-qui-joue-la-haut"],
+    ["Rome", "rome"],
+    ["Rendez-vous sur la tour Eiffel", "rendez-vous-sur-la-tour-eiffel"],
+    ["Rêver", ""], ["Libellule", ""], ["Métamorphose", ""], ["Monde", ""],
+  ] as const;
+  const titleKey = (name: string) => name.toLowerCase().replace(/'/g, "’").replace(/\s+/g, " ");
+  const titles = new Map<string, string>();
+  for (const [title, slug, alias] of songs) {
+    const label = slug ? `<a href="/chansons/${slug}">${title}</a>` : title;
+    const markup = `<em class="song-title">${label}</em>`;
+    titles.set(titleKey(title), markup);
+    if (alias) titles.set(titleKey(alias), markup);
+  }
+  const escaped = [...titles.keys()].sort((a, b) => b.length - a.length)
+    .map((key) => key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[\\s\\u00a0\\u202f]+").replace(/’/g, "['’]"));
+  const names = new RegExp(`(?<!\\p{L})(?:${escaped.join("|")})(?!\\p{L})`, "giu");
+  return body.replace(/<em>([\s\S]*?)<\/em>/gi, (original, content: string) => {
+    const plain = content.replace(/<a href="\/chansons\/[^"]+">([^<]+)<\/a>/gi, "$1");
+    if (/<[^>]*>/.test(plain)) return original;
+    const separators = plain.replace(names, "");
+    if (separators === plain || !/^[\s,.]*$/.test(separators)) return original;
+    return plain.replace(names, (title) => titles.get(titleKey(title)) ?? title);
+  });
+}
 
 function presentAccompanistPhotos(body: string): string {
   const christian = /<p>\s*<strong>CHRISTIAN RÉMY<\/strong>[\s\S]*?<\/p>/i;
