@@ -4756,6 +4756,7 @@ ${montherlant}
       .replace(/<p><strong>(Un poète sur la 2)<\/strong><\/p>/i, "<h3>$1</h3>")
       .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/narbonne-1991-plaque\.jpg")/i,
         "<h2>L’avenue Charles Trenet en 1991</h2>\n$1");
+    body = presentNarbonneConcertArchives(body);
   }
   if (id === 153) {
     const portrait = /<img\b[^>]*\ssrc="\/media\/vignette-lyon-charbonieres\.jpg"[^>]*>/i.exec(intro)?.[0];
@@ -5782,6 +5783,21 @@ const adieuPoeteCaptions: Record<string, string> = {
   "adieu4.jpg": "« L’adieu à Trenet », coupure de presse sur l’hommage à la Madeleine.",
   "obseques-charles-trenet-narbonne-2001.jpg": "L’hommage au cimetière de l’Ouest, à Narbonne, le 26 février 2001. Photo de Christophe Barreau, archives de L’Indépendant.",
 };
+
+export function presentNarbonneConcertArchives(body: string): string {
+  const townHall = '<figure class="article-figure">'
+    + '<img class="article-photo" src="/media/narbonne-hotel-de-ville-descouens.jpg" width="1280" height="1293"'
+    + ' alt="Façade de l’hôtel de ville de Narbonne et tour du palais des Archevêques" loading="lazy" decoding="async">'
+    + '<figcaption>Le palais des Archevêques, sur la place de l’Hôtel de Ville où se tient le gala du 7 août 1971. Photo de 2017, redimensionnée.<br>'
+    + '<a href="https://commons.wikimedia.org/wiki/File:Palais_des_Archev%C3%AAques_de_Narbonne.jpg">Didier Descouens, Wikimedia Commons</a> · '
+    + '<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></figcaption></figure>';
+  return body
+    .replace(/(<h2>Des sentiments mélangés \?<\/h2>)(?!\s*<figure)/, "$1\n" + townHall)
+    .replace(/https:\/\/lcp\.fr\/presse\/communiques-de-presse\/rembob-ina-charles-trenet-un-poete-sur-la-deux-1971-mardi-11-aout-a/,
+      "https://lcp.fr/programmes/rembob-ina/charles-trenet-un-poete-sur-la-deux-1971-430468")
+    .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/narbone-independant-annif\.jpg"[^>]*>[^]*?<\/figure>)(?!\s*<p><a)/,
+      '$1\n<p><a href="https://www.youtube.com/watch?v=MGYeN40Y0bA">Voir le concert de Narbonne du 18 mai 1991</a> (film d’archives diffusé par Écran Local).</p>');
+}
 
 const narbonneMonAmieCaptions: Record<string, string> = {
   "maison-natale-charles-trenet-narbonne.jpg": "La maison natale de Charles Trenet à Narbonne, en 2014. Photo redimensionnée.",

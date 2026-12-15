@@ -21,6 +21,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 145) return legrandSongTitles(field, source);
   if (id === 146) return palaisCongresSongTitles(field, source);
   if (id === 150 && field === "body") return adieuPoeteSongTitles(source);
+  if (id === 152 && field === "body") return narbonneMonAmieSongTitles(source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -375,6 +376,27 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function narbonneMonAmieSongTitles(html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  return emphasizeSongLinks(html
+    .replace(/«\s*Le visage de l’amour\s*»/g, song("le-visage-de-l-amour", "Le visage de l’amour"))
+    .replace(/«\s*Mam’zelle Clio\s*»/g, song("mam-zelle-clio", "Mam’zelle Clio"))
+    .replace(/«\s*Boum\s*»\.?|<a href="\/chansons\/boum">Boum<\/a>(?:<\/em>\.(?=<\/p>))?/g, (original) =>
+      song("boum", "Boum !") + (original.endsWith("</em>.") ? "</em>" : ""))
+    .replace(/«\s*Fidèle\s*»(?= chante-t-il)/, song("fidele", "Fidèle"))
+    .replace(/«\s*le bal de la nuit\s*»/i, song("au-bal-de-la-nuit", "le bal de la nuit"))
+    .replace(/»\s*Il y avait\s*»/, song("il-y-avait-des-arbres", "Il y avait"))
+    .replace(/(?<=flots enchantés d’une )Mer/, song("la-mer", "Mer"))
+    .replace(/«\s*La mer\s*»/gi, song("la-mer", "La mer"))
+    .replace(/«\s*Y a d’la joie\s*»(?= Pour la)/, song("y-a-d-la-joie", "Y’a d’la joie"))
+    .replace(/«\s*Un grillon dans la maison\s*»/i, song("y-a-un-grillon-dans-la-maison", "Un grillon dans la maison"))
+    .replace(/«\s*Ma sœur n’oubliez pas\s*»|<a href="\/chansons\/ma-soeur-n-oubliez-pas">Ma soeur, n’oubliez pas<\/a>/gi,
+      song("ma-soeur-n-oubliez-pas", "Ma sœur, n’oubliez pas"))
+    .replace(/«\s*L’oiseau des vacances\s*»/gi, song("l-oiseau-des-vacances", "L’oiseau des vacances"))
+    .replace(/(?<=<figcaption>Une fresque narbonnaise rend hommage à Charles Trenet et à la chanson )Narbonne mon amie/,
+      song("narbonne-mon-amie", "Narbonne mon amie")));
 }
 
 function adieuPoeteSongTitles(html: string): string {
