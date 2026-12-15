@@ -4782,6 +4782,7 @@ ${montherlant}
       .replace(/<p><strong>CHARLES TRENET À BOULOGNE-SUR-MER, le 28 mars 1964<\/strong><\/p>/i, "<h2>Charles Trenet à Boulogne-sur-Mer, le 28 mars 1964</h2>")
       .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/casino-(?:lyon-charbonnieres|boulogne-1960)\.jpg"[\s\S]*?<\/figure>)\s*(<h2>[^<]+<\/h2>)/gi,
         "$2\n$1");
+    [intro, body] = presentRevuePresse1964Archives(intro, body);
   }
   if (id === 154) {
     intro = intro.replace(/(<strong>LE 19 MAI 1993<\/strong>)\s*(?:&gt;|>)/i, "$1");
@@ -5814,6 +5815,20 @@ const narbonneMonAmieCaptions: Record<string, string> = {
   "narbone-independant-annif.jpg": "Charles Trenet présente le numéro de L’Indépendant qui lui souhaite son anniversaire.",
   "maison-trenet-narbonne.jpg": "Dépliant de la Maison Charles Trenet à Narbonne.",
 };
+
+export function presentRevuePresse1964Archives(intro: string, body: string): [string, string] {
+  const theatre = '<figure class="article-figure">'
+    + cover("theatre-jeu-de-paume-aix-2026.jpg", "article-photo").replace('alt=""', 'alt="Façade du théâtre du Jeu de Paume, rue de l’Opéra à Aix-en-Provence"')
+    + '<figcaption>Le théâtre du Jeu de Paume, ancien théâtre municipal d’Aix-en-Provence, photographié en 2026.<br>'
+    + '<a href="https://commons.wikimedia.org/wiki/File:Aix-en-Provence_Rue_de_l_Opera_21_theatre.jpg">JiriMatejicek, Wikimedia Commons</a> · '
+    + '<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · Photo redimensionnée.</figcaption></figure>';
+
+  return [
+    intro.replace(/(<h2>Charles Trenet à Aix-en-Provence les 21 et 22 février 1964<\/h2>)(?=\s*<p>)/, "$1\n" + theatre),
+    body.replace(/(?=<h2>Charles Trenet à Nice le 13 mars 1964<\/h2>)/,
+      '<p><a href="https://www.memoire-sexualites.org/wp-content/uploads/2015/07/Charles-Trenet-et-Aix.pdf">Consulter le dossier de Mémoire des sexualités sur la rentrée de Trenet à Aix</a> (PDF).</p>\n'),
+  ];
+}
 
 const revuePresse1964Captions: Record<string, string> = {
   "france-dimanche-2.jpg": "« Vous m’avez rendu la joie de vivre », le retour de Charles Trenet sur scène à Aix-en-Provence dans France Dimanche.",
