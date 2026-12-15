@@ -3659,7 +3659,44 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 119) {
     intro = presentArticlePhotos(intro, olympiaCaptions);
-    body = presentArticlePhotos(largerImage(body, "cd-olympia-1956.jpg", "discographie-olympia-1956.jpg", 360, 347), olympiaCaptions);
+    body = largerImage(body, "cd-olympia-1956.jpg", "discographie-olympia-1956.jpg", 360, 347);
+    body = largerImage(body, "programme-olympia.jpg", "programme-olympia-1956.jpg", 282, 350);
+    body = presentArticlePhotos(body, olympiaCaptions)
+      .replace(/<p><strong>UN ART D’ENFANCE<\/strong><\/p>/i, "<h3>Un art d’enfance</h3>")
+      .replace(/<p><strong>ÉNORME AFFLUENCE À L’OLYMPIA<\/strong><\/p>/i, "<h2>1955, une salle comble</h2>")
+      .replace(/<p><strong>LE TRENET 1955 UN BON CRU<\/strong><\/p>/i, "<h3>Le Trenet 1955, un bon cru</h3>")
+      .replace(/<p><strong>UN NOUVEAU TRENET ÉGAL À LUI-MÊME<\/strong><\/p>/i, "<h2>1956, le récital enregistré</h2>")
+      .replace(/<p><strong>LE MIRACLE TRENET<\/strong><\/p>/i, "<h3>Le miracle Trenet</h3>")
+      .replace(/<p><strong>CHARLES TRENET FAIT «\s*BOUM\s*» À L’OLYMPIA<\/strong><\/p>/i,
+        "<h3>Charles Trenet fait « Boum » à l’Olympia</h3>")
+      .replace(/<p><strong>\*{3}Lire prochainement\s*:[\s\S]*?<\/p>/i,
+        '<p><a href="/articles/120-1958-charles-trenet-a-l-alhambra-maurice-chevalier-main-dans-la-main">Lire la suite sur les récitals de 1958 à l’Alhambra</a>.</p>')
+      .replace(/(?=<hr\s*\/?>\s*<div class="article-book-covers [^"]+">\s*<figure[^>]*>\s*<img[^>]*\/bruno-coquatrix-2\.jpg)/i,
+        '<p>L’enregistrement du récital figure dans le <a href="https://www.fremeaux.com/fr/3859-1209-charles-trenet-integrale-vol-12-1956-1959-3448960209229-fa092.html">volume 12 de l’Intégrale Frémeaux &amp; Associés</a>.</p>\n');
+    const opening = /<figure\b[^>]*>\s*<img\b[^>]*\/affiche-kiffer\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const press = /<figure\b[^>]*>\s*<img\b[^>]*\/olympia-1954\.jpg"[^>]*>[\s\S]*?<\/figure>/i;
+    const poster = opening.exec(intro)?.[0];
+    const clipping = press.exec(body)?.[0];
+    if (poster && clipping) {
+      intro = intro.replace(opening, () => clipping);
+      body = body.replace(press, () => "<h2>1954, la rentrée à l’Olympia</h2>\n" + poster);
+    }
+    const crops: Record<string, string> = {
+      "affiche-kiffer.jpg": "0 6.7% 4.5% 0",
+      "olympia-1954-premiere.jpg": "0 5.41% 6.3% 0",
+      "olympia-1955.jpg": "0 4% 8.5% 0",
+      "programme-olympia-1956.jpg": "0 0.8% 0.75% 0",
+    };
+    body = body.replace(/<img\b[^>]*\ssrc="\/media\/([^"]+)"[^>]*>/gi, (tag, filename: string) => {
+      const crop = crops[filename];
+      return crop ? tag.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(' + crop + ')" ') : tag;
+    });
+    intro = intro.replace(/<a href="#(coquatrix|pierre|besnard)"><strong>\(lire ici\)<\/strong><\/a>/g,
+      '<a href="#$1">(voir plus bas)</a>');
+    body = body
+      .replace(/<p><strong>Bruno Coquatrix \(1910-1979\)<\/strong>/i, '<p><strong id="coquatrix">Bruno Coquatrix (1910-1979)</strong>')
+      .replace(/<p><strong>L’abbé Pierre/i, '<p><strong id="pierre">L’abbé Pierre')
+      .replace(/<p>\(\*3\) <strong>Marie Besnard/i, '<p><strong id="besnard">Marie Besnard');
   }
   if (id === 120) {
     const poster = /<p><img\b[^>]*\ssrc="\/media\/affiche-kiffer-01\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
@@ -4971,13 +5008,13 @@ const olympiaCaptions: Record<string, string> = {
   "chanson-libert-de-paris.jpg": "Partition de Liberté de Paris, avec Charles Trenet et Guylaine Guy.",
   "chanson-les-coupeurs-de-bois.jpg": "Partition des Coupeurs de bois, aux éditions Raoul Breton.",
   "manuscrit-moi-j-aime.jpg": "Manuscrit de Moi, j’aime le music-hall.",
-  "olympia-1955.jpg": "Caricature de Charles Trenet et des artistes du spectacle de 1955.",
+  "olympia-1955.jpg": "Caricature de Charles Trenet, Guy Luypaerts, Guylaine Guy et Francis Blanche en 1955.",
   "programme-olympia-1955-02.jpg": "Couverture illustrée du programme de 1955.",
   "programme-olympia-1955-01.jpg": "Programme de 1955, avec l’orchestre de Guy Luypaerts en première partie.",
   "olympia-1956-01.jpg": "Charles Trenet au micro de l’Olympia en 1956. Photo de Bernard Vauclair.",
   "olympia-1956-05.jpg": "Charles Trenet sur scène, le chapeau à la main. Photo de Bernard Vauclair.",
   "olympia-1956-france-soir.jpg": "France Soir titre « Trenet triomphe à l’Olympia ». Article de Marcel Idzkowski.",
-  "programme-olympia.jpg": "Couverture du programme de l’Olympia en 1956.",
+  "programme-olympia-1956.jpg": "Couverture du programme de l’Olympia en 1956.",
   "arts-1956.jpg": "La revue Arts annonce « Charles Trenet fait boum à l’Olympia ».",
   "album-olympia-1956-01.jpg": "Pochette du microsillon Le Tour de chant de Charles Trenet.",
   "album-olympia-1956-02.jpg": "Encart du pressage original limité à 1 000 exemplaires.",

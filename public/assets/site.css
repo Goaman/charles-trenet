@@ -1106,6 +1106,12 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   margin-inline: auto;
 }
 .olympia-photos, .article-archive-photos { max-width: 36rem; margin-inline: auto; }
+[data-article="119"] .prose .article-figure img[src$="/discographie-olympia-1956.jpg"] { width: min(100%, 28rem); }
+[data-article="119"] .prose .article-figure img[src$="/olympia-1954-premiere.jpg"] + figcaption,
+[data-article="119"] .prose .article-figure img[src$="/olympia-1955.jpg"] + figcaption { margin-top: 0; }
+@media (max-width: 500px) {
+  [data-article="119"] .article-book-covers { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
 [data-article="141"] .article-archive-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
 [data-article="143"] .prose .article-figure img[src$="-albin-michel.jpg"] { max-height: 23rem; width: auto; }
 [data-article="143"] .prose .article-archive-photos img.article-photo {
