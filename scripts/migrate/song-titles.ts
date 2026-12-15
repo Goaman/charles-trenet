@@ -27,6 +27,10 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 156 && field === "body") return palais1993SongTitles(source);
   if (id === 157 && field === "body") return nuitDuJouetSongTitles(source);
   if (id === 158 && field === "body") return distinctionsSongTitles(source);
+  if (id === 160 && field === "body") return emphasizeSongLinks(source
+    .replace(/(<\/a><\/em>) ([.,])/g, "$1$2")
+    .replace(/(<figcaption>Premier feuillet du manuscrit )« Écoutez Radio Vocation », qui reprend le refrain de Y’a d’la joie\./,
+      '$1<em class="song-title">Écoutez Radio Vocation</em>, qui reprend le refrain de <a href="/chansons/y-a-d-la-joie">Y’a d’la joie</a>.'));
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 

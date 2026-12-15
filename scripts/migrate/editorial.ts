@@ -4958,6 +4958,7 @@ ${montherlant}
       "bleustein.jpg": ["L’histoire de Radio-Cité dans les archives de Publicis", "https://www.publicisgroupe.com/fr/le-groupe/Histoire"],
       "charles-abc.jpg": ["Les débuts du Fou chantant au musée de la Sacem", "https://musee.sacem.fr/index.php/ExhibitionCMS/Chroniques/SimpleExhibitions?id=160"],
     });
+    body = presentCanettiArchives(body);
   }
   if (id === 161) {
     const captions = {
@@ -6029,6 +6030,25 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentCanettiArchives(body: string): string {
+  const vocation = /<div class="article-book-covers article-archive-photos">\s*<figure[^>]*><img [^>]+src="\/media\/radio-vocation1\.jpg"[^]*?<\/div>/;
+  const manuscript = vocation.exec(body)?.[0];
+  const catalogue = '<figure class="article-figure"><img class="article-photo" src="/media/discographie-charles-et-johnny-1934.jpg" width="216" height="300" alt="Charles Trenet et Johnny Hess sur la couverture du catalogue Pathé d’avril 1934." loading="lazy" decoding="async">' +
+    '<figcaption>Le duo Charles et Johnny en couverture du catalogue Pathé d’avril 1934.<br><a href="/articles/73-si-tu-vas-a-paris">Lire la rencontre de Charles Trenet et Johnny Hess</a></figcaption></figure>';
+
+  if (manuscript) {
+    body = body.replace(vocation, "").replace(/(<p>La Fondation de la Vocation,.*?<\/p>)/,
+      (_paragraph, foundation: string) => foundation + "\n" + manuscript);
+  }
+  return body
+    .replace(/(<img class="article-photo")\s*(?:style="[^"]*"\s*)?(src="\/media\/bleustein\.jpg")/,
+      '$1 style="clip-path:inset(1.84% 2.38% 6.5% 2.86%)" $2')
+    .replace(/(<p>Trenet, je l'ai d'abord connu[^<]*<\/p>)(?!\s*<figure[^>]*><img[^>]*discographie-charles-et-johnny-1934\.jpg)/,
+      (_paragraph, testimony: string) => testimony + "\n" + catalogue)
+    .replace(/Extrait du livre de Jacques Canetti « On cherche jeune homme aimant la musique » [-–] Calmann-Lévy [-–] 1978\./,
+      'Extrait d’<cite>On cherche jeune homme aimant la musique</cite> de Jacques Canetti, Calmann-Lévy, 1978. <a href="https://jacques-canetti.com/rencontres/rencontre-avec-charles-trenet/">Lire le récit sur le site des Productions Jacques Canetti</a>.');
+}
 
 const canettiCaptions: Record<string, string> = {
   "jacques-canetti-1960.jpg": "Jacques Canetti à son bureau en 1960.",
