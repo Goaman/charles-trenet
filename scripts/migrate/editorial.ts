@@ -4489,6 +4489,7 @@ ${montherlant}
         "<h2>Son premier album</h2>\n$1")
       .replace(/(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/sevran-la-vie-sans-lui-albin-michel\.jpg"[\s\S]*?<\/figure>)\s*<p>PASCAL SEVRAN ÉCRIVAIN<br>/i,
         "<h2>Pascal Sevran écrivain</h2>\n$1\n<p>");
+    body = presentSevranArchives(body);
   }
   if (id === 144) {
     intro = intro
@@ -5595,6 +5596,16 @@ export function formatChateletInterviews(html: string): string {
             + pair("Christian Barbier", nextQuestion, "Jack Lang", nextAnswer)))
     .replace(/<p><em>\s*[-–]\s*((?:Charles Trenet, vous semblez|Ce soir, c’est la fin)[^]*?)<\/em>\s*<br>\s*[-–]\s*([^]*?)<\/p>/g,
       (_paragraph, question: string, answer: string) => pair("Antenne 2", question, "Charles Trenet", answer));
+}
+
+export function presentSevranArchives(html: string): string {
+  const portraits = /(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/elysees-1988\.jpg"[^>]*>[^]*?<\/figure>)\s*(<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/sevran-7jours\.jpg"[^>]*>[^]*?<\/figure>)/i;
+  const illustrated = html.includes('class="article-book-covers article-archive-photos sevran-portraits"')
+    ? html
+    : html.replace(portraits, '<div class="article-book-covers article-archive-photos sevran-portraits">$1\n$2</div>');
+  return illustrated
+    .replace(/(Les dix ans de La Chance aux chansons dans Télé 7 Jours, le 23 avril 1994\.)(?=<\/figcaption>)/,
+      '$1<br><a href="https://www.purepeople.com/media/archives-en-france-a-paris-charles-trenet-pascal-sevran-liza-minnelli-charles-aznavour-sur-le-plateau-de-l-emission-la-chance-aux-chansons-pour-le-dixieme-anniversaire-de-l-emission-le-5-avril-1994-C-bernard-leguay-via-bestimage_m7970758">Voir la photo du plateau du 5 avril 1994, Bernard Leguay / Bestimage</a>');
 }
 
 const sevranCaptions: Record<string, string> = {

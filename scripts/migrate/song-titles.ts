@@ -14,6 +14,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 137 && field === "body") return jubilee1987SongTitles(source);
   if (id === 138 && field === "body") return hommage2001SongTitles(source);
   if (id === 141) return chatelet1988SongTitles(field, source);
+  if (id === 143) return sevranSongTitles(field, source);
   const edits = byArticle.get(`${id}:${field}`);
   if (!edits) return id === 120 ? alhambraSongTitles(field, source) : source;
 
@@ -368,6 +369,30 @@ function olympiaEarlySongTitles(html: string): string {
     .replace(/(<figcaption>Partition de )Liberté de Paris/, "$1" + song("liberte-de-paris", "Liberté de Paris"))
     .replace(/<figcaption>Partition des Coupeurs de bois/, "<figcaption>Partition de " + song("les-coupeurs-de-bois", "Les coupeurs de bois"))
     .replace(/(<figcaption>Manuscrit de )Moi, j’aime le music-hall/, "$1" + song("moi-j-aime-le-music-hall", "Moi, j’aime le music-hall")));
+}
+
+function sevranSongTitles(field: Field, html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  if (field === "intro") {
+    return html
+      .replace(/présentateur de notamment <em>"La Chance aux <\/em>chansons"/i, "présentateur de <cite>La Chance aux chansons</cite>")
+      .replace("comme dans la chanson qu'il a écrite pour Dalida", 'comme dans <em class="song-title">Il venait d’avoir 18 ans</em>, qu’il a écrite pour Dalida');
+  }
+  return emphasizeSongLinks(html
+    .replace(/"Revoir Paris"|<a href="\/chansons\/revoir-paris">Revoir Paris<\/a>/i, song("revoir-paris", "Revoir Paris"))
+    .replace(/"La Mer"|<a href="\/chansons\/la-mer">La Mer<\/a>/i, song("la-mer", "La mer"))
+    .replace(/(?:<a href="\/chansons\/que-reste-t-il-de-nos-amours">)?Que reste-t-il de nos amours(?:\s*\?)?(?:<\/a>)?(?=<\/em> de Trenet)/i,
+      song("que-reste-t-il-de-nos-amours", "Que reste-t-il de nos amours ?"))
+    .replace(/"Y'a d'la joie"/i, song("y-a-d-la-joie", "Y’a d’la joie"))
+    .replace(/"Boum !"/i, song("boum", "Boum !"))
+    .replace(/"Il y avait des arbres"/i, song("il-y-avait-des-arbres", "Il y avait des arbres"))
+    .replace(/"Fidèle"(?=<em> à l’Olympia|<em> à l'Olympia)/i, song("fidele", "Fidèle"))
+    .replace(/du "Temps des cerises"/, "de la chanson " + song("le-temps-des-cerises", "Le temps des cerises"))
+    .replace(/<em>"J'ai dix ans"<\/em>/, '<em class="song-title">J’ai dix ans</em>')
+    .replace(/dont Vous étiez belle, madame,/, 'dont <em class="song-title">Vous étiez belle, madame</em>,')
+    .replace(/<em>La Chance aux chansons<\/em>(?= devant les caméras)/i, song("la-chance-aux-chansons", "La Chance aux chansons"))
+    .replace(/<em>"La Chance aux chansons"<\/em>|"La Chance aux chansons"/gi, "<cite>La Chance aux chansons</cite>")
+    .replace(/"(La Route enchantée|Je chante|Frédérica|Adieu Léonard)"(?=<em>)/g, "<cite>$1</cite>"));
 }
 
 function chatelet1988SongTitles(field: Field, html: string): string {
