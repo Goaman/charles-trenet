@@ -3929,6 +3929,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         "</em> <em>Trenet méconnu</em>, aux éditions Les Échappés.")
       .replace("<em>Trenet méconnu !</em>", "<em>Trenet méconnu</em> !");
     body = presentArticlePhotos(largerImage(body, "trenet-couve.jpg", "biblio-trenet-meconnu.jpg", 300, 361), epurationCaptions);
+    [intro, body] = presentEpurationDossier(intro, body);
   }
   if (id === 129) {
     intro = presentArticlePhotos(
@@ -6033,6 +6034,21 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentEpurationDossier(intro: string, body: string): [string, string] {
+  intro = largerImage(intro, "liberation-paris-hotel-de-ville-1944.jpg", "liberation-paris-hotel-de-ville-1944.jpg", 1280, 950);
+  const films = '<cite>Romance de Paris</cite>, <cite>Frédérica</cite>, <cite>Adieu Léonard</cite> et <cite>La Cavalcade des heures</cite>';
+  const poster = '<figure class="article-figure"><img class="article-photo" src="/media/film-romance-paris-affiche2-2017.jpg" width="220" height="300" alt="Affiche illustrée du film Romance de Paris." loading="lazy" decoding="async">' +
+    '<figcaption>Affiche de <cite>Romance de Paris</cite>, film de Jean Boyer sorti en 1941.<br><a href="https://www.cinematheque.fr/film/47083.html">Voir la fiche du film à la Cinémathèque française</a></figcaption></figure>';
+  body = body
+    .replace(/(?=<p>Lorsque la France entre en guerre)/, "<h2>Charles Trenet pendant l’Occupation</h2>\n")
+    .replace(/(<p>Démobilisé en août 1940[^]*?<\/p>)/, (paragraph) =>
+      paragraph.replace("<em>Romance de Paris</em>, <em>Frédérica</em>, <em>Adieu Léonard</em> et <em>La Cavalcade des heures</em>", films) + "\n" + poster)
+    .replace("<p><strong>LES FAITS REPROCHES</strong></p>", "<h2>Les faits reprochés</h2>")
+    .replace("<p><strong>PASSE SOUS SILENCE</strong><br>", "<h2>Passé sous silence</h2>\n<p>")
+    .replace("<p><strong>COUP DE THEÂTRE</strong><br>", "<h2>La décision finale</h2>\n<p>");
+  return [intro, body];
+}
 
 export function presentJaminTribute(intro: string, body: string): [string, string] {
   const personalPhotos = ["canigou-enneige-daussaint.jpg", "mer-canet-daussaint.jpg"];
