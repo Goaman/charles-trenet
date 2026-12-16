@@ -1227,7 +1227,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   width: min(100%, 16rem);
   max-height: none;
 }
-[data-article="123"] .prose .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: min(100%, 22rem); }
+[data-article="123"] .prose .article-archive-photos img.article-photo { width: auto; height: auto; max-width: 100%; }
 [data-article="146"] .prose .palais-congres-programme { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
@@ -1235,6 +1235,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 .recital-programme h4 { margin: .85em 0 .35em; }
 .recital-programme ol { margin: 0; padding-inline-start: 1.45em; }
 @media (max-width: 560px) {
+  [data-article="123"] .article-archive-photos,
   [data-article="120"] .article-archive-photos,
   [data-article="129"] .article-archive-photos:has(img[src$="/programme-olympia-71.jpg"]),
   [data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]),

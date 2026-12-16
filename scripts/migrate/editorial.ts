@@ -3808,6 +3808,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "mes-jeunes-annees-laffont-1978.webp": ["Voir la notice dans le catalogue des bibliothèques de Perpignan", "https://perpinianum.fr/Perpinianum/detailstatic.aspx?RSC_BASE=SYRACUSE&amp;RSC_DOCID=406222"],
     }).replace("Jean-Hugues Roy, Wikimedia Commons</a></figcaption>",
       'Jean-Hugues Roy, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></figcaption>');
+    body = presentMarieLouiseArchives(body);
   }
   if (id === 124) {
     const captions = {
@@ -6035,6 +6036,27 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentMarieLouiseArchives(body: string): string {
+  const houseAndPortrait = /(<figure class="article-figure"><img [^>]*src="\/media\/maison-natale-charles-trenet-narbonne\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]*src="\/media\/mme-trenet-benno-13\.jpg"[^]*?<\/figure>)/;
+  const magazineAndBook = /(<figure class="article-figure"><img [^>]*src="\/media\/radio-50-mme-trenet\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]*src="\/media\/mes-jeunes-annees-laffont-1978\.webp"[^]*?<\/figure>)/;
+  const gallery = '<div class="article-book-covers article-archive-photos">$1\n$2</div>';
+  return largerImage(body, "maison-natale-charles-trenet-narbonne.jpg", "maison-natale-charles-trenet-narbonne.jpg", 1080, 1440)
+    .replace(/(<img class="article-photo")\s*(?:style="[^"]*"\s*)?(src="\/media\/mme-trenet-elisabeth\.jpg")/,
+      '$1 style="clip-path:inset(0 4.64% 14% 0)" $2')
+    .replace(houseAndPortrait, gallery)
+    .replace(magazineAndBook, gallery)
+    .replace("<p><strong>Qui était Marie-Louise Trenet ?</strong></p>", "<h2>Qui était Marie-Louise Trenet ?</h2>")
+    .replace("<p><strong>TRENET ÉCRIVAIN </strong></p>", "<h2>Trenet écrivain</h2>")
+    .replace(/<p><strong>Bibliographie sommaire : <\/strong><br>(.*?)<\/p>/,
+      (_paragraph, references: string) => {
+        const archive = '<a href="https://www.qobuz.com/fr-fr/album/radioscopie-de-marie-louise-trenet-mere-de-charles-trenet-jacques-chancel-sentretient-avec-marie-louise-trenet/3760002141701">Entretien de Marie-Louise Trenet avec Jacques Chancel</a>, <cite>Radioscopie</cite>, 11 mai 1978, Ina Archives.';
+        const items = references.split(/<br>\s*\*/).map((reference) => reference.replace(/^\*/, "").trim()
+          .replace("« Mes jeunes années »", "<cite>Mes jeunes années</cite>")
+          .replace("Radioscopie de Jacques Chancel - 11 mai 1978", archive));
+        return "<h2>Bibliographie et archives</h2>\n<ul>" + items.map((item) => `<li>${item}</li>`).join("\n") + "</ul>";
+      });
+}
 
 export function presentCentenaryPoems(intro: string, body: string): [string, string] {
   const portrait = '<figure class="article-figure"><img class="article-photo" src="/media/trenet-bourges-1977.jpg" width="431" height="468" alt="Charles Trenet souriant, vu de profil." loading="lazy" decoding="async">' +

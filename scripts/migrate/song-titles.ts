@@ -21,6 +21,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 145) return legrandSongTitles(field, source);
   if (id === 146) return palaisCongresSongTitles(field, source);
   if ((id === 122 || id === 124) && field === "body") return emphasizeSongLinks(source);
+  if (id === 123) return emphasizeSongLinks(source);
   if (id === 150 && field === "body") return adieuPoeteSongTitles(source);
   if (id === 152 && field === "body") return narbonneMonAmieSongTitles(source);
   if (id === 153) return revuePresse1964SongTitles(field, source);
