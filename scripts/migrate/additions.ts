@@ -152,6 +152,19 @@ export const AGENDA_ADDITIONS: AgendaAddition[] = [
 <p><a href="https://www.jdbprod.org/calendrier-jdb/745-bruno-perren-chante-trenet-en-duo/2027-04-23-20-30.html" rel="noopener nofollow">Voir la fiche du spectacle publiée par la salle</a></p>`,
   },
   {
+    id: 109,
+    title: "France, Paris - Jazz & Goûter fête la grande chanson française, de Trenet à Brassens",
+    event_date: "2027-02-21T10:00:00.000Z", // Première séance à 11 h à Paris
+    url: null,
+    body_html: () => `
+<p><strong>Dimanche 21 février 2027 à 11 h, 15 h et 17 h</strong><br>Le Sunset, 60 rue des Lombards, 75001 Paris.</p>
+<figure class="float-right"><img class="article-photo" src="/media/jazz-gouter-saison-19.jpg" width="222" height="222" alt="Jazz &amp; Goûter, saison 19 — un enfant assis sur un saxophone" loading="lazy" decoding="async"><figcaption><a href="https://www.jds.fr/paris/concerts/jazz/jazz-et-gouter-fete-la-grande-chanson-francaise-de-trenet-a-brassens-1894632_A" rel="noopener nofollow">Visuel de l’annonce sur JDS</a></figcaption></figure>
+<p>Le Matthieu Boré Quartet fait swinguer les chansons de Charles Trenet et de Georges Brassens pour un concert en famille.</p>
+<p>Concert conseillé dès 2 à 3 ans. Chaque séance dure de 50 à 60 minutes. Les portes ouvrent une demi-heure avant le concert.</p>
+<p>Tarifs du club : 16 € par personne, 10 € pour les moins de 2 ans. Goûter en supplément sur place (5 €).</p>
+<p><a href="https://billetterie.sunset-sunside.com/event/873972-jazz-gouter-fete-la-grande-chanson-francaise-de-trenet-a-brassens-avec-matthieu-bore-quartet" rel="noopener nofollow">Choisir une séance et réserver au Sunset</a></p>`,
+  },
+  {
     id: 108,
     title: "France, Saint-Vit - Trenet à nouveau !",
     event_date: "2026-12-06T17:00:00.000Z", // 18 h in Saint-Vit
