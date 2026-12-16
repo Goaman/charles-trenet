@@ -1567,7 +1567,7 @@ a.song-title:hover { color: var(--red); text-decoration: underline; }
   width: 100%;
   height: 20rem;
   max-height: none;
-  object-fit: contain;
+  object-fit: scale-down;
   mix-blend-mode: normal;
 }
 .dvd-image-credit { font: .78rem/1.35 var(--ui); }
@@ -1581,4 +1581,5 @@ a.song-title:hover { color: var(--red); text-decoration: underline; }
   [data-article="142"] .prose .dvd-edition .fiche-text { grid-column: 1; }
   [data-article="142"] .prose .dvd-cover img.fiche-cover { width: min(100%, 14rem); }
 }
-[data-article="142"] .prose .dvd-cover img[src$="/dvd-chanteurs-de-toujours-coffret.jpg"] { object-fit: cover; }
+[data-article="142"] .prose .dvd-edition .dvd-cover img.fiche-cover { max-width: 100%; }
+.dvd-edition details :is(ol, ul) { padding-inline-start: 1.8rem; font-size: .94rem; }

@@ -55,6 +55,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
     end = edit.end;
   }
   const result = segments.join("") + source.slice(end);
+  if (id === 142 && field === "body") return dvdSongTitles(result);
   if (id === 162) return liveInParisSongTitles(result);
   if (id === 57 && field === "body") return integrale6SongTitles(result);
   if (id === 58 && field === "body") return lesMotsDeTrenetSongTitles(result);
@@ -71,6 +72,53 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 129 && field === "body") return olympia1971SongTitles(result);
   if (id === 131 && field === "body") return olympia1975SongTitles(result);
   return result;
+}
+
+export function dvdSongTitles(html: string): string {
+  const song = (title: string, slug?: string) =>
+    `<em class="song-title">${slug ? `<a href="/chansons/${slug}">${title}</a>` : title}</em>`;
+
+  function track(line: string): string {
+    const parts = /^(.+?) (?:-|:) (.+)$/.exec(line);
+    if (!parts) return line;
+    const [, artist, title] = parts;
+    const label = title === "Revoir Paris" ? song(title, "revoir-paris")
+      : title!.startsWith("<em") ? title : song(title!);
+    return `${artist} – ${label}`;
+  }
+
+  function program(text: string): string {
+    const items = text.replace(/<\/?strong>/g, "").replace(/"$/, "")
+      .split(/\d{1,2}(?:- |\. | - )/).slice(1)
+      .map(line => track(line.trim().replace(/,$/, "")));
+    return `<details><summary>Programme</summary><ol><li>${items.join("</li><li>")}</li></ol></details>`;
+  }
+
+  return html
+    .replace("Revoir Pars /", song("Revoir Paris", "revoir-paris") + " /")
+    .replace("C'est un jardin extraordinaire /", song("Le jardin extraordinaire", "le-jardin-extraordinaire") + " /")
+    .replace("Le Jardinier qui boite /", song("Le jardinier qui boite") + " /")
+    .replace("nom</a></em> ? / Dors petit frère /", "nom ?</a></em> / " + song("Dors petit frère") + " /")
+    .replace(/«\s*Fanfan\s*»/, song("Fanfan"))
+    .replace("</em>-, ensuite", "</em>, ensuite")
+    .replace(/(Télé-chansons, volume 5<\/h3>[\s\S]*?<h4>Présentation<\/h4>\s*)<p>[^]*?<\/p>/,
+      `$1<p>Charles Trenet interprète ${song("Route nationale 7", "route-nationale-7")} en seizième position.</p>
+<p><a href="https://www.fnac.com/a3583725/Tele-chansons-Volume-5-DVD-Zone-2">Les 25 titres du volume 5 sur le site de la Fnac</a></p>`)
+    .replace("l'époque.Tous", "l'époque. Tous")
+    .replace(/<br>(<strong>1- Charles Trenet[^]*?25- Les Trois MENESTRELS)<\/p>/,
+      (_, list) => "</p>" + program(list + " - Tango de l’assassin"))
+    .replace(/ (1\. Line RENAUD[^]*?25\. Claude LUTER[^<]*)<\/p>/, (_, list) => "</p>" + program(list))
+    .replace(/<p>(01 - [^]*?25 - Generique de Fin\.)<\/p>/, (_, list: string) => program(list
+      .replace("La Sardane", song("La jolie sardane", "la-jolie-sardane"))
+      .replace("Y'a de la Joie !", song("Y’a d’la joie !", "y-a-d-la-joie"))
+      .replace("Generique de Fin.", "Générique de fin")))
+    .replace("Jean Sablon Le petit chemin", "Jean Sablon - Le petit chemin")
+    .replace("Barbara La rue Quincampois", "Barbara - La rue Quincampois")
+    .replace(/<p><strong>((?:Bonus volume|Volume) [12][^<]*)<\/strong><br>(.*?)<\/p>/g,
+      (_, heading, lines: string) => {
+        const items = lines.split("<br>").map(line => line === "C’est vous" ? song(line) : track(line));
+        return `<details><summary>${heading}</summary><ul><li>${items.join("</li><li>")}</li></ul></details>`;
+      });
 }
 
 function cirqueRoyalSongTitles(html: string): string {
