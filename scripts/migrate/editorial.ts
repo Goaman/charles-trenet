@@ -3828,7 +3828,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("Dans cette douce France", 'Dans cette <em><a href="/chansons/douce-france">douce France</a></em>')
       .replace("Tomber du ciel.", '<em><a href="/chansons/tombe-du-ciel">Tomber du ciel</a></em>.')
       .replace("<br>Bruno Jamin</p>", `</p>\n<p><small><em>Bruno Jamin</em></small></p>\n<p>${sea}</p>`);
-    body = presentArticlePhotos(body, captions);
+    body = presentJaminTribute(presentArticlePhotos(body, captions));
   }
   if (id === 125) {
     const captions = {
@@ -6033,6 +6033,24 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentJaminTribute(body: string): string {
+  const personalPhotos = ["canigou-enneige-daussaint.jpg", "mer-canet-daussaint.jpg"];
+  for (const photo of personalPhotos) {
+    body = largerImage(body, photo, photo, 1440, 1080);
+  }
+  return body
+    .replace(/<p>(C’était en février[^]*?)<\/p>\s*<p>(J’ai versé une larme[^]*?)<\/p>/,
+      (_verses, first: string, rest: string) => {
+        const stanzas = rest.split(/<br>\s*(?=J’ai retrouvé une silhouette|Excuse-moi si je te dis|La tramontane est tombée|Tu sais, quand j’étais gamin|Que reste-t-il de tout cela)/);
+        return '<blockquote class="jamin-poem">\n' +
+          [first, ...stanzas].map((stanza) => `<p>${stanza}</p>`).join("\n") + "\n</blockquote>";
+      })
+    .replace(/(<figure class="article-figure"><img [^>]+src="\/media\/mer-canet-daussaint\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]+src="\/media\/charles-piegons\.jpg"[^]*?<\/figure>)/,
+      '<div class="article-book-covers article-archive-photos jamin-photos">$1\n$2</div>')
+    .replace("<figcaption>Charles Trenet et les pigeons, illustration de l’article.</figcaption>",
+      "<figcaption>Charles Trenet entouré de pigeons.</figcaption>");
+}
 
 export function presentAlhambraArchives(body: string): string {
   const theater = /(<figure class="article-figure"><img [^>]+src="\/media\/alhambra-facade-1925\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]+src="\/media\/alhambra-1958-02-1\.jpg"[^]*?<\/figure>)/;
