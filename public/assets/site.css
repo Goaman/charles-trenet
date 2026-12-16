@@ -479,7 +479,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="34"] .prose .fiche-cover[src$="/discographie-fais-ta-vie.jpg"] { scale: 1.64; }
 .lightbox img[src$="/discographie-fais-ta-vie.jpg"] { scale: 1.25; }
-[data-article="34"] .prose img[src$="/discographie-charles-et-johnny-1934.jpg"] { width: 9rem; }
+[data-article="34"] .prose img[src$="/discographie-charles-et-johnny-1934.jpg"] { width: min(11rem, 42%); height: auto; }
+[data-article="34"] .fiche-tracklists li { font-style: italic; }
+[data-article="34"] .fiche-tracklists li::marker,
+[data-article="34"] .fiche-tracklists .fiche-recording-year,
+[data-article="34"] .fiche-tracklists .track-note { font-style: normal; }
 .prose .fiche-tracks {
   grid-column: 1 / -1;
   margin-top: .75rem;

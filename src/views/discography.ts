@@ -93,16 +93,27 @@ function trackLink(label: string, index: Map<string, string | null>) {
 /** Add links to the catalogue's generated track panels using the current lyrics index. */
 export function linkDiscographyLyrics(body: string): string {
   const index = lyricsIndex();
-  const linked = body.replace(/<details class="fiche-tracks">[\s\S]*?<\/details>/g, (panel) =>
+  const catalog = body.replace(/(<h3 class="fiche-title">Intégrale vol\. \d+ – )«\s*([^»]+?)\s*»/g, "$1<em>$2</em>");
+  const linked = catalog.replace(/<details class="fiche-tracks">[\s\S]*?<\/details>/g, (panel) =>
     panel.replace(/<li>([^<]+?)( <small class="fiche-recording-year">[^<]+<\/small>)?<\/li>/g, (item, content: string, date?: string) => {
-      const title = content.replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (entity) => trackEntities[entity]!);
+      const title = content
+        .replace(/^«\s*(.*?)\s*»$/, "$1")
+        .replace(/^Piver, «la chanson élue»$/, "Piver, la chanson élue")
+        .replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (entity) => trackEntities[entity]!);
+      const presentation = title.match(/^Présentation de "(.+)"$/);
+      if (presentation) {
+        return html`<li><span class="track-note">Présentation de</span> ${trackLink(presentation[1]!, index)}${raw(date)}</li>`.value;
+      }
+      if (/^(?:Interview|Présentation|Commentaire)\b/i.test(title)) {
+        return html`<li class="track-note">${title}${raw(date)}</li>`.value;
+      }
       const direct = trackLink(title, index);
       if (typeof direct !== "string") return html`<li>${direct}${raw(date)}</li>`.value;
       // Tracks that contain multiple named songs keep a single track number.
-      if (/^(?:présentation|commentaire|.*\bparle de)\b/i.test(title)) return item;
+      if (/^.*\bparle de\b/i.test(title)) return item;
       const parts = title.split(/(\s*\/\s*|\s+[-–]\s+)/);
       const links = parts.map((part, i) => i % 2 === 0 ? trackLink(part, index) : part);
-      return links.some((part) => typeof part !== "string") ? html`<li>${join(links)}${raw(date)}</li>`.value : item;
+      return html`<li>${join(links)}${raw(date)}</li>`.value;
     }));
   return linked === body ? body : linked.replace('<div class="fiches">', '<p class="fiche-lyrics-note">Les titres soulignés donnent accès aux paroles. Les années indiquées sont celles des enregistrements.</p>\n<div class="fiches">');
 }
