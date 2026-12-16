@@ -131,6 +131,12 @@ export function finishArticle(id: number, intro: string, body: string, series: s
     body = body.replace(/<p><a href="\/articles\/[^"]+">Lire [^<]*<\/a>\.<\/p>\s*/g, "")
       .replace(/<p><strong>(?:\*\* |<br>A )?LIRE PROCHAINEMENT[^]*?(?=<hr\s*\/?>)/, "").trimEnd();
   }
+  if (id === 14) {
+    body = body
+      .replace('" la petite sour des riches"', "« la petite sœur des riches »")
+      .replace("Soixante-six ans après !</p>",
+        'Soixante-six ans après !</p>\n<p><small>La chanson évoquée ici est <em class="song-title">La tramontane</em>.</small></p>');
+  }
   if (id === 17) {
     body = body.replace("Cette liste n'est pas exhaustive mais vous trouverez",
       "Cette liste n’est pas exhaustive pour les ouvrages qui réunissent des textes et des chansons. Vous trouverez");
