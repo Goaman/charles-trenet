@@ -1,6 +1,18 @@
 export const ARTICLE_AUTHOR_OVERRIDES: Readonly<Partial<Record<number, string>>> = {
   98: "Gérard Foussier, dit Gérard Brumières",
   107: "Henri Fluchère",
+  111: "Elisabeth Duncker",
+  123: "Elisabeth Duncker",
+  126: "Elisabeth Duncker",
+  129: "Elisabeth Duncker",
+  133: "Elisabeth Duncker",
+  139: "Elisabeth Duncker",
+  141: "Elisabeth Duncker",
+  150: "Elisabeth Duncker",
+  152: "Elisabeth Duncker",
+  154: "Elisabeth Duncker",
+  157: "Jean Séraphin",
+  162: "Elisabeth Duncker",
 };
 
 const museumUrl = "https://www.audetourisme.com/fr/fiche/narbonne/maison-natale-de-charles-trenet_TFOPCULAR0110000076/";
@@ -106,4 +118,35 @@ export function correctArticle(id: number, intro: string, body: string): [string
       break;
   }
   return [intro, body];
+}
+
+// Apply after the legacy illustrations and song links have been formatted.
+export function finishArticle(id: number, intro: string, body: string, series: string | null) {
+  if (ARTICLE_AUTHOR_OVERRIDES[id]) {
+    intro = intro.replace(/(<p>|<br>)(?:<strong>|<small>)?<em>(?:Par|Recueilli par) (?:Elisabeth Duncker|Jean Séraphin)\.?<\/em>(?:<\/strong>|<\/small>)?<\/p>/,
+      (_, start) => start === "<p>" ? "" : "</p>").trim();
+  }
+  if (series === "Les grands moments") {
+    // The article template links to the next published episode.
+    body = body.replace(/<p><a href="\/articles\/[^"]+">Lire [^<]*<\/a>\.<\/p>\s*/g, "")
+      .replace(/<p><strong>(?:\*\* |<br>A )?LIRE PROCHAINEMENT[^]*?(?=<hr\s*\/?>)/, "").trimEnd();
+  }
+  if (id === 17) {
+    body = body.replace("Cette liste n'est pas exhaustive mais vous trouverez",
+      "Cette liste n’est pas exhaustive pour les ouvrages qui réunissent des textes et des chansons. Vous trouverez");
+  }
+  if (id === 91) body = body.replace("Internert", "internet");
+  if (id === 114) {
+    body = body.replace("<em>« Le piano à bretelles »</em>", "« Le Piano à bretelles »")
+      .replace(/<a href="https:\/\/www\.fremeaux\.com\/fr\/7039-[^"]+">([^<]+)<\/a>/, "$1");
+  }
+  if (id === 115) intro = intro.replace(/^<p>À l’occasion du Centenaire[^<]+<\/p>\s*/, "");
+  if (id === 119) intro = intro.replace(/ <a href="#(?:coquatrix|pierre|besnard)">\(voir plus bas\)<\/a>/g, "");
+  if (id === 122) intro = intro.replace("<em>Carnet d’une liberté</em>", "« Carnet d’une liberté »");
+  if (id === 127) {
+    body = body.replace(/<p>(?!Propos recueillis par)/g, '<p class="interview-answer">');
+  }
+  if (id === 148) body = body.replace(/<p>contact@docteur-amoroso\.fr[^<]*<br>www\.docteur-amoroso\.fr\/videos.html\s*<\/p>\s*/, "");
+  if (id === 152) body = body.replace("Ses chanson n’ont pas une ride", "Ses chansons n’ont pas une ride");
+  return { intro_html: intro, body_html: body };
 }

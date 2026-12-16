@@ -87,6 +87,9 @@ describe("pages", () => {
       expect(covers.get(card.url)).toBe(card.cover);
       return card.url;
     }
+    for (const [date, id] of Object.entries({ "2026-12-24": 113, "2026-12-25": 35, "2027-01-01": 112, "2027-03-28": 117, "2028-04-16": 117 })) {
+      expect(featuredOn(new Date(date + "T12:00:00Z"))).toStartWith(`/articles/${id}-`);
+    }
     const dates = articles.map((_, i) => new Date(Date.UTC(2026, 4, i + 1, 12)));
     const featured = dates.map(featuredOn);
     expect(new Set(featured)).toEqual(new Set(covers.keys()));

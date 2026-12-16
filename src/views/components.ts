@@ -28,7 +28,7 @@ export function articleCard(a: ArticleSummary, opts: { size?: "lg" | "md" | "sm"
     <p class="kicker">${a.series ? html`<a href="/series/${seriesSlug(a.series)}">${a.series}${a.series_part ? html` · ${a.series_part}` : ""}</a>` : opts.showTheme !== false && theme ? html`<a href="/themes/${theme.slug}">${theme.name}</a>` : html`<span>Article</span>`}</p>
     <h3 class="card-title"><a href="${articleUrl(a)}">${a.title}</a></h3>
     ${size !== "sm" ? html`<p class="card-excerpt">${a.excerpt}</p>` : ""}
-    <p class="byline">${a.author ? html`<span>${a.author}</span> · ` : ""}${a.reading_minutes}&nbsp;min de lecture</p>
+    ${a.author ? html`<p class="byline"><span>${a.author}</span></p>` : ""}
   </div>
 </article>`;
 }
@@ -52,7 +52,6 @@ export function articleRow(a: ArticleSummary): SafeHtml {
     <a class="row-title" href="${articleUrl(a)}">${a.series && a.series_part ? html`<span class="part">${a.series_part}.</span> ` : ""}${a.title}</a>
     <span class="row-meta">${a.author ?? ""}${a.comment_count ? html`${a.author ? " · " : ""}${plural(a.comment_count, "commentaire", "commentaires")}` : ""}</span>
   </div>
-  <span class="row-aside">${a.reading_minutes}&nbsp;min</span>
 </li>`;
 }
 

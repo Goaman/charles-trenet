@@ -18,7 +18,7 @@ export function renderArticleIndex(sort: Sort): string {
   let list: SafeHtml;
   if (sort === "populaires") {
     const ranked = [...all].sort((a, b) => b.legacy_views - a.legacy_views);
-    list = html`<ol class="rows rows-ranked">${ranked.map((a) => html`<li class="row"><span class="row-date">${formatNumber(a.legacy_views)} lectures</span><div class="row-main"><a class="row-title" href="${articleUrl(a)}">${a.title}</a><span class="row-meta">${a.author ?? ""}</span></div><span class="row-aside">${a.reading_minutes}&nbsp;min</span></li>`)}</ol>`;
+    list = html`<ol class="rows rows-ranked">${ranked.map((a) => html`<li class="row"><span class="row-date">${formatNumber(a.legacy_views)} lectures</span><div class="row-main"><a class="row-title" href="${articleUrl(a)}">${a.title}</a><span class="row-meta">${a.author ?? ""}</span></div></li>`)}</ol>`;
   } else {
     // No years: the articles are shown without their publication date
     const ordered = sort === "anciens" ? [...all].reverse() : all;
@@ -96,7 +96,7 @@ ${pageHeader({ crumbs: breadcrumbs([["Articles", "/articles"], [s.name]]), kicke
 <ol class="episodes">
   ${items.map((a) => html`<li><a href="${articleUrl(a)}">
     <span class="episode-num">${a.series_part ?? "◆"}</span>
-    <span class="episode-body"><span class="episode-title">${a.title}</span><span class="episode-excerpt">${a.excerpt}</span><span class="byline">${a.author ? `${a.author} · ` : ""}${a.reading_minutes}&nbsp;min de lecture</span></span>
+    <span class="episode-body"><span class="episode-title">${a.title}</span><span class="episode-excerpt">${a.excerpt}</span>${a.author ? html`<span class="byline">${a.author}</span>` : ""}</span>
     ${a.cover_url ? html`<img src="${a.cover_url}"${clipAttr(a.cover_url, "crop")} alt="" width="${a.cover_width}" height="${a.cover_height}" loading="lazy">` : ""}
   </a></li>`)}
 </ol>`;
@@ -128,6 +128,7 @@ export function renderArticle(a: Article): string {
     return [n.find((x) => x.published_at < a.published_at), n.find((x) => x.published_at > a.published_at)];
   })();
   const series = a.series ? queries.articlesBySeries.all(a.series) : [];
+  const following = a.series === "Les grands moments" ? series.find(item => item.series_part === (a.series_part ?? 0) + 1) : null;
   const sameTheme = theme ? queries.articlesByTheme.all(theme.id).filter((x) => x.id !== a.id && !series.some((s) => s.id === x.id)) : [];
   const related: ArticleSummary[] = [];
   for (let i = 0; related.length < 3 && i < sameTheme.length * 2 && sameTheme.length; i++) {
@@ -148,13 +149,13 @@ export function renderArticle(a: Article): string {
     <h1>${headingWithSong ? html`${headingWithSong[1]}<em class="song-title">${headingWithSong[2]}</em>` : a.title}</h1>
     <p class="byline">
       ${a.author ? html`<span class="by">par <a href="/auteurs/${authorSlug(a.author)}">${a.author}</a></span>` : ""}
-      <span>${a.reading_minutes}&nbsp;min de lecture</span>
       ${a.legacy_views ? html`<span>${formatNumber(a.legacy_views)} lectures</span>` : ""}
     </p>
   </header>
   <div class="article-body prose" data-lightbox>
     ${a.intro_html ? html`<div class="chapo">${raw(a.intro_html)}</div>` : ""}
     ${raw(a.id === 34 ? linkDiscographyLyrics(a.body_html) : a.body_html)}
+    ${following ? html`<p class="series-next"><strong>À suivre</strong> · <a href="${articleUrl(following)}">${following.title}</a></p>` : ""}
   </div>
   <aside class="article-aside">
     ${mentioned.length

@@ -57,6 +57,38 @@ export function firstStanza(bodyHtml: string, maxLines = 6): string {
   return lines.slice(0, maxLines).join("\n") + (lines.length > maxLines ? "\n…" : "");
 }
 
+// Gregorian Easter (Meeus/Jones/Butcher). Dates here are Paris calendar
+// dates encoded as UTC days, so daylight saving never shifts a slot.
+function easterDay(year: number): number {
+  const century = Math.floor(year / 100);
+  const golden = year % 19;
+  const correction = Math.floor((century - Math.floor((century + 8) / 25) + 1) / 3);
+  const epact = (19 * golden + century - Math.floor(century / 4) - correction + 15) % 30;
+  const y = year % 100;
+  const offset = (32 + 2 * (century % 4) + 2 * Math.floor(y / 4) - epact - y % 4) % 7;
+  const adjustment = Math.floor((golden + 11 * epact + 22 * offset) / 451);
+  return Date.UTC(year, 2, 22 + epact + offset - 7 * adjustment) / 86_400_000;
+}
+
+// Swap within the same cycle so every article still appears exactly once.
+function scheduleHolidays(rotation: { id: number }[], start: number) {
+  const year = new Date(start * 86_400_000).getUTCFullYear();
+  for (const y of [year, year + 1]) {
+    const dates = [
+      [Date.UTC(y, 0, 1) / 86_400_000, 112],
+      [easterDay(y), 117],
+      [Date.UTC(y, 11, 24) / 86_400_000, 113],
+      [Date.UTC(y, 11, 25) / 86_400_000, 35],
+    ] as const;
+    for (const [day, id] of dates) {
+      const slot = day - start;
+      if (slot < 0 || slot >= rotation.length) continue;
+      const from = rotation.findIndex(article => article.id === id);
+      if (from >= 0) [rotation[slot], rotation[from]] = [rotation[from]!, rotation[slot]!];
+    }
+  }
+}
+
 export function renderHome(now = new Date()): string {
   const { day, month, key: dayKey } = parisToday(now);
   const intro = queries.page.get("accueil");
@@ -75,7 +107,9 @@ export function renderHome(now = new Date()): string {
     [rotation[i], rotation[j]] = [rotation[j]!, rotation[i]!];
   }
   const calendarDay = Date.parse(dayKey) / 86_400_000;
-  const featured = rotation.at(calendarDay % rotation.length);
+  const slot = calendarDay % rotation.length;
+  scheduleHolidays(rotation, calendarDay - slot);
+  const featured = rotation.at(slot);
   const popular = queries.articlesPopular.all(6, 0).filter((a) => a.id !== featured?.id).slice(0, 5);
   const moments = queries.articlesBySeries.all("Les grands moments");
   const themes = queries.themes.all();

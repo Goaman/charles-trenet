@@ -18,7 +18,7 @@ import { cleanHtml, decodeSafeEntities, finalize, type CleanOptions } from "./cl
 import { isDead, removeDeadLinks } from "./dead-links.ts";
 import { agendaAdditions, applyAdditions, CONTENT_MEDIA } from "./additions.ts";
 import { applyCatalog } from "./catalogs.ts";
-import { ARTICLE_AUTHOR_OVERRIDES, correctArticle } from "./article-corrections.ts";
+import { ARTICLE_AUTHOR_OVERRIDES, correctArticle, finishArticle } from "./article-corrections.ts";
 import { articleIllustration } from "./covers.ts";
 import { applyArticleSongTitles } from "./song-titles.ts";
 import { reviseArticle } from "./editorial.ts";
@@ -128,6 +128,7 @@ const TITLE_OVERRIDES: Record<number, string> = {
   84: "Je n’irai pas à Notre-Dame… L’album posthume !",
   93: "Carla Bruni chante Douce France",
   115: "1938, les débuts à l’A.B.C.",
+  117: "Sous les cloches d’ici, poème hommage",
   118: "Charles Trenet triomphe au Théâtre de l’Étoile à Paris",
   121: "1961, récital à l’Étoile — Le secret de Trenet : il est fou sans être dément",
   126: "1969, un jeune homme en complet marron — Charles Trenet au Théâtre de la Ville",
@@ -361,7 +362,7 @@ catalogue.forEach((c, i) => {
 
 // --- Articles ---
 log("Cleaning articles…");
-const commentRows = rows("nuke_comments");
+const commentRows = rows("nuke_comments").filter(c => int(c.pn_tid) !== 38844);
 const commentCount = new Map<number, number>();
 for (const c of commentRows) commentCount.set(int(c.pn_sid), (commentCount.get(int(c.pn_sid)) ?? 0) + 1);
 const CATEGORY: Record<number, string> = { 1: "Références", 2: "Témoignages", 3: "Sa route enchantée" };
@@ -599,10 +600,17 @@ media.addLocal(CONTENT_MEDIA); // after the old images: their names stay as they
 for (const article of out.articles) {
   const id = Number(article.id);
   const illustrations = articleIllustration(id, String(article.intro_html ?? ""), String(article.body_html ?? ""), mediaSize);
-  Object.assign(article, illustrations, {
-    intro_html: applyArticleSongTitles(id, "intro", finalize(clipFrames(illustrations.intro_html, mediaSize))),
-    body_html: applyArticleSongTitles(id, "body", finalize(clipFrames(illustrations.body_html, mediaSize))),
-  });
+  const revised = finishArticle(id,
+    applyArticleSongTitles(id, "intro", finalize(clipFrames(illustrations.intro_html, mediaSize))),
+    applyArticleSongTitles(id, "body", finalize(clipFrames(illustrations.body_html, mediaSize))),
+    article.series as string | null,
+  );
+  Object.assign(article, illustrations, revised);
+  if (id === 115 || (id >= 111 && ARTICLE_AUTHOR_OVERRIDES[id])) {
+    article.excerpt = excerpt(stripTags(revised.intro_html.replace(/<figure[^]*?<\/figure>/g, "")), 240);
+  }
+  if (id === 119) article.excerpt = String(article.excerpt).replace(" (voir plus bas)", "");
+  if (id === 112) article.excerpt = "Dans le numéro 100 du journal du Club des Amis de Charles Trenet, Jean Séraphin adresse ses vœux aux lecteurs et à Charles.";
 }
 insert("articles", out.articles);
 insert("comments", out.comments);
