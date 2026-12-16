@@ -1167,6 +1167,12 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   max-height: 24rem;
 }
 [data-article="150"] .prose .article-archive-photos img.article-photo { max-height: none; }
+[data-article="122"] .prose .centenary-poem { font-style: normal; }
+[data-article="122"] .centenary-portraits { max-width: 39rem; margin-inline: auto; }
+[data-article="122"] .centenary-portraits img.article-photo { width: auto; max-width: 100%; max-height: 15rem; height: auto; }
+@media (max-width: 560px) {
+  [data-article="122"] .centenary-portraits { grid-template-columns: minmax(0, 1fr); }
+}
 [data-article="124"] .prose .jamin-poem { font-style: normal; }
 [data-article="124"] .prose .jamin-photos { max-width: 46rem; margin-inline: auto; }
 [data-article="124"] .prose .jamin-photos img.article-photo { width: auto; max-width: 100%; height: auto; }

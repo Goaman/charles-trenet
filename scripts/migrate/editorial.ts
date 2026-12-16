@@ -3774,6 +3774,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("raconter la mer<br>", 'raconter <em><a href="/chansons/la-mer">la mer</a></em><br>')
       .replace(/«\s*Je chante\s*»/, '<em><a href="/chansons/je-chante">Je chante</a></em>')
       .replace("par le retour des saisons<br>", 'par <em><a href="/chansons/le-retour-des-saisons">le retour des saisons</a></em><br>');
+    [intro, body] = presentCentenaryPoems(intro, body);
   }
   if (id === 123) {
     const lead = /<img\b[^>]*\ssrc="\/media\/mme-trenet-01\.jpg"[^>]*>/i.exec(intro)?.[0];
@@ -6034,6 +6035,26 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentCentenaryPoems(intro: string, body: string): [string, string] {
+  const portrait = '<figure class="article-figure"><img class="article-photo" src="/media/trenet-bourges-1977.jpg" width="431" height="468" alt="Charles Trenet souriant, vu de profil." loading="lazy" decoding="async">' +
+    '<figcaption>Charles Trenet au premier Printemps de Bourges, en avril 1977.<br><a href="https://commons.wikimedia.org/wiki/File:Charles_Trenet-1977.jpg">Paul kiujcom, recadrage par Gilbertus</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>';
+  intro = largerImage(intro, "pierre-delanoe-1982.jpg", "pierre-delanoe-1982.jpg", 839, 629)
+    .replace(/<figure class="article-figure"><img [^>]*src="\/media\/pierre-delanoe-1982\.jpg"[^]*?<\/figure>/,
+      (author) => '<div class="article-book-covers centenary-portraits">' + author + "\n" + portrait + "</div>");
+  body = body
+    .replace(/<p>(Il n’est ni de Montmartre[^]*?)<\/p>/,
+      (original, poem: string) => {
+        const lines = poem.split(/<br\s*\/?>/);
+        if (lines.length !== 14) return original;
+        const stanzas = [[0, 4], [4, 8], [8, 11], [11, 14]];
+        return '<blockquote class="centenary-poem">' +
+          stanzas.map(([start, end]) => "<p>" + lines.slice(start, end).join("<br>") + "</p>").join("\n") + "</blockquote>";
+      })
+    .replace(/<p>(Par les lilas de mai[^]*?)<\/p>/,
+      '<blockquote class="centenary-poem"><p>$1</p></blockquote>');
+  return [intro, body];
+}
 
 export function presentEpurationDossier(intro: string, body: string): [string, string] {
   intro = largerImage(intro, "liberation-paris-hotel-de-ville-1944.jpg", "liberation-paris-hotel-de-ville-1944.jpg", 1280, 950);
