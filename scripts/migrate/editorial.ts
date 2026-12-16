@@ -4947,6 +4947,7 @@ ${montherlant}
       "pleyel-le-monde-1999.jpg": ["Lire la page originale du Monde du 6 novembre 1999", "https://scholar.lib.vt.edu/InterNews/LeMonde/issues/1999/lm991106.pdf#page=29"],
       "discographie-a-pleyel.jpg": ["Voir la notice du CD et la liste des titres", "https://bibliotheques.caenlamer.fr/BADTPC/doc/ORPHEE/frOr0945028372/charles-trenet-a-pleyel?_lg=fr-FR"],
     });
+    body = presentPleyelRepertoire(body);
   }
   if (id === 160) {
     const book = /<p><img\b[^>]*\ssrc="\/media\/livre-canetti\.jpg"[^>]*><\/p>/i.exec(intro)?.[0];
@@ -6036,6 +6037,18 @@ const pleyel1999Captions: Record<string, string> = {
   "chancel-nouveau-siecle.jpg": "Nouveau siècle, le journal de Jacques Chancel pour les années 1999 à 2002.",
   "pleyel-plateau-1999.jpg": "Charles Trenet, vu de dos sur la scène de la salle Pleyel, face au public.",
 };
+
+export function presentPleyelRepertoire(body: string): string {
+  const posterAndTicket = /(<figure class="article-figure"><img [^>]*src="\/media\/pleyel-vignette-2017\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]*src="\/media\/pleyel-billet-1999\.jpg"[^]*?<\/figure>)/;
+  return body
+    .replace(posterAndTicket, '<div class="article-book-covers article-archive-photos pleyel-affiche-billet">$1\n$2</div>')
+    .replace(/<p><em><strong>Le Figaro Magazine<\/strong>\s*:\s*[–-]\s*(.*?)\s*<\/em><br><strong>Charles<\/strong>\s*:\s*\*\s*/,
+      "<p><strong>Le Figaro Magazine</strong> — <strong>$1</strong></p>\n<p><strong>Charles Trenet</strong> — ")
+    .replace(/<p><em>-\s*([^]*?)\s*<\/em>\s*<br>\s*\*\s*(?=[^<])(?:(?!<\/p>)[^])*<\/p>/g,
+      (exchange, question: string) => exchange.replace(/<p><em>-\s*[^]*?<\/em>\s*<br>\s*\*\s*/, () => "<p><strong>" + question + "</strong></p>\n<p>"))
+    .replace(/(<figcaption>La chronique de Raymond Castans dans Paris Match après le récital de janvier 1951\.)<\/figcaption>/,
+      '$1<br><a href="https://www.lemonde.fr/archives/article/1951/01/23/charles-trenet_2066463_1819218.html">Lire aussi le compte rendu du Monde du 23 janvier 1951</a></figcaption>');
+}
 
 export function presentMarieLouiseArchives(body: string): string {
   const houseAndPortrait = /(<figure class="article-figure"><img [^>]*src="\/media\/maison-natale-charles-trenet-narbonne\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]*src="\/media\/mme-trenet-benno-13\.jpg"[^]*?<\/figure>)/;

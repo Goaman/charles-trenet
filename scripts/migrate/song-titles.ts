@@ -29,6 +29,7 @@ export function applyArticleSongTitles(id: number, field: Field, source: string)
   if (id === 156 && field === "body") return palais1993SongTitles(source);
   if (id === 157 && field === "body") return nuitDuJouetSongTitles(source);
   if (id === 158 && field === "body") return distinctionsSongTitles(source);
+  if (id === 159 && field === "body") return pleyelSongTitles(source);
   if (id === 160 && field === "body") return emphasizeSongLinks(source
     .replace(/(<\/a><\/em>) ([.,])/g, "$1$2")
     .replace(/(<figcaption>Premier feuillet du manuscrit )« Écoutez Radio Vocation », qui reprend le refrain de Y’a d’la joie\./,
@@ -1084,6 +1085,41 @@ function distinctionsSongTitles(html: string): string {
       /Vous qui passez sans me voir|Boum !|Voyage au Canada|L’âme des poètes|Où sont-ils donc \?|\bRome\b|Printemps à Rio|Kangourou|L’horrible tango|La Mer|Mon cœur s’envole/g,
       (title) => title === "Mon cœur s’envole" ? `<cite>${title}</cite>` :
         `<em class="song-title">${title.replace("La Mer", "La mer").replace(/ ([!?])$/, " $1")}</em>`)));
+}
+
+function pleyelSongTitles(html: string): string {
+  const song = (slug: string, title: string) => `<a href="/chansons/${slug}">${title}</a>`;
+  const italic = (title: string) => `<em class="song-title">${title}</em>`;
+  const unlinked = new Map([
+    ["Ma maison", song("ma-maison", "Ma maison")],
+    ["Place au théâtre", italic("Place au théâtre")],
+    ["Chanson de l'ours", song("la-chanson-de-l-ours", "La chanson de l’ours")],
+    ["J'ai ta main dans ma main", song("j-ai-ta-main", "J’ai ta main dans ma main")],
+    ["Les bœufs", song("les-boeufs", "Les bœufs")],
+  ]);
+  return emphasizeSongLinks(html
+    .replace(/<p>Voici son répertoire d'alors, en 1951\s*:<br>([^]*?)<\/p>/,
+      (original, program: string) => {
+        const tracks = program.replace(/<\/?em(?: class="song-title")?>/g, "")
+          .replace(/<br>\s*\(entracte\)\s*–\s*/i, "")
+          .split(/(?:^|<br>)\d+\.\s+/).slice(1)
+          .map((track) => track.trim().replace(/\s*\($|\s*–$/, "").trim().replace("(1ère audition)", "(première audition)"));
+        if (tracks.length !== 24) return original;
+        const list = (start: number, items: string[]) => `<ol class="live-paris-tracks" start="${start}">${items.map((title) =>
+          `<li>${unlinked.get(title) ?? title}</li>`).join("\n")}</ol>`;
+        return "<h2>Le programme du récital de 1951</h2>\n<h3>Première partie</h3>\n" +
+          list(1, tracks.slice(0, 12)) + "\n<h3>Seconde partie</h3>\n" + list(13, tracks.slice(12));
+      })
+    .replace('du « Chêne et le roseau ». des « Bœufs »', 'du ' + italic("Chêne et le roseau") + ', des ' + song("les-boeufs", "Bœufs"))
+    .replace("<em>la Madelon.</em>", italic("La Madelon") + ".")
+    .replace(/«\s*L['’][ÂAâa]me des [Pp]oètes\s*»/g, song("l-ame-des-poetes", "L’âme des poètes"))
+    .replace(/«\s*Jardin extraordinaire\s*»/, song("le-jardin-extraordinaire", "Jardin extraordinaire"))
+    .replace(/«\s*Je t'attendrai à la porte du garage\s*»/, song("a-la-porte-du-garage", "Je t’attendrai à la porte du garage"))
+    .replace(/«\s*<em class="song-title"><a href="\/chansons\/j-ai-ta-main">J’ai ta main<\/a><\/em> dans la mienne\s*»/, song("j-ai-ta-main", "J’ai ta main dans la mienne"))
+    .replace(/"Y a d'la joie"/, song("y-a-d-la-joie", "Y’a d’la joie"))
+    .replace(/<a href="\/chansons\/les-poetes-descendent-dans-la-rue">Les poètes descendent dans la rue<\/a>/, "<cite>Les poètes descendent dans la rue</cite>")
+    .replaceAll('href="/chansons/la-mer">La Mer</a>', 'href="/chansons/la-mer">La mer</a>')
+    .replaceAll('href="/chansons/que-reste-t-il-de-nos-amours">Que reste-t-il de nos amours</a>', 'href="/chansons/que-reste-t-il-de-nos-amours">Que reste-t-il de nos amours ?</a>'));
 }
 
 function liveInParisSongTitles(html: string): string {
