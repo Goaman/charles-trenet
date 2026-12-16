@@ -148,5 +148,13 @@ export function finishArticle(id: number, intro: string, body: string, series: s
   }
   if (id === 148) body = body.replace(/<p>contact@docteur-amoroso\.fr[^<]*<br>www\.docteur-amoroso\.fr\/videos.html\s*<\/p>\s*/, "");
   if (id === 152) body = body.replace("Ses chanson n’ont pas une ride", "Ses chansons n’ont pas une ride");
-  return { intro_html: intro, body_html: body };
+  return { intro_html: intro, body_html: removeLegacyNotice(body) };
+}
+
+export function removeLegacyNotice(body: string): string {
+  // Some imported articles include the old notice before a separate image credit.
+  return body.replace(
+    /<hr\s*\/?>\s*<p>(?:<em>)+© - \d{4} - ALVOS FILMS[\s\S]*?Dominic Daussaint(?:<\/em>)?<\/p>/i,
+    "",
+  );
 }

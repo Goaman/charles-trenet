@@ -156,6 +156,12 @@ export function renderArticle(a: Article): string {
     ${a.intro_html ? html`<div class="chapo">${raw(a.intro_html)}</div>` : ""}
     ${raw(a.id === 34 ? linkDiscographyLyrics(a.body_html) : a.body_html)}
     ${following ? html`<p class="series-next"><strong>À suivre</strong> · <a href="${articleUrl(following)}">${following.title}</a></p>` : ""}
+    <footer class="article-rights">
+      © - ${year(a.published_at)} - ALVOS FILMS<br>
+      Le site internet www.charles-trenet.net est la propriété d'Alvos Films représenté par Dominic Daussaint.<br>
+      Cet article et tous ceux qui y figurent appartiennent à leurs auteurs respectifs.<br>
+      Conformément au Code de la Propriété Intellectuelle, toute exploitation (représentation ou reproduction) de tout ou partie du site internet est strictement interdite sauf autorisation expresse et préalable d'Alvos Films - Dominic Daussaint
+    </footer>
   </div>
   <aside class="article-aside">
     ${mentioned.length

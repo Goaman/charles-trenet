@@ -100,7 +100,11 @@ describe("pages", () => {
   });
   test("every published article renders", async () => {
     for (const a of queries.allArticleSummaries.all()) {
-      expect((await get(`/articles/${a.id}-${a.slug}`)).status).toBe(200);
+      const response = await get(articleUrl(a));
+      expect(response.status).toBe(200);
+      const page = await response.text();
+      expect(page.match(/© - \d{4} - ALVOS FILMS/g)).toEqual([`© - ${a.published_at.slice(0, 4)} - ALVOS FILMS`]);
+      if (a.id === 160) expect(page).toContain('class="cover-credit"');
     }
   });
   test("every song renders", async () => {
