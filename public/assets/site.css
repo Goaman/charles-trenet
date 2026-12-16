@@ -638,6 +638,17 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   .fiche-book-cover { width: var(--book-cover-mobile-width, min(60%, 11rem)); margin-inline: auto; }
 }
 
+[data-article="40"] .prose img[src$="/trenet-ecrit.jpg"] {
+  width: min(11rem, 38%);
+  height: auto;
+  clip-path: inset(1.2% 1.3%);
+}
+[data-article="40"] .fiche-book-cover img:is(
+  [src$="/trenet-sur-parole.jpg"], [src$="/madame-la-pluie.jpg"], [src$="/une-noix.jpg"]
+) {
+  object-fit: scale-down;
+}
+
 /* Correct the tilt baked into scans of older book covers. */
 [data-article="40"] .fiche-cover:is(
   [src$="/andry.jpg"], [src$="/perez-1964.jpg"], [src$="/perez.jpg"], [src$="/perez-1979-2.jpg"], [src$="/perez-2002.jpg"],

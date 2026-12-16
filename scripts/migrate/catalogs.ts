@@ -205,7 +205,7 @@ export const BOOKS: Fiche[] = [
     "Ce court volume de la collection musicale Librio donne des repères pour découvrir Trenet et situer ses chansons dans son parcours. Son format de poche en fait une première lecture sur le Fou chantant.",
     ["Librio, 1999"], ["biblio-charles-trenet-bussy.jpg"]),
   book("Trenet illustré", "par Dupuy-Berberian",
-    "Philippe Dupuy et Charles Berbérian mettent en images une sélection de chansons de Trenet. Le livre, également présenté sous le titre « Je chante », donne une forme graphique aux personnages et aux situations inventés par le chanteur.",
+    "Philippe Dupuy et Charles Berbérian mettent en images une sélection de chansons de Trenet. Le livre, également présenté sous le titre <em>Je chante</em>, donne une forme graphique aux personnages et aux situations inventés par le chanteur.",
     ["Albin Michel, collection « Les chanteurs s’illustrent », 2000"], ["biblio-trenet-illustre.jpg"], [bookReference("https://duber.net/bibliliv.htm", "Présentation des illustrateurs")]),
   book("Charles Trenet", "par Noël Balen",
     "Noël Balen revient sur la vie du Fou chantant et sur la liberté de ton qui distingue son répertoire. Son portrait met en regard le parcours de l’interprète et l’écriture de l’auteur-compositeur.",
@@ -226,7 +226,7 @@ export const BOOKS: Fiche[] = [
     "Le numéro 805 d’<em>Europe</em> étudie les chansons de Trenet comme une œuvre poétique. Le dossier fait notamment dialoguer la lecture de ses textes avec des contributions sur la voix, la musique et l’art de l’interprétation.",
     ["Numéro 805, mai 1996"], ["biblio-europe-805.jpg"], [bookReference("https://www.scopalto.com/europe/805/charles-trenet", "Sommaire du numéro")]),
   book("Madame la pluie", "illustré par Hélène Vincent",
-    "Hélène Vincent illustre la chanson dans laquelle Trenet personnifie la pluie. Les images font de cette rencontre avec le mauvais temps un petit récit à lire ou à chanter.",
+    "Hélène Vincent illustre la chanson <em class=\"song-title\"><a href=\"/chansons/madame-la-pluie\">Madame la pluie</a></em>, dans laquelle Trenet personnifie la pluie. Les images font de cette rencontre avec le mauvais temps un petit récit à lire ou à chanter.",
     ["Limaille, 1993"], ["madame-la-pluie.jpg", "madame-la-pluie-2.jpg"], [bookReference("https://www.ricochet-jeunes.org/livres/madame-la-pluie", "Notice de Ricochet")]),
   book("Mam’zelle Clio, lettres d’amour à Charles Trenet", "par André Coutin",
     "André Coutin réunit des lettres d’amour adressées à Charles Trenet par celle que le titre appelle Mam’zelle Clio. Le livre donne à lire Trenet depuis la place de sa correspondante et fait entendre une voix intime.",
@@ -239,7 +239,7 @@ export const BOOKS: Fiche[] = [
     "Jacques Pessis et Jacques Lapelle retracent un demi-siècle de chanson et de scène à travers une abondante iconographie. Les images replacent les chansons et les étapes de la carrière du Fou chantant dans leur époque.",
     ["Flammarion, collection « Beaux livres », 2008"], ["biblio-cinquante-ans-de-chansons.jpg"], [bookReference("https://bm-auxerre.fr/index.php/notices/charles-trenet-50-ans-de-chansons-50-ans-dimages", "Notice bibliographique")]),
   book("Une noix", "illustrations de M. Guiré-Vaka",
-    "La chanson « Une noix » devient un album pour enfants dans la collection « Le Vert Paradis ». M. Guiré-Vaka met en images le petit monde que les paroles font tenir dans une coquille.",
+    "La chanson <em class=\"song-title\"><a href=\"/chansons/une-noix\">Une noix</a></em> devient un album pour enfants dans la collection « Le Vert Paradis ». M. Guiré-Vaka met en images le petit monde que les paroles font tenir dans une coquille.",
     ["Hachette, collection « Le Vert Paradis » (jeunesse), 1974"], ["une-noix.jpg"]),
   book("Charles Trenet, une vie enchantée", "par Sandro Cassati",
     "Sandro Cassati retrace la vie du chanteur depuis ses débuts et suit les hauts et les bas de sa carrière. Le récit met en relation ses grands succès, sa vie privée et ses retours sur le devant de la scène.",
@@ -275,7 +275,7 @@ export const BOOKS: Fiche[] = [
     ["Robert Laffont, 2018"], ["biblio-la-vie-qui-va-hd.jpg"],
     [amazon("222121546X"), `Lire notre article ${onSite("/articles/161-trenet-cabu-la-vie-qui-va", "Trenet &amp; Cabu, la vie qui va")}`]),
   book("Le Soleil et la Lune : Charles Trenet, l’ombre et la lumière", "par Dominic Daussaint",
-    "Cette étude est parue dans <em>L’Archicube</em>, la revue de l’Association des anciens élèves, élèves et amis de la prestigieuse École normale supérieure de la rue d’Ulm, à Paris. Dominic Daussaint suit le motif de la Lune dans les chansons de Trenet, de ses premiers succès à son dernier album. Du rendez-vous manqué du Soleil et de la Lune au <em>Clair de la lune</em> revisité, il montre comment la fantaisie et le swing côtoient le rêve et la mélancolie.",
+    "Cette étude est parue dans <em>L’Archicube</em>, la revue de l’Association des anciens élèves, élèves et amis de la prestigieuse École normale supérieure de la rue d’Ulm, à Paris. Dominic Daussaint suit le motif de la Lune dans les chansons de Trenet, de ses premiers succès à son dernier album. Du rendez-vous manqué dans <em class=\"song-title\"><a href=\"/chansons/le-soleil-et-la-lune\">Le Soleil et la Lune</a></em> à la relecture d’<em class=\"song-title\"><a href=\"/chansons/au-clair-de-la-lune\">Au clair de la lune</a></em>, il montre comment la fantaisie et le swing côtoient le rêve et la mélancolie.",
     ["<em>L’Archicube</em>, n° 27, dossier « La Lune », décembre 2019, p. 152–156"],
     ["biblio-archicube-27-la-lune.jpg"]),
   book("La révolution Trenet", "par Valentin Schmite",
@@ -290,6 +290,12 @@ export const BOOKS: Fiche[] = [
     "Noël Balen revient sur le parcours et l’œuvre de Trenet en s’interrogeant sur ce qui en demeure aujourd’hui. Le livre invite à redécouvrir la place du Fou chantant dans l’histoire de la chanson et ce que ses textes transmettent aux générations suivantes.",
     [`${FREMEAUX} – Pollen, 2026`], ["biblio-que-reste-t-il-du-fou-chantant.jpg"], [amazon("2382834404")]),
 ];
+
+export function reviseBibliographyIntro(intro: string): string {
+  return intro
+    .replace(/<img\b[^>]*src="\/media\/biblio\.jpg"[^>]*>/, '<img class="float-right" src="/media/trenet-ecrit.jpg" width="410" height="498" alt="Charles Trenet, crayon en main devant son carnet" decoding="async">')
+    .replace(/<em>"(Monsieur Trenet|L['’]âme du poète)"<\/em>/g, "<em>$1</em>");
+}
 
 export function renderBibliographyCatalog(source: string): string {
   return nbsp(`<h2>Bibliographie sélective</h2>
@@ -490,7 +496,7 @@ ${renderDiscographyCatalog(about, html + extraCoverHtml)}`;
   }
   if (id === 40) {
     const intro = html.slice(0, cut(html, "<p>BIBLIOGRAPHIE AUTOUR DE CHARLES TRENET</p>", id));
-    return `${nbsp(intro.trimEnd())}
+    return `${reviseBibliographyIntro(nbsp(intro.trimEnd()))}
 ${renderBibliographyCatalog(html)}`;
   }
   if (id === 17) {
