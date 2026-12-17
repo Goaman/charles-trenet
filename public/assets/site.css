@@ -995,6 +995,19 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="41"] .article-figure img[src$="/cabu-salon-livre-2008.jpg"] { width: min(100%, 28rem); }
 [data-article="42"] .article-figure img[src$="/trenet-comet-1951-portrait.jpg"] { width: min(100%, 20rem); }
+[data-article="43"] .article-archive-photos img.article-photo {
+  width: auto;
+  height: min(16.5rem, 42vw);
+  object-fit: contain;
+}
+@media (max-width: 560px) {
+  [data-article="43"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); }
+  [data-article="43"] .article-archive-photos img.article-photo { height: min(16.5rem, 80vw); }
+}
+.lightbox img:is([src$="/maranda5.jpg"], [src$="/maranda6.jpg"]) {
+  width: min(90vw, 22rem, 80vh);
+  height: auto;
+}
 [data-article="45"] .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: min(100%, 22rem); }
 [data-article="47"] .article-figure img[src$="/sacha-guitry-gerschel-carnavalet.jpg"] { width: min(100%, 20rem); }
 [data-article="48"] .prose blockquote { font-style: normal; }
