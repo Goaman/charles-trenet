@@ -734,7 +734,8 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<em>Charlie-Hebdo<\/em>\s*,\s*<em>Hara-Kiri\s*<\/em>et du <em>Canard Enchaîné<\/em>\s*\./i,
         "<em>Charlie Hebdo</em>, <em>Hara-Kiri</em> et du <em>Canard enchaîné</em>.");
     body = body
-      .replace(/<p>(<img\b[^>]*\ssrc="\/media\/showbizz\.gif"[^>]*>)\s*([\s\S]*?)<\/p>/i, "<p>$2</p>\n<p>$1</p>")
+      .replace(/<p>(<img\b[^>]*\ssrc="\/media\/showbizz\.gif"[^>]*>)\s*([\s\S]*?)<\/p>/i, '<p>$2</p>\n<p><img src="/media/showbiz-cabu-1986.jpg" width="339" height="475" alt="Couverture de Showbiz de Cabu" loading="lazy" decoding="async"></p>')
+      .replace(/<img\b[^>]*\ssrc="\/media\/cabu2\.jpg"[^>]*>/i, '<img style="clip-path:inset(0% 1.8% 1.94% 0%)" src="/media/dessin-cabu.jpg" width="500" height="413" alt="Charles Trenet sur scène au Châtelet en décembre 1988, dessiné par Cabu." loading="lazy" decoding="async">')
       .replace(/<em>\s*Show Bizz \(Editions Albin Michel, 1986\)<\/em>/i, "<em>Showbiz</em> (Albin Michel, 1986)")
       .replace(/<em>Monsieur Trenet\s*<\/em>\s*-\s*Editions Lieu Commun\s*\)\s*\?/i,
         "<em>Monsieur Trenet</em>, éditions Lieu Commun).")
@@ -745,10 +746,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         '<em class="song-title"><a href="/chansons/le-piano-de-la-plage">Le piano de la plage</a></em>');
     body = presentArticlePhotos(portrait + "\n" + body, {
       "cabu-salon-livre-2008.jpg": "Cabu en dédicace au Salon du livre de Paris, en 2008.",
-      "showbizz.gif": "La couverture de Showbiz, l’album de Cabu paru en 1986.",
+      "showbiz-cabu-1986.jpg": "Couverture de <em>Showbiz</em> (1986).",
       "paris-trenet-cabu.jpg": "Charles Trenet en trois vignettes, sous le crayon de Cabu.",
-      "cabu2.jpg": "Charles Trenet sur scène, croqué par Cabu.",
     }, {
+      "showbiz-cabu-1986.jpg": ["© Cabu / Albin Michel", "https://www.bandedessinee.info/Showbiz-bd"],
       "cabu-salon-livre-2008.jpg": ["Georges Seguin (Okki), correction colorimétrique de Gilles Mairet, image redimensionnée", "https://commons.wikimedia.org/wiki/File:Cabu_20080318_Salon_du_livre_3.jpg"],
     }).replace("image redimensionnée</a>",
       'image redimensionnée</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>');
