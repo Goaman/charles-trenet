@@ -955,6 +955,12 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="20"] .prose .article-archive-photos img.article-photo { width: auto; height: clamp(8rem, 38vw, 16rem); object-fit: contain; }
 .prose .article-book-covers .article-figure { margin: 0; }
 .prose .article-book-covers img { width: auto; max-height: 20rem; }
+[data-article="33"] .article-archive-photos {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.74fr);
+}
+@media (max-width: 560px) {
+  [data-article="33"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); }
+}
 .article-book-covers.notaire-documents {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.29fr);
   max-width: 40rem;

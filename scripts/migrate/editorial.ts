@@ -580,7 +580,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body.replace("<p>Excellent violoniste", documents + "\n<p>Excellent violoniste");
   }
   if (id === 33) {
-    const portrait = '<p><img src="/media/ecolier.jpg" width="152" height="256" alt="Charles Trenet enfant, debout en tenue de marin" loading="lazy" decoding="async"></p>';
+    const portrait = '<p><img src="/media/ecolier.jpg" width="152" height="256" alt="Charles Trenet enfant, debout en tenue de marin" loading="lazy" decoding="async"><img src="/media/narbonne-robine-pont-des-marchands.jpg" width="1000" height="616" alt="La passerelle métallique et le pont Sainte-Catherine sur la Robine à Narbonne" loading="lazy" decoding="async"></p>';
     const beach = '<p><img src="/media/port-la-nouvelle-plage-raynal.jpg" width="1600" height="768" alt="Les vagues et le phare de Port-la-Nouvelle, en noir et blanc" loading="lazy" decoding="async"></p>';
     const song = '<em class="song-title"><a href="/chansons/la-mer">La mer</a></em>';
     intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/enf\.jpg"[^>]*>\s*/i, "");
@@ -596,9 +596,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>\s*<em>A suivre\s*\.{3}\s*<\/em>\s*<\/p>\s*<p>\.?\s*<a href="\/chronologie">\s*<img\b[^>]*\ssrc="\/media\/route\.gif"[^>]*>\s*<\/a>\s*<\/p>/i,
         '<p><a href="/chronologie">Poursuivre la lecture avec la chronologie de Charles Trenet</a>.</p>');
     body = presentArticlePhotos(portrait + "\n" + body, {
+      "narbonne-robine-pont-des-marchands.jpg": "À Narbonne, le canal de la Robine vu du pont des Marchands entre 1882 et 1885.",
       "ecolier.jpg": "Charles Trenet enfant, en costume de marin.",
       "port-la-nouvelle-plage-raynal.jpg": "La plage de Port-la-Nouvelle en 2020.",
     }, {
+      "narbonne-robine-pont-des-marchands.jpg": ["Collection particulière · Blog patrimonial du Grand Narbonne", "https://lamediathequepatrimoine.wordpress.com/2013/07/17/histoire-dune-promenade-les-barques/"],
       "port-la-nouvelle-plage-raynal.jpg": ["Maxime Raynal, Effet mer, photo redimensionnée", "https://commons.wikimedia.org/wiki/File:Effet_mer_-_Flickr_-_Amanclos.jpg"],
     }).replace("Maxime Raynal, Effet mer, photo redimensionnée</a>",
       'Maxime Raynal, <em>Effet mer</em>, photo redimensionnée</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>');
