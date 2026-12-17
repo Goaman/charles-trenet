@@ -645,7 +645,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + "</a></em>";
     const nestTitle = song("le-nid-de-pies", "Le nid de pies");
     const nest = '<p><img src="/media/pies-nid-mouscron.jpg" width="1320" height="952" alt="Une pie bavarde perchée près d’un nid de branches" loading="lazy" decoding="async"></p>';
-    const archive = '<p><img style="clip-path:inset(0% 3.57% 18% 5.36%)" src="/media/lang.jpg" width="112" height="110" alt="Jack Lang et Charles Trenet en conversation" loading="lazy" decoding="async"></p>';
+    const archive = '<figure class="article-figure"><a href="https://www.youtube.com/watch?v=r2IExwTNc3g"><img class="article-photo" src="/media/trenet-jack-lang-blois-ina-1989.jpg" width="1280" height="720" alt="Charles Trenet et Jack Lang à Blois" loading="lazy" decoding="async"></a><figcaption><a href="https://www.youtube.com/watch?v=r2IExwTNc3g">Voir le reportage de l’INA du 4 mars 1989</a></figcaption></figure>';
     intro = intro
       .replace(/<img\b[^>]*\ssrc="\/media\/grimace\.jpg"[^>]*>\s*/i, "")
       .replace(/d'une chanson\s*(?:<a\s+href="\/chansons\/le-nid-de-pies"[^>]*>[\s\S]*?<\/a>|<em>\s*"?Le nid de pies"?\s*<\/em>)/i,
@@ -659,10 +659,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         "pourquoi, dans cette lecture, Charles se tient à distance des discours politiques")
       .replace("ce qui les entourent", "ce qui les entoure");
     const context = '<h2>Trenet et Jack Lang à Blois</h2>\n<p>Le 4 mars 1989, Charles Trenet soutient publiquement Jack Lang, candidat à la mairie de Blois. Il détourne ' +
-      song("la-mer", "La mer") + ' pour l’occasion. <a href="https://www.youtube.com/watch?v=r2IExwTNc3g">Voir le reportage de l’INA</a>.</p>';
+      song("la-mer", "La mer") + ' pour l’occasion.</p>';
     body = presentArticlePhotos(nest + "\n" + body + "\n" + context + "\n" + archive, {
       "pies-nid-mouscron.jpg": "Un nid de pies bavardes à Mouscron, en Belgique.",
-      "lang.jpg": "Jack Lang et Charles Trenet.",
     }, {
       "pies-nid-mouscron.jpg": ["Jamain, photo redimensionnée", "https://commons.wikimedia.org/wiki/File:Magpies_near_their_nest_J1.jpg"],
     }).replace("Jamain, photo redimensionnée</a>",
