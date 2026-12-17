@@ -1184,7 +1184,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="150"] .prose .article-archive-photos img.article-photo { max-height: none; }
 [data-article="122"] .prose .centenary-poem { font-style: normal; }
-[data-article="122"] .centenary-portraits { max-width: 39rem; margin-inline: auto; }
+[data-article="122"] .centenary-portraits { grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr); max-width: 39rem; margin-inline: auto; }
 [data-article="122"] .centenary-portraits img.article-photo { width: auto; max-width: 100%; max-height: 15rem; height: auto; }
 @media (max-width: 560px) {
   [data-article="122"] .centenary-portraits { grid-template-columns: minmax(0, 1fr); }

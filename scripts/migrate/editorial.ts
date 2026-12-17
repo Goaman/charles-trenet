@@ -3759,10 +3759,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     intro += '\n<p>Le récital de 1961 a été photographié par Roger Pic. <a href="https://commons.wikimedia.org/wiki/Category:R%C3%A9cital_de_Charles_Trenet._Th%C3%A9%C3%A2tre_de_l%27Etoile,_1961_-_btv1b10602761k">Voir les planches-contact du fonds de la BnF</a>.</p>';
   }
   if (id === 122) {
-    const portrait = cover("pierre-delanoe-1982.jpg", "article-photo")
-      .replace('alt=""', 'alt="Pierre Delanoë en 1982"');
+    const portrait = cover("pierre-delanoe-aznavour-1988.jpg", "article-photo")
+      .replace('alt=""', 'alt="De gauche à droite, Charles Aznavour, Bob Azzam et Pierre Delanoë souriant."');
     intro = intro.replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/pierre-delanoe\.jpg"[^>]*>\s*<\/p>/i,
-      () => `<figure class="article-figure">${portrait}<figcaption>Pierre Delanoë, auteur du sonnet, le 25 décembre 1982.<br>Photo de <a href="https://commons.wikimedia.org/wiki/File:Pierre_Delano%C3%AB_le_25_d%C3%A9cembre_1982.jpg">Zegilbos, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>`)
+      () => `<figure class="article-figure">${portrait}<figcaption>Pierre Delanoë (à droite), auteur du sonnet, avec Charles Aznavour et Bob Azzam, le 5 juillet 1988.<br>Photo de <a href="https://commons.wikimedia.org/wiki/File:Charles_Aznavour_et_Pierre_Delanoe_(1988).jpg">Claude Richardet, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>`)
       .replace("“Sonnet pour Charles Trenet”", "<em>Sonnet pour Charles Trenet</em>")
       .replace("poème (“Ode à Charles Trenet” est signé", "poème (<em>Ode à Charles Trenet</em>) est signé")
       .replace("“Carnet d'une liberté, un titre qu'aurait certaitement", "<em>Carnet d’une liberté</em>, un titre qu’aurait certainement");
@@ -6074,8 +6074,8 @@ export function presentMarieLouiseArchives(body: string): string {
 export function presentCentenaryPoems(intro: string, body: string): [string, string] {
   const portrait = '<figure class="article-figure"><img class="article-photo" src="/media/trenet-bourges-1977.jpg" width="431" height="468" alt="Charles Trenet souriant, vu de profil." loading="lazy" decoding="async">' +
     '<figcaption>Charles Trenet au premier Printemps de Bourges, en avril 1977.<br><a href="https://commons.wikimedia.org/wiki/File:Charles_Trenet-1977.jpg">Paul kiujcom, recadrage par Gilbertus</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>';
-  intro = largerImage(intro, "pierre-delanoe-1982.jpg", "pierre-delanoe-1982.jpg", 839, 629)
-    .replace(/<figure class="article-figure"><img [^>]*src="\/media\/pierre-delanoe-1982\.jpg"[^]*?<\/figure>/,
+  intro = largerImage(intro, "pierre-delanoe-aznavour-1988.jpg", "pierre-delanoe-aznavour-1988.jpg", 1277, 906)
+    .replace(/<figure class="article-figure"><img [^>]*src="\/media\/pierre-delanoe-aznavour-1988\.jpg"[^]*?<\/figure>/,
       (author) => '<div class="article-book-covers centenary-portraits">' + author + "\n" + portrait + "</div>");
   body = body
     .replace(/<p>(Il n’est ni de Montmartre[^]*?)<\/p>/,
