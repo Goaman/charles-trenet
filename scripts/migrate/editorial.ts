@@ -669,7 +669,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 37) {
     const runabout = '<p><img src="/media/ford-torpedo-runabout-catalogue-1912.png" width="912" height="445" alt="Ford Model T Torpedo Runabout vue de profil dans un catalogue de 1912" loading="lazy" decoding="async"></p>';
-    const archive = '<p><img src="/media/charlesauto.jpg" width="220" height="220" alt="Charles Trenet au volant d’une voiture décapotable" loading="lazy" decoding="async"></p>';
+    const archive = '<p><img src="/media/trenet-delahaye-narval.jpg" width="1254" height="1000" alt="Charles Trenet souriant au volant du cabriolet, photographié de face" loading="lazy" decoding="async">' +
+      '<img src="/media/charlesauto.jpg" width="220" height="220" alt="Charles Trenet au volant d’une voiture décapotable" loading="lazy" decoding="async"></p>\n' +
+      '<p><img src="/media/trenet-rolls-royce.jpg" width="640" height="421" alt="Charles Trenet salue de la main devant une Rolls-Royce de couleur crème" loading="lazy" decoding="async">' +
+      '<img src="/media/trenet-rolls-portiere.jpg" width="1080" height="1692" alt="Charles Trenet sourit, le bras posé sur la portière ouverte" loading="lazy" decoding="async"></p>';
     const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + "</a></em>";
     intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/autovignette\.jpg"[^>]*>\s*/i, "");
     body = body
@@ -689,6 +692,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         '<p><a href="/chronologie">Poursuivre la lecture avec la chronologie de Charles Trenet</a>.</p>');
     body = presentArticlePhotos(body, {
       "ford-torpedo-runabout-catalogue-1912.png": "Un exemple de runabout d’époque, la Ford Model T Torpedo de 1912.",
+      "trenet-rolls-royce.jpg": "Charles Trenet devant une Rolls-Royce.",
+      "trenet-rolls-portiere.jpg": "À la portière de la Rolls-Royce.",
+      "trenet-delahaye-narval.jpg": "Charles Trenet au volant de sa Delahaye 135 MS Narval.",
       "charlesauto.jpg": "Charles Trenet au volant d’une décapotable.",
     }, {
       "ford-torpedo-runabout-catalogue-1912.png": ["Catalogue Ford d’avril 1912, p. 4", "https://commons.wikimedia.org/wiki/File:1912_April_Ford_Catalog_-_Model_T_Torpedo_Runabout.png"],
