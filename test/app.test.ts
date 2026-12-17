@@ -278,6 +278,14 @@ describe("SEO", () => {
     expect(home).not.toContain("brand-logo");
     expect(home).toContain("colophon-logo");
   });
+  test("article previews use the dimensions of the current cover", () => {
+    const mismatches = db.query(`
+      SELECT a.id, a.cover_url FROM articles a JOIN media m ON m.url = a.cover_url
+      WHERE m.width IS NOT NULL AND m.height IS NOT NULL
+        AND (a.cover_width IS NOT m.width OR a.cover_height IS NOT m.height)
+    `).all();
+    expect(mismatches).toEqual([]);
+  });
   test("frames baked into old images are clipped, clean covers are left alone", async () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
     expect(disco).toMatch(/<img style="clip-path:inset\([\d.]+% [\d.]+% [\d.]+% [\d.]+%\)" src="\/media\/rarete-inedits\.jpg"/);
