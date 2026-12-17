@@ -141,6 +141,7 @@ export function finishArticle(id: number, intro: string, body: string, series: s
     body = body.replace("Cette liste n'est pas exhaustive mais vous trouverez",
       "Cette liste ne recense pas tous les recueils de textes et de chansons de Charles Trenet. Vous trouverez");
   }
+  if (id === 30) body = body.replace("ses adieux à la scène en 1965", "ses adieux à la scène en 1975");
   if (id === 91) body = body.replace("Internert", "internet");
   if (id === 114) {
     body = body.replace("<em>« Le piano à bretelles »</em>", "« Le Piano à bretelles »")
