@@ -3760,9 +3760,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 122) {
     const portrait = cover("pierre-delanoe-aznavour-1988.jpg", "article-photo")
-      .replace('alt=""', 'alt="De gauche à droite, Charles Aznavour, Bob Azzam et Pierre Delanoë souriant."');
+      .replace('alt=""', 'alt="Pierre Delanoë souriant en 1988."');
     intro = intro.replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/pierre-delanoe\.jpg"[^>]*>\s*<\/p>/i,
-      () => `<figure class="article-figure">${portrait}<figcaption>Pierre Delanoë (à droite), auteur du sonnet, avec Charles Aznavour et Bob Azzam, le 5 juillet 1988.<br>Photo de <a href="https://commons.wikimedia.org/wiki/File:Charles_Aznavour_et_Pierre_Delanoe_(1988).jpg">Claude Richardet, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>`)
+      () => `<figure class="article-figure">${portrait}<figcaption>Pierre Delanoë, auteur du sonnet, le 5 juillet 1988.<br>Photo recadrée de <a href="https://commons.wikimedia.org/wiki/File:Charles_Aznavour_et_Pierre_Delanoe_(1988).jpg">Claude Richardet, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>`)
       .replace("“Sonnet pour Charles Trenet”", "<em>Sonnet pour Charles Trenet</em>")
       .replace("poème (“Ode à Charles Trenet” est signé", "poème (<em>Ode à Charles Trenet</em>) est signé")
       .replace("“Carnet d'une liberté, un titre qu'aurait certaitement", "<em>Carnet d’une liberté</em>, un titre qu’aurait certainement");
@@ -6076,7 +6076,7 @@ export function presentCentenaryPoems(intro: string, body: string): [string, str
     '<figcaption>Charles Trenet au premier Printemps de Bourges, en avril 1977.<br><a href="https://commons.wikimedia.org/wiki/File:Charles_Trenet-1977.jpg">Paul kiujcom, recadrage par Gilbertus</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>';
   intro = largerImage(intro, "pierre-delanoe-aznavour-1988.jpg", "pierre-delanoe-aznavour-1988.jpg", 1277, 906)
     .replace(/<figure class="article-figure"><img [^>]*src="\/media\/pierre-delanoe-aznavour-1988\.jpg"[^]*?<\/figure>/,
-      (author) => '<div class="article-book-covers centenary-portraits">' + author + "\n" + portrait + "</div>");
+      (author) => '<div class="article-book-covers centenary-portraits">' + author.replace(/<img [^>]+>/, '<span class="delanoe-portrait">$&</span>') + "\n" + portrait + "</div>");
   body = body
     .replace(/<p>(Il n’est ni de Montmartre[^]*?)<\/p>/,
       (original, poem: string) => {

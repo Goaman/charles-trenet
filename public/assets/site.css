@@ -1184,8 +1184,33 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="150"] .prose .article-archive-photos img.article-photo { max-height: none; }
 [data-article="122"] .prose .centenary-poem { font-style: normal; }
-[data-article="122"] .centenary-portraits { grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr); max-width: 39rem; margin-inline: auto; }
+[data-article="122"] .centenary-portraits { max-width: 32rem; margin-inline: auto; }
 [data-article="122"] .centenary-portraits img.article-photo { width: auto; max-width: 100%; max-height: 15rem; height: auto; }
+/* Portrait de Delanoë dans la photo de groupe de 1277 × 906 px.
+   Fenêtre de 260 × 310 px à partir de x = 839, y = 0. */
+.delanoe-portrait,
+.card .card-media:has(img[src$="/pierre-delanoe-aznavour-1988.jpg"]),
+.lightbox:has(img[src$="/pierre-delanoe-aznavour-1988.jpg"]) {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 260 / 310;
+  width: min(100%, 260px);
+  margin-inline: auto;
+}
+[data-article="122"] .delanoe-portrait { width: min(100%, 12.58rem); }
+.lightbox:has(img[src$="/pierre-delanoe-aznavour-1988.jpg"]) { position: fixed; width: min(94vw, 72vh, 330px); }
+.delanoe-portrait img,
+.card-media img[src$="/pierre-delanoe-aznavour-1988.jpg"],
+.lightbox img[src$="/pierre-delanoe-aznavour-1988.jpg"] {
+  position: absolute;
+  top: 0;
+  left: calc(-83900% / 260);
+  width: calc(127700% / 260) !important;
+  max-width: none !important;
+  max-height: none !important;
+  height: auto;
+}
 @media (max-width: 560px) {
   [data-article="122"] .centenary-portraits { grid-template-columns: minmax(0, 1fr); }
 }
