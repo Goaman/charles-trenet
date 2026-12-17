@@ -139,7 +139,7 @@ export function finishArticle(id: number, intro: string, body: string, series: s
   }
   if (id === 17) {
     body = body.replace("Cette liste n'est pas exhaustive mais vous trouverez",
-      "Cette liste n’est pas exhaustive pour les ouvrages qui réunissent des textes et des chansons. Vous trouverez");
+      "Cette liste ne recense pas tous les recueils de textes et de chansons de Charles Trenet. Vous trouverez");
   }
   if (id === 91) body = body.replace("Internert", "internet");
   if (id === 114) {
