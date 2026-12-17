@@ -574,6 +574,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "perpignan-maison-villaseca.jpg": ["L’Itinéraire enchanté des Trenet, Ville de Perpignan", "https://www.mairie-perpignan.fr/sites/default/files/documents/qr-code-2-rue-villaseca.pdf#page=1"],
       "papa2.jpg": ["Voir aussi Lucien Trenet et ses enfants dans le magasin en 1947 (Frémeaux & Associés)", "https://www.fremeaux.com/img/cms/Livret%2024P%20Trenet%20V13%20FA093.pdf#page=18"],
     });
+    const documents = '<div class="article-book-covers notaire-documents">' +
+      '<figure class="article-figure"><img class="article-photo" src="/media/lucien-trenet-portrait.jpg" width="192" height="230" alt="Portrait de Lucien Trenet" loading="lazy" decoding="async"><figcaption>Lucien Trenet, père de Charles.</figcaption></figure>' +
+      '<figure class="article-figure"><img class="article-photo" src="/media/plaque-etude-lucien-trenet-perpignan.jpg" width="764" height="400" alt="Plaque dorée de Maître Lucien Trenet, notaire à Perpignan" loading="lazy" decoding="async"><figcaption>Plaque de l’étude de Maître Lucien Trenet, 14, rue de la Cloche-d’Or, à Perpignan.<br>Source : <em>L’Itinéraire enchanté des Trenet</em>, Ville de Perpignan.</figcaption></figure></div>';
+    body = body.replace("<p>Excellent violoniste", documents + "\n<p>Excellent violoniste");
   }
   if (id === 33) {
     const portrait = '<p><img src="/media/ecolier.jpg" width="152" height="256" alt="Charles Trenet enfant, debout en tenue de marin" loading="lazy" decoding="async"></p>';
