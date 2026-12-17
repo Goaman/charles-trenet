@@ -493,7 +493,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>\s*<em>A suivre\s*\.{3}\s*<\/em>\s*<\/p>[\s\S]*?\/media\/route\.gif[\s\S]*$/i,
         '<p>Les citations sont tirées de <em>Monsieur Trenet</em>, la biographie de Richard Cannavo (Lieu commun, 1993). <a href="https://catalogue.bnf.fr/ark:/12148/cb35592872b">Consulter la notice de la BnF</a>.</p>\n<p><a href="https://www.narbonne.fr/maison-natale-charles-trenet">Découvrir la maison natale sur le site de la Ville de Narbonne</a>.</p>\n<p><a href="/chronologie">Poursuivre la lecture avec la chronologie de Charles Trenet</a>.</p>');
     body = presentArticlePhotos(body, {
-      "saint-chinian-vue-2006.jpg": "Saint-Chinian en 2006. Lucien Trenet y avait son étude de notaire.",
+      "saint-chinian-vue-2006.jpg": 'Saint-Chinian en 2006. Au 1, avenue Charles-Trenet, l’ancienne étude de Maître Lucien Trenet abrite aujourd’hui la Maison des vins.<br><a href="https://www.tourismecanaldumidi.fr/degustation/la-maison-des-vins-de-saint-chinian/">Voir les photos du bâtiment sur le site de l’office de tourisme</a>',
       "charlesmaison.jpg": "Charles Trenet devant sa maison natale, à Narbonne.",
     }, {
       "saint-chinian-vue-2006.jpg": ["Guillaume Calas, photo redimensionnée", "https://commons.wikimedia.org/wiki/File:Saint-Chinian-Vue_ensemble-01.jpg"],
