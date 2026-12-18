@@ -418,6 +418,8 @@ for (const s of stories) {
     excerpt: excerpt(stripTags(intro) || plain, 240),
     reading_minutes: readingMinutes(plain), legacy_views: int(s.pn_counter), comment_count: commentCount.get(id) ?? 0,
   });
+  // The 1995 reference is added by reviseArticle after legacy links are collected.
+  if (id === 71 && body.includes('href="/chansons/helicoptere"')) mentions.add("/chansons/helicoptere");
   for (const url of mentions) {
     const tid = textMentions.get(url);
     if (tid) out.mentions.push([tid, id]);
