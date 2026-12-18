@@ -883,7 +883,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     intro = intro.replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/medaillon\.jpg"[^>]*>\s*<\/p>\s*/i, "");
     body = body
       .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/fresque\.jpg"[^>]*>\s*(?=Narbonne,)/i,
-        '<h2>Narbonne</h2>\n<p>' + photo("fresque.jpg", 156, 147, "La fresque de Charles Trenet à Narbonne") + '</p>\n<p>')
+        '<h2>Narbonne</h2>\n<p>' + photo("fresque-trenet-narbonne.jpg", 1400, 800, "Fresque de Narbonne avec le portrait de Charles Trenet entre sa dédicace et une locomotive à vapeur") + '</p>\n<p>')
       .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/ann\.jpg"[^>]*>\s*/i,
         '<p>' + house + '</p>\n<p>')
       .replace(/<p>\s*<img\b[^>]*\ssrc="\/media\/narbmaison\.jpg"[^>]*>\s*/i,
@@ -913,7 +913,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("garcons élevés comme eux, dans une famille chalheureuse", "garçons élevés comme eux, dans une famille chaleureuse")
       .replace("C'est passionant", "C’est passionnant");
     body = presentArticlePhotos(body, {
-      "fresque.jpg": "La fresque dédiée à Charles Trenet à Narbonne.",
+      "fresque-trenet-narbonne.jpg": "La fresque dédiée à Charles Trenet à Narbonne.",
       "maison-natale-charles-trenet-narbonne.jpg": "La maison natale de Charles Trenet à Narbonne, photographiée en 2014.",
       "ann.jpg": "Ann Allnatt devant la porte de la maison natale.",
       "port-la-nouvelle-plage-raynal.jpg": "La plage et le phare de Port-la-Nouvelle en 2020.",

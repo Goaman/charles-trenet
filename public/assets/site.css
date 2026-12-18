@@ -1008,7 +1008,6 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   width: min(90vw, 22rem, 80vh);
   height: auto;
 }
-[data-article="45"] .article-figure img[src$="/fresque.jpg"] { width: min(100%, 16rem); }
 [data-article="45"] .article-figure img[src$="/ann.jpg"] { width: min(100%, 13rem); }
 [data-article="45"] .article-archive-photos {
   max-width: 40rem;
@@ -1017,12 +1016,10 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="45"] .article-archive-photos img[src$="/avenuegare.jpg"] { width: min(100%, 22rem); }
 /* Rapprocher les légendes des photos dont la bordure imprimée est masquée. */
-[data-article="45"] img[src$="/fresque.jpg"] + figcaption { margin-top: -.6rem; }
 [data-article="45"] img:is([src$="/ann.jpg"], [src$="/avenuegare.jpg"]) + figcaption { margin-top: -1.6rem; }
 @media (max-width: 620px) {
   [data-article="45"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); }
 }
-.lightbox img[src$="/fresque.jpg"] { width: min(90vw, 21rem, 90vh); }
 .lightbox img[src$="/ann.jpg"] { width: min(90vw, 17rem, 60vh); }
 .lightbox img[src$="/avenuegare.jpg"] { width: min(94vw, 28rem, 130vh); }
 [data-article="45"] .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: min(100%, 22rem); }
