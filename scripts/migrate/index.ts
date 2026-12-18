@@ -118,6 +118,7 @@ const TITLE_OVERRIDES: Record<number, string> = {
   38: "Le Fou chantant",
   43: "Le Fou chantait : un audacieux pari",
   45: "Mon voyage en Languedoc-Roussillon",
+  65: "Primeroses et rimes roses La première fois qu’Albert Bausil avoua son talent…",
   127: "L’hommage de Charlie Hebdo : entretien avec Georges El Assidi",
   133: "1981, autour de l’album « Vrai ! Vrai ! Vrai ! »",
   134: "Ce que Charles Trenet pense de « ses » films en 1943…",
