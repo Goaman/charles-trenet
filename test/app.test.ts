@@ -223,7 +223,7 @@ describe("SEO", () => {
     const pages = { "/articles/34-sa-discographie-disponible": 34, "/bibliographie": 39, "/articles/17-bibliographie-de-ses-oeuvres": 12 };
     for (const [path, n] of Object.entries(pages)) {
       const body = await (await get(path)).text();
-      expect(body.match(/<section class="fiche(?: fiche-book)?">/g)?.length).toBe(n);
+      expect(body.match(/<section(?: id="[^"]+")? class="fiche(?: fiche-book)?">/g)?.length).toBe(n);
       expect(body.match(/<h3 class="fiche-title">/g)?.length).toBe(n);
       if (path === "/bibliographie") {
         expect(body.match(/<div class="fiche-book-cover"><img\b/g)?.length).toBe(n);

@@ -16,6 +16,7 @@ import discographyTracks from "../../content/discography-tracks.json";
 import recordingYears from "../../content/discography-recording-years.json";
 
 export interface Fiche {
+  anchor?: string;
   title: string;
   /** Author, illustrator, prefacer: the line under the title. */
   by?: string;
@@ -72,7 +73,7 @@ export function renderFiche(f: Fiche, source: string, discs?: DiscTrack[][]): st
   const gallery = f.summary && otherImages.length
     ? `<details class="fiche-book-extras"><summary>Autres visuels</summary><div class="fiche-covers">${otherImages.join("")}</div></details>\n`
     : "";
-  return `<section class="fiche${f.summary ? " fiche-book" : ""}">
+  return `<section${f.anchor ? ` id="${escapeHtml(f.anchor)}"` : ""} class="fiche${f.summary ? " fiche-book" : ""}">
 ${covers}<div class="fiche-text">
 <h3 class="fiche-title">${f.title}</h3>
 ${f.by ? `<p class="fiche-by">${f.by}</p>\n` : ""}${f.lines.length ? `<p class="fiche-meta">${f.lines.join("<br>")}</p>\n` : ""}${summary}${f.links?.length ? `<p class="fiche-links">${f.links.join(" · ")}</p>\n` : ""}${gallery}</div>
@@ -278,9 +279,9 @@ export const BOOKS: Fiche[] = [
     "Cette étude est parue dans <em>L’Archicube</em>, la revue de l’Association des anciens élèves, élèves et amis de la prestigieuse École normale supérieure de la rue d’Ulm, à Paris. Dominic Daussaint suit le motif de la Lune dans les chansons de Trenet, de ses premiers succès à son dernier album. Du rendez-vous manqué dans <em class=\"song-title\"><a href=\"/chansons/le-soleil-et-la-lune\">Le Soleil et la Lune</a></em> à la relecture d’<em class=\"song-title\"><a href=\"/chansons/au-clair-de-la-lune\">Au clair de la lune</a></em>, il montre comment la fantaisie et le swing côtoient le rêve et la mélancolie.",
     ["<em>L’Archicube</em>, n° 27, dossier « La Lune », décembre 2019, p. 152–156"],
     ["biblio-archicube-27-la-lune.jpg"]),
-  book("Trenet, hors-chant", "par Jacques Pessis",
+  { anchor: "trenet-hors-chant", ...book("Trenet, hors-chant", "par Jacques Pessis",
     "Pourquoi Charles Trenet a-t-il laissé courir tant de rumeurs à son sujet ? Vingt ans après la disparition du chanteur, son ami et biographe Jacques Pessis confronte ces récits à des archives inédites et livre ses propres souvenirs du Fou chantant.",
-    ["Kennes Éditions, 2021", "ISBN 978-2-38075-232-8"], ["biblio-trenet-hors-chant.jpg"]),
+    ["Kennes Éditions, 2021", "ISBN 978-2-38075-232-8"], ["biblio-trenet-hors-chant.jpg"]) },
   book("La révolution Trenet", "par Valentin Schmite",
     "Valentin Schmite étudie ce que le jazz et la liberté du jeu poétique ont apporté aux rythmes et aux paroles de Trenet. Il suit aussi l’influence de cette écriture sur plusieurs générations de chanteurs.",
     ["EPA, 2021"], ["biblio-revolution-trenet.jpg"], [amazon("237671267X")]),

@@ -1168,7 +1168,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/Il n'y avait rien à lui reprocher, il fut donc totalement blanchi\. Aucun blâme, aucun jugement\.{2,}/i,
         'Le comité lui interdit de se produire pendant dix mois, une sanction ensuite ramenée à trois mois. <a href="/articles/128-1945-charles-trenet-face-au-comite-d-epuration">Le dossier du comité d’épuration revient sur cette décision.</a>')
       .replace(/<h2>Trenet pédophile \?<\/h2>/, liberation + '\n<h2>Trenet pédophile ?</h2>')
-      .replace(/<h2>Trenet vampire \?<\/h2>/, portraits + '\n<h2>Trenet vampire ?</h2>');
+      .replace(/<h2>Trenet vampire \?<\/h2>/, '<p>Sur le procès en appel de Charles Trenet, voir <a href="/bibliographie#trenet-hors-chant"><em>Trenet, hors-chant</em></a> de Jacques Pessis (Kennes Éditions, 2021).</p>\n' + portraits + '\n<h2>Trenet vampire ?</h2>');
     body = presentArticlePhotos(stage + '\n' + body, {
       "trenet-comet-1951.jpg": "Charles Trenet sur scène en 1951.",
       "liberation-paris-hotel-de-ville-1944.jpg": "À la Libération de Paris, l’état-major des FFI est reçu à l’Hôtel de Ville, le 25 août 1944.",
