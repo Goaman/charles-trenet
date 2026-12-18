@@ -968,6 +968,10 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     });
   }
   if (id === 47) {
+    body = body.replace(
+      /Charles Trenet après sa première attaque cérébrale et après de longs mois de rééducation, rétorqua à quelqu[’']un qui lui signifiait qu[’']il marchait de mieux en mieux/i,
+      '<a href="/articles/143-pascal-sevran-et-la-chance-aux-chansons">Pascal Sevran</a> raconte qu’après la première attaque cérébrale de Charles Trenet et de longs mois de rééducation, il lui dit combien il était heureux de le voir marcher. Trenet lui glissa à l’oreille',
+    );
     const photo = cover("le-dernier-troubadour-partition-retouchee.png", "article-photo")
       .replace('alt=""', 'alt="Portrait de Charles Trenet sur la couverture orange de la partition Le dernier troubadour"');
     const figure = `<figure class="article-figure">${photo}<figcaption>Couverture retouchée de la partition du <em>Dernier Troubadour</em> (éditions Raoul Breton).</figcaption></figure>`;
