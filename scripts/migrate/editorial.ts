@@ -1146,6 +1146,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace("dans Private Lives, à Broadway", "dans <em>Private Lives</em>, à Broadway");
   }
   if (id === 52) {
+    body = body.replace(/\s+Vous pensez sans doute que j[’']exagère\s*\?\s*Voici trois commentaires [^\n]*?\(attention, ça pue\s*!\)/i, "");
     body = body.replace(/<p>Les citations reprises dans cet article sont puisées dans [^\n]*?<\/p>/, "");
     const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
     const stage = '<p><img src="/media/trenet-comet-1951.jpg" width="1200" height="851" alt="Charles Trenet sur scène, à côté d’un piano" loading="lazy" decoding="async"></p>';
