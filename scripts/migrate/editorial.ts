@@ -1387,6 +1387,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const song = (slug: string, title: string) => `<em class="song-title"><a href="/chansons/${slug}">${title}</a></em>`;
     const vrai = song("vrai-vrai-vrai", "Vrai ! Vrai ! Vrai !");
     intro = largerImage(intro, "cocteaublanc2.jpg", drawing, 200, 306)
+      .replace("me disait au homme au sujet de Charles", "me disait un homme au sujet de Charles")
       .replace(/(<img\b[^>]*src="\/media\/cocteaublanc\.jpg"[^>]*?)\balt="[^"]*"/,
         '$1alt="Charles Trenet représenté avec des ailes d’ange dans un dessin de Jean Cocteau"')
       .replace(/<em>l['’]Âne qui mange des roses<\/em>/i, "<cite>L’Âne qui mange des roses</cite>");
