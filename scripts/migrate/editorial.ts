@@ -1217,7 +1217,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 54) {
     const statue = '<p><img src="/media/godefroid-de-bouillon-place-royale.jpg" width="868" height="1320" alt="Statue équestre de Godefroid de Bouillon sur la place Royale à Bruxelles" loading="lazy" decoding="async"></p>';
-    const crusader = '<p><img src="/media/croisade.jpg" width="100" height="208" alt="Illustration d’un croisé à cheval" loading="lazy" decoding="async"></p>';
+    const crusader = '<p><img src="/media/croise-a-cheval.jpg" width="400" height="550" alt="Figurine d’un croisé à cheval portant un étendard blanc à croix rouge" loading="lazy" decoding="async"></p>';
     const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
     intro = intro.replace(/<img\b[^>]*\ssrc="\/media\/jld\.jpg"[^>]*>\s*/i, "");
     body = body
@@ -1233,7 +1233,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         '$1</p>\n<blockquote><p>$2<br>(Maman était passée par là.)</p><p>$3<br>(Quelle horreur !)</p><p>$4</p></blockquote>');
     body = presentArticlePhotos(statue + "\n" + body, {
       "godefroid-de-bouillon-place-royale.jpg": "La statue équestre de Godefroid de Bouillon, œuvre d’Eugène Simonis, place Royale à Bruxelles.",
-      "croisade.jpg": "Un croisé à cheval.",
+      "croise-a-cheval.jpg": "Un croisé à cheval.",
     }, {
       "godefroid-de-bouillon-place-royale.jpg": ["Romainbehar, Wikimedia Commons (CC0, photo redimensionnée)", "https://commons.wikimedia.org/wiki/File:Bruxelles_-_Place_Royale_-_Statue_%C3%A9questre_de_Godefroid_de_Bouillon_(Louis-Eug%C3%A8ne_Simonis).jpg"],
     });
