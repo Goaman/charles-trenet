@@ -795,6 +795,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   margin-block: 1.5rem;
   align-items: center;
 }
+[data-article="104"] .article-figure img[src$="/maison-du-poete-partition-1956.jpg"] { mix-blend-mode: normal; }
 [data-article="104"] .article-figure img[src$="/quai-la-varenne.jpg"] { width: min(100%, 27rem); }
 [data-article="105"] .article-figure img[src$="/charles-trenet-bastille-1993-rtl.jpg"] { width: min(100%, 33rem); }
 [data-article="105"] .article-figure img[src$="/globe3.jpg"] { position: relative; left: min(17.55%, 79px); }

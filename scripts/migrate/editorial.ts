@@ -3046,7 +3046,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 104) {
     const song = '<em class="song-title"><a href="/chansons/la-maison-du-poete">La maison du poète</a></em>';
-    const score = '<p><img src="/media/partition-maison-du-poete.jpg" width="110" height="176" alt="Couverture bleue de la partition La maison du poète, avec un portrait de Charles Trenet" loading="lazy" decoding="async"></p>';
+    const score = '<p><img src="/media/maison-du-poete-partition-1956.jpg" width="415" height="593" alt="Première page de la partition de La maison du poète, avec la mélodie, les accords et les paroles" loading="lazy" decoding="async"></p>';
     const houses = '<p><img src="/media/villa-medicis-2.jpg" width="550" height="371" alt="Façade et balcon visibles derrière le portail du 91 quai Winston-Churchill" loading="lazy" decoding="async"> '
       + '<img src="/media/villa-medicis-varenne.jpg" width="250" height="223" alt="Vue de la rue et de la façade d’une des maisons de l’ancienne propriété" loading="lazy" decoding="async"></p>';
     const river = '<p><img src="/media/quai-marne-la-varenne.jpg" width="500" height="436" alt="La Marne et la balustrade rouge qui longe le quai" loading="lazy" decoding="async"> '
@@ -3089,7 +3089,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Pour conclure, voici un poème[\s\S]*?<\/p>\s*<p><em><strong>PRINTEMPS A LA VARENNE<\/strong><\/em><\/p>\s*<p>([\s\S]*?)<\/p>/i,
         '<h2><cite>Printemps à La Varenne</cite></h2>\n<p>Charles Trenet récite ce poème dans <cite>Radioscopie</cite>, au micro de Jacques Chancel sur France Inter, le 28 mars 1978.</p>\n'
         + '<blockquote><p>$1</p></blockquote>\n<p><a href="https://www.qobuz.com/fr-fr/album/radioscopie-charles-trenet-jacques-chancel-sentretient-avec-charles-trenet/3760002141695">Retrouver cette émission dans l’édition INA de <cite>Radioscopie</cite></a>.</p>');
-    body = presentArticlePhotos(score, { "partition-maison-du-poete.jpg": "La couverture de la partition, éditée par Paul Beuscher–Arpège." }) + "\n" + body.trim()
+    body = presentArticlePhotos(score, {
+      "maison-du-poete-partition-1956.jpg": "Première page de la partition de " + song + " (Éditions Arpège, 1956).",
+    }, {
+      "maison-du-poete-partition-1956.jpg": ["Le-Livre · AbeBooks", "https://www.abebooks.co.uk/sheet-music/MAISON-POETE-TRENET-CHARLES-EDITIONS-ARPEGE/2214713015/bd"],
+    }) + "\n" + body.trim()
       + "\n" + presentArticlePhotos(envelope, { "1957.jpg": "Une enveloppe de Charles Trenet portant l’ancienne adresse du quai de La Varenne." });
   }
   if (id === 105) {
