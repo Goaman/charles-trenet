@@ -3030,7 +3030,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
         (paragraph, heading: string) => pattern.test(heading) ? '<h2 id="' + id + '">' + title + '</h2>\n<p>' : paragraph);
     }
     body = presentArticlePhotos(body, {
-      "jean-seraphin.jpg": "Jean Séraphin avec Charles Trenet.",
+      "jean-seraphin.jpg": "Jean Séraphin, auteur de ce témoignage.",
       "epiciere-45t.jpg": "Le 45 tours Columbia paru en 1965. La pochette montre Charles Trenet en studio.",
       "coffret-33tours.jpg": "Le bulletin de Pathé-Marconi annonce le coffret de treize disques en décembre 1964.",
       "dedicace-jean-seraphin.jpg": "Le coffret Toutes mes chansons, dédicacé à Jean Séraphin.",
