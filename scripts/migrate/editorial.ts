@@ -2083,7 +2083,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       + '<p>Ces éléments ont été retrouvés après la rédaction de l’article d’Ann, qui nous a quittés depuis. Nous les publions en hommage à celle qui avait ouvert cette enquête.</p>\n'
       + '<p>Une <a href="https://www.alamy.com/stock-photo-charles-trenet-1950-charles-trenet-d2001-the-french-singer-and-composer-106560028.html">photo de la Press Association</a> montre Charles Trenet à la gare Victoria le 11 novembre 1950. Sa légende annonce un spectacle au Saville Theatre. En 1975, le producteur Richard Jackson présente Trenet en concert au Royal Albert Hall, comme le rappelle sa biographie dans un <a href="https://www.um.edu.mt/library/oar/bitstream/123456789/130770/1/%281990%29%20The%20Human%20Voice%20Programme%20Souvenir%20version%20%281282%29.pdf#page=6">programme de 1990</a>.</p>\n'
       + '<p>Le <a href="https://natorecords.bandcamp.com/album/lextraordinaire-jardin-de-charles-trenet">label nato</a> rapporte que Steve Beresford et Andrew Brenner ont assisté à un concert londonien de Trenet pendant l’enregistrement de leur album hommage. Le label évoque aussi une adaptation anglaise de <em class="song-title"><a href="/chansons/le-jardin-extraordinaire">Le jardin extraordinaire</a></em>. Le récital évoqué au <a href="https://www.barbican.org.uk/s/barbicanat35/">Barbican Centre</a>, inauguré en 1982, reste à confirmer.</p>' + '\n</aside>';
-    body = archiveNote + "\n" + body;
+    body = body + "\n" + archiveNote;
   }
   if (id === 79) {
     const townHall = "narbonne-hotel-de-ville-descouens.jpg";
