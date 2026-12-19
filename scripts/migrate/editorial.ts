@@ -2087,14 +2087,14 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 79) {
     const townHall = "narbonne-hotel-de-ville-descouens.jpg";
-    const roof = "trenet-toit.jpg";
+    const roof = "narbonne-mon-amie-45t-1983.jpg";
     const portrait = "narbonne-robinne.jpg";
     const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
     const narbonne = song("narbonne-mon-amie", "Narbonne mon amie");
     const douceFrance = song("douce-france", "Douce France");
     const photo = (name: string, width: number, height: number, alt: string) =>
       '<p><img src="/media/' + name + '" width="' + width + '" height="' + height + '" alt="' + alt + '" loading="lazy" decoding="async"></p>';
-    const roofPhoto = photo(roof, 100, 120, "Charles Trenet lève le bras sur le toit de sa maison natale");
+    const roofPhoto = photo(roof, 500, 498, "Pochette du 45 tours Narbonne mon amie et Douce France, avec Charles Trenet sur le toit de sa maison natale");
     const townHallPhoto = photo(townHall, 1280, 1293, "Façade de l’hôtel de ville de Narbonne et tour du palais des Archevêques");
     const portraitPhoto = photo(portrait, 240, 167, "Charles Trenet souriant, à bord d’une voiture");
     const release = '<a href="https://catalogue.bnf.fr/ark:/12148/cb38091293z">Columbia ESRF 1308</a>';
@@ -2129,7 +2129,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [townHall]: "L’hôtel de ville de Narbonne, dans le palais des Archevêques, en 2017. <a href=\"https://commons.wikimedia.org/wiki/File:Palais_des_Archev%C3%AAques_de_Narbonne.jpg\">Didier Descouens, Wikimedia Commons</a> · photo redimensionnée · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>.",
       [portrait]: "Charles Trenet, à bord d’une voiture.",
     }, {
-      [roof]: ["Voir la pochette du 45 tours de 1983", "https://lesudmakesmehappy.com/2020/03/charles-trenet-et-narbonne/"],
+      [roof]: ["Pochette reproduite par Encyclopédisque", "https://www.encyclopedisque.fr/disque/22302.html"],
     });
   }
   if (id === 80) {
