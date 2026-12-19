@@ -1069,6 +1069,12 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="72"] .prose .train-mural img:not(.inline-img) { position: absolute; width: 400%; max-width: none; left: -270%; top: -25.49%; margin: 0; }
 [data-article="73"] .article-figure img[src$="/montmartre-rue-caulaincourt-carnavalet.jpg"] { width: min(100%, 38rem); }
 [data-article="73"] .article-figure img[src$="/la-coupole-paris.jpg"] { width: min(100%, 31rem); }
+[data-article="73"] .article-figure img[src$="/trenet-bausil.jpg"] {
+  width: min(100%, 315px); aspect-ratio: 315 / 520; object-fit: cover; object-position: 97% center;
+}
+[data-article="73"] .article-figure img[src$="/discographie-integrale-1.jpg"] {
+  width: 100%; aspect-ratio: 815 / 348; object-fit: cover; object-position: top;
+}
 [data-article="73"] .song-excerpt { margin: 1.4em 0; }
 [data-article="73"] .song-excerpt blockquote { margin: 0 0 .4rem; }
 [data-article="74"] .article-figure img[src$="/pommes-de-ma-douche-pochette.jpg"] { width: min(100%, 29rem); }

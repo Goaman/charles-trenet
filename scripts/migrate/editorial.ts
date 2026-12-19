@@ -1864,15 +1864,15 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = body
       .replace(/<p>(?=Très vite, Charles déménage)/i, '<h2>Les premières adresses</h2>\n<p>')
       .replace(/(<p>La mère de Charles Trenet rentra[\s\S]*?<\/p>)\s*<p>\s*(<img\b[^>]*src="\/media\/trenet-17-ans\.jpg"[^>]*>)\s*<em>([\s\S]*?)<\/em>\s*<\/p>/i,
-        (_section, context: string, portrait: string, quote: string) => {
+        (_section, context: string, _portrait: string, quote: string) => {
           const paragraphs = quote.replace(/<br\s*\/?>\s*(?=Enfin je vis|Mon interlocuteur|Nous montâmes|Je déposai)/gi, "</p>\n<p>");
-          return '<p>' + portrait.replace(/\sstyle="[^"]*"/, "") + '</p>\n' + context +
+          return '<p>' + photo("trenet-bausil.jpg", 745, 520, "Le jeune Charles Trenet, les cheveux peignés en arrière") + '</p>\n' + context +
             '\n<blockquote><p>' + paragraphs + '</p></blockquote>';
         })
       .replace(/<p>(Charles fréquente Montparnasse\.[\s\S]*?)<br\s*\/?>\s*(En même temps,[\s\S]*?<\/p>)(?:\s*<figure\b[^>]*>\s*<img\b[^>]*src="\/media\/la-coupole-paris\.jpg"[^>]*>[\s\S]*?<\/figure>)?/i,
         '<h2>Montparnasse et les rencontres</h2>\n<p>$1</p>\n<p>' +
         photo(coupole, 960, 1218, "Clients attablés et serveurs dans la salle de La Coupole") + '</p>\n<p>$2')
-      .replace(/<p>\s*(<img\b[^>]*src="\/media\/trenet-hess\.jpg"[^>]*>)\s*(C['’]est également durant cette période[\s\S]*?<\/p>)/i, '<p>$2\n<p>$1</p>')
+      .replace(/<p>\s*(<img\b[^>]*src="\/media\/trenet-hess\.jpg"[^>]*>)\s*(C['’]est également durant cette période[\s\S]*?<\/p>)/i, '<p>$2\n<p>' + photo("discographie-integrale-1.jpg", 815, 696, "Charles Trenet chante les bras ouverts aux côtés de Johnny Hess") + '</p>')
       .replace(/<p>(?=Les deux jeunes hommes deviennent)/i, '<h2>La naissance de Charles et Johnny</h2>\n<p>')
       .replace(/<p>\s*<em>(Vacances[\s\S]*?)<\/em><br\s*\/?>\s*\(<a href="\/chansons\/quand-les-beaux-jours-seront-la">(?:<em class="song-title">)?Quand les beaux jours seront là(?:<\/em>)?\s*[-–]\s*1933<\/a>\)\s*<\/p>/i,
         '<figure class="song-excerpt"><blockquote><p>$1</p></blockquote><figcaption>' +
@@ -1882,9 +1882,9 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<em>«\s*le roi des resquilleurs\s*»<\/em>/i, "<cite>Le Roi des resquilleurs</cite>")
       .replace(/<em>«\s*le roi du cirage\s*»<\/em>/i, "<cite>Le Roi du cirage</cite>");
     body = presentArticlePhotos(body, {
-      "trenet-17-ans.jpg": "Charles Trenet à dix-sept ans.",
+      "trenet-bausil.jpg": 'Le jeune Charles Trenet, détail d’une photo prise avec Albert Bausil.<br><a href="/media/trenet-17-ans.jpg">Voir le portrait à dix-sept ans</a>',
       [coupole]: "La Coupole, à Montparnasse.",
-      "trenet-hess.jpg": "Charles Trenet et Johnny Hess.",
+      "discographie-integrale-1.jpg": 'Charles et Johnny, détail de la pochette de l’Intégrale, vol. 1.<br><a href="/media/discographie-integrale-1.jpg">Voir la pochette complète</a>',
       [catalogue]: "Charles et Johnny en couverture du catalogue Pathé d’avril 1934.",
     });
     body += '\n<p>Retrouvez aussi les paroles de ' + song("si-tu-vas-a-paris", "Si tu vas à Paris") + '.</p>';
