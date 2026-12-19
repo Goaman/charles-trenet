@@ -1812,7 +1812,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const drawingPhoto = intro.match(/<img\b[^>]*src="\/media\/train-notes-trenet\.jpg"[^>]*>/i)?.[0];
     intro = intro
       .replace(/<img\b[^>]*src="\/media\/train-notes-trenet\.jpg"[^>]*>\s*/i, "")
-      .replace("découvrir les trains d'autrefois.", 'découvrir les trains d’autrefois à l’exposition <a href="https://www.50ans-citedutrain.com/chapitre/1976-2005/">« Train Capitale »</a>.')
+      .replace("découvrir les trains d'autrefois.", 'découvrir les trains d’autrefois à l’exposition « Train Capitale ».')
       .replace("Champs Elysées, entre la Place de la Concorde et le Rond Point", "Champs-Élysées, entre la place de la Concorde et le Rond-Point")
       .replace(/chataigniers/g, "châtaigniers")
       .replace("Il y avaient", "Il y avait");
