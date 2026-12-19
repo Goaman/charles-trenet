@@ -1804,12 +1804,11 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
   }
   if (id === 72) {
     const expo = "wagon-bi-foudre-train-capitale-2003.jpg";
-    const drawing = "train-notes-trenet.jpg";
+    const mural = '<figure class="article-figure"><a class="train-mural" href="/media/fresque-trenet-narbonne.jpg" aria-label="Voir la fresque de Narbonne en entier"><img src="/media/fresque-trenet-narbonne.jpg" width="1400" height="800" alt="Une locomotive au visage de Charles Trenet laisse échapper des notes de musique." loading="lazy" decoding="async"></a><figcaption>Charles Trenet en locomotive, détail de la fresque de Narbonne. <a href="/media/train-notes-trenet.jpg">Voir le dessin original</a></figcaption></figure>';
     const postcard = "wagon-foudres-orleans.webp";
     const song = (slug: string, title: string) =>
       '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';
     const expoPhoto = '<img src="/media/' + expo + '" width="1280" height="960" alt="Deux grands tonneaux en bois sur un wagon exposé sur les Champs-Élysées" loading="lazy" decoding="async">';
-    const drawingPhoto = intro.match(/<img\b[^>]*src="\/media\/train-notes-trenet\.jpg"[^>]*>/i)?.[0];
     intro = intro
       .replace(/<img\b[^>]*src="\/media\/train-notes-trenet\.jpg"[^>]*>\s*/i, "")
       .replace("découvrir les trains d'autrefois.", 'découvrir les trains d’autrefois à l’exposition « Train Capitale ».')
@@ -1830,7 +1829,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Dans un interview accordé a Claude Chebel, Charles a confié\s*<em>([\s\S]*?)<\/em>\s*<\/p>/i,
         '<p>Dans un entretien accordé à Claude Chebel, Charles a confié :</p>\n<blockquote><p>$1</p></blockquote>')
       .replace(/<p>(Il s['’]est même dessiné[\s\S]*?<\/p>)/i, (paragraph) =>
-        drawingPhoto ? paragraph + '\n<p>' + drawingPhoto + '</p>' : paragraph)
+        paragraph + '\n' + mural)
       .replace(/<a href="\/chansons\/je-fais-la-course-avec-le-train">\s*\(\s*<em>Je fais la course avec le train\s*[-–]\s*(\d{4})<\/em>\s*\)\s*<\/a>/i,
         '(' + song("je-fais-la-course-avec-le-train", "Je fais la course avec le train") + ', $1)')
       .replace(/<em>\s*(?:<a href="\/chansons\/la-mer">)?La Mer(?:<\/a>)?\s*<\/em>/gi, song("la-mer", "La mer"))
@@ -1844,7 +1843,6 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     body = presentArticlePhotos(body, {
       [postcard]: "Les wagons-foudres de la maison Dessaux fils à leur arrivée en gare d’Orléans, sur une carte postale ancienne.",
       "trenet-train.jpg": "Charles Trenet et ses compagnons à la fenêtre d’un train.",
-      [drawing]: "Autoportrait de Charles Trenet en locomotive, avec des notes de musique au-dessus de la cheminée.",
     });
   }
   if (id === 73) {
