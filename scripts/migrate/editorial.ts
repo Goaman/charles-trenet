@@ -2115,7 +2115,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       .replace(/<p>Je réalise brusquement[\s\S]*?<\/p>/i, (paragraph) => paragraph + "\n" + portraitPhoto)
       .replace(/["«]\s*NARBONNE MON AMIE\s*["»]/g, narbonne)
       .replace(/<p>Annie et Claude GUY<br>\s*<em>Anciens disquaires à Narbonne\.<\/em><\/p>/i,
-        "<p><em>Annie et Claude Guy, anciens disquaires à Narbonne.</em></p>")
+        "<p><em>Annie et Claude Guy, anciens disquaires à Narbonne.</em></p>\n" + photo("claude-guy-narbonne-2024.jpg", 1200, 675, "Claude Guy présente la pochette du 45 tours dans une rue de Narbonne"))
       .replace(/<p><strong>SUR L’ORIGINE DU TITRE<\/strong><\/p>/i, "<h2>Sur l’origine du titre</h2>")
       .replace(/\(\s*la Mer,\s*Le vieux piano de la plage,\s*etc…\)/i,
         "(" + song("la-mer", "La mer") + ", " + song("le-piano-de-la-plage", "Le piano de la plage") + "…)")
@@ -2128,6 +2128,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       [roof]: "Charles Trenet sur le toit de sa maison natale. La photographie de Jean Fagedet illustre la pochette du 45 tours de 1983.",
       [townHall]: "L’hôtel de ville de Narbonne, dans le palais des Archevêques, en 2017. <a href=\"https://commons.wikimedia.org/wiki/File:Palais_des_Archev%C3%AAques_de_Narbonne.jpg\">Didier Descouens, Wikimedia Commons</a> · photo redimensionnée · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>.",
       [portrait]: "Charles Trenet, à bord d’une voiture.",
+      "claude-guy-narbonne-2024.jpg": 'Claude Guy avec le 45 tours de ' + narbonne + '.<br>Photo de Jules Mestre · <a href="https://www.ladepeche.fr/2024/02/19/quand-un-ancien-disquaire-editait-1-000-vinyles-de-narbonne-mon-amie-11774167.php">La Dépêche du Midi, 19 février 2024</a>.',
     }, {
       [roof]: ["Pochette reproduite par Encyclopédisque", "https://www.encyclopedisque.fr/disque/22302.html"],
     });
