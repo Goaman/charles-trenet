@@ -3382,7 +3382,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
       "journal-no-100.jpg": "La couverture du centième et dernier numéro du bulletin, paru en décembre 1968.",
       "catherine-sauvage.jpg": "Le disque de Catherine Sauvage où figure Le grand monsieur blond.",
       "livre-paul-guth.jpg": "Lettre ouverte aux idoles, de Paul Guth, chez Albin Michel.",
-      "paul-guth.jpg": "Charles Trenet entouré lors d’une séance de dédicaces.",
+      "paul-guth.jpg": "Jean Séraphin et Elisabeth Duncker lors d’une séance de dédicaces.",
     };
     const chapters = [
       ["concerto", "<cite>Un Parisien à New York</cite>", /UN PARISIEN [AÀ] NEW YORK/i],
