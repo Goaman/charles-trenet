@@ -840,17 +840,25 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   align-items: start;
 }
 [data-article="110"] .prose .song-title { font-style: italic; }
+[data-article="111"] .article-figure img.article-photo { width: min(100%, 18rem); }
+[data-article="111"] .chapo .article-figure img[src$="/affiche-entete.jpg"] { width: min(100%, 16rem); mix-blend-mode: normal; translate: 2.69% 0; }
+[data-article="111"] .article-figure img[src$="/raymond-devos.jpg"] { width: min(100%, 12rem); }
+[data-article="111"] .article-figure img[src$="/cirque-royal-le-soir.jpg"] { width: min(100%, 23rem); }
+[data-article="111"] .article-figure img[src$="/tele-moustique-1987.jpg"],
+[data-article="111"] .article-figure img[src$="/cirque-royal-botanique.jpg"] { width: min(100%, 16rem); }
 [data-article="111"] .article-archive-photos {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  max-width: 34rem;
-  margin-block: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  max-width: 40rem;
+  margin: 1.5rem auto;
   align-items: start;
 }
-[data-article="111"] .article-figure img[src$="/cirque-royal-1943.jpg"] + figcaption,
+[data-article="111"] .article-archive-photos img.article-photo { max-height: none; }
+[data-article="111"] .article-archive-photos img[src$="/cirque-royal-1956.jpg"] { width: min(100%, 14rem); }
+[data-article="111"] .article-figure img[src$="/cirque-royal-1943.jpg"] + figcaption { margin-top: -.65rem; }
 [data-article="111"] .article-figure img[src$="/cirque-royal-1956.jpg"] + figcaption,
-[data-article="111"] .article-figure img[src$="/tele-moustique-1987.jpg"] + figcaption { margin-top: -.65rem; }
-[data-article="111"] .article-figure img[src$="/cirque-livre-dor.jpg"] { width: min(100%, 23rem); }
-[data-article="111"] .article-figure img[src$="/corque-royal-1993.jpg"] { width: min(100%, 20rem); }
+[data-article="111"] .article-figure img[src$="/tele-moustique-1987.jpg"] + figcaption { margin-top: -1.5rem; }
+[data-article="111"] .article-figure img[src$="/cirque-livre-dor.jpg"] { width: min(100%, 27rem); }
+[data-article="111"] .article-figure img[src$="/corque-royal-1993.jpg"] { width: min(100%, 24rem); }
 [data-article="111"] .prose .song-title { font-style: italic; }
 [data-article="112"] .archive-toc ul { columns: 2 14rem; }
 [data-article="112"] .archive-toc li { break-inside: avoid; }
