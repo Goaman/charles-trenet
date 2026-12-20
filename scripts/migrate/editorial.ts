@@ -3446,7 +3446,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     const group = /<img\b[^>]*\ssrc="\/media\/belles-annees-1\.jpg"[^>]*>/i.exec(body)?.[0] ?? "";
 
     intro = intro.replace(portrait, "")
-      .replace(/<strong><em>Par Elisabeth DUNCKER<\/em><\/strong>/i, "<small><em>Par Elisabeth Duncker</em></small>");
+      .replace(/<br\s*\/?>\s*<strong><em>Par Elisabeth DUNCKER<\/em><\/strong>/i, "");
     if (group) intro += "\n<p>" + group + "</p>";
 
     const song = (slug: string, title: string) => '<em class="song-title"><a href="/chansons/' + slug + '">' + title + '</a></em>';

@@ -2,6 +2,7 @@ export const ARTICLE_AUTHOR_OVERRIDES: Readonly<Partial<Record<number, string>>>
   98: "Gérard Foussier, dit Gérard Brumières",
   107: "Henri Fluchère",
   111: "Elisabeth Duncker",
+  114: "Elisabeth Duncker",
   123: "Elisabeth Duncker",
   126: "Elisabeth Duncker",
   129: "Elisabeth Duncker",
