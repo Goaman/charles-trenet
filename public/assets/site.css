@@ -1339,6 +1339,26 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="127"] .article-figure img[src$="/trenet-avion.jpg"] { width: min(100%, 23rem); }
 [data-article="127"] .article-figure img[src$="/trenetophiles-exposition-paris-2013.jpg"] { width: min(100%, 33rem); }
 [data-article="127"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 31rem); }
+[data-article="129"] .prose .article-figure img.article-photo { width: min(100%, 26rem); max-height: none; }
+[data-article="129"] .prose .article-figure img:is(
+  [src$="/jours-de-france-1.jpg"], [src$="/verre-olympia-71.jpg"], [src$="/cabu-olympia-71.jpg"],
+  [src$="/billet-olympia-71.jpg"], [src$="/olympia-1971-annonce-grand-format.jpg"]
+) { width: min(100%, 14rem); }
+[data-article="129"] .prose .article-figure img[src$="/roger-couderc.jpg"] { width: min(100%, 12rem); }
+[data-article="129"] .prose .article-figure img[src$="/roger-couderc.jpg"] + figcaption { margin-top: -2rem; }
+[data-article="129"] .prose .article-figure img[src$="/jours-de-france-3.jpg"] + figcaption { margin-top: calc(.5rem - min(13.9%, 2.92rem)); }
+[data-article="129"] .prose .article-figure img:is([src$="/facade-olympia-71.jpg"], [src$="/olympia-1971-tele-7-jours.jpg"]) { width: min(100%, 21rem); }
+[data-article="129"] .prose .article-figure img:is(
+  [src$="/olympia-1971-fidele.jpg"], [src$="/elle-1.jpg"], [src$="/elle-2.jpg"]
+) { width: min(100%, 31rem); }
+[data-article="129"] .prose .article-figure img:is(
+  [src$="/distinctions-midem-1971.jpg"], [src$="/toujours-des-ailes.jpg"],
+  [src$="/triomphe-qualite.jpg"], [src$="/affichage-olympia-71.jpg"]
+) { width: min(100%, 36rem); }
+[data-article="129"] .prose .article-figure img[src$="/presse-olympia.jpg"] { width: 100%; }
+[data-article="129"] .article-archive-photos { max-width: 42rem; align-items: center; }
+[data-article="129"] .article-archive-photos:has(img[src$="/programme-olympia-71.jpg"]) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+[data-article="129"] .prose .article-archive-photos:not(:has(img[src$="/programme-olympia-71.jpg"])) img.article-photo { max-width: min(100%, 21rem); }
 [data-article="128"] .article-figure img[src$="/vignette-epuration.jpg"] { width: min(100%, 14rem); }
 [data-article="128"] .article-figure img:is([src$="/film-romance-paris-affiche2-2017.jpg"], [src$="/trenet-mise-au-point.jpg"]) { width: min(100%, 20rem); }
 [data-article="128"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 30rem); }
@@ -1467,7 +1487,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (max-width: 560px) {
   [data-article="123"] .article-archive-photos,
   [data-article="120"] .article-archive-photos,
-  [data-article="129"] .article-archive-photos:has(img[src$="/programme-olympia-71.jpg"]),
+  [data-article="129"] .article-archive-photos,
   [data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]),
   [data-article="136"] .article-archive-photos,
   [data-article="137"] .article-archive-photos:has(img:is([src$="/mumm-invitation.jpg"], [src$="/mumm-cassette-vhs.jpg"])),

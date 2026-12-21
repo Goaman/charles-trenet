@@ -155,6 +155,12 @@ export function finishArticle(id: number, intro: string, body: string, series: s
   if (id === 127) {
     body = body.replace(/<p>(?!Propos recueillis par)/g, '<p class="interview-answer">');
   }
+  if (id === 129) {
+    // Les légendes de ces deux photos sont déjà reprises sous les portraits.
+    body = body
+      .replace(/clip-path:inset\([^)]+\)(?=" src="\/media\/roger-couderc\.jpg")/, "clip-path:inset(0 5.44% 14% 0)")
+      .replace(/clip-path:inset\([^)]+\)(?=" src="\/media\/jours-de-france-3\.jpg")/, "clip-path:inset(0 3.23% 12.5% 0)");
+  }
   if (id === 148) body = body.replace(/<p>contact@docteur-amoroso\.fr[^<]*<br>www\.docteur-amoroso\.fr\/videos.html\s*<\/p>\s*/, "");
   if (id === 152) body = body.replace("Ses chanson n’ont pas une ride", "Ses chansons n’ont pas une ride");
   return { intro_html: intro, body_html: removeLegacyNotice(body) };
