@@ -1276,10 +1276,31 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [src$="/rond-point-presse2.jpg"], [src$="/rond-point-fukuda.jpg"], [src$="/rond-point-billet.jpg"]
 )) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 [data-article="136"] .prose .article-figure img[src$="/rond-point-fukuda.jpg"] { width: min(100%, 25rem); }
-[data-article="137"] .chapo .article-figure img { width: min(100%, 38.75rem); }
-[data-article="137"] .article-figure img[src$="/theatre-champs-elysees-facade-2013.jpg"] { width: min(100%, 36rem); }
-@media (max-width: 560px) {
-  [data-article="137"] .article-archive-photos:has(img[src$="/mumm-8.jpg"]) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+[data-article="137"] .prose .article-figure img.article-photo { width: min(100%, 28rem); max-height: none; }
+[data-article="137"] .prose .article-figure img:is(
+  [src$="/mumm-6.jpg"], [src$="/mumm-10.jpg"], [src$="/nogent-rue-hoche.jpg"],
+  [src$="/theatre-champs-elysees-facade-2013.jpg"], [src$="/jours-de-france.jpg"], [src$="/cuve-mumm.jpg"]
+) { width: 100%; }
+[data-article="137"] .prose .article-figure img:is(
+  [src$="/zenith2.jpg"], [src$="/restaurant-coin-de-rue.jpg"], [src$="/mumm-11.jpg"]
+) { width: min(100%, 33rem); }
+[data-article="137"] .prose .article-figure img:is(
+  [src$="/avec-dalida.jpg"], [src$="/mumm-9.jpg"], [src$="/album-mumm.jpg"], [src$="/album-florilege.jpg"]
+) { width: min(100%, 18rem); }
+[data-article="137"] .prose .article-figure img[src$="/festival-blois.jpg"] { width: min(100%, 12rem); }
+[data-article="137"] .prose .article-figure img[src$="/mumm3.jpg"] { width: min(100%, 15rem); }
+[data-article="137"] .article-archive-photos { max-width: 42rem; align-items: center; }
+[data-article="137"] .article-archive-photos:has(img:is([src$="/mumm-invitation.jpg"], [src$="/mumm-cassette-vhs.jpg"])) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+[data-article="137"] .prose .article-figure img[src$="/mumm-invitation.jpg"] { width: min(100%, 22rem); }
+[data-article="137"] .prose .article-figure img:is([src$="/mumm-invitation2.jpg"], [src$="/mumm-cassette-vhs.jpg"]) { width: min(100%, 36rem); }
+[data-article="137"] .article-figure img[src$="/zenith2.jpg"] + figcaption { margin-top: calc(.5rem - min(5.58%, 1.84rem)); }
+[data-article="137"] .article-figure img[src$="/mumm-4.jpg"] + figcaption { margin-top: calc(.5rem - min(9.2%, 2.58rem)); }
+@media (max-width: 600px) {
+  [data-article="137"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  [data-article="137"] .prose .article-archive-photos img:is([src$="/album-montreal.jpg"], [src$="/tv-grand-echiquier.jpg"]) { width: min(100%, 20rem); }
 }
 [data-article="138"] .chapo .article-figure img { width: min(100%, 37.5rem); }
 [data-article="138"] .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: min(100%, 28rem); }
@@ -1545,7 +1566,6 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="120"] .article-archive-photos,
   [data-article="129"] .article-archive-photos,
   [data-article="136"] .article-archive-photos,
-  [data-article="137"] .article-archive-photos:has(img:is([src$="/mumm-invitation.jpg"], [src$="/mumm-cassette-vhs.jpg"])),
   [data-article="138"] .article-archive-photos,
   [data-article="141"] .article-archive-photos,
   [data-article="144"] .article-archive-photos,

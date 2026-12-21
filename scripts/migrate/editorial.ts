@@ -4304,8 +4304,10 @@ ${montherlant}
       body = body.replace(facade, "").replace(/(?=<p>Devant le théâtre, stationnaient)/i, () => building + "\n");
     }
     body = body
+      .replace(/<img\b[^>]*\ssrc="\/media\/zenith2\.jpg"[^>]*>/i, (tag) =>
+        tag.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 1.75% 8.5% 0)" '))
       .replace(/<img\b[^>]*\ssrc="\/media\/mumm-4\.jpg"[^>]*>/i, (tag) =>
-        tag.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 1.75% 9.67% 0)" '))
+        tag.replace(/\sstyle="[^"]*"/, "").replace("<img ", '<img style="clip-path:inset(0 1.75% 10.5% 0)" '))
       .replace(/<p><strong>\s*UN BAPTÊME QUI FAIT MUMM\s*!\s*<\/strong><\/p>/i, "<h2>Un baptême qui fait Mumm !</h2>")
       .replace(/<p><strong>\s*TRENET 50 ANS DE Y'A D'LA JOIE\s*<\/strong><br>/i,
         "<h2>Trenet, cinquante ans de Y’a d’la joie</h2>\n<p>")
