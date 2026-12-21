@@ -148,7 +148,7 @@ export function renderArticle(a: Article): string {
     <p class="kicker">${a.series ? html`<a href="/series/${seriesSlug(a.series)}">${a.series}${a.series_part ? ` · épisode ${a.series_part}` : ""}</a>` : theme ? html`<a href="/themes/${theme.slug}">${theme.name}</a>` : a.category ?? "Article"}</p>
     <h1>${headingWithSong ? html`${headingWithSong[1]}<em class="song-title">${headingWithSong[2]}</em>` : a.title}</h1>
     <p class="byline">
-      ${a.author ? html`<span class="by">par <a href="/auteurs/${authorSlug(a.author)}">${a.author}</a></span>` : ""}
+      ${a.author ? html`<span class="by">par <a href="/auteurs/${authorSlug(a.author)}">${a.author}</a>${a.id === 116 ? ", avec la collaboration de Jean Séraphin" : ""}</span>` : ""}
       ${a.legacy_views ? html`<span>${formatNumber(a.legacy_views)} lectures</span>` : ""}
     </p>
   </header>

@@ -3567,7 +3567,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     intro = intro
       .replace(/<img\b[^>]*\ssrc="\/media\/piano-vignette\.jpg"[^>]*>/i, "")
       .replace(/<em>\s*<strong>par Elisabeth Duncker, avec la collaboration de Jean Séraphin<\/strong>\s*<\/em>/i,
-        "<small><em>Par Elisabeth Duncker, avec la collaboration de Jean Séraphin</em></small>")
+        "<small><em>Par Elisabeth Duncker</em></small>")
       .replace(/<blockquote>\s*Guy Luypaerts,[\s\S]*?<\/blockquote>\s*(?:<p>\s*\.\.\.\s*<\/p>)?/i, () =>
         '<nav aria-label="Les accompagnateurs"><ul class="accompanist-index">'
         + people.map(([name, anchor]) => `<li><a href="#${anchor}">${name}</a></li>`).join("\n") + '</ul></nav>');
