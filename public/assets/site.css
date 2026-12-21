@@ -1392,6 +1392,22 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="120"] .prose .article-archive-photos img[src$="/alhambra-facade-1925.jpg"],
 [data-article="120"] .prose .article-archive-photos img[src$="/alhambra-1958-02-1.jpg"] { width: min(100%, 21rem); height: auto; }
 [data-article="120"] .article-figure img[src$="/alhambra-1958-02-1.jpg"] + figcaption { margin-top: calc(.5rem - min(17.44%, 3.66rem)); }
+[data-article="125"] .prose .article-figure img.article-photo { width: min(100%, 24rem); max-height: none; }
+[data-article="125"] .prose .chapo .article-figure img.article-photo { width: min(100%, 14rem); }
+[data-article="125"] .prose .article-figure img[src$="/bobino-1966-candide.jpg"] { width: min(100%, 15rem); }
+[data-article="125"] .prose .article-figure img[src$="/bobino-1966-france-soir.jpg"] { width: min(100%, 20rem); }
+[data-article="125"] .prose .article-figure img:is(
+  [src$="/bobino-1966-scene-musicien.jpg"], [src$="/bobino-1966-jacob-nv-candide.jpg"]
+) { width: min(100%, 34rem); }
+[data-article="125"] .prose .article-figure img[src$="/bobino-1966-facade-bobino.jpg"] { width: min(100%, 28rem); }
+[data-article="125"] .article-archive-photos { max-width: 42rem; align-items: center; }
+[data-article="125"] .article-archive-photos:has(img[src$="/bobino-1966-parisien-suspense.jpg"]) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 580px) {
+  [data-article="125"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
 [data-article="123"] .prose .article-figure img.article-photo { width: min(100%, 22rem); max-height: none; }
 [data-article="123"] .prose .chapo .article-figure img.article-photo { width: min(100%, 29rem); }
 [data-article="123"] .prose .article-figure img:is(
