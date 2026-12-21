@@ -1258,8 +1258,24 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (max-width: 600px) {
   [data-article="133"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
-[data-article="136"] .chapo .article-figure img { width: min(100%, 23.125rem); }
-[data-article="136"] .article-figure img[src$="/barrault-renaud-van-vechten-1952.jpg"] { width: min(100%, 22rem); }
+[data-article="136"] .prose .article-figure img.article-photo { width: min(100%, 30rem); max-height: none; }
+[data-article="136"] .prose .article-figure img:is(
+  [src$="/rond-point-script1.jpg"], [src$="/rond-point-script2.jpg"],
+  [src$="/rond-point4.jpg"], [src$="/theatre-rond-point-paris-facade-2010.jpg"]
+) { width: 100%; }
+[data-article="136"] .article-archive-photos { max-width: 42rem; align-items: center; }
+[data-article="136"] .prose .article-figure img:is(
+  [src$="/rond-point5.jpg"], [src$="/rond-point7.jpg"], [src$="/rond-point-fukuda2.jpg"],
+  [src$="/rond-point-presse1.jpg"], [src*="/media/video-"]
+) { width: min(100%, 20rem); }
+[data-article="136"] .prose .article-figure img:is(
+  [src$="/rond-point-cassette.jpg"], [src$="/rond-point-1981-vignette.jpg"]
+) { width: min(100%, 16rem); }
+[data-article="136"] .prose .article-figure img[src$="/rp-jose-arthur.jpg"] { width: min(100%, 13rem); }
+[data-article="136"] .article-archive-photos:has(img:is(
+  [src$="/rond-point-presse2.jpg"], [src$="/rond-point-fukuda.jpg"], [src$="/rond-point-billet.jpg"]
+)) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+[data-article="136"] .prose .article-figure img[src$="/rond-point-fukuda.jpg"] { width: min(100%, 25rem); }
 [data-article="137"] .chapo .article-figure img { width: min(100%, 38.75rem); }
 [data-article="137"] .article-figure img[src$="/theatre-champs-elysees-facade-2013.jpg"] { width: min(100%, 36rem); }
 @media (max-width: 560px) {

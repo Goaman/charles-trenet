@@ -171,6 +171,12 @@ export function finishArticle(id: number, intro: string, body: string, series: s
       .replace('class="article-photo" src="/media/ruban-1967-robert-rocca.jpg"', 'class="article-photo" style="clip-path:inset(0 0 13% 0)" src="/media/ruban-1967-robert-rocca.jpg"')
       .replace("Robert Rocca croqué par Pol Ferjac.</figcaption>", "Robert Rocca croqué par Pol Ferjac. Phot. Lauros.</figcaption>");
   }
+  if (id === 136) {
+    // Masquer le titre déjà repris en légende sans couper le bouton de lecture.
+    const top: Record<string, number> = { debit: 11.5, duteil: 17.5, vaucaire: 20, debout: 16 };
+    body = body.replace(/clip-path:inset\(0% (?=[^)]*\)" src="\/media\/video-(debit|duteil|vaucaire|debout)\.jpg")/g,
+      (_, name: string) => "clip-path:inset(" + top[name] + "% ");
+  }
   if (id === 148) body = body.replace(/<p>contact@docteur-amoroso\.fr[^<]*<br>www\.docteur-amoroso\.fr\/videos.html\s*<\/p>\s*/, "");
   if (id === 152) body = body.replace("Ses chanson n’ont pas une ride", "Ses chansons n’ont pas une ride");
   return { intro_html: intro, body_html: removeLegacyNotice(body) };
