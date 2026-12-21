@@ -165,6 +165,12 @@ export function finishArticle(id: number, intro: string, body: string, series: s
     body = body.replace(/clip-path:inset\(0% ([\d.]+%) [\d.]+% 0%\)(?=" src="\/media\/avec-(?:becaud|tino-rossi)\.jpg")/g,
       "clip-path:inset(0% $1 8% 0%)");
   }
+  if (id === 132) {
+    body = body
+      .replace(/clip-path:inset\([^)]+\)(?=" src="\/media\/mireille-mathieu\.jpg")/, "clip-path:inset(0 3.63% 11% 0)")
+      .replace('class="article-photo" src="/media/ruban-1967-robert-rocca.jpg"', 'class="article-photo" style="clip-path:inset(0 0 13% 0)" src="/media/ruban-1967-robert-rocca.jpg"')
+      .replace("Robert Rocca croqué par Pol Ferjac.</figcaption>", "Robert Rocca croqué par Pol Ferjac. Phot. Lauros.</figcaption>");
+  }
   if (id === 148) body = body.replace(/<p>contact@docteur-amoroso\.fr[^<]*<br>www\.docteur-amoroso\.fr\/videos.html\s*<\/p>\s*/, "");
   if (id === 152) body = body.replace("Ses chanson n’ont pas une ride", "Ses chansons n’ont pas une ride");
   return { intro_html: intro, body_html: removeLegacyNotice(body) };
