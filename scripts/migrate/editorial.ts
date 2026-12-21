@@ -6158,7 +6158,7 @@ export function presentAlhambraArchives(body: string): string {
   const theater = /(<figure class="article-figure"><img [^>]+src="\/media\/alhambra-facade-1925\.jpg"[^]*?<\/figure>)\s*(<figure class="article-figure"><img [^>]+src="\/media\/alhambra-1958-02-1\.jpg"[^]*?<\/figure>)/;
   return largerImage(body, "alhambra-facade-1925.jpg", "alhambra-facade-1925.jpg", 474, 689)
     .replace(/(<img class="article-photo")\s*(?:style="[^"]*"\s*)?(src="\/media\/alhambra-1958-02-1\.jpg")/,
-      '$1 style="clip-path:inset(0 3.25% 10.5% 0)" $2')
+      '$1 style="clip-path:inset(0 3.25% 16.5% 0)" $2')
     .replace(theater, '<div class="article-book-covers article-archive-photos">$1\n$2</div>')
     .replace(/(<p>Au programme, une quinzaine de chansons,[^]*?<\/p>)/,
       '$1\n<p>On retrouve <a href="/chansons/le-jardin-extraordinaire">Le jardin extraordinaire</a>, enregistré à l’Alhambra, en piste 2 du premier disque du <a href="https://www.fremeaux.com/fr/7305-charles-trenet-integrale-vol-14-3448960209427-fa094.html">volume 14 de l’Intégrale Frémeaux &amp; Associés</a>.</p>')

@@ -1391,6 +1391,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="120"] .prose .article-archive-photos:has(img[src$="/alhambra-1958-04.jpg"]) img.article-photo { height: 30rem; }
 [data-article="120"] .prose .article-archive-photos img[src$="/alhambra-facade-1925.jpg"],
 [data-article="120"] .prose .article-archive-photos img[src$="/alhambra-1958-02-1.jpg"] { width: min(100%, 21rem); height: auto; }
+[data-article="120"] .article-figure img[src$="/alhambra-1958-02-1.jpg"] + figcaption { margin-top: calc(.5rem - min(17.44%, 3.66rem)); }
 [data-article="123"] .prose .article-archive-photos img.article-photo { width: auto; height: auto; max-width: 100%; }
 [data-article="146"] .prose .palais-congres-programme { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
