@@ -1241,9 +1241,21 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (max-width: 580px) {
   [data-article="119"] .olympia-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 21rem; }
 }
-[data-article="133"] .chapo .article-figure img { width: min(100%, 28rem); }
-[data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]) { max-width: 44rem; }
-@media (max-width: 540px) {
+[data-article="133"] .prose .article-figure img.article-photo { width: min(100%, 25rem); max-height: none; }
+[data-article="133"] .prose .chapo .article-figure img.article-photo { width: min(100%, 34rem); }
+[data-article="133"] .prose .article-figure img:is(
+  [src$="/rond-point6.jpg"], [src$="/y-a-ma-kamabah.jpg"], [src$="/pierre-bouteiller-1971.jpg"]
+) { width: min(100%, 29rem); }
+[data-article="133"] .prose .article-figure img:is(
+  [src$="/grand-echiquier-rossi.jpg"], [src$="/special-charles-trenet.jpg"]
+) { width: min(100%, 21rem); }
+[data-article="133"] .prose .article-figure img[src$="/pierre-bouteiller-portrait.jpg"] { width: min(100%, 15rem); }
+[data-article="133"] .article-archive-photos { max-width: 42rem; }
+[data-article="133"] .prose .article-archive-photos img.article-photo { width: min(100%, 21rem); }
+[data-article="133"] .prose .article-archive-photos img:is([src$="/sans-famille-01.jpg"], [src$="/sans-famille-02.jpg"]) { width: min(100%, 16rem); }
+[data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+[data-article="133"] .prose .article-archive-photos img:is([src$="/ecologiste-1.jpg"], [src$="/ecologiste-2.jpg"]) { width: min(100%, 30rem); }
+@media (max-width: 600px) {
   [data-article="133"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
 [data-article="136"] .chapo .article-figure img { width: min(100%, 23.125rem); }
@@ -1516,7 +1528,6 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="123"] .article-archive-photos,
   [data-article="120"] .article-archive-photos,
   [data-article="129"] .article-archive-photos,
-  [data-article="133"] .article-archive-photos:has(img[src$="/ecologiste-1.jpg"]),
   [data-article="136"] .article-archive-photos,
   [data-article="137"] .article-archive-photos:has(img:is([src$="/mumm-invitation.jpg"], [src$="/mumm-cassette-vhs.jpg"])),
   [data-article="138"] .article-archive-photos,
