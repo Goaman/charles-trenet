@@ -1339,6 +1339,25 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="127"] .article-figure img[src$="/trenet-avion.jpg"] { width: min(100%, 23rem); }
 [data-article="127"] .article-figure img[src$="/trenetophiles-exposition-paris-2013.jpg"] { width: min(100%, 33rem); }
 [data-article="127"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 31rem); }
+[data-article="131"] .prose .article-figure img.article-photo { width: min(100%, 29rem); max-height: none; }
+[data-article="131"] .article-archive-photos { max-width: 42rem; align-items: center; }
+[data-article="131"] .prose .article-archive-photos .article-figure img { width: min(100%, 21rem); }
+[data-article="131"] .chapo .article-archive-photos { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+[data-article="131"] .prose .article-figure img[src$="/sur-scene-1.jpg"] { width: min(100%, 14rem); }
+[data-article="131"] .prose .article-figure img[src$="/trenet-sur-scene-olympia-1975.jpg"] { width: min(100%, 26rem); }
+[data-article="131"] .prose .article-figure img[src$="/album-chanson-en-liberte.jpg"] { width: min(100%, 18rem); }
+[data-article="131"] .prose .article-figure img:is(
+  [src$="/olympia-1975-07.jpg"], [src$="/presse-olympia-02.jpg"], [src$="/presse-olympia-05-scan.jpg"],
+  [src$="/presse-olympia-1975-05.jpg"], [src$="/video-la-mer.jpg"]
+) { width: min(100%, 22rem); }
+[data-article="131"] .prose .article-figure img:is(
+  [src$="/album-la-mer-1975-scan.jpg"], [src$="/olympia-1975-repertoire-scan.jpg"],
+  [src$="/programme-olympia-1975.jpg"], [src$="/olympia-1975-stand-disques.jpg"]
+) { width: 100%; }
+[data-article="131"] .prose .article-figure img:is([src$="/avec-becaud.jpg"], [src$="/avec-tino-rossi.jpg"]) + figcaption { margin-top: -.75rem; }
+@media (max-width: 600px) {
+  [data-article="131"] .prose .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
 [data-article="129"] .prose .article-figure img.article-photo { width: min(100%, 26rem); max-height: none; }
 [data-article="129"] .prose .article-figure img:is(
   [src$="/jours-de-france-1.jpg"], [src$="/verre-olympia-71.jpg"], [src$="/cabu-olympia-71.jpg"],
