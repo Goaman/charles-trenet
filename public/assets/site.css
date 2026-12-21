@@ -1193,14 +1193,19 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="135"] .poem-index { columns: 1; }
   [data-article="135"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
-[data-article="118"] .chapo .article-figure img { width: min(100%, 9.0625rem); }
-[data-article="118"] .article-book-covers { max-width: 35rem; margin-inline: auto; }
-[data-article="118"] .article-book-covers img.article-photo { width: auto; max-height: 20rem; }
-[data-article="118"] .article-figure:has(img[src$="/l-etoile-1951.jpg"]) { width: min(100%, 27.8125rem); margin-inline: auto; }
+[data-article="118"] .chapo .article-figure img { width: min(100%, 15rem); }
+[data-article="118"] .article-figure img[src$="/revoir-paris-manuscrit.jpg"],
+[data-article="118"] .article-figure img[src$="/cahiers-du-disque.jpg"] { width: min(100%, 24rem); }
+[data-article="118"] .article-figure img[src$="/opera-1951.jpg"] { width: min(100%, 21rem); }
+[data-article="118"] .article-book-covers { max-width: 46rem; margin-inline: auto; }
+[data-article="118"] .article-book-covers img.article-photo { width: min(100%, 22.5rem); max-height: none; }
+[data-article="118"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+[data-article="118"] .article-archive-photos img[src$="/programme-chansons-confidences.jpg"] { width: min(100%, 34rem); }
+[data-article="118"] .article-figure:has(img[src$="/l-etoile-1951.jpg"]) { width: min(100%, 34rem); margin-inline: auto; }
 [data-article="118"] .article-figure img[src$="/l-etoile-1951.jpg"] { width: 100%; }
 [data-article="118"] .article-figure img[src$="/l-etoile-1951.jpg"] + figcaption { margin-top: calc(.5rem - 19.11%); }
-@media (max-width: 500px) {
-  [data-article="118"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (max-width: 580px) {
+  [data-article="118"] .article-book-covers { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
 :is([data-article="119"], [data-article="120"], [data-article="121"], [data-article="123"], [data-article="128"], [data-article="129"], [data-article="131"], [data-article="132"], [data-article="133"], [data-article="136"], [data-article="137"], [data-article="138"], [data-article="141"], [data-article="143"], [data-article="144"], [data-article="145"], [data-article="146"], [data-article="150"], [data-article="152"], [data-article="153"], [data-article="154"], [data-article="156"], [data-article="157"], [data-article="158"], [data-article="159"], [data-article="160"], [data-article="162"]) .prose .article-figure img.article-photo {
   max-width: 100%;
