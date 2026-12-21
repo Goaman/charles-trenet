@@ -1339,6 +1339,19 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="127"] .article-figure img[src$="/trenet-avion.jpg"] { width: min(100%, 23rem); }
 [data-article="127"] .article-figure img[src$="/trenetophiles-exposition-paris-2013.jpg"] { width: min(100%, 33rem); }
 [data-article="127"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 31rem); }
+[data-article="128"] .article-figure img[src$="/vignette-epuration.jpg"] { width: min(100%, 14rem); }
+[data-article="128"] .article-figure img:is([src$="/film-romance-paris-affiche2-2017.jpg"], [src$="/trenet-mise-au-point.jpg"]) { width: min(100%, 20rem); }
+[data-article="128"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 30rem); }
+[data-article="128"] .article-archive-photos { max-width: 41rem; }
+[data-article="128"] .prose .article-archive-photos img.article-photo {
+  width: auto;
+  height: min(25rem, 112vw);
+  max-height: none;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  [data-article="128"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
 [data-article="128"] .prose img[src$="/liberation-paris-hotel-de-ville-1944.jpg"] {
   width: min(100%, 40rem);
   height: auto;
