@@ -3682,6 +3682,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     intro = presentArticlePhotos(intro, olympiaCaptions);
     body = largerImage(body, "cd-olympia-1956.jpg", "discographie-olympia-1956.jpg", 360, 347);
     body = largerImage(body, "programme-olympia.jpg", "programme-olympia-1956.jpg", 282, 350);
+    body = largerImage(body, "programme-olympia-1955-01.jpg", "programme-olympia-1955.jpg", 250, 405);
     body = presentArticlePhotos(body, olympiaCaptions)
       .replace(/<p><strong>UN ART D’ENFANCE<\/strong><\/p>/i, "<h3>Un art d’enfance</h3>")
       .replace(/<p><strong>ÉNORME AFFLUENCE À L’OLYMPIA<\/strong><\/p>/i, "<h2>1955, une salle comble</h2>")
@@ -5221,7 +5222,7 @@ const olympiaCaptions: Record<string, string> = {
   "manuscrit-moi-j-aime.jpg": "Manuscrit de Moi, j’aime le music-hall.",
   "olympia-1955.jpg": "Caricature de Charles Trenet, Guy Luypaerts, Guylaine Guy et Francis Blanche en 1955.",
   "programme-olympia-1955-02.jpg": "Couverture illustrée du programme de 1955.",
-  "programme-olympia-1955-01.jpg": "Programme de 1955, avec l’orchestre de Guy Luypaerts en première partie.",
+  "programme-olympia-1955.jpg": "Programme de 1955, avec l’orchestre de Guy Luypaerts en première partie.",
   "olympia-1956-01.jpg": "Charles Trenet au micro de l’Olympia en 1956. Photo de Bernard Vauclair.",
   "olympia-1956-05.jpg": "Charles Trenet sur scène, le chapeau à la main. Photo de Bernard Vauclair.",
   "olympia-1956-france-soir.jpg": "France Soir titre « Trenet triomphe à l’Olympia ». Article de Marcel Idzkowski.",
