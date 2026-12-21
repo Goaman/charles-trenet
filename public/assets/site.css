@@ -1392,7 +1392,25 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="120"] .prose .article-archive-photos img[src$="/alhambra-facade-1925.jpg"],
 [data-article="120"] .prose .article-archive-photos img[src$="/alhambra-1958-02-1.jpg"] { width: min(100%, 21rem); height: auto; }
 [data-article="120"] .article-figure img[src$="/alhambra-1958-02-1.jpg"] + figcaption { margin-top: calc(.5rem - min(17.44%, 3.66rem)); }
-[data-article="123"] .prose .article-archive-photos img.article-photo { width: auto; height: auto; max-width: 100%; }
+[data-article="123"] .prose .article-figure img.article-photo { width: min(100%, 22rem); max-height: none; }
+[data-article="123"] .prose .chapo .article-figure img.article-photo { width: min(100%, 29rem); }
+[data-article="123"] .prose .article-figure img:is(
+  [src$="/lettre-mme-trenet.jpg"], [src$="/dessin-aix.jpg"], [src$="/domaines-des-esprits-charles.jpg"], [src$="/vins.jpg"]
+) { width: min(100%, 37rem); }
+[data-article="123"] .prose .article-figure img:is(
+  [src$="/mme-trenet-01.jpg"], [src$="/mme-trenet-11.jpg"], [src$="/benno-vigny.jpg"]
+) { width: min(100%, 14rem); }
+[data-article="123"] .prose .article-figure img:is(
+  [src$="/mme-trenet-04.jpg"], [src$="/mme-trenet-06.jpg"]
+) { width: min(100%, 19rem); }
+[data-article="123"] .article-figure img[src$="/mme-trenet-elisabeth.jpg"] + figcaption { margin-top: calc(.5rem - min(18.9%, 4.16rem)); }
+[data-article="123"] .article-archive-photos { max-width: 42rem; }
+[data-article="123"] .prose .article-archive-photos .article-figure img {
+  width: auto;
+  height: min(26rem, 125vw);
+  object-fit: contain;
+  object-position: center bottom;
+}
 [data-article="146"] .prose .palais-congres-programme { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
