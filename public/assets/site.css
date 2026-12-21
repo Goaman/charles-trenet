@@ -1377,10 +1377,20 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 .prose .live-paris-tracks { columns: 2 15rem; column-gap: 2.5rem; }
 .prose .live-paris-tracks li { break-inside: avoid; }
-[data-article="120"] .prose .article-figure img[src$="/alhambra-facade-1925.jpg"] {
-  width: min(100%, 16rem);
-  max-height: none;
+[data-article="120"] .prose .article-figure img.article-photo { width: min(100%, 38rem); max-height: none; }
+[data-article="120"] .prose .article-figure img[src$="/affiche-kiffer-01.jpg"] { width: min(100%, 13rem); }
+[data-article="120"] .prose .article-figure img[src$="/alhambra-est-fier.jpg"] { width: min(100%, 28rem); }
+[data-article="120"] .prose .article-figure img[src$="/300-chansons-01.jpg"] { width: min(100%, 22rem); }
+[data-article="120"] .prose .article-figure img[src$="/alhambre-1958-01.jpg"] { width: min(100%, 17.5rem); }
+[data-article="120"] .article-archive-photos { max-width: 42rem; align-items: center; }
+[data-article="120"] .prose .article-archive-photos .article-figure img {
+  width: auto;
+  height: 19rem;
+  object-fit: contain;
 }
+[data-article="120"] .prose .article-archive-photos:has(img[src$="/alhambra-1958-04.jpg"]) img.article-photo { height: 30rem; }
+[data-article="120"] .prose .article-archive-photos img[src$="/alhambra-facade-1925.jpg"],
+[data-article="120"] .prose .article-archive-photos img[src$="/alhambra-1958-02-1.jpg"] { width: min(100%, 21rem); height: auto; }
 [data-article="123"] .prose .article-archive-photos img.article-photo { width: auto; height: auto; max-width: 100%; }
 [data-article="146"] .prose .palais-congres-programme { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
