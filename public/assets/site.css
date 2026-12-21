@@ -998,11 +998,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="161"] .article-figure img[src$="/cabu-salon-livre-2008.jpg"] { width: min(100%, 28rem); }
 [data-article="161"] .prose blockquote { font-style: normal; }
 [data-article="161"] .prose blockquote footer { color: var(--muted); font-size: .9rem; }
-.article-book-covers.accompanist-pair { max-width: 32rem; margin-inline: auto; }
+.article-book-covers.accompanist-pair { max-width: 42rem; margin-inline: auto; }
 .prose .accompanist-pair .article-figure img.article-photo {
   width: 100%;
-  height: clamp(9rem, 55vw, 15.625rem);
-  object-fit: scale-down;
+  height: min(80vw, 20rem);
+  object-fit: contain;
   object-position: center bottom;
 }
 [data-article="41"] .article-figure img[src$="/cabu-salon-livre-2008.jpg"] { width: min(100%, 28rem); }
@@ -1159,6 +1159,18 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="115"] .article-archive-photos img.article-photo { width: auto; max-height: 22rem; }
 [data-article="115"] .article-figure img[src$="/maurice-chevalier-casino-1937.jpg"] { width: min(100%, 20rem); }
 [data-article="115"] .article-figure img[src$="/figaro-1938.jpg"] { width: min(100%, 29.125rem); }
+@media (max-width: 580px) {
+  .article-book-covers.accompanist-pair { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .prose .accompanist-pair .article-figure img.article-photo { object-position: center; }
+}
+[data-article="116"] .article-figure img[src$="/henri-leca.jpg"],
+[data-article="116"] .article-figure img[src$="/albert-lasry.jpg"] { width: min(100%, 15rem); }
+[data-article="116"] .article-figure img[src$="/roger-pouly-1994.jpg"],
+[data-article="116"] .article-figure img[src$="/pierre-nicolas.jpg"] { width: min(100%, 12rem); }
+[data-article="116"] .article-figure img[src$="/norbert-glanzberg.jpg"] { width: min(100%, 17rem); }
+[data-article="116"] .article-figure img[src$="/alphonse-masselier-1994.jpg"] { width: min(100%, 19rem); }
+[data-article="116"] .article-figure img[src$="/freddy-lienhart-1961.jpg"] { width: min(100%, 22rem); }
+[data-article="116"] .article-figure img[src$="/jacques-lalue.jpg"] { width: min(100%, 26rem); }
 [data-article="116"] .accompanist-index { columns: 2; column-gap: 2rem; }
 [data-article="116"] .accompanist-index li { break-inside: avoid; }
 [data-article="116"] .chapo .article-figure img { width: min(100%, 28rem); }
