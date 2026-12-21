@@ -1302,8 +1302,19 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="137"] .article-archive-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   [data-article="137"] .prose .article-archive-photos img:is([src$="/album-montreal.jpg"], [src$="/tv-grand-echiquier.jpg"]) { width: min(100%, 20rem); }
 }
-[data-article="138"] .chapo .article-figure img { width: min(100%, 37.5rem); }
-[data-article="138"] .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: min(100%, 28rem); }
+[data-article="138"] .prose .article-figure img.article-photo { width: min(100%, 33rem); }
+[data-article="138"] .prose .article-figure img:is(
+  [src$="/deces-le-monde.jpg"], [src$="/deces-royer.jpg"], [src$="/die-welt.jpg"], [src$="/de-volkskrant.jpg"]
+) { width: 100%; }
+[data-article="138"] .prose .article-figure img:is(
+  [src$="/chancel-nouveau-siecle.jpg"], [src$="/aujourdhui-en-france.jpg"]
+) { width: min(100%, 19rem); }
+[data-article="138"] .prose .article-figure img:is([src$="/deces-figaro.jpg"], [src$="/westdeutsche-allgemeine.jpg"]) { width: min(100%, 25rem); }
+[data-article="138"] .article-archive-photos { max-width: 42rem; }
+[data-article="138"] .prose .article-archive-photos img.article-photo { width: min(100%, 19.5rem); max-height: none; }
+[data-article="138"] .prose .article-figure img:is([src$="/paris-match-2001.jpg"], [src$="/the-guardian.jpg"]) { width: min(100%, 14rem); }
+[data-article="138"] .article-archive-photos:has(img[src$="/herald-tribune.jpg"]) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+[data-article="138"] .prose .article-archive-photos img[src$="/herald-tribune.jpg"] { width: min(100%, 28rem); }
 [data-article="141"] .chapo .article-figure img { width: min(100%, 28.75rem); }
 [data-article="141"] .article-figure img[src$="/theatre-chatelet-facade-2022.jpg"] { width: min(100%, 37rem); }
 .chatelet-repertoire { columns: 2 15rem; column-gap: 2rem; }
