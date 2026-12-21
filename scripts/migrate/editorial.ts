@@ -3771,6 +3771,7 @@ export function reviseArticle(id: number, intro: string, body: string): [string,
     }
     const crops: Record<string, string> = {
       "etoile-autographe.jpg": "0 1.64% 11% 0",
+      "trenet-brassens-etoile.jpg": "0 3.33% 11.5% 0",
       "loge-etoile-2.jpg": "0 4.5% 16.3% 0",
       "loge-etoile-3.jpg": "0 3.85% 13.5% 0",
     };
