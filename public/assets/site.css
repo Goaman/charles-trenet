@@ -1334,10 +1334,11 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (max-width: 560px) {
   [data-article="124"] .prose .jamin-photos { grid-template-columns: minmax(0, 1fr); }
 }
-[data-article="127"] .prose .article-figure img:is([src$="/trenetophiles-exposition-paris-2013.jpg"], [src$="/biblio-trenet-meconnu.jpg"]) {
-  width: min(100%, 25rem);
-  height: auto;
-}
+[data-article="127"] .chapo .article-figure img { width: min(100%, 14rem); }
+[data-article="127"] .article-figure img[src$="/cabu-trenet.jpg"] { width: min(100%, 20rem); }
+[data-article="127"] .article-figure img[src$="/trenet-avion.jpg"] { width: min(100%, 23rem); }
+[data-article="127"] .article-figure img[src$="/trenetophiles-exposition-paris-2013.jpg"] { width: min(100%, 33rem); }
+[data-article="127"] .article-figure img[src$="/biblio-trenet-meconnu.jpg"] { width: min(100%, 31rem); }
 [data-article="128"] .prose img[src$="/liberation-paris-hotel-de-ville-1944.jpg"] {
   width: min(100%, 40rem);
   height: auto;
