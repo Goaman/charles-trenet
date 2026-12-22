@@ -1607,8 +1607,21 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
     --pleyel-width: 100%;
   }
 }
-[data-article="160"] .prose .article-figure img[src$="/jacques-canetti-1960.jpg"] { width: min(100%, 22rem); }
-[data-article="160"] .prose .article-archive-photos img.article-photo { max-height: none; }
+[data-article="160"] .prose .article-figure img.article-photo {
+  width: min(100%, var(--canetti-width, 30rem));
+  height: auto;
+  max-height: none;
+}
+[data-article="160"] img[src$="/bleustein.jpg"],
+[data-article="160"] img[src$="/discographie-charles-et-johnny-1934.jpg"] { --canetti-width: 18rem; }
+[data-article="160"] img[src$="/bleustein.jpg"] + figcaption { margin-top: calc(.5rem - min(10.09%, 1.82rem)); }
+[data-article="160"] img[src$="/livre-canetti.jpg"] { --canetti-width: 15rem; }
+[data-article="160"] img[src$="/charles-abc.jpg"] { --canetti-width: 26rem; }
+[data-article="160"] .prose .article-archive-photos {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+[data-article="160"] img[src$="/radio-vocation2.jpg"] { --canetti-width: 29.0625rem; }
 [data-article="162"] .chapo .article-figure img.article-photo { width: min(100%, 25rem); }
 [data-article="163"] .article-figure img[src$="/leo-chauliac-charles-trenet.png"] { width: min(100%, 24rem); }
 [data-article="163"] .article-figure img[src$="/helene-regelly-1936.jpg"] { width: min(100%, 20rem); }
