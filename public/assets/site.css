@@ -1336,17 +1336,18 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (max-width: 560px) {
   [data-article="143"] .prose .sevran-portraits { grid-template-columns: minmax(0, 1fr); }
 }
-[data-article="144"] .prose .article-archive-photos img.article-photo {
-  width: auto;
+[data-article="144"] .prose .article-archive-photos {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+[data-article="144"] .prose .article-figure img.article-photo {
+  width: min(100%, 27rem);
   height: auto;
-  max-width: 100%;
+  max-height: none;
 }
-[data-article="144"] .prose .printemps-affiches { align-items: start; }
-[data-article="144"] .prose .printemps-affiches img.article-photo { max-height: 23rem; }
-[data-article="144"] .prose .article-figure img:is([src$="/printemps-a-paris-affiche-cinema.jpg"], [src$="/biblio-trenet-meconnu.jpg"]) {
-  width: auto;
-  max-height: 26rem;
-}
+[data-article="144"] .prose .chapo .article-figure img.article-photo { width: min(100%, 19rem); }
+[data-article="144"] .prose .printemps-affiches .article-figure img.article-photo { width: min(100%, 33rem); }
+[data-article="144"] .prose .printemps-affiches .article-figure img[src$="/printemps-a-paris-affiche-cinema.jpg"] { width: min(100%, 30rem); }
 [data-article="145"] .prose .article-figure img[src$="/legrand-trenet-grapelli.jpg"] { width: min(100%, 31.875rem); }
 [data-article="145"] .prose .article-figure img:is([src$="/michel-legrand-harcourt-1953.jpg"], [src$="/biblio-trenet-meconnu.jpg"]) {
   width: auto;
