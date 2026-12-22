@@ -1528,11 +1528,45 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (min-width: 561px) {
   [data-article="153"] .article-archive-photos { grid-template-columns: minmax(0, 232fr) minmax(0, 214fr); }
 }
-[data-article="154"] .prose .article-archive-photos img.article-photo { max-height: none; }
-[data-article="154"] .prose .bastille-television { align-items: start; }
-@media (max-width: 560px) {
-  [data-article="154"] .prose .bastille-television { grid-template-columns: minmax(0, 1fr); }
+[data-article="154"].article { --measure: 46rem; }
+[data-article="154"] .article-body > :not(.article-archive-photos, .article-figure, .chapo),
+[data-article="154"] .chapo > :not(.article-figure) {
+  max-width: 40rem;
+  margin-inline: auto;
 }
+[data-article="154"] .prose .article-figure img.article-photo {
+  width: min(100%, var(--bastille-width, 30rem));
+  height: auto;
+  max-height: none;
+}
+[data-article="154"] .chapo { --bastille-width: 46rem; }
+[data-article="154"] .prose .article-archive-photos {
+  max-width: 46rem;
+  gap: 1.5rem;
+  --bastille-width: 22.25rem;
+}
+/* Les documents de chaque paire ont la même hauteur d’origine. */
+@media (min-width: 561px) {
+  [data-article="154"] .prose .article-archive-photos:not(.bastille-television) {
+    --bastille-width: 100%;
+    grid-template-columns: minmax(0, var(--left-share, 1fr)) minmax(0, var(--right-share, 1fr));
+  }
+  [data-article="154"] .article-archive-photos:has([src$="/opera-bastille-programme1.jpg"]) { --left-share: 293fr; --right-share: 275fr; }
+  [data-article="154"] .article-archive-photos:has([src$="/bastille-1993-rozon.jpg"]) { --left-share: 342fr; --right-share: 350fr; }
+  [data-article="154"] .article-archive-photos:has([src$="/bastille-1993-4.jpg"]) { --left-share: 255fr; --right-share: 237fr; }
+}
+[data-article="154"] .prose .bastille-television {
+  grid-template-columns: minmax(0, 1fr);
+  --bastille-width: 37rem;
+}
+[data-article="154"] img[src$="/bastille-1993-parisien.jpg"] { --bastille-width: 13.5rem; }
+[data-article="154"] img[src$="/bastille-1993-voix.jpg"] { --bastille-width: 45rem; }
+[data-article="154"] img[src$="/bastille-1993-figaroscope.jpg"] { --bastille-width: 27rem; }
+[data-article="154"] img[src$="/bastille-1993-generation.jpg"],
+[data-article="154"] img[src$="/bastille-1993-liberation.jpg"] { --bastille-width: 38rem; }
+[data-article="154"] img[src$="/bastille-1993-figaro2.jpg"],
+[data-article="154"] img[src$="/bastille-1993-globe.jpg"] { --bastille-width: 21rem; }
+[data-article="154"] img[src$="/charles-trenet-bastille-1993-ina.jpg"] { --bastille-width: 44rem; }
 [data-article="157"] .prose .article-archive-photos { max-width: 32rem; }
 [data-article="157"] .prose .article-archive-photos img.article-photo {
   width: auto;
