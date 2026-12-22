@@ -1643,7 +1643,34 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   gap: 1.5rem;
 }
 [data-article="160"] img[src$="/radio-vocation2.jpg"] { --canetti-width: 29.0625rem; }
-[data-article="162"] .chapo .article-figure img.article-photo { width: min(100%, 25rem); }
+[data-article="162"].article { grid-template-columns: minmax(0, 46rem); }
+[data-article="162"] .article-aside:not(:has(*)) { display: none; }
+[data-article="162"] .article-body { max-width: 100%; }
+[data-article="162"] .article-body > :not(.article-archive-photos) {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+[data-article="162"] .prose .article-figure img.article-photo {
+  width: min(100%, var(--live-width, 100%));
+  height: auto;
+  max-height: none;
+}
+[data-article="162"] img[src$="/musicorama-logo.jpg"] { --live-width: 14rem; }
+[data-article="162"] .prose .article-archive-photos { max-width: 46rem; gap: 1.5rem; }
+[data-article="162"] img[src$="/album-olympia-1956-01.jpg"] { clip-path: inset(0 3.3% 5.3% 0); }
+[data-article="162"] img[src$="/album-olympia-1956-01.jpg"] + figcaption { margin-top: calc(.5rem - min(5.11%, 1.31rem)); hyphens: none; }
+@media (min-width: 561px) {
+  [data-article="162"] .article-archive-photos:has([src$="/programme-olympia-1956.jpg"]) {
+    grid-template-columns: minmax(0, 42.4fr) minmax(0, 57.6fr);
+  }
+  [data-article="162"] .article-archive-photos:has([src$="/affiche-etoile-1961.jpg"]) {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+}
+@media (max-width: 560px) {
+  [data-article="162"] .article-archive-photos { --live-width: 24rem; }
+  [data-article="162"] img[src$="/affiche-etoile-1961.jpg"] { --live-width: 20rem; }
+}
 [data-article="163"] .article-figure img[src$="/leo-chauliac-charles-trenet.png"] { width: min(100%, 24rem); }
 [data-article="163"] .article-figure img[src$="/helene-regelly-1936.jpg"] { width: min(100%, 20rem); }
 [data-article="163"] .article-figure img[src$="/dominic-daussaint-henri-chenut.jpg"] { width: min(100%, 34rem); }
