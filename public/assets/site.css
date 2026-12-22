@@ -909,24 +909,36 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="140"] .article-figure img[src$="/tele-magazine3.jpg"] + figcaption { margin-top: calc(.5rem - min(22.66%, 7.48rem)); }
 [data-article="140"] .article-figure img[src$="/aimee-mortimer-cordy.jpg"] + figcaption { margin-top: calc(.5rem - 14.4%); }
 [data-article="140"] .prose .song-title { font-style: italic; }
-[data-article="147"] .prose .article-archive-photos {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  max-width: 46rem;
-  margin-block: 1.5rem;
-  align-items: start;
+[data-article="147"].article { grid-template-columns: minmax(0, 52rem); }
+[data-article="147"] .article-aside:not(:has(*)) { display: none; }
+[data-article="147"] .article-body { max-width: 100%; }
+[data-article="147"] .article-body > :not(.article-archive-photos) {
+  max-width: var(--measure);
+  margin-inline: auto;
 }
-[data-article="147"] .prose .article-archive-photos img.article-photo { width: auto; max-height: 23rem; }
-[data-article="147"] .article-figure img[src$="/son-violon-ingres-10.jpg"] { width: min(100%, 23rem); }
-[data-article="147"] .article-figure img[src$="/autoportrait-texte.jpg"] { width: min(100%, 22rem); }
-[data-article="147"] .article-figure:has(img[src$="/autoportrait-texte.jpg"]) { margin-block-start: 0; }
-[data-article="147"] .prose .article-archive-photos img[src$="/toile-9-utrillo.jpg"] { width: min(100%, 20rem); max-height: none; }
-[data-article="147"] .article-figure img[src$="/toile-9-utrillo.jpg"] + figcaption { margin-top: max(-3.05rem, calc(.5rem - 17.76%)); }
-[data-article="147"] .prose .article-archive-photos img:is([src$="/croquis-cocteau.jpg"], [src$="/croquis-max-jacob.jpg"], [src$="/toile-6-photo.jpg"]) {
-  width: min(100%, 18rem);
+[data-article="147"] .prose .article-archive-photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  max-width: 52rem;
+  margin-block: 1.5rem;
+  gap: 1.5rem;
+  align-items: start;
+  justify-items: center;
+}
+[data-article="147"] .prose .article-archive-photos .article-figure { width: min(100%, 25.25rem); }
+[data-article="147"] .article-archive-photos .article-figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+[data-article="147"] .prose .article-figure img.article-photo {
+  width: 100%;
+  height: auto;
   max-height: none;
 }
-[data-article="147"] .article-figure img:is([src$="/croquis-cocteau.jpg"], [src$="/croquis-max-jacob.jpg"]) + figcaption { margin-top: max(-2.31rem, calc(.5rem - 15.63%)); }
-[data-article="147"] .article-figure img[src$="/toile-6-photo.jpg"] + figcaption { margin-top: max(-2.2rem, calc(.5rem - 15.03%)); }
+[data-article="147"] .prose .article-figure img[src$="/son-violon-ingres-10.jpg"] { width: min(100%, 28rem); }
+[data-article="147"] .prose .article-figure img[src$="/autoportrait-texte.jpg"] { width: min(100%, 27rem); }
+[data-article="147"] .article-figure:has(img[src$="/autoportrait-texte.jpg"]) { margin-block-start: 0; }
+[data-article="147"] .prose .article-figure img[src$="/toile-10-vignette.jpg"] { width: min(100%, 15rem); }
+/* Rapprocher les légendes du bord visible des scans recadrés. */
+[data-article="147"] .article-figure img[src$="/toile-9-utrillo.jpg"] + figcaption { margin-top: calc(.5rem - 17.76%); }
+[data-article="147"] .article-figure img:is([src$="/croquis-cocteau.jpg"], [src$="/croquis-max-jacob.jpg"]) + figcaption { margin-top: calc(.5rem - 15.63%); }
+[data-article="147"] .article-figure img[src$="/toile-6-photo.jpg"] + figcaption { margin-top: calc(.5rem - 15.03%); }
 [data-article="147"] .painting-quote footer { font-size: .9rem; }
 [data-article="147"] .prose .song-title { font-style: italic; }
 [data-article="148"] .chapo .article-figure img { width: min(100%, 22rem); }
