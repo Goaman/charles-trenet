@@ -1504,8 +1504,30 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 }
 [data-article="152"] .prose .article-figure img[src$="/maison-natale-charles-trenet-narbonne.jpg"] { width: auto; max-height: 28rem; }
 [data-article="152"] .prose .article-figure img[src$="/narbonne-hotel-de-ville-descouens.jpg"] { width: min(100%, 29rem); }
-[data-article="153"] .prose .article-photo[src$="/theatre-jeu-de-paume-aix-2026.jpg"] { width: min(100%, 33rem); }
-[data-article="153"] .prose .article-archive-photos img.article-photo { max-height: none; }
+[data-article="153"].article { grid-template-columns: minmax(0, 48rem); }
+[data-article="153"] .article-aside:not(:has(*)) { display: none; }
+[data-article="153"] .article-body { max-width: 100%; }
+[data-article="153"] .article-body > :not(.article-archive-photos, .article-figure, .chapo),
+[data-article="153"] .chapo > :not(.article-figure) {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+[data-article="153"] .prose .article-figure img.article-photo {
+  width: min(100%, var(--press-width, 48rem));
+  height: auto;
+  max-height: none;
+}
+[data-article="153"] img[src$="/france-dimanche-2.jpg"] { --press-width: 45rem; }
+[data-article="153"] img[src$="/france-soir-revue-presse.jpg"] { --press-width: 37rem; }
+[data-article="153"] img[src$="/aurore-revue-presse.jpg"] { --press-width: 15rem; }
+[data-article="153"] img[src$="/casino-lyon-charbonnieres.jpg"] { --press-width: 39rem; }
+[data-article="153"] img[src$="/vignette-lyon-charbonieres.jpg"] { --press-width: 14rem; }
+[data-article="153"] .article-archive-photos { max-width: 44rem; gap: 1.5rem; }
+[data-article="153"] img[src$="/france-dimanche-914.jpg"] { --press-width: 21.75rem; }
+[data-article="153"] img[src$="/ici-paris-revue-presse.jpg"] { --press-width: 20.0625rem; }
+@media (min-width: 561px) {
+  [data-article="153"] .article-archive-photos { grid-template-columns: minmax(0, 232fr) minmax(0, 214fr); }
+}
 [data-article="154"] .prose .article-archive-photos img.article-photo { max-height: none; }
 [data-article="154"] .prose .bastille-television { align-items: start; }
 @media (max-width: 560px) {
