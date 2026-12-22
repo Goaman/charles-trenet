@@ -1564,7 +1564,36 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   object-fit: contain;
   object-position: center bottom;
 }
-[data-article="146"] .prose .palais-congres-programme { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+[data-article="146"] .prose .article-figure img.article-photo {
+  width: min(100%, var(--document-width, 32rem));
+  height: auto;
+  max-height: none;
+}
+[data-article="146"] .prose .chapo { --document-width: 40rem; }
+[data-article="146"] .article-figure img[src$="/palmes-academiques.jpg"] { --document-width: 13rem; }
+[data-article="146"] .article-figure img[src$="/billet-entree-palais.jpg"] { --document-width: 37rem; }
+[data-article="146"] .article-figure img[src$="/serge-gaingsbourg-hommage.jpg"] { --document-width: 29rem; }
+[data-article="146"] .article-archive-photos { max-width: 40rem; gap: 1.5rem; }
+[data-article="146"] .prose .palais-congres-programme,
+[data-article="146"] .article-archive-photos:has(img[src$="/figaroscope-1989.jpg"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-article="146"] .article-figure img[src$="/programme-palais-congres.jpg"] { --document-width: 13rem; }
+[data-article="146"] .article-figure img[src$="/programme-palais-int.jpg"] { --document-width: 40rem; }
+[data-article="146"] .article-figure img[src$="/figaroscope-1989.jpg"] { --document-width: 22rem; }
+/* Conserver des hauteurs assorties pour les portraits présentés par deux. */
+[data-article="146"] .article-figure img[src$="/paris-match-1989.jpg"] { --document-width: 14rem; }
+[data-article="146"] .article-figure img[src$="/paris-match-1989-2.jpg"] { --document-width: 19rem; }
+[data-article="146"] .article-figure img[src$="/france-soir-2.jpg"] { --document-width: 17rem; }
+[data-article="146"] .article-figure img[src$="/france-soir-1.jpg"] { --document-width: 13rem; }
+[data-article="146"] .article-figure img[src$="/le-parisien-1989.jpg"] { --document-width: 20rem; }
+[data-article="146"] .article-figure img[src$="/le-parisien2.jpg"] { --document-width: 27rem; }
+[data-article="146"] .article-figure img[src$="/palais-congres-1989-3.jpg"] { --document-width: 23rem; }
+[data-article="146"] .article-figure img[src$="/palais-congres-89.jpg"] { --document-width: 13.25rem; }
+@media (min-width: 561px) {
+  [data-article="146"] .article-archive-photos:has(img[src$="/le-parisien-1989.jpg"]) { grid-template-columns: minmax(0, 283fr) minmax(0, 383fr); }
+  [data-article="146"] .article-archive-photos:has(img[src$="/palais-congres-89.jpg"]) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
 .article-transcription { max-width: 36rem; margin: .75rem auto 1.5rem; }
 .article-transcription summary { cursor: pointer; font-weight: 650; }
 .recital-programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem 1.5rem; }
