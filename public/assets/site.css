@@ -1585,6 +1585,54 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 [data-article="163"] .article-figure img[src$="/helene-regelly-1936.jpg"] { width: min(100%, 20rem); }
 [data-article="163"] .article-figure img[src$="/dominic-daussaint-henri-chenut.jpg"] { width: min(100%, 34rem); }
 [data-article="163"] .article-figure figcaption { max-width: 34rem; margin-inline: auto; }
+[data-article="158"].article { grid-template-columns: minmax(0, 46rem); }
+[data-article="158"] .article-aside:not(:has(*)) { display: none; }
+[data-article="158"] .article-body { max-width: 100%; }
+[data-article="158"] .article-body > :not(.article-archive-photos, .article-figure, .chapo),
+[data-article="158"] .chapo > :not(.article-figure) {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+[data-article="158"] .prose .article-figure img.article-photo {
+  width: min(100%, var(--award-width, 25rem));
+  height: auto;
+  max-height: none;
+}
+[data-article="158"] .chapo,
+[data-article="158"] img[src$="/distinctions-salon-provence.jpg"] { --award-width: 44rem; }
+[data-article="158"] img:is([src$="/ruban-dhonneur.jpg"], [src$="/distinctions-midem-1971.jpg"],
+  [src$="/distinctions-narbonne-avenue.jpg"]) { --award-width: 37rem; }
+[data-article="158"] img[src$="/distinctions-beaux-arts.jpg"] { --award-width: 32rem; }
+[data-article="158"] img:is([src$="/distinctions-abeille-dor.jpg"], [src$="/distinctions-laurent-perrier.jpg"],
+  [src$="/distinctions-kangourou-prix-scotto.jpg"]) { --award-width: 21rem; }
+[data-article="158"] img:is([src$="/distinctions-rose-valstar.jpg"], [src$="/distinctions-time-for-peace.jpg"]) { --award-width: 18rem; }
+[data-article="158"] img:is([src$="/distinctions-cd-mon-coeur.jpg"], [src$="/distinctions-prestige-france.jpg"],
+  [src$="/distinctions-medaille-or-sacem.jpg"]) { --award-width: 16rem; }
+[data-article="158"] img[src$="/distinctions-legion-honneur.jpg"] { --award-width: 13rem; }
+[data-article="158"] .prose .article-archive-photos {
+  max-width: 46rem;
+  gap: 1.5rem;
+  --award-width: 100%;
+}
+[data-article="158"] .prose .article-archive-photos:has([src$="/distinctions-canet.jpg"]) { max-width: 42rem; }
+@media (max-width: 560px) {
+  [data-article="158"] .prose .article-archive-photos { --award-width: 25rem; }
+  [data-article="158"] .article-archive-photos img:is([width="202"], [width="211"], [width="216"], [width="224"]) { --award-width: 19rem; }
+  [data-article="158"] .article-archive-photos img:is([width="234"], [width="235"], [width="257"], [width="268"]) { --award-width: 21rem; }
+}
+@media (min-width: 561px) {
+  /* Les deux documents de chaque paire ont la même hauteur d’origine.
+     Répartir la largeur disponible au prorata de leurs largeurs. */
+  [data-article="158"] .article-archive-photos:has(img[width="202"]) { grid-template-columns: minmax(0, 202fr) minmax(0, 300fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="211"]) { grid-template-columns: minmax(0, 211fr) minmax(0, 300fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="216"]) { grid-template-columns: minmax(0, 300fr) minmax(0, 216fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="235"]) { grid-template-columns: minmax(0, 235fr) minmax(0, 234fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="309"]) { grid-template-columns: minmax(0, 309fr) minmax(0, 437fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="413"]) { grid-template-columns: minmax(0, 413fr) minmax(0, 428fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="224"]) { grid-template-columns: minmax(0, 224fr) minmax(0, 257fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="336"]) { grid-template-columns: minmax(0, 336fr) minmax(0, 339fr); }
+  [data-article="158"] .article-archive-photos:has(img[width="302"]) { grid-template-columns: minmax(0, 302fr) minmax(0, 268fr); }
+}
 [data-article="156"] .prose .article-figure img.article-photo {
   width: min(100%, var(--recital-width, 40rem));
   height: auto;
