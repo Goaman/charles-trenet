@@ -1906,17 +1906,68 @@ a.song-title:hover { color: var(--red); text-decoration: underline; }
 [data-article="142"] .article-aside:not(:has(*)) { display: none; }
 [data-article="142"] .article-body > h2:first-child { margin-top: .5em; }
 [data-article="142"] .prose .dvd-edition {
-  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 1rem 1.65rem;
   padding-block: 1.75rem;
 }
-[data-article="142"] .prose .dvd-cover { display: grid; justify-items: center; gap: .45rem; }
+[data-article="142"] .prose .dvd-cover {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  overflow: clip;
+}
 [data-article="142"] .prose .dvd-cover img.fiche-cover {
-  width: 100%;
-  height: 20rem;
+  width: 260px;
+  height: 360px;
   max-height: none;
-  object-fit: scale-down;
+  object-fit: fill;
   mix-blend-mode: normal;
+  transform-origin: top left;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+/* Sur le gabarit 260 × 360, les quatre coins de la face avant
+   sont projetés sur le rectangle entier, sans tranche ni cadre. */
+[data-article="142"] .dvd-cover img[src$="/dvd-la-vie-qui-va-hd.jpg"] {
+  clip-path: polygon(11px 0px, 249px 0px, 249px 349px, 11px 349px);
+  transform: matrix3d(1.09243697,0,0,0, 0,1.03151862,0,0, 0,0,1,0, -12.01680672,0,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-trenet-par-trenet-anniversaire.jpg"] {
+  clip-path: polygon(36px 3px, 257px 39px, 256px 323px, 36px 357px);
+  transform: matrix3d(0.91386179,-0.1595788,0,-0.00086621, 0,0.97963655,0,-0.00001543, 0,0,1,0, -32.89902427,2.80592732,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-je-chante-gaumont.jpg"] {
+  clip-path: polygon(12px 9px, 249px 35px, 249px 328px, 12px 353px);
+  transform: matrix3d(0.92744095,-0.11395179,0,-0.00062089, 0,1.03871439,0,0, 0,0,1,0, -11.12929145,-7.98100804,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-36-chandelles-rene-chateau.jpg"] {
+  clip-path: polygon(33px 58px, 256px 19px, 256px 285px, 33px 354px);
+  transform: matrix3d(1.03226962,0.20955849,0,-0.00044777, 0,1.19824472,0,0, 0,0,1,0, -34.06489746,-76.41362429,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-boum-sur-paris-2017.jpg"] {
+  clip-path: polygon(1px 0px, 253px 0px, 253px 355px, 1px 355px) !important;
+  transform: matrix3d(1.03174603,0,0,0, 0,1.01408451,0,0, 0,0,1,0, -1.03174603,0,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-36-etoiles-en-plein-jour.webp"] {
+  clip-path: polygon(33px 11px, 250px 30px, 250px 330px, 33px 349px);
+  transform: matrix3d(1.04557641,-0.09168901,0,-0.00050938, 0,1.04718499,0,0, 0,0,1,0, -34.50402145,-8.49329759,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-telechansons2.jpg"] {
+  clip-path: polygon(18px 8px, 244px 8px, 244px 352px, 18px 352px) !important;
+  transform: matrix3d(1.15044248,0,0,0, 0,1.04651163,0,0, 0,0,1,0, -20.7079646,-8.37209302,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-telechansons5.jpg"] {
+  clip-path: polygon(5px 7px, 251px 7px, 251px 352px, 5px 352px) !important;
+  transform: matrix3d(1.05691057,0,0,0, 0,1.04347826,0,0, 0,0,1,0, -5.28455285,-7.30434783,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-tele-chansons-volume-6.jpg"] {
+  clip-path: polygon(49px 15px, 232px 34px, 232px 324px, 49px 342px);
+  transform: matrix3d(1.2229539,-0.11094171,0,-0.00060012, 0,1.06854381,0,0, 0,0,1,0, -59.9247413,-10.59201349,0,1);
+}
+[data-article="142"] .dvd-cover img[src$="/dvd-chanteurs-de-toujours-coffret.jpg"] {
+  clip-path: polygon(60px 2px, 211px 22px, 211px 326px, 60px 357px);
+  transform: matrix3d(1.39486455,-0.12706256,0,-0.00090003, 0,0.95932233,0,0, 0,0,1,0, -83.69187329,5.70510897,0,1);
 }
 .dvd-image-credit { font: .78rem/1.35 var(--ui); }
 .dvd-edition h4 { margin: .85em 0 .25em; font-size: 1em; }
@@ -1927,7 +1978,10 @@ a.song-title:hover { color: var(--red); text-decoration: underline; }
 @media (max-width: 640px) {
   [data-article="142"] .prose .dvd-edition { grid-template-columns: minmax(0, 1fr); }
   [data-article="142"] .prose .dvd-edition .fiche-text { grid-column: 1; }
-  [data-article="142"] .prose .dvd-cover img.fiche-cover { width: min(100%, 14rem); }
+  [data-article="142"] .prose .dvd-cover { justify-self: center; }
+}
+@media (max-width: 295px) {
+  [data-article="142"] .prose .dvd-cover { zoom: .8; }
 }
 [data-article="142"] .prose .dvd-edition .dvd-cover img.fiche-cover { max-width: 100%; }
 .dvd-edition details :is(ol, ul) { padding-inline-start: 1.8rem; font-size: .94rem; }
