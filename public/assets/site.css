@@ -1002,9 +1002,30 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
 @media (min-width: 720px) {
   .prose .olympia-repertoire { columns: 2; column-gap: 2rem; }
 }
-[data-article="161"] .chapo .article-figure img { width: min(100%, 19rem); }
-[data-article="161"] .article-archive-photos img.article-photo { width: auto; height: clamp(11rem, 54vw, 18rem); object-fit: contain; }
-[data-article="161"] .article-figure img[src$="/cabu-salon-livre-2008.jpg"] { width: min(100%, 28rem); }
+[data-article="161"] .prose .article-figure img.article-photo {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+[data-article="161"] .prose .chapo .article-figure img.article-photo { width: min(100%, 28rem); }
+[data-article="161"] .prose .article-archive-photos {
+  max-width: 40rem;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 561px) {
+  /* Aligner les portraits de chaque paire en respectant leurs proportions. */
+  [data-article="161"] .article-archive-photos:has(img[src$="/trenet-ecrit.jpg"]) {
+    grid-template-columns: minmax(0, 58.08fr) minmax(0, 41.92fr);
+  }
+  [data-article="161"] .article-archive-photos:has(img[src$="/trenet-gand.jpg"]) {
+    grid-template-columns: minmax(0, 44.26fr) minmax(0, 55.74fr);
+  }
+}
+@media (max-width: 560px) {
+  [data-article="161"] .prose .article-archive-photos img.article-photo { width: min(100%, 24rem); }
+  [data-article="161"] .prose .article-archive-photos img[src$="/trenet-stylo.jpg"] { width: min(100%, 20rem); }
+}
 [data-article="161"] .prose blockquote { font-style: normal; }
 [data-article="161"] .prose blockquote footer { color: var(--muted); font-size: .9rem; }
 .article-book-covers.accompanist-pair { max-width: 42rem; margin-inline: auto; }
