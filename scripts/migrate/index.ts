@@ -23,6 +23,7 @@ import { articleIllustration } from "./covers.ts";
 import { applyArticleSongTitles } from "./song-titles.ts";
 import { reviseArticle } from "./editorial.ts";
 import { addEphemerides } from "./ephemerides.ts";
+import { kangourouArticle } from "./kangourou.ts";
 import { poesieArticle } from "./poesie.ts";
 import { clipFrames, frameClip } from "./frames.ts";
 import { imageSize, MediaLibrary } from "./media.ts";
@@ -427,6 +428,12 @@ for (const s of stories) {
 }
 
 out.articles.push(poesieArticle());
+const kangourou = kangourouArticle();
+out.articles.push(kangourou);
+for (const match of kangourou.body_html.matchAll(/href="(\/chansons\/[^"]+)"/g)) {
+  const tid = textMentions.get(match[1]!);
+  if (tid) out.mentions.push([tid, kangourou.id]);
+}
 
 for (const c of commentRows) {
   const articleId = int(c.pn_sid);
