@@ -10,6 +10,7 @@
  * read from the article and only restructured.
  */
 import { cover, nbsp } from "./additions.ts";
+import { LA_MER_URL } from "./la-mer.ts";
 import { FORMIDABLE_URL } from "./formidable.ts";
 import { COMPLAINTE_URL } from "./complainte.ts";
 import { MUSIC_HALL_URL } from "./music-hall.ts";
@@ -113,7 +114,7 @@ export const INTEGRALE: Fiche[] = [
   integrale(2, "Y’a d’la joie", "1934-1938"),
   integrale(3, "Boum !", "1937-1941"),
   integrale(4, "Que reste-t-il de nos amours ?", "1941-1943"),
-  integrale(5, "La mer", "1941-1943"),
+  integrale(5, "La mer", "1943-1947", { links: [`Lire notre article ${onSite(LA_MER_URL, "L’intégrale 5")}`] }),
   integrale(6, "L’âme des poètes", "1939-1951", { links: [`Lire notre article ${onSite("/articles/57-le-vol-6-de-l-integrale-pour-vos-fetes", "L’intégrale 6")}`] }),
   integrale(7, "Formidable", "1947-1951", { links: [`Lire notre article ${onSite(FORMIDABLE_URL, "L’intégrale 7")}`] }),
   integrale(8, "La folle complainte", "1951-1952", { links: [`Lire notre article ${onSite(COMPLAINTE_URL, "L’intégrale 8")}`] }),
