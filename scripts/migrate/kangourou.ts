@@ -6,7 +6,7 @@ const slug = "l-integrale-volume-15-kangourou";
 export const KANGOUROU_URL = `/articles/${id}-${slug}`;
 
 export function kangourouArticle() {
-  const title = "L’Intégrale, vol. 15 – Kangourou, d’un disque à l’autre";
+  const title = "L’Intégrale, vol. 15 Kangourou, d’un disque à l’autre";
   const intro = "Il manque un couplet à l’appel ! Pour s’en apercevoir, il suffit de suivre, les paroles sous les yeux, le disque que Charles Trenet a enregistré avec André Popp en juin 1961. Mais au fait, quel couplet ?";
   const body = `
 <figure class="article-figure"><img class="article-photo" src="/media/discographie-integrale-15.jpg" width="510" height="436" alt="Pochette du quinzième volume de l’Intégrale Charles Trenet" loading="lazy" decoding="async"><figcaption><em>Kangourou</em>, volume 15 de l’Intégrale Charles Trenet, paru le 19 septembre 2025.</figcaption></figure>
