@@ -10,6 +10,7 @@
  * read from the article and only restructured.
  */
 import { cover, nbsp } from "./additions.ts";
+import { COMPLAINTE_URL } from "./complainte.ts";
 import { MUSIC_HALL_URL } from "./music-hall.ts";
 import { JARDIN_URL } from "./jardin.ts";
 import { PIANO_URL } from "./piano-plage.ts";
@@ -114,7 +115,7 @@ export const INTEGRALE: Fiche[] = [
   integrale(5, "La mer", "1941-1943"),
   integrale(6, "L’âme des poètes", "1939-1951", { links: [`Lire notre article ${onSite("/articles/57-le-vol-6-de-l-integrale-pour-vos-fetes", "L’intégrale 6")}`] }),
   integrale(7, "Formidable", "1947-1951"),
-  integrale(8, "La folle complainte", "1951-1952"),
+  integrale(8, "La folle complainte", "1951-1952", { links: [`Lire notre article ${onSite(COMPLAINTE_URL, "L’intégrale 8")}`] }),
   integrale(9, "En avril à Paris", "1952-1953", { links: [`Lire notre article ${onSite("/articles/92-le-vol-9-de-l-integrale-en-avril-a-paris-1952-1953", "L’intégrale 9")}`] }),
   integrale(10, "Moi, j’aime le music-hall", "1949-1955", { links: [`Lire notre article ${onSite(MUSIC_HALL_URL, "L’intégrale 10")}`] }),
   integrale(11, "Le jardin extraordinaire", "1955-1957", { links: [`Lire notre article ${onSite(JARDIN_URL, "L’intégrale 11")}`] }),
