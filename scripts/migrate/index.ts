@@ -619,7 +619,7 @@ for (const article of out.articles) {
 for (const row of [...out.articles, ...out.comments, ...postOut]) {
   for (const key of ["author", "intro_html", "body_html", "excerpt"]) {
     const value = row[key];
-    if (typeof value === "string") row[key] = value.replaceAll("Pascal Halbeher", "Pascal Halbener");
+    if (typeof value === "string") row[key] = value.replaceAll("Pascal Halbener", "Pascal Halbeher");
   }
 }
 insert("articles", out.articles);

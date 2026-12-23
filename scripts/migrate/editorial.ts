@@ -5669,7 +5669,7 @@ const sevranCaptions: Record<string, string> = {
 
 export function presentPrintempsParis(intro: string, body: string): [string, string] {
   intro = intro.replace(/<p><em>Pascal Halbe[hn]er,[^]*?<\/em><\/p>/i,
-    '<p><em>Pascal Halbener a numérisé la séquence chantée, dont les couleurs avaient viré et dont l’image était étirée par le format Cinémascope.</em> '
+    '<p><em>Pascal Halbeher a numérisé la séquence chantée, dont les couleurs avaient viré et dont l’image était étirée par le format Cinémascope.</em> '
     + 'La bande-son de cette séquence figure dans le <a href="https://www.fremeaux.com/fr/7039-integrale-charles-trenet-vol-13-3448960209328-fa093.html">volume 13 de l’Intégrale chez Frémeaux &amp; Associés</a>.</p>');
 
   const cinemaPoster = /<figure class="article-figure"><img\b[^>]*\ssrc="\/media\/printemps-a-paris-affiche-cinema\.jpg"[^>]*>[^]*?<\/figure>/i;

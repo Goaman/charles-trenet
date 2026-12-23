@@ -213,7 +213,7 @@ export async function handle(req: Request): Promise<Response> {
   if ((m = /^\/themes\/([\w-]+)$/.exec(path))) return page(req, `theme:${m[1]}`, () => renderTheme(m![1]!));
   if (path === "/themes") return redirect("/articles");
   if ((m = /^\/series\/([\w-]+)$/.exec(path))) return page(req, `series:${m[1]}`, () => renderSeries(m![1]!));
-  if (path === "/auteurs/pascal-halbeher") return redirect("/auteurs/pascal-halbener");
+  if (path === "/auteurs/pascal-halbener") return redirect("/auteurs/pascal-halbeher");
   if ((m = /^\/auteurs\/([\w-]+)$/.exec(path))) return page(req, `author:${m[1]}`, () => renderAuthor(m![1]!));
 
   // Songs & texts
