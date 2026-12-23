@@ -10,6 +10,7 @@
  * read from the article and only restructured.
  */
 import { cover, nbsp } from "./additions.ts";
+import { CHARLES_JOHNNY_URL } from "./charles-johnny.ts";
 import { JOIE_URL } from "./joie.ts";
 import { BOUM_URL } from "./boum.ts";
 import { NOS_AMOURS_URL } from "./nos-amours.ts";
@@ -113,7 +114,7 @@ const integrale = (vol: number, title: string, years: string, more: { ref?: stri
 const disc = (title: string, lines: string[], cover: string, links?: string[]): Fiche => ({ title, lines, covers: [cover], links });
 
 export const INTEGRALE: Fiche[] = [
-  integrale(1, "Charles et Johnny", "1933-1936"),
+  integrale(1, "Charles et Johnny", "1933-1936", { links: [`Lire notre article ${onSite(CHARLES_JOHNNY_URL, "L’intégrale 1")}`] }),
   integrale(2, "Y’a d’la joie", "1934-1938", { links: [`Lire notre article ${onSite(JOIE_URL, "L’intégrale 2")}`] }),
   integrale(3, "Boum !", "1937-1941", { links: [`Lire notre article ${onSite(BOUM_URL, "L’intégrale 3")}`] }),
   integrale(4, "Que reste-t-il de nos amours ?", "1941-1943", { links: [`Lire notre article ${onSite(NOS_AMOURS_URL, "L’intégrale 4")}`] }),
