@@ -1671,6 +1671,7 @@ a.print:hover, a.print:focus-visible { z-index: 20; rotate: 0deg; scale: 1.06; b
   [data-article="162"] .article-archive-photos { --live-width: 24rem; }
   [data-article="162"] img[src$="/affiche-etoile-1961.jpg"] { --live-width: 20rem; }
 }
+[data-article="163"] .article-figure img[src$="/lisita-halbeher-integrale.png"] { width: min(100%, 28rem); height: auto; }
 [data-article="163"] .article-figure img[src$="/leo-chauliac-charles-trenet.png"] { width: min(100%, 24rem); }
 [data-article="163"] .article-figure img[src$="/helene-regelly-1936.jpg"] { width: min(100%, 20rem); }
 [data-article="163"] .article-figure img[src$="/dominic-daussaint-henri-chenut.jpg"] { width: min(100%, 34rem); }
