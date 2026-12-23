@@ -10,6 +10,7 @@
  * read from the article and only restructured.
  */
 import { cover, nbsp } from "./additions.ts";
+import { JARDIN_URL } from "./jardin.ts";
 import { PIANO_URL } from "./piano-plage.ts";
 import { MADELON_URL } from "./madelon.ts";
 import { NARBONNE_URL } from "./narbonne.ts";
@@ -115,7 +116,7 @@ export const INTEGRALE: Fiche[] = [
   integrale(8, "La folle complainte", "1951-1952"),
   integrale(9, "En avril à Paris", "1952-1953", { links: [`Lire notre article ${onSite("/articles/92-le-vol-9-de-l-integrale-en-avril-a-paris-1952-1953", "L’intégrale 9")}`] }),
   integrale(10, "Moi, j’aime le music-hall", "1949-1955"),
-  integrale(11, "Le jardin extraordinaire", "1955-1957"),
+  integrale(11, "Le jardin extraordinaire", "1955-1957", { links: [`Lire notre article ${onSite(JARDIN_URL, "L’intégrale 11")}`] }),
   integrale(12, "Le piano de la plage", "1956-1959", { links: [`Lire notre article ${onSite(PIANO_URL, "L’intégrale 12")}`] }),
   integrale(13, "Qu’est devenue la Madelon ?", "1956-1960", { ref: "FA 093", asin: "B0CCW8HB83", links: [`Lire notre article ${onSite(MADELON_URL, "L’intégrale 13")}`] }),
   integrale(14, "Narbonne mon amie", "1957-1961", { ref: "FA 094", asin: "B0D7DBMYSZ", links: [`Lire notre article ${onSite(NARBONNE_URL, "L’intégrale 14")}`] }),
