@@ -23,6 +23,7 @@ import { articleIllustration } from "./covers.ts";
 import { applyArticleSongTitles } from "./song-titles.ts";
 import { reviseArticle } from "./editorial.ts";
 import { addEphemerides } from "./ephemerides.ts";
+import { madelonArticle } from "./madelon.ts";
 import { narbonneArticle } from "./narbonne.ts";
 import { kangourouArticle } from "./kangourou.ts";
 import { poesieArticle } from "./poesie.ts";
@@ -429,7 +430,7 @@ for (const s of stories) {
 }
 
 out.articles.push(poesieArticle());
-for (const article of [narbonneArticle(), kangourouArticle()]) {
+for (const article of [madelonArticle(), narbonneArticle(), kangourouArticle()]) {
   out.articles.push(article);
   for (const match of article.body_html.matchAll(/href="(\/chansons\/[^"]+)"/g)) {
     const tid = textMentions.get(match[1]!);
