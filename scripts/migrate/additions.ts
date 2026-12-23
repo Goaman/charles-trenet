@@ -152,6 +152,18 @@ export const AGENDA_ADDITIONS: AgendaAddition[] = [
 <p><a href="https://www.jdbprod.org/calendrier-jdb/745-bruno-perren-chante-trenet-en-duo/2027-04-23-20-30.html" rel="noopener nofollow">Voir la fiche du spectacle publiée par la salle</a></p>`,
   },
   {
+    id: 110,
+    title: "Télévision, LCP - Rembob’INA — Charles Trenet, un poète sur la Deux (1971)",
+    event_date: "2026-12-25T00:08:00.000Z", // 1 h 08 à Paris
+    url: null,
+    body_html: () => `
+<p><strong>Vendredi 25 décembre 2026 à 1 h 08 sur LCP</strong>, dans la nuit du 24 au 25 décembre. Durée : 1 h 57.</p>
+<figure class="float-right"><img class="article-photo" src="/media/un-poete-sur-la-2.jpg" width="219" height="327" alt="Coupure de presse illustrée annonçant Un poète sur la 2 avec Charles Trenet" loading="lazy" decoding="async"></figure>
+<p>Le 20 septembre 1971, la deuxième chaîne consacrait à Charles Trenet un documentaire de Raoul Sangla et Dominique Reznikoff. <em>Rembob’INA</em> nous invite à le revoir et à retrouver le Fou chantant au fil de ses passages à la télévision, en chansons.</p>
+<p><strong>Rediffusions sur LCP</strong><br>Jeudi 31 décembre 2026 à 9 h 03<br>Vendredi 1<sup>er</sup> janvier 2027 à 23 h 31</p>
+<p><a href="https://programmetv.ouest-france.fr/magazine/medias/rembob-ina-m142481566/charles-trenet-un-poete-sur-la-deux-1971-c410786084/" rel="noopener nofollow">Consulter les horaires sur le programme TV d’Ouest-France</a></p>`,
+  },
+  {
     id: 109,
     title: "France, Paris - Jazz & Goûter fête la grande chanson française, de Trenet à Brassens",
     event_date: "2027-02-21T10:00:00.000Z", // Première séance à 11 h à Paris
