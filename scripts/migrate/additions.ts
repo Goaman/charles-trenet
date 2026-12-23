@@ -32,11 +32,11 @@ interface Addition {
 }
 
 export const ADDITIONS: Addition[] = [
-  // --- Discographie: the Intégrale now goes on with Vincent Lisita and Pascal Halbeher --
+  // --- Discographie: the Intégrale now goes on with Vincent Lisita and Pascal Halbener --
   {
     article: 34,
     replace: "<p>Nous accordons, bien sûr, la place qu'elle mérite à l'Intégrale Charles Trenet qui est éditée chez Frémeaux et Associés, sous la direction de Daniel Nevers... même si ces double-CD ne sortent malheureusement qu'au compte goutte.</p>",
-    html: () => `<p>Nous accordons, bien sûr, la place qu’elle mérite à l’Intégrale Charles Trenet, éditée chez Frémeaux et Associés, sous la direction de Daniel Nevers jusqu’au vol. 12, puis par Vincent Lisita et Pascal Halbeher qui ont pris la relève. Ces deux passionnés ont recherché, identifié, documenté, numérisé et restauré des œuvres rares, parfois oubliées, jusqu’à ce vol. 16 sorti récemment.</p>`,
+    html: () => `<p>Nous accordons, bien sûr, la place qu’elle mérite à l’Intégrale Charles Trenet, éditée chez Frémeaux et Associés, sous la direction de Daniel Nevers jusqu’au vol. 12, puis par Vincent Lisita et Pascal Halbener qui ont pris la relève. Ces deux passionnés ont recherché, identifié, documenté, numérisé et restauré des œuvres rares, parfois oubliées, jusqu’à ce vol. 16 sorti récemment.</p>`,
   },
   // --- Bibliographie de ses œuvres: his first novel, found again --------------------
   {

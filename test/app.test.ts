@@ -263,9 +263,9 @@ describe("SEO", () => {
     expect(panels[20]?.[1]).toContain('>Retour à Paris</a> <small class="fiche-recording-year">(1954)</small>');
     expect(panels[33]?.[1]).not.toContain('fiche-recording-year');
   });
-  test("Intégrale: Vincent Lisita and Pascal Halbeher took over from Daniel Nevers", async () => {
+  test("Intégrale: Vincent Lisita and Pascal Halbener took over from Daniel Nevers", async () => {
     const disco = await (await get("/articles/34-sa-discographie-disponible")).text();
-    expect(disco).toContain("puis par Vincent Lisita et Pascal Halbeher qui ont pris la relève");
+    expect(disco).toContain("puis par Vincent Lisita et Pascal Halbener qui ont pris la relève");
     expect(disco).not.toContain("compte goutte");
   });
   test("home: the four references, authors of the most read; footer: contact and copyright", async () => {

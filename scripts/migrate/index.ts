@@ -615,6 +615,13 @@ for (const article of out.articles) {
   if (id === 119) article.excerpt = String(article.excerpt).replace(" (voir plus bas)", "");
   if (id === 112) article.excerpt = "Dans le numéro 100 du journal du Club des Amis de Charles Trenet, Jean Séraphin adresse ses vœux aux lecteurs et à Charles.";
 }
+// Uniformiser le nom dans les archives avant la génération de l’index.
+for (const row of [...out.articles, ...out.comments, ...postOut]) {
+  for (const key of ["author", "intro_html", "body_html", "excerpt"]) {
+    const value = row[key];
+    if (typeof value === "string") row[key] = value.replaceAll("Pascal Halbeher", "Pascal Halbener");
+  }
+}
 insert("articles", out.articles);
 insert("comments", out.comments);
 insert("texts", out.texts);

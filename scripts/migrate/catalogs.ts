@@ -83,7 +83,7 @@ ${discs ? renderTracks(discs) : ""}${f.text ? `<div class="fiche-more">\n${f.tex
 // --- Sa discographie… disponible ! ---------------------------------------------------
 
 const FREMEAUX = "Frémeaux &amp; Associés";
-const LISITA = "Direction artistique : Pascal Halbeher et Vincent Lisita, collection Daniel Nevers";
+const LISITA = "Direction artistique : Pascal Halbener et Vincent Lisita, collection Daniel Nevers";
 
 const integrale = (vol: number, title: string, years: string, more: { ref?: string; discs?: string; asin?: string; links?: string[]; note?: string } = {}): Fiche => ({
   title: `Intégrale vol. ${vol} – « ${title} »`,
@@ -454,7 +454,7 @@ const cut = (html: string, marker: string, id: number) => {
 };
 
 export function reviseIntegraleIntro(about: string): string {
-  return about.replace(/de Charles Trenet réalisée sous la direction de Daniel Nevers\s+réunit/, "de Charles Trenet, réalisée sous la direction de Daniel Nevers puis de Vincent Lisita et Pascal Halbeher, réunit");
+  return about.replace(/de Charles Trenet réalisée sous la direction de Daniel Nevers\s+réunit/, "de Charles Trenet, réalisée sous la direction de Daniel Nevers puis de Vincent Lisita et Pascal Halbener, réunit");
 }
 
 export function reviseDiscographyPortrait(html: string): string {
