@@ -352,3 +352,20 @@ describe("SEO", () => {
     expect(titles[0]).not.toBe(titles[1]);
   });
 });
+
+test("archived lyrics display on the main songs and are discoverable by alternate title", async () => {
+  for (const slug of ["la-dame-au-piano", "les-filles-de-chez-nous"]) {
+    const html = await (await get("/chansons/" + slug)).text();
+    expect(html).toContain("data-lyrics>");
+    expect(html).not.toContain("Pour répondre à Jeannette");
+    expect(html).not.toContain("no-lyrics");
+  }
+  for (const [alias, target] of [
+    ["une-dame-qui-joue-la-haut", "la-dame-au-piano"],
+    ["lundi-au-lit", "bruits-de-paris-les-lundi-au-lit"],
+    ["o-tropeiro", "dansa-copoeira-o-tropeiro"],
+  ]) {
+    expect(queries.songs.all().find(s => s.slug === alias)?.has_text).toBe(1);
+    expect((await get("/chansons/" + alias)).headers.get("location")).toBe("/chansons/" + target);
+  }
+});

@@ -9,6 +9,7 @@
  * newsletter subscribers or referrer logs.
  */
 import { Database } from "bun:sqlite";
+import { restoreArchivedLyrics } from "./archived-lyrics.ts";
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
@@ -704,6 +705,7 @@ db.transaction(() => {
   for (const a of agendaOut) idx.run("agenda", `/agenda#evenement-${a.id}`, a.title, stripTags(a.body_html), a.event_date.slice(0, 4));
   for (const t of timeline) idx.run("chronologie", `/chronologie#annee-${t.startYear}`, String(t.startYear), stripTags(t.eventsHtml), String(t.startYear));
 })();
+restoreArchivedLyrics(db);
 db.run("INSERT INTO search(search) VALUES ('optimize')");
 
 const brand = (path: string) => media.resolve(path);

@@ -77,7 +77,7 @@ const q = {
     `SELECT ${SUMMARY.split(",").map((c) => "a." + c.trim()).join(", ")} FROM text_mentions m JOIN ${publishedArticles} a ON a.id = m.article_id WHERE m.text_id = ? ORDER BY a.published_at`,
   ),
 
-  songs: db.query<Song & { has_text: number }, []>("SELECT *, text_id IS NOT NULL AS has_text FROM songs ORDER BY position"),
+  songs: db.query<Song & { has_text: number }, []>("SELECT s.*, coalesce(s.text_id, target.text_id) IS NOT NULL AS has_text FROM songs s LEFT JOIN songs target ON target.id = s.see_also_id ORDER BY s.position"),
   songBySlug: db.query<Song, [string]>("SELECT * FROM songs WHERE slug = ?"),
   songById: db.query<Song, [number]>("SELECT * FROM songs WHERE id = ?"),
   songsByText: db.query<Song, [number]>("SELECT * FROM songs WHERE text_id = ? ORDER BY position"),
