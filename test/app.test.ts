@@ -369,3 +369,12 @@ test("archived lyrics display on the main songs and are discoverable by alternat
     expect((await get("/chansons/" + alias)).headers.get("location")).toBe("/chansons/" + target);
   }
 });
+
+test("the Bourges video follows the festival report and waits for a click", async () => {
+  const page = await (await get("/articles/137-1987-un-jubile-en-chansons-gentleman-trenet")).text();
+  const reel = "https://www.facebook.com/reel/1491046972494862/";
+  expect(page).toContain(`href="${reel}"`);
+  expect(page).toContain(`data-reel="${reel}" hidden`);
+  expect(page).not.toContain("<iframe");
+  expect(page).toMatch(/Printemps de Bourges 1987<\/a>\.<\/p><figure class="bourges-video">/);
+});

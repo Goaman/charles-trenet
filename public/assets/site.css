@@ -2273,3 +2273,15 @@ a.song-title:hover { color: var(--red); text-decoration: underline; }
 }
 [data-article="142"] .prose .dvd-edition .dvd-cover img.fiche-cover { max-width: 100%; }
 .dvd-edition details :is(ol, ul) { padding-inline-start: 1.8rem; font-size: .94rem; }
+
+.prose .bourges-video {
+  clear: both;
+  margin: 1.75rem auto;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
+  text-align: center;
+}
+.bourges-video button:not([hidden]) { display: block; margin: 1rem auto; }
+.bourges-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin: 1rem auto; }
+.bourges-video figcaption { font-size: .9rem; }
+@media print { .bourges-video { display: none; } }

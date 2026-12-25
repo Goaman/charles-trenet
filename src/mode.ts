@@ -9,7 +9,7 @@ export const STATIC = process.env.STATIC_EXPORT === "1";
 
 export const CSP =
   "default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self'; font-src 'self'; " +
-  "frame-src https://www.youtube-nocookie.com; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+  "frame-src https://www.youtube-nocookie.com https://www.facebook.com/plugins/video.php; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
 /** The same policy for a <meta> tag (which cannot carry frame-ancestors). */
 export const CSP_META = CSP.replace(/;\s*frame-ancestors[^;]*/, "");

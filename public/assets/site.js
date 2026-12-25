@@ -153,6 +153,21 @@
     });
   }
 
+  // Keep Facebook off the page until the reader requests the player.
+  $$("button[data-reel]").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      const params = new URLSearchParams({ href: button.dataset.reel, show_text: "false", width: "640" });
+      frame.src = "https://www.facebook.com/plugins/video.php?" + params;
+      frame.title = "Le Printemps de Bourges 1987 sur Facebook";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "no-referrer";
+      button.replaceWith(frame);
+      frame.focus();
+    });
+  });
+
   // YouTube: load the (privacy-enhanced) player only when asked
   $$("figure[data-youtube] > a").forEach((a) =>
     a.addEventListener("click", (e) => {

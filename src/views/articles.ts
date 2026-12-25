@@ -119,6 +119,22 @@ ${pageHeader({ crumbs: breadcrumbs([["Articles", "/articles"], [author.author]])
   });
 }
 
+function articleContent(a: Article): SafeHtml {
+  if (a.id === 34) return raw(linkDiscographyLyrics(a.body_html));
+  if (a.id !== 137) return raw(a.body_html);
+
+  const reel = "https://www.facebook.com/reel/1491046972494862/";
+  const video = html`<figure class="bourges-video">
+    <strong>Le Printemps de Bourges 1987 en vidéo</strong>
+    <button type="button" class="button button-small" data-reel="${reel}" hidden>Afficher la vidéo Facebook</button>
+    <figcaption><a href="${reel}" target="_blank" rel="noopener noreferrer">Voir directement sur Facebook</a></figcaption>
+  </figure>`;
+  const anchor = "Printemps de Bourges 1987</a>.</p>";
+  const pos = a.body_html.indexOf(anchor);
+  const end = pos < 0 ? a.body_html.length : pos + anchor.length;
+  return html`${raw(a.body_html.slice(0, end))}${video}${raw(a.body_html.slice(end))}`;
+}
+
 export function renderArticle(a: Article): string {
   const theme = a.theme_id ? themesById().get(a.theme_id) : undefined;
   const comments = queries.comments.all(a.id);
@@ -154,7 +170,7 @@ export function renderArticle(a: Article): string {
   </header>
   <div class="article-body prose" data-lightbox>
     ${a.intro_html ? html`<div class="chapo">${raw(a.intro_html)}</div>` : ""}
-    ${raw(a.id === 34 ? linkDiscographyLyrics(a.body_html) : a.body_html)}
+    ${articleContent(a)}
     ${following ? html`<p class="series-next"><strong>À suivre</strong> · <a href="${articleUrl(following)}">${following.title}</a></p>` : ""}
     <footer class="article-rights">
       © - ${year(a.published_at)} - ALVOS FILMS<br>
