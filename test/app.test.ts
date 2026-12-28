@@ -378,3 +378,16 @@ test("the Bourges video follows the festival report and waits for a click", asyn
   expect(page).not.toContain("<iframe");
   expect(page).toMatch(/Printemps de Bourges 1987<\/a>\.<\/p><figure class="bourges-video">/);
 });
+
+test("dated archive entries appear once on the correct day in Paris", async () => {
+  const { default: archives } = await import("../content/ephemerides-archives.json");
+  const calendar = queries.ephemerides.all();
+  for (const [date, text] of Object.entries(archives)) {
+    const instant = new Date(date + "T12:00:00Z");
+    const rows = calendar.filter(e => e.day === instant.getUTCDate() && e.month === instant.getUTCMonth() + 1);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.year).toBe(instant.getUTCFullYear());
+    expect(rows[0]?.body_html).toBe(text);
+    expect(renderHome(instant)).toContain(text);
+  }
+});
