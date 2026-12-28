@@ -554,7 +554,12 @@ const legacyEphemerides = rows("nuke_ephem")
     (e.id === 177 && e.month === 9 && e.day === 7 && !e.year) || // keep 6 May 1932
     (e.id === 65 && e.month === 8 && e.day === 12 && e.year === 1933) || // keep 31 March 1933
     (e.id === 89 && e.month === 5 && e.day === 21 && e.year === 1955) || // keep 18 April 1955
-    (e.id === 118 && e.month === 6 && e.day === 9 && e.year === 93) // keep 15 May 1993
+    (e.id === 118 && e.month === 6 && e.day === 9 && e.year === 93) || // keep 15 May 1993
+    // Replace unconfirmed dates with the sessions documented in volumes 8 and 9.
+    (e.id === 1 && e.month === 4 && e.day === 5 && e.year === 1951) ||
+    (e.id === 146 && e.month === 8 && e.day === 7 && e.year === 1951) ||
+    (e.id === 19 && e.month === 4 && e.day === 22 && e.year === 1952) ||
+    (e.id === 128 && e.month === 7 && e.day === 14 && e.year === 1952)
   ));
 const ephemOut = addEphemerides(legacyEphemerides, (id) => articleMeta.get(id)?.url);
 const linkCats = rows("nuke_links_categories").map((c) => ({
