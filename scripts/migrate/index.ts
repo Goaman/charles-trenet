@@ -548,7 +548,14 @@ const legacyEphemerides = rows("nuke_ephem")
     id: int(e.pn_eid), day: int(e.pn_did), month: int(e.pn_mid), year: int(e.pn_yid) || null,
     body_html: repairHtml(clean(str(e.pn_content).replace(/[ \t]{3,}/g, " ").replace(/\r?\n/g, "<br>"))),
   }))
-  .filter((e) => e.day && e.month && stripTags(e.body_html));
+  .filter((e) => e.day && e.month && stripTags(e.body_html))
+  // Editorial choices for repeated quotations in the old calendar.
+  .filter(e => !(
+    (e.id === 177 && e.month === 9 && e.day === 7 && !e.year) || // keep 6 May 1932
+    (e.id === 65 && e.month === 8 && e.day === 12 && e.year === 1933) || // keep 31 March 1933
+    (e.id === 89 && e.month === 5 && e.day === 21 && e.year === 1955) || // keep 18 April 1955
+    (e.id === 118 && e.month === 6 && e.day === 9 && e.year === 93) // keep 15 May 1993
+  ));
 const ephemOut = addEphemerides(legacyEphemerides, (id) => articleMeta.get(id)?.url);
 const linkCats = rows("nuke_links_categories").map((c) => ({
   id: int(c.pn_cat_id), parent_id: int(c.pn_parent_id) || null,
