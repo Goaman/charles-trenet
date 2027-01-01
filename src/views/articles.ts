@@ -120,8 +120,11 @@ ${pageHeader({ crumbs: breadcrumbs([["Articles", "/articles"], [author.author]])
 }
 
 function articleContent(a: Article): SafeHtml {
-  if (a.id === 34) return raw(linkDiscographyLyrics(a.body_html));
-  if (a.id !== 137) return raw(a.body_html);
+  // Certains anciens attributs alt contiennent les liens et italiques des légendes.
+  const bodyHtml = a.body_html.replace(/ alt="(?:[^"<]|<\/?(?:em|a)\b[^>]*>)*"/gi,
+    (attr) => attr.replace(/<\/?(?:em|a)\b[^>]*>/gi, ""));
+  if (a.id === 34) return raw(linkDiscographyLyrics(bodyHtml));
+  if (a.id !== 137) return raw(bodyHtml);
 
   const reel = "https://www.facebook.com/reel/1491046972494862/";
   const video = html`<figure class="bourges-video">
@@ -130,9 +133,9 @@ function articleContent(a: Article): SafeHtml {
     <figcaption><a href="${reel}" target="_blank" rel="noopener noreferrer">Voir directement sur Facebook</a></figcaption>
   </figure>`;
   const anchor = "Printemps de Bourges 1987</a>.</p>";
-  const pos = a.body_html.indexOf(anchor);
-  const end = pos < 0 ? a.body_html.length : pos + anchor.length;
-  return html`${raw(a.body_html.slice(0, end))}${video}${raw(a.body_html.slice(end))}`;
+  const pos = bodyHtml.indexOf(anchor);
+  const end = pos < 0 ? bodyHtml.length : pos + anchor.length;
+  return html`${raw(bodyHtml.slice(0, end))}${video}${raw(bodyHtml.slice(end))}`;
 }
 
 export function renderArticle(a: Article): string {
@@ -198,9 +201,34 @@ ${readerComments(comments)}
 
 ${related.length ? html`<section class="section"><header class="section-head"><h2>Sur le même thème</h2>${theme ? html`<a href="/themes/${theme.slug}">${theme.name} →</a>` : ""}</header><div class="grid">${related.map((r) => articleCard(r, { size: "sm" }))}</div></section>` : ""}`;
 
+  // Résumés éditoriaux pour les moteurs de recherche et les partages.
+  const descriptions: Record<number, string> = {
+    176: "Charles et Johnny, volume 1 de l’Intégrale Charles Trenet. Du premier 78 tours avec Johnny Hess en 1933 aux deux versions de L’hôtel borgne.",
+    175: "Y’a d’la joie ! Comment Maurice Chevalier a lancé la chanson de Charles Trenet. Trois versions à retrouver dans le volume 2 de l’Intégrale.",
+    174: "Boum ! Le volume 3 de l’Intégrale Charles Trenet réunit quatre versions de la chanson, du 78 tours de 1938 à la publicité pour la margarine Addi.",
+    173: "Que reste-t-il de nos amours ? Le volume 4 de l’Intégrale Charles Trenet fait entendre les essais de studio, les chansons de films et Roland Gerbeau.",
+    172: "La mer, Douce France et Marie Marie. Le volume 5 de l’Intégrale Charles Trenet rapproche les enregistrements de Roland Gerbeau et du Fou chantant.",
+    57: "L’âme des poètes, volume 6 de l’Intégrale Charles Trenet. Retrouvez les titres des deux CD du coffret Frémeaux & Associés consacré aux années 1939 à 1951.",
+    171: "Formidable, volume 7 de l’Intégrale Charles Trenet. Comment Henri Chenut et Claude Seris ont permis de retrouver le récital de 1947 au Théâtre de l’Étoile.",
+    170: "La folle complainte, volume 8 de l’Intégrale Charles Trenet. Un couplet retrouvé et des chansons absentes des microsillons du récital de l’Étoile en 1952.",
+    92: "En avril à Paris, volume 9 de l’Intégrale Charles Trenet. Les enregistrements de 1952 et 1953, la liste des pistes et des extraits du livret de Daniel Nevers.",
+    169: "Moi, j’aime le music-hall, volume 10 de l’Intégrale Charles Trenet. Le programme de l’Olympia en 1955 et trois interprétations de Coin de rue.",
+    168: "Le jardin extraordinaire, volume 11 de l’Intégrale Charles Trenet. Quand Tino Rossi chante La mer et que Trenet lui répond avec Marinella à la radio.",
+    167: "Le piano de la plage, volume 12 de l’Intégrale Charles Trenet. Retour sur la première à l’Olympia en novembre 1956 et les enregistrements du coffret.",
+    166: "Qu’est devenue la Madelon ? Dans le volume 13 de l’Intégrale Charles Trenet, le père du chanteur reprend son violon. Retour sur les raretés du coffret.",
+    165: "Narbonne mon amie, volume 14 de l’Intégrale Charles Trenet. Comment une chanson en face B d’un 45 tours de 1961 a donné son titre au coffret.",
+    164: "Kangourou, volume 15 de l’Intégrale Charles Trenet. À la recherche du couplet manquant, des séances de studio aux enregistrements du Théâtre de l’Étoile.",
+    163: "Poésie, volume 16 de l’Intégrale Charles Trenet. Les enregistrements retrouvés pour ce coffret de trois CD et un hommage au collectionneur Henri Chenut.",
+    73: "En 1930, Charles Trenet rêve de cinéma et quitte Perpignan pour Paris. Pascal Halbeher retrace les premiers pas du jeune artiste dans la capitale.",
+    52: "Bruno Jamin examine les accusations portées contre Charles Trenet et revient sur deux épisodes controversés de sa vie, de la Libération au procès en appel.",
+    130: "Léo Chauliac raconte son métier de pianiste aux côtés de Charles Trenet dans un témoignage publié dans l’almanach de Radio Luxembourg en 1955.",
+    140: "Le 13 juin 1959, Charles Trenet revient à la télévision dans L’École des vedettes. Retour sur cette soirée à travers les archives de la presse télévisée.",
+    55: "Bernard Revel évoque la jeunesse de Charles Trenet à Perpignan et l’univers du Coq catalan, le journal d’Albert Bausil. Premier des deux extraits.",
+  };
+  const description = descriptions[a.id] ?? a.excerpt;
   return layout({
     title: a.title,
-    description: a.excerpt,
+    description,
     path: articleUrl(a),
     section: "articles",
     type: "article",
@@ -210,8 +238,9 @@ ${related.length ? html`<section class="section"><header class="section-head"><h
       "@context": "https://schema.org",
       "@type": "Article",
       headline: a.title,
+      description,
       url: SITE_URL + articleUrl(a),
-      author: a.author ? { "@type": "Person", name: a.author } : undefined,
+      author: a.author ? { "@type": "Person", name: a.author, url: SITE_URL + "/auteurs/" + authorSlug(a.author) } : undefined,
       image: a.cover_url ? SITE_URL + a.cover_url : undefined,
       inLanguage: "fr",
       about: { "@type": "Person", name: "Charles Trenet" },

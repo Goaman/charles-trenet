@@ -34,7 +34,8 @@ export function sitemap(): string {
     [BIBLIOGRAPHY_ARTICLE.target], ["/series/les-grands-moments"], ["/series/sa-route-enchantee"],
   ];
   for (const t of queries.themes.all()) urls.push([`/themes/${t.slug}`]);
-  for (const a of queries.allArticleSummaries.all()) urls.push([articleUrl(a), a.published_at.slice(0, 10)]);
+  // Archive dates can refer to an album release. No reliable article modification date is stored.
+  for (const a of queries.allArticleSummaries.all()) urls.push([articleUrl(a)]);
   for (const s of queries.songs.all()) if (!s.see_also_id) urls.push([songUrl(s)]);
   for (const t of queries.textsNotInCatalogue.all()) urls.push([textUrl(t)]);
   for (const f of queries.forums.all()) urls.push([`/forum/${f.slug}`]);

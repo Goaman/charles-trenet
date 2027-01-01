@@ -21,6 +21,13 @@ test("static export: every page, no broken link, base path applied", () => {
     expect(home).toContain('href="/sous-dossier/chansons"');
     expect(home).not.toMatch(/(href|src)="\/(?!\/|sous-dossier)/);
     expect(home).toContain("http-equiv=\"Content-Security-Policy\"");
+    for (const [file, slug] of [["mer", "la-mer"], ["damepiano", "la-dame-au-piano"]]) {
+      const alias = readFileSync(join(out, "chansons", file + ".html"), "utf8");
+      expect(alias).toContain(`http-equiv="refresh" content="0; url=/sous-dossier/chansons/${slug}"`);
+      const song = readFileSync(join(out, "chansons", slug + ".html"), "utf8");
+      expect(song).not.toContain('http-equiv="refresh"');
+      expect(song).toContain(`rel="canonical" href="https://example.org/sous-dossier/chansons/${slug}"`);
+    }
     const formerTimeline = readFileSync(join(out, "articles", "31-1913-2001-le-siecle-trenet.html"), "utf8");
     expect(formerTimeline).toContain('http-equiv="refresh" content="0; url=/sous-dossier/chronologie"');
     const formerBibliography = readFileSync(join(out, "articles", "40-bibliographie-autour-de-charles-trenet.html"), "utf8");

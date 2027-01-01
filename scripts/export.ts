@@ -173,6 +173,22 @@ for (const f of Object.keys(FILES)) if (!existsSync(join(OUT, FILES[f]!))) {
 
 // --- Write -----------------------------------------------------------------------------
 
+// Serve a real HTML fallback for old static bookmarks, even without JavaScript.
+// A modern article or song always owns its own .html file.
+function addLegacyHtml(path: string, target: string) {
+  if (pages.has(path) || path === target) return;
+  const final = redirects.get(target) ?? target;
+  if (!pages.has(final)) throw new Error("Missing legacy target: " + final);
+  redirects.set(path, final);
+}
+for (const [file, target] of Object.entries(legacy.texts)) {
+  if (/^[a-z0-9._-]+\.html$/i.test(file)) addLegacyHtml("/chansons/" + file.slice(0, -5), target);
+}
+for (const dir of ["", "/chansons", "/gps", "/dominic"]) {
+  for (let n = 1; n <= 5; n++) addLegacyHtml(dir + "/index" + n, "/chansons");
+}
+for (const path of ["/ligne1", "/ligne12"]) addLegacyHtml(path, "/chronologie");
+
 const all = [...pages.keys(), ...redirects.keys()];
 const isDir = new Set<string>();
 for (const p of all) for (let i = p.indexOf("/", 1); i > 0; i = p.indexOf("/", i + 1)) isDir.add(p.slice(0, i));
